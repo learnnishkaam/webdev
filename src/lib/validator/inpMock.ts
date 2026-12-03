@@ -13,15 +13,18 @@ export function createInp(val: any = ''): any {
     arr = strVal.split('\n');
   }
 
-  return new Proxy([] as any, {
+  return new Proxy<string[]>([], {
     get(target, prop) {
       if (prop === 'split') {
         return (delim: any) => (strVal ? strVal.split(delim) : []);
       }
 
       if (prop === 'trim') return () => strVal.trim();
+
       if (prop === 'toLowerCase') return () => strVal.toLowerCase();
+
       if (prop === 'toUpperCase') return () => strVal.toUpperCase();
+
       if (prop === 'toString') return () => strVal;
 
       if (prop === Symbol.iterator) {
@@ -32,7 +35,7 @@ export function createInp(val: any = ''): any {
 
       if (prop === 'length') return Math.max(arr.length, strVal.length, 10);
 
-      if (typeof prop === 'string' && !isNaN(Number(prop))) {
+      if (!String(prop).startsWith('Symbol(') && !isNaN(Number(prop))) {
         const idx = Number(prop);
 
         if (idx < arr.length && arr[idx] !== undefined) return arr[idx];
@@ -40,6 +43,7 @@ export function createInp(val: any = ''): any {
         return '0';
       }
 
+      // SAFETY: Forward remaining array property lookups to the backing array target.
       return (target as any)[prop];
     }
   });
@@ -93,7 +97,9 @@ export function createSmartInp(cleanExpected: string, jsCode: string, _testIndex
       const secondLine = expectedLines[1] || '';
 
       if (secondLine === 'Fizz') return createInp('3');
+
       if (secondLine === 'Buzz') return createInp('7');
+
       if (secondLine === 'FizzBuzz') return createInp('21');
 
       const num = parseInt(secondLine, 10);
@@ -106,22 +112,31 @@ export function createSmartInp(cleanExpected: string, jsCode: string, _testIndex
 
   if (jsCode.includes('wind') && jsCode.includes('condition')) {
     if (cleanExpected.includes('Calm')) return createInp('5');
+
     if (cleanExpected.includes('Breeze')) return createInp('20');
+
     if (cleanExpected.includes('Gale')) return createInp('40');
+
     if (cleanExpected.includes('Storm')) return createInp('80');
   }
 
   if (jsCode.includes('hasAdult') && jsCode.includes('age')) {
     if (cleanExpected.includes('yourself')) return createInp(['15', 'false']);
+
     if (cleanExpected.includes('adult supervision')) return createInp(['11', 'true']);
+
     if (cleanExpected.includes('adult with you')) return createInp(['11', 'false']);
+
     if (cleanExpected.includes('too young')) return createInp(['8', 'false']);
   }
 
   if (jsCode.includes('switch') && jsCode.includes('command')) {
     if (cleanExpected.includes('starting')) return 'start';
+
     if (cleanExpected.includes('stopping')) return 'stop';
+
     if (cleanExpected.includes('paused')) return 'pause';
+
     if (cleanExpected.includes('resuming')) return 'resume';
 
     return 'other';

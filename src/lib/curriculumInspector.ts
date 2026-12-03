@@ -64,7 +64,7 @@ export interface CurriculumAuditStats {
 // Vite glob for client/browser loading
 const curriculumFiles = import.meta.glob<{ default: any }>('../data/curriculum/**/*.json', { eager: true });
 
-export function profileCurriculum(): { profiles: ExerciseProfile[]; stats: CurriculumAuditStats } {
+export function profileCurriculum() {
   const profiles: ExerciseProfile[] = [];
 
   const stats: CurriculumAuditStats = {
@@ -119,12 +119,17 @@ export function profileCurriculum(): { profiles: ExerciseProfile[]; stats: Curri
         const hasImages = images.length > 0;
 
         if (hasInlineSvg) stats.withInlineSvg++;
+
         if (hasSvgAssets) stats.withSvgAssets++;
+
         if (hasAnySvg) stats.withAnySvg++;
+
         if (hasIframe) stats.withIframes++;
+
         if (hasImages) stats.withImages++;
 
         const isTaskOnly = (!body || body.trim().length === 0) && (task && task.trim().length > 0);
+
         if (isTaskOnly) stats.taskOnlyCount++;
 
         if (hintCount === 0) stats.noHintsCount++;
@@ -133,14 +138,17 @@ export function profileCurriculum(): { profiles: ExerciseProfile[]; stats: Curri
 
         // Validate SVG Health
         const svgIssues: string[] = [];
+
         for (const s of inlineSvgs) {
           const check = checkSvgSnippetHealth(s);
+
           if (!check.valid) {
             svgIssues.push(check.issue || 'Invalid inline SVG syntax');
           }
         }
 
         let svgHealth: 'healthy' | 'warning' | 'none' = 'none';
+
         if (hasAnySvg) {
           if (svgIssues.length > 0) {
             svgHealth = 'warning';

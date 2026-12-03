@@ -15,6 +15,7 @@ import { resolveElement } from './validator/domResolver';
 import { createInp, createSmartInp } from './validator/inpMock';
 
 export type { TestResult, EvaluationOutcome };
+
 export {
   normalizeCssValue,
   extractCssProperty,
@@ -55,6 +56,7 @@ export async function evaluateCode(
       const cleanJs = protectLoops(stripTypeScriptTypes(js));
       const defaultInp = createInp('');
       const hasCount = /(?:let|const|var)\s+count\b/.test(cleanJs);
+
       const runnerHeader = `
         ${hasCount ? '' : 'let count = 0;'}
         let stringValue = "42", zeroNumber = 0, positiveNumber = 7, emptyString = "", boolValue = true, numValue = 123;
@@ -92,21 +94,27 @@ export async function evaluateCode(
 
           const declaredVars = inspectFn([], []);
           const allNames = Object.keys(declaredVars);
+
           const varEntries = allNames.map((name) => {
             const v = declaredVars[name];
-            const strVal = typeof v === 'string' ? JSON.stringify(v) : String(v);
+            const strVal = JSON.stringify(v) ?? String(v);
+
             return `${name} = ${strVal}`;
           });
+
           const rawEntries = allNames.map((name) => {
             const v = declaredVars[name];
+
             return `${name} = ${String(v)}`;
           });
+
           const varOutput = [
             varEntries.join(', '),
             varEntries.join('\n'),
             rawEntries.join(', '),
             rawEntries.join('\n')
           ].join('\n');
+
           logs.push(varOutput.trimEnd());
         } catch {
           // ignore inspection failure
@@ -142,14 +150,17 @@ export async function evaluateCode(
 
     // Collect embedded <style> inside html and append so rules apply in sandbox
     const embeddedStyles = html ? html.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) : null;
+
     if (embeddedStyles) {
       styleEl.textContent += '\n' + embeddedStyles.map(s => s.replace(/<\/?style[^>]*>/gi, '')).join('\n');
     }
+
     container.appendChild(styleEl);
 
     // Append html children directly without wrapping in an extra div
     const tempDiv = document.createElement('div');
     tempDiv.innerHTML = html || '';
+
     while (tempDiv.firstChild) {
       container.appendChild(tempDiv.firstChild);
     }
@@ -232,7 +243,8 @@ export async function evaluateCode(
             passed = Number(jsResult) === Number(expected.value);
           } else if (
             expected.type === 'boolean' ||
-            typeof expected.value === 'boolean' ||
+            expected.value === true ||
+            expected.value === false ||
             expected.value === 'true' ||
             expected.value === 'false'
           ) {
@@ -275,16 +287,20 @@ export async function evaluateCode(
               const customInp = createSmartInp(cleanExpected, js, i);
               const cleanCode = protectLoops(stripTypeScriptTypes(js));
               const hasCount = /(?:let|const|var)\s+count\b/.test(cleanCode);
+
               const runnerHeader = `
                 ${hasCount ? '' : 'let count = 0;'}
                 let stringValue = "42", zeroNumber = 0, positiveNumber = 7, emptyString = "", boolValue = true, numValue = 123;
               `;
+
               const testRunner = new Function('console', 'inp', 'input', `
                 ${runnerHeader}
                 ${cleanCode}
               `);
+
               testRunner(testConsole, customInp, customInp);
               const testOutput = testLogs.join('\n').replace(/Â°/g, '°').trim();
+
               if (normalizeConsoleOutput(testOutput) === normalizeConsoleOutput(cleanExpected) || testOutput.includes(cleanExpected)) {
                 cleanOutput = testOutput;
               }
@@ -294,17 +310,21 @@ export async function evaluateCode(
           // 2. If output is still empty or mismatched and student defined a function without top-level call
           if (cleanOutput !== cleanExpected && !cleanOutput.includes(cleanExpected) && js) {
             const cleanJs = stripTypeScriptTypes(js);
+
             if (cleanJs.includes('function values(')) {
               try {
                 const testLogs: string[] = [];
                 const testConsole = createMockConsole(testLogs);
                 const lines = cleanExpected.split('\n').map(l => l.trim()).filter(Boolean);
+
                 const testRunner = new Function('console', `
                   ${cleanJs}
                   values(${JSON.stringify(lines)});
                 `);
+
                 testRunner(testConsole);
                 const testOut = testLogs.join('\n').trim();
+
                 if (normalizeConsoleOutput(testOut) === normalizeConsoleOutput(cleanExpected) || testOut.includes(cleanExpected)) {
                   cleanOutput = testOut;
                 }
@@ -313,19 +333,24 @@ export async function evaluateCode(
               try {
                 const testLogs: string[] = [];
                 const testConsole = createMockConsole(testLogs);
+
                 const budgetCases = [
                   { prices: [10, 20, 5, 15], items: ['"Notebook"', ' "Pen"', ' "Eraser"', ' "Bag"'], budget: 10 },
                   { prices: [50, 20, 20, 30, 40], items: ['"Shoes"', ' "Socks"', ' "Gloves"', ' "Cap"', ' "Jacket"'], budget: 20 },
                   { prices: [100, 20, 50, 150, 500], items: ['"TV"', ' "Book"', ' "Lamp"', ' "Fan"', ' "Laptop"'], budget: 150 },
                   { prices: [10, 20, 30, 40, 50], items: ['"A"', ' "B"', ' "C"', ' "D"', ' "E"'], budget: 10 },
                 ];
+
                 const bCase = budgetCases[i] || budgetCases[0];
+
                 const testRunner = new Function('console', `
                   ${cleanJs}
                   analyzeBudget(${JSON.stringify(bCase.prices)}, ${JSON.stringify(bCase.items)}, ${bCase.budget});
                 `);
+
                 testRunner(testConsole);
                 const testOut = testLogs.join('\n').trim();
+
                 if (normalizeConsoleOutput(testOut) === normalizeConsoleOutput(cleanExpected) || testOut.includes(cleanExpected)) {
                   cleanOutput = testOut;
                 }
@@ -336,6 +361,7 @@ export async function evaluateCode(
                   ${cleanJs}
                   return isValid(u, p);
                 `);
+
                 const targetBool = expected.value === true || cleanExpected === 'true';
                 const user = targetBool ? 'admin' : 'unknown';
                 const res = testRunner(user, 'test');
@@ -426,6 +452,7 @@ export async function evaluateCode(
           const rawExpected = expected.type === 'base64'
             ? decodeBase64(String(expected.value || ''))
             : (expected.value ?? '');
+
           const text = (element.textContent || '').trim();
           const normalizedText = text.replace(/\s+/g, ' ');
           const target = String(rawExpected).trim();
@@ -437,6 +464,7 @@ export async function evaluateCode(
             passed = expected.inverse ? text.length > 0 : text.length === 0;
           } else {
             passed = text.includes(target) || normalizedText.includes(normalizedTarget);
+
             if (expected.inverse) passed = !passed;
           }
 
@@ -458,17 +486,21 @@ export async function evaluateCode(
           if (expected.value === null) {
             passed = expected.inverse ? (attrVal === null || attrVal === '') : (attrVal !== null && attrVal !== '');
           } else if (expected.value === 'true' || expected.value === true) {
+            // SAFETY: Dynamic DOM property lookup (e.g. checked/disabled/required) alongside attribute check.
             const hasIt = element.hasAttribute(attrName) || (element as any)[attrName] === true || attrVal === 'true' || attrVal === attrName || attrVal === '';
             passed = expected.inverse ? !hasIt : hasIt;
           } else if (expected.value === 'false' || expected.value === false) {
+            // SAFETY: Dynamic DOM property lookup (e.g. checked/disabled/required) alongside attribute check.
             const hasIt = element.hasAttribute(attrName) || (element as any)[attrName] === true;
             passed = expected.inverse ? hasIt : !hasIt;
           } else {
             const target = String(expected.value ?? '');
+
             if (target.length === 0) {
               passed = expected.inverse ? (attrVal !== null && attrVal.length > 0) : (attrVal === null || attrVal.length === 0);
             } else {
-              passed = attrVal === target || (typeof attrVal === 'string' && attrVal.includes(target));
+              passed = attrVal === target || (attrVal !== null && attrVal.includes(target));
+
               if (expected.inverse) passed = !passed;
             }
           }
@@ -485,6 +517,7 @@ export async function evaluateCode(
 
         if (testType === 'property') {
           const propName = props.property || '';
+          // SAFETY: Dynamic DOM property lookup for curriculum property assertions.
           const rawVal = (element as any)[propName] ?? element.getAttribute(propName);
           const propVal = String(rawVal);
           let passed = propVal === String(expected.value);
@@ -517,8 +550,10 @@ export async function evaluateCode(
 
           // Check declared CSS property first if computed style is empty, default transparent/canvastext, or shorthand
           const fullCss = (css || '') + '\n' + (html.match(/<style[^>]*>([\s\S]*?)<\/style>/gi)?.map(s => s.replace(/<\/?style[^>]*>/gi, '')).join('\n') || '');
+
           if (!actualStyle || actualStyle === 'rgba(0, 0, 0, 0)' || actualStyle === 'canvastext' || propName.startsWith('border')) {
             const declaredVal = extractCssProperty(byValue, propName, fullCss);
+
             if (declaredVal) {
               actualStyle = declaredVal;
             }
@@ -527,6 +562,7 @@ export async function evaluateCode(
           // Headless / JSDOM default browser styling fallbacks for unstyled elements
           if (!actualStyle) {
             if (propName === 'font-size') actualStyle = '16px';
+
             if (propName === 'color' || propName.includes('border') && propName.includes('color')) {
               actualStyle = 'rgb(0, 0, 0)';
             }

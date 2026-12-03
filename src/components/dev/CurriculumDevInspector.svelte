@@ -33,10 +33,12 @@
 
   function loadProfiles() {
     isLoading = true;
+
     try {
       const result = profileCurriculum();
       profiles = result.profiles;
       stats = result.stats;
+
       if (profiles.length > 0 && !selectedProfile) {
         selectedProfile = profiles[0];
       }
@@ -99,6 +101,7 @@
         map.set(p.levelId, `L${p.levelNumber}: ${p.levelTitle}`);
       }
     });
+
     return Array.from(map.entries());
   });
 

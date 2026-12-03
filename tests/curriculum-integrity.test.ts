@@ -7,10 +7,12 @@ describe('Curriculum Structure & Integrity Suite', () => {
 
   it('contains all 13 core levels with valid tracks', () => {
     expect(levels.length).toBe(13);
+
     for (const level of levels) {
       expect(level.id).toBeTruthy();
       expect(level.title).toBeTruthy();
       expect(level.tracks.length).toBeGreaterThan(0);
+
       for (const track of level.tracks) {
         expect(track.id).toBeTruthy();
         expect(track.title).toBeTruthy();
@@ -28,6 +30,7 @@ describe('Curriculum Structure & Integrity Suite', () => {
       for (const trackMeta of level.tracks) {
         const track = await getTrack(trackMeta.id);
         expect(track, `Track '${trackMeta.id}' should load successfully`).toBeDefined();
+
         if (!track) continue;
 
         expect(track.lessons.length, `Track '${track.id}' must have lessons`).toBeGreaterThan(0);
@@ -36,13 +39,14 @@ describe('Curriculum Structure & Integrity Suite', () => {
           totalLessonsCounted++;
           expect(lesson.id, `Lesson in ${track.id} must have an ID`).toBeTruthy();
           expect(lesson.title, `Lesson ${lesson.id} must have a title`).toBeTruthy();
-          expect(typeof lesson.body, `Lesson ${lesson.id} body must be string`).toBe('string');
+          expect(lesson.body, `Lesson ${lesson.id} body must be string`).toEqual(expect.any(String));
           expect(Array.isArray(lesson.tests), `Lesson ${lesson.id} tests must be an array`).toBe(true);
 
           if (!lesson.tests || lesson.tests.length === 0) {
             readingLessonsCount++;
           } else {
             testedLessonsCount++;
+
             // Each test must have expected or properties
             for (const test of lesson.tests) {
               expect(
@@ -83,11 +87,13 @@ describe('Curriculum Structure & Integrity Suite', () => {
 
     for (const trackId of foundationTracks) {
       const track = await getTrack(trackId);
+
       if (!track) continue;
 
       for (const lesson of track.lessons) {
         if (!lesson.tests || lesson.tests.length === 0) continue;
         const sols = lesson.solutionCodes;
+
         if (!sols) continue;
 
         const html = sols.html || '';
@@ -120,6 +126,7 @@ describe('Curriculum Structure & Integrity Suite', () => {
     for (const level of levels) {
       for (const trackMeta of level.tracks) {
         const track = await getTrack(trackMeta.id);
+
         if (!track) continue;
 
         for (const lesson of track.lessons) {
@@ -130,11 +137,13 @@ describe('Curriculum Structure & Integrity Suite', () => {
           const stripUrls = (str: string) => str.replace(/https?:\/\/[^\s"'<>]+/g, '');
           const bannedRegex = /\b(coddy|coody|firebase)\b/i;
           expect(lesson.title, `Lesson ${lesson.id} in ${track.id} must not reference proprietary platform brand`).not.toMatch(bannedRegex);
+
           if (lesson.task) {
             expect(lesson.task, `Lesson ${lesson.id} task must not reference proprietary platform domain`).not.toContain('coddy.tech');
             expect(lesson.task, `Lesson ${lesson.id} task must not reference external Google Fonts`).not.toContain('fonts.googleapis.com');
             expect(stripUrls(lesson.task), `Lesson ${lesson.id} task text must not reference proprietary platform brand`).not.toMatch(bannedRegex);
           }
+
           if (lesson.body) {
             expect(lesson.body, `Lesson ${lesson.id} body must not reference external Google Fonts`).not.toContain('fonts.googleapis.com');
             expect(stripUrls(lesson.body), `Lesson ${lesson.id} body text must not reference proprietary platform brand`).not.toMatch(bannedRegex);

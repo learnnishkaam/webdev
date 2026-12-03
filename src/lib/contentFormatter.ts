@@ -33,6 +33,7 @@ export function decodeHtmlEntities(str: string): string {
  */
 export function isVideoEmbedUrl(url: string): boolean {
   if (!url) return false;
+
   return /^(https?:\/\/)?(www\.)?(youtube\.com\/(?:embed|watch)|youtube-nocookie\.com\/embed|player\.vimeo\.com\/video|youtu\.be\/)/i.test(url.trim()) ||
          /^\/embed\/player\.html/i.test(url.trim());
 }
@@ -49,15 +50,19 @@ export function toEmbedUrl(url: string): string {
 
   // YouTube watch format: https://www.youtube.com/watch?v=ID -> https://www.youtube.com/embed/ID
   const ytWatchMatch = cleanUrl.match(/^https?:\/\/(?:www\.)?youtube\.com\/watch\?v=([a-zA-Z0-9_-]+)(?:&(.*))?$/i);
+
   if (ytWatchMatch) {
     const [, videoId, queryParams] = ytWatchMatch;
+
     return `https://www.youtube.com/embed/${videoId}${queryParams ? `?${queryParams}` : ''}`;
   }
 
   // YouTube short format: https://youtu.be/ID -> https://www.youtube.com/embed/ID
   const ytShortMatch = cleanUrl.match(/^https?:\/\/youtu\.be\/([a-zA-Z0-9_-]+)(\?.*)?$/i);
+
   if (ytShortMatch) {
     const [, videoId, queryParams] = ytShortMatch;
+
     return `https://www.youtube.com/embed/${videoId}${queryParams || ''}`;
   }
 

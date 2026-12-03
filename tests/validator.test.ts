@@ -177,6 +177,7 @@ describe('Test Validator Engine', () => {
          line */
       const msg = '/* preserved */';
     `;
+
     const cleanJs = stripJsComments(js);
     expect(cleanJs).toContain('const url = "https://example.com//test";');
     expect(cleanJs).toContain("const msg = '/* preserved */';");
@@ -187,6 +188,7 @@ describe('Test Validator Engine', () => {
       /* Header style */
       .card { color: red; /* bold */ }
     `;
+
     const cleanCss = stripCssComments(css);
     expect(cleanCss).toContain('.card { color: red;  }');
     expect(cleanCss).not.toContain('Header style');

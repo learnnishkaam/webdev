@@ -129,6 +129,7 @@ describe('Content Media Renderer & Classifier Suite', () => {
     it('verifies video player project lessons are enhanced with video embed players', async () => {
       const track = await getTrack('video_player_project') || await getTrack('youtube_player_project');
       expect(track).toBeDefined();
+
       if (!track) return;
 
       const autoplayLesson = track.lessons.find((l) => l.id === 'autoplay_and_mute');
@@ -145,6 +146,7 @@ describe('Content Media Renderer & Classifier Suite', () => {
     it('verifies image accordion lessons are enhanced with picture cards', async () => {
       const track = await getTrack('image_accordion');
       expect(track).toBeDefined();
+
       if (!track) return;
 
       const bgLesson = track.lessons.find((l) => l.id === 'background_images');

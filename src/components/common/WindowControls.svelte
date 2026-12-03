@@ -3,8 +3,15 @@
 
   const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 
+  interface TauriWindow extends Window {
+    __TAURI_INTERNALS__?: {
+      invoke: (c: string, args: { label: string }) => Promise<void>;
+    };
+  }
+
   function invokeWindow(cmd: string) {
-    const internals = (window as unknown as { __TAURI_INTERNALS__?: { invoke: (c: string, args: Record<string, unknown>) => Promise<unknown> } }).__TAURI_INTERNALS__;
+    // SAFETY: Tauri injects __TAURI_INTERNALS__ on the browser window in desktop builds.
+    const internals = (window as TauriWindow).__TAURI_INTERNALS__;
 
     internals?.invoke(`plugin:window|${cmd}`, { label: 'main' }).catch(() => {});
   }

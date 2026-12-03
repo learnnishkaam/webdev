@@ -186,10 +186,12 @@ export function getLessonProjectInfo(lesson?: Lesson, track?: Track): ProjectInf
   // 1. Dedicated Multi-Lesson Project Track
   if (track) {
     const isDedicatedTrack = /^(project:|major milestone:|ui drill:)/i.test(track.title) || /clone/i.test(track.title);
+
     if (isDedicatedTrack) {
       const idx = track.lessons.findIndex(l => l.id === lesson.id);
       const cleanName = track.title.replace(/^(project:\s*|major milestone:\s*|ui drill:\s*)/i, '').trim();
       const slugId = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+
       return {
         type: 'multi-lesson',
         projectName: cleanName,
@@ -212,7 +214,9 @@ export function getLessonProjectInfo(lesson?: Lesson, track?: Track): ProjectInf
         (lesson.chapterIndex !== undefined && l.chapterIndex === lesson.chapterIndex) || 
         l.title.toLowerCase().startsWith(`project: ${projectName.toLowerCase()}`)
       );
+
       const stepIdx = siblings.findIndex(l => l.id === lesson.id);
+
       return {
         type: 'multi-lesson',
         projectName,
@@ -232,10 +236,12 @@ export function getLessonProjectInfo(lesson?: Lesson, track?: Track): ProjectInf
   // 2b. Chapter-based project overview (e.g. Chapter 7 "Project Overview" in JS Logic & Control Flow)
   if (track && (/^project\b/i.test(lesson.title) || /^project\b/i.test(lesson.id))) {
     const chapter = track.chapters?.find(ch => ch.index === lesson.chapterIndex || ch.lessonIds?.includes(lesson.id));
+
     if (chapter && chapter.lessonIds && chapter.lessonIds.length > 1) {
       const projectName = chapter.title.replace(/^(chapter\s*\d+\s*[-–—:]\s*)/i, '').trim() || 'Project';
       const slugId = projectName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
       const stepIdx = chapter.lessonIds.indexOf(lesson.id);
+
       return {
         type: 'multi-lesson',
         projectName,
@@ -252,6 +258,7 @@ export function getLessonProjectInfo(lesson?: Lesson, track?: Track): ProjectInf
       const cleanName = lesson.title.replace(/^(practice\s*-\s*|challenge:\s*)/i, '').trim();
       const slugId = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
       const trackPrefix = track?.id || 'track';
+
       return {
         type: 'single-lesson',
         projectName: cleanName,
@@ -271,6 +278,7 @@ export function isConceptualReadingLesson(lesson?: Lesson, track?: Track): boole
   if (!lesson) return false;
 
   const proj = getLessonProjectInfo(lesson, track);
+
   if (proj) return false;
 
   const hasTests = Boolean(lesson.tests && lesson.tests.length > 0);

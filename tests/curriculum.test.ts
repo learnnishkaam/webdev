@@ -81,6 +81,7 @@ describe('Curriculum Loader', () => {
 
     // Single-lesson capstone drill (e.g. simple_profile_card)
     const capstoneLesson = htmlTrack?.lessons.find(l => l.id === 'simple_profile_card');
+
     if (capstoneLesson) {
       const capstoneInfo = getLessonProjectInfo(capstoneLesson, htmlTrack!);
       expect(capstoneInfo).toBeDefined();

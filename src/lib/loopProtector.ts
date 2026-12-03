@@ -17,7 +17,7 @@ export function protectLoops(
   code: string,
   options: LoopProtectorOptions = {}
 ): string {
-  if (!code || typeof code !== 'string') return code;
+  if (!code) return code;
 
   const timeoutMs = options.timeoutMs ?? 1500;
   const maxIterations = options.maxIterations ?? 500000;
@@ -47,6 +47,7 @@ export function protectLoops(
     // 1. Skip single-line comments
     if (ch === '/' && code[i + 1] === '/') {
       const end = code.indexOf('\n', i + 2);
+
       if (end === -1) {
         result += code.slice(i);
         break;
@@ -60,6 +61,7 @@ export function protectLoops(
     // 2. Skip multi-line comments
     if (ch === '/' && code[i + 1] === '*') {
       const end = code.indexOf('*/', i + 2);
+
       if (end === -1) {
         result += code.slice(i);
         break;
@@ -75,8 +77,10 @@ export function protectLoops(
       const quote = ch;
       let str = quote;
       i++;
+
       while (i < n) {
         const c = code[i];
+
         if (c === '\\') {
           str += c + (code[i + 1] || '');
           i += 2;
@@ -89,6 +93,7 @@ export function protectLoops(
           i++;
         }
       }
+
       result += str;
       continue;
     }
@@ -100,21 +105,26 @@ export function protectLoops(
     if (isKeywordStart) {
       if (code.startsWith('while', i) && !isWordChar(code[i + 5] || '')) {
         let backIdx = i - 1;
+
         while (backIdx >= 0 && isWhitespace(code[backIdx])) backIdx--;
         const isDoWhileEnd = backIdx >= 0 && code[backIdx] === '}';
 
         if (!isDoWhileEnd) {
           const loopHeaderStart = i;
           i += 5;
+
           while (i < n && isWhitespace(code[i])) i++;
+
           if (code[i] === '(') {
             let parenDepth = 1;
             i++;
+
             while (i < n && parenDepth > 0) {
               if (code[i] === '(') parenDepth++;
               else if (code[i] === ')') parenDepth--;
               i++;
             }
+
             while (i < n && isWhitespace(code[i])) i++;
             const guardVar = `_lp_${loopId++}`;
             const guardInit = `var ${guardVar} = { c: 0, t: Date.now() }; `;
@@ -127,6 +137,7 @@ export function protectLoops(
             } else {
               result += guardInit + code.slice(loopHeaderStart, i) + ' { ' + guardCheck;
               let stmtEnd = code.indexOf(';', i);
+
               if (stmtEnd === -1) stmtEnd = n;
               else stmtEnd += 1;
               result += code.slice(i, stmtEnd) + ' }';
@@ -138,15 +149,19 @@ export function protectLoops(
       } else if (code.startsWith('for', i) && !isWordChar(code[i + 3] || '')) {
         const loopHeaderStart = i;
         i += 3;
+
         while (i < n && isWhitespace(code[i])) i++;
+
         if (code[i] === '(') {
           let parenDepth = 1;
           i++;
+
           while (i < n && parenDepth > 0) {
             if (code[i] === '(') parenDepth++;
             else if (code[i] === ')') parenDepth--;
             i++;
           }
+
           while (i < n && isWhitespace(code[i])) i++;
           const guardVar = `_lp_${loopId++}`;
           const guardInit = `var ${guardVar} = { c: 0, t: Date.now() }; `;
@@ -159,6 +174,7 @@ export function protectLoops(
           } else {
             result += guardInit + code.slice(loopHeaderStart, i) + ' { ' + guardCheck;
             let stmtEnd = code.indexOf(';', i);
+
             if (stmtEnd === -1) stmtEnd = n;
             else stmtEnd += 1;
             result += code.slice(i, stmtEnd) + ' }';
@@ -169,6 +185,7 @@ export function protectLoops(
       } else if (code.startsWith('do', i) && !isWordChar(code[i + 2] || '')) {
         const loopHeaderStart = i;
         i += 2;
+
         while (i < n && isWhitespace(code[i])) i++;
         const guardVar = `_lp_${loopId++}`;
         const guardInit = `var ${guardVar} = { c: 0, t: Date.now() }; `;
@@ -181,6 +198,7 @@ export function protectLoops(
         } else {
           result += guardInit + code.slice(loopHeaderStart, i) + ' { ' + guardCheck;
           let stmtEnd = code.indexOf('while', i);
+
           if (stmtEnd === -1) stmtEnd = n;
           result += code.slice(i, stmtEnd) + ' }';
           i = stmtEnd;

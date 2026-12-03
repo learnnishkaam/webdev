@@ -11,6 +11,7 @@ export function stripTypeScriptTypes(code: string): string {
 
   // Preserve string literals and template literals untouched
   const strings: string[] = [];
+
   let s = code.replace(/("([^"\\]|\\.)*"|'([^'\\]|\\.)*'|`([^`\\]|\\.)*`)/g, (m) => {
     strings.push(m);
 
@@ -51,7 +52,7 @@ export function stripTypeScriptTypes(code: string): string {
     return fnSig.replace(/([a-zA-Z0-9_$]+)\s*:\s*[^,)=]+/g, '$1');
   });
   // 7. Remove 'as Type' type assertions
-  s = s.replace(/\bas\s+[A-Za-z0-9_$<>\[\]|&]+/g, '');
+  s = s.replace(/\bas\s+[A-Za-z0-9_$<>[\]|&]+/g, '');
   // 8. Remove readonly modifiers
   s = s.replace(/\breadonly\s+/g, '');
 

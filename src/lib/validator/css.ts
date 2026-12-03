@@ -15,12 +15,16 @@ export function normalizeCssValue(val: string): string {
   let s = (val || '').toLowerCase().trim();
 
   if (s === 'bold') return '700';
+
   if (s === 'normal') return '400';
+
   if (s === 'lighter') return '100';
+
   if (s === 'bolder') return '800';
+
   if (s === 'canvastext') return 'rgb(0, 0, 0)';
 
-  const colors: Record<string, string> = {
+  const colors = {
     black: 'rgb(0, 0, 0)',
     white: 'rgb(255, 255, 255)',
     red: 'rgb(255, 0, 0)',

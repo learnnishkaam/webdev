@@ -5,8 +5,13 @@ export interface RawChapter {
   lessonIds?: string[];
 }
 
+export interface RawLessonEntry {
+  id?: string;
+  title?: string;
+}
+
 export interface RawTrack {
-  lessons?: unknown[] | Record<string, Record<string, unknown>>;
+  lessons?: RawLessonEntry[] | Record<string, RawLessonEntry>;
   chapters?: RawChapter[];
 }
 
@@ -18,14 +23,15 @@ export function normalizeTrackLessons<T extends { id: string }>(rawTrack: RawTra
   const rawLessons = rawTrack.lessons;
 
   if (Array.isArray(rawLessons)) {
+    // SAFETY: Array-format tracks store full lesson entries matching T.
     return rawLessons as T[];
   }
 
-  if (!rawLessons || typeof rawLessons !== 'object') {
+  if (!rawLessons) {
     return [];
   }
 
-  const lessonMap = rawLessons as Record<string, Record<string, unknown>>;
+  const lessonMap = rawLessons;
   const orderedIds: string[] = [];
   const seen = new Set<string>();
 
@@ -48,12 +54,14 @@ export function normalizeTrackLessons<T extends { id: string }>(rawTrack: RawTra
     const entry = lessonMap[id];
 
     if (entry) {
+      // SAFETY: lessonMap entry comes from validated curriculum JSON keyed by lesson ID.
       result.push({ id, ...entry } as T);
     }
   }
 
   for (const [id, entry] of Object.entries(lessonMap)) {
     if (!seen.has(id) && entry) {
+      // SAFETY: lessonMap entry comes from validated curriculum JSON keyed by lesson ID.
       result.push({ id, ...entry } as T);
     }
   }
@@ -109,7 +117,7 @@ export function extractInlineSvgs(text: string): string[] {
 }
 
 /** Validate basic structural integrity of an inline SVG snippet. */
-export function checkSvgSnippetHealth(svgStr: string): { valid: boolean; issue?: string } {
+export function checkSvgSnippetHealth(svgStr: string) {
   if (!svgStr.includes('<svg')) {
     return { valid: false, issue: 'Missing opening <svg> tag' };
   }

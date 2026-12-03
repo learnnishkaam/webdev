@@ -19,6 +19,7 @@ export function isSoundEnabled(): boolean {
     }
 
     const stored = window.localStorage.getItem(SOUND_PREF_KEY);
+
     return stored !== 'false';
   } catch {
     return true;
@@ -38,11 +39,13 @@ export function setSoundEnabled(enabled: boolean): void {
 export function getSoundUrl(effect: SoundEffect): string {
   const base = import.meta.env?.BASE_URL || '/';
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+
   return `${normalizedBase}sounds/${effect}.ogg`;
 }
 
 export function playSound(effect: SoundEffect): void {
   if (!isSoundEnabled()) return;
+
   if (typeof window === 'undefined' || typeof Audio === 'undefined') return;
 
   try {
@@ -58,7 +61,8 @@ export function playSound(effect: SoundEffect): void {
     audio.currentTime = 0;
 
     const result = audio.play();
-    if (result && typeof result.catch === 'function') {
+
+    if (result instanceof Promise) {
       result.catch(() => {
         // Ignore browser autoplay restrictions
       });
@@ -75,22 +79,28 @@ export function installButtonSoundListener(): () => void {
 
   const handleClick = (event: MouseEvent) => {
     const target = event.target;
+
     if (!(target instanceof Element)) return;
 
     const button = target.closest('button');
+
     if (!button || button.disabled) return;
 
     const override = button.dataset.sound;
+
     if (override === 'none') return;
 
     if (override === 'click' || override === 'tick' || override === 'pop') {
       playSound(override);
+
       return;
     }
 
     const role = button.getAttribute('role');
+
     if (role === 'tab' || button.getAttribute('aria-label')?.toLowerCase().includes('close')) {
       playSound('tick');
+
       return;
     }
 
@@ -98,5 +108,6 @@ export function installButtonSoundListener(): () => void {
   };
 
   document.addEventListener('click', handleClick);
+
   return () => document.removeEventListener('click', handleClick);
 }

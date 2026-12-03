@@ -12,13 +12,18 @@ export interface AppUpdateInfo {
 const PREF_WAIT_STABLE_VERSION = 'webdev_wait_stable_for_beta';
 
 interface TauriInternals {
-  invoke: <T = unknown>(cmd: string, args?: Record<string, unknown>) => Promise<T>;
+  invoke: <T = void>(cmd: string, args?: { channel: UpdateChannel }) => Promise<T>;
+}
+
+interface TauriWindow extends Window {
+  __TAURI_INTERNALS__?: TauriInternals;
 }
 
 function getTauriInternals(): TauriInternals | null {
   if (typeof window === 'undefined') return null;
 
-  return (window as unknown as { __TAURI_INTERNALS__?: TauriInternals }).__TAURI_INTERNALS__ ?? null;
+  // SAFETY: Tauri injects __TAURI_INTERNALS__ on the browser window in desktop builds.
+  return (window as TauriWindow).__TAURI_INTERNALS__ ?? null;
 }
 
 export function isTauriDesktop(): boolean {

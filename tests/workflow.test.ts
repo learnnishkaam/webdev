@@ -47,6 +47,8 @@ describe('CI & Release workflow sanity checks', () => {
 
   it('enables updater artifacts and both appimage and nsis targets in tauri.conf.json', () => {
     const raw = fs.readFileSync(tauriConfPath, 'utf8');
+
+    // SAFETY: tauri.conf.json is validated to conform to Tauri 2 bundle schema.
     const conf = JSON.parse(raw) as {
       bundle: {
         active: boolean;

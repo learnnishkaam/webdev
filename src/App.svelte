@@ -97,6 +97,7 @@
         .then((res) => {
           if (res.available) {
             pendingUpdate = res;
+
             if (res.channel === 'stable' || (res.version && !isBetaVersionDismissed(res.version))) {
               showUpdatePrompt = true;
             }
@@ -106,6 +107,7 @@
     }
 
     window.addEventListener('keydown', handleGlobalKeyDown);
+
     return () => {
       uninstallButtonSounds();
       window.removeEventListener('keydown', handleGlobalKeyDown);

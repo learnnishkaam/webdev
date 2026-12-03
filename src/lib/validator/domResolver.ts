@@ -39,11 +39,13 @@ function queryXpath(
       const res = doc.evaluate(xpath, root, null, resultType, null);
 
       if (resultType === 7 && res.snapshotLength > 0) {
-        return res.snapshotItem(0) as Element;
+        const node = res.snapshotItem(0);
+
+        if (node instanceof Element) return node;
       }
 
-      if (resultType === 9 && res.singleNodeValue) {
-        return res.singleNodeValue as Element;
+      if (resultType === 9 && res.singleNodeValue instanceof Element) {
+        return res.singleNodeValue;
       }
     } catch {
       // try next XPath strategy
@@ -61,8 +63,11 @@ function queryRoot(
 ): Element | null {
   try {
     if (by === 'tag') return root.querySelector(byValue);
+
     if (by === 'class') return root.querySelector(`.${byValue.replace(/^\./, '')}`);
+
     if (by === 'id') return root.querySelector(`#${byValue.replace(/^#/, '')}`);
+
     if (by === 'xpath') return queryXpath(root, doc, byValue);
 
     return root.querySelector(byValue);

@@ -67,9 +67,9 @@
     const pts: Array<{ x: number; y: number; row: number; lvl: SnakeLevelItem }> = [];
 
     for (let num = 1; num <= SNAKE_LEVELS.length; num++) {
-      const btn = canvasEl.querySelector(`[data-level-num="${num}"]`) as HTMLElement | null;
+      const btn = canvasEl.querySelector(`[data-level-num="${num}"]`);
 
-      if (!btn) continue;
+      if (!(btn instanceof HTMLElement)) continue;
 
       const r = btn.getBoundingClientRect();
       const lvl = SNAKE_LEVELS[num - 1];

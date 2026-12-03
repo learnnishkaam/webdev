@@ -49,6 +49,7 @@ describe('Infinite Loop Protector Engine', () => {
       }
       return sum;
     `;
+
     const protectedCode = protectLoops(code);
     const fn = new Function(protectedCode);
     expect(fn()).toBe(5050);
@@ -66,6 +67,7 @@ describe('Infinite Loop Protector Engine', () => {
       /* for (;;) { alsoIgnore(); } */
       let a = 1;
     `;
+
     const protectedCode = protectLoops(code);
     expect(protectedCode.trim()).toBe(code.trim());
   });

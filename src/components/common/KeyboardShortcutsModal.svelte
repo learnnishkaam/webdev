@@ -27,6 +27,7 @@
     const next = !soundEnabled;
     soundEnabled = next;
     setSoundEnabled(next);
+
     if (next) {
       playSound('tick');
     }

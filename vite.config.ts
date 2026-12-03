@@ -13,9 +13,11 @@ export default defineConfig({
           if (id.includes('node_modules/@codemirror') || id.includes('node_modules/codemirror')) {
             return 'codemirror';
           }
+
           if (id.includes('node_modules/@lucide/svelte')) {
             return 'lucide-icons';
           }
+
           if (id.includes('node_modules/svelte')) {
             return 'svelte-vendor';
           }

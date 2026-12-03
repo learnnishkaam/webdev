@@ -70,6 +70,7 @@
   let projectInfo = $derived(getLessonProjectInfo(lesson || undefined, track || undefined));
   let isConceptualReading: boolean = $derived(isConceptualReadingLesson(lesson || undefined, track || undefined));
   let isReadingLesson: boolean = $derived(isConceptualReading || (!lesson?.tests || lesson.tests.length === 0));
+
   let hasSolution: boolean = $derived(
     Boolean(
       lesson?.solutionCodes &&
@@ -85,6 +86,7 @@
       markCompleted(lesson.id);
       allPassed = true;
     }
+
     goToNext();
   }
 
@@ -176,10 +178,13 @@
   }
 
   function handleCopyClick(event: MouseEvent) {
-    const target = event.target as HTMLElement;
-    const btn = target.closest('.copy-url-btn') as HTMLElement;
-    if (btn) {
+    if (!(event.target instanceof HTMLElement)) return;
+
+    const btn = event.target.closest('.copy-url-btn');
+
+    if (btn instanceof HTMLElement) {
       const url = btn.getAttribute('data-copy-url');
+
       if (url) {
         navigator.clipboard?.writeText(url);
         const originalText = btn.textContent;
@@ -242,7 +247,9 @@
     const solutions = lesson.solutionCodes || {};
 
     if (solutions.html) userHtml = solutions.html;
+
     if (solutions.css) userCss = solutions.css;
+
     if (solutions.js) userJs = solutions.js;
 
     persistCodeSnapshot();
@@ -295,6 +302,7 @@
       }
     } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
       e.preventDefault();
+
       if (isReadingLesson) {
         handleContinueReading();
       } else {

@@ -42,6 +42,7 @@
   let stageWidth = $state(0);
 
   let targetWidth = $derived(viewport === 'responsive' ? 0 : VIEWPORT_WIDTHS[viewport]);
+
   let previewScale = $derived.by(() => {
     if (viewport === 'responsive' || !stageWidth || !targetWidth) return 1;
     const available = Math.max(200, stageWidth - 24);

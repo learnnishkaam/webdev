@@ -80,7 +80,8 @@ export interface LevelCompletionProgress {
 }
 
 export function getLevelCompletion(levelId: string, fallbackTotal = 0): LevelCompletionProgress {
-  const ids = (levelLessonMap as Record<string, string[]>)[levelId] || [];
+  const entry = Object.entries(levelLessonMap).find(([k]) => k === levelId);
+  const ids = entry ? entry[1] : [];
   const total = ids.length || fallbackTotal;
 
   if (total === 0) {
