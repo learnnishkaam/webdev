@@ -254,17 +254,105 @@ unsupported_exit() {
   exit 0
 }
 
-fetch_asset_url() {
-  local ext_pattern="$1"
-  local json
-  json="$(curl -fsSL "${RELEASES_API}?per_page=10")"
+extract_asset_url() {
+  local json="$1"
+  local ext_pattern="$2"
 
-  # Extract first matching browser_download_url
   printf '%s' "$json" \
     | grep -oE '"browser_download_url"[[:space:]]*:[[:space:]]*"[^"]+"' \
     | sed -E 's/.*"([^"]+)"$/\1/' \
     | grep -E "${ext_pattern}$" \
     | head -n 1 || true
+}
+
+extract_tag_name() {
+  local json="$1"
+  printf '%s' "$json" \
+    | grep -oE '"tag_name"[[:space:]]*:[[:space:]]*"[^"]+"' \
+    | head -n 1 \
+    | sed -E 's/.*"([^"]+)"$/\1/' || true
+}
+
+fetch_asset_url() {
+  local ext_pattern="$1"
+  local stable_json=""
+  local any_json=""
+  local stable_url=""
+  local any_url=""
+  local stable_tag=""
+  local any_tag=""
+
+  stable_json="$(curl -fsSL "${RELEASES_API}/latest" 2>/dev/null || true)"
+  any_json="$(curl -fsSL "${RELEASES_API}?per_page=10" 2>/dev/null || true)"
+
+  if [ -n "$stable_json" ]; then
+    stable_url="$(extract_asset_url "$stable_json" "$ext_pattern")"
+    stable_tag="$(extract_tag_name "$stable_json")"
+  fi
+
+  if [ -n "$any_json" ]; then
+    any_url="$(extract_asset_url "$any_json" "$ext_pattern")"
+    any_tag="$(extract_tag_name "$any_json")"
+  fi
+
+  if [ -z "$stable_url" ] && [ -z "$any_url" ]; then
+    return 0
+  fi
+
+  local choice="${WEBDEV_CHANNEL:-}"
+
+  if [ -n "$stable_url" ] && [ -n "$any_url" ] && [ "$stable_url" != "$any_url" ]; then
+    if [ -z "$choice" ]; then
+      printf '\n' >&2
+      printf "  ${C_BOLD}Available releases:${C_RESET}\n" >&2
+      printf "    ${C_CYAN}[1]${C_RESET} Latest stable (${stable_tag:-stable})\n" >&2
+      printf "    ${C_CYAN}[2]${C_RESET} Any latest (${any_tag:-latest}, includes beta)\n" >&2
+
+      if [ -r /dev/tty ]; then
+        printf "  Select release [1]: " >&2
+        read -r choice < /dev/tty || choice="1"
+      else
+        choice="1"
+      fi
+    fi
+
+    case "$choice" in
+      2|latest|beta)
+        step_ok "Selected release: ${any_tag:-latest}" >&2
+        printf '%s' "$any_url"
+        return 0
+        ;;
+      *)
+        step_ok "Selected release: ${stable_tag:-stable}" >&2
+        printf '%s' "$stable_url"
+        return 0
+        ;;
+    esac
+  fi
+
+  if [ -n "$stable_url" ]; then
+    step_ok "Found stable release: ${stable_tag:-latest}" >&2
+    printf '%s' "$stable_url"
+    return 0
+  fi
+
+  # Only prerelease/beta exists so far
+  if [ -z "$choice" ] && [ -r /dev/tty ]; then
+    printf '\n' >&2
+    step_warn "No stable release published yet. Latest available: ${any_tag:-beta}" >&2
+    printf "  Install ${any_tag:-latest} anyway? [Y/n]: " >&2
+    read -r choice < /dev/tty || choice="y"
+    case "$choice" in
+      n|N|no|NO)
+        step_warn "Installation cancelled." >&2
+        exit 0
+        ;;
+    esac
+  else
+    step_warn "No stable release yet; using latest available (${any_tag:-beta})" >&2
+  fi
+
+  printf '%s' "$any_url"
 }
 
 install_linux() {

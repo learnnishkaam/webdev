@@ -317,11 +317,11 @@
         </div>
 
         <!-- Label Below -->
-        <div class="mt-2 text-center max-w-[136px] bg-surface/90 backdrop-blur-[2px] px-2 py-0.5 rounded-lg">
+        <div class="mt-2 text-center max-w-[160px] bg-surface/90 backdrop-blur-[2px] px-2 py-0.5 rounded-lg">
           <div class="text-[11px] sm:text-sm font-black text-ink leading-tight truncate">
             {lvl.shortTitle}
           </div>
-          <div class="text-[11px] text-slate-500 font-semibold hidden md:block">
+          <div class="text-[11px] text-slate-500 font-semibold hidden md:block whitespace-nowrap">
             {#if progress.completed > 0}
               {progress.completed}/{progress.total} solved • {progress.percent}%
             {:else}
