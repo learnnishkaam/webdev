@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Keyboard, X, Download, RefreshCw } from '@lucide/svelte';
+  import { Keyboard, X, Download, RefreshCw, Volume2, VolumeX } from '@lucide/svelte';
+  import { isSoundEnabled, setSoundEnabled, playSound } from '../../lib/sound';
   import {
     isTauriDesktop,
     checkForAppUpdate,
@@ -20,6 +21,16 @@
   let updateState = $state<'idle' | 'checking' | 'available' | 'up-to-date' | 'installing' | 'error'>('idle');
   let updateInfo = $state<AppUpdateInfo | null>(null);
   let updateError = $state('');
+  let soundEnabled = $state(isSoundEnabled());
+
+  function toggleSoundEffects() {
+    const next = !soundEnabled;
+    soundEnabled = next;
+    setSoundEnabled(next);
+    if (next) {
+      playSound('tick');
+    }
+  }
 
   $effect(() => {
     if (availableUpdate?.available) {
@@ -141,6 +152,27 @@
             </div>
           </div>
         {/each}
+      </div>
+
+      <!-- Sound Effects Toggle -->
+      <div class="px-5 py-3 bg-slate-50 border-t-2 border-slate-100 flex items-center justify-between gap-3">
+        <div class="text-xs">
+          <div class="font-bold text-slate-800">Sound Effects</div>
+          <div class="text-[11px] text-slate-500">Audio feedback for test results and navigation</div>
+        </div>
+        <button
+          type="button"
+          onclick={toggleSoundEffects}
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl {soundEnabled ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'} text-xs font-bold cursor-pointer transition-colors shrink-0"
+        >
+          {#if soundEnabled}
+            <Volume2 size={14} />
+            On
+          {:else}
+            <VolumeX size={14} />
+            Off
+          {/if}
+        </button>
       </div>
 
       <!-- Desktop Auto-Updater (Tauri) -->

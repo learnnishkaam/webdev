@@ -13,6 +13,7 @@
   } from '../../lib/curriculum';
   import { evaluateCode, type TestResult } from '../../lib/validator';
   import { enhanceLessonHtml } from '../../lib/contentFormatter';
+  import { playSound } from '../../lib/sound';
   import {
     markCompleted,
     isCompleted,
@@ -207,13 +208,17 @@
       if (passed) {
         markCompleted(lesson.id);
         persistCodeSnapshot();
+        playSound('success');
 
         confetti({
           particleCount: 80,
           spread: 70,
           origin: { y: 0.8 } });
+      } else if (results.length > 0) {
+        playSound('error');
       }
     } catch (e) {
+      playSound('error');
       console.error('Test execution failed:', e);
     } finally {
       isRunningTests = false;
@@ -229,6 +234,7 @@
     persistCodeSnapshot();
 
     testResults = [];
+    playSound('whoosh');
     handleRefreshPreview();
   }
 
@@ -244,6 +250,7 @@
 
     markAssisted(lesson.id);
     showSolutionModal = false;
+    playSound('pop');
     handleRefreshPreview();
   }
 

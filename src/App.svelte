@@ -8,6 +8,7 @@
   import WindowControls from './components/common/WindowControls.svelte';
   import { getCompletedCount } from './lib/storage';
   import { getTrackLocation } from './lib/curriculum';
+  import { playSound } from './lib/sound';
   import {
     isTauriDesktop,
     checkForAppUpdate,
@@ -37,12 +38,14 @@
   }
 
   function handleSelectLevel(levelId: string) {
+    playSound('click');
     activeLevelId = levelId;
     activeTrackId = '';
     currentView = 'tracks';
   }
 
   function handleSelectLesson(trackId: string, lessonId: string) {
+    playSound('click');
     activeTrackId = trackId;
     activeLessonId = lessonId;
     const loc = getTrackLocation(trackId);
@@ -55,11 +58,13 @@
   }
 
   function handleBackFromTracks() {
+    playSound('whoosh');
     currentView = 'explorer';
     refreshCompleted();
   }
 
   function handleBackFromStudio() {
+    playSound('whoosh');
     if (activeTrackId) {
       const loc = getTrackLocation(activeTrackId);
 
