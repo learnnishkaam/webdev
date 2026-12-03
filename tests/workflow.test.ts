@@ -37,6 +37,14 @@ describe('CI & Release workflow sanity checks', () => {
     expect(yml).toContain("prerelease: ${{ inputs.channel == 'beta' || contains(github.ref_name, 'beta') }}");
   });
 
+  it('deploys main branch builds to GitHub Pages with /webdev/ base path', () => {
+    const yml = fs.readFileSync(workflowPath, 'utf8');
+
+    expect(yml).toContain('deploy-pages:');
+    expect(yml).toContain('VITE_BASE_PATH: /webdev/');
+    expect(yml).toContain('uses: actions/deploy-pages@v4');
+  });
+
   it('enables updater artifacts and both appimage and nsis targets in tauri.conf.json', () => {
     const raw = fs.readFileSync(tauriConfPath, 'utf8');
     const conf = JSON.parse(raw) as {
