@@ -1,0 +1,161 @@
+{
+  "id": "ajax_post",
+  "title": "AJAX & HTTP POST Requests",
+  "description": "Send POST requests using JavaScript, AJAX, and jQuery.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Modern Fetch API & Mutations",
+      "lessonCount": 4,
+      "lessonIds": [
+        "fetch_post_json_payload",
+        "fetch_post_form_data",
+        "fetch_error_handling",
+        "fetch_put_and_delete"
+      ]
+    }
+  ],
+  "lessons": {
+    "fetch_post_json_payload": {
+      "id": "fetch_post_json_payload",
+      "sectionId": "ajax_post_requests",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Sending JSON with fetch POST",
+      "body": "<p>The POST method submits data to a web server. The client sends the data in the HTTP request body as a single unit, followed by an end-of-line marker.</p><p>Common uses include creating and updating server resources, sending data from one user action (like a payment) to another (like creating an order), and updating database records.</p>\n<p>An AJAX request has four common parts:</p><ul><li><code>type</code>: The HTTP method for the request.</li><li><code>url</code>: The target endpoint for the request.</li><li><code>data</code>: The payload you send with the request.</li><li><code>success</code>: A callback function that runs if the request succeeds.</li></ul><pre><code class=\"language-javascript\">$.ajax({\n  type: \"POST\",\n  url: url,\n  data: data,\n  success: success,\n});\n</code></pre>\n<p>Use <code>fetch(url, options)</code> with <code>method: 'POST'</code>, a <code>Content-Type: application/json</code> header, and <code>JSON.stringify(body)</code> to send data to an API.</p>",
+      "task": "Write buildPostOptions(payload) that returns a fetch options object with method 'POST', Content-Type 'application/json', and JSON-stringified body.",
+      "hints": [
+        "Return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }"
+      ],
+      "starterCodes": {
+        "js": "function buildPostOptions(payload) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function buildPostOptions(payload) {\n  return {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(payload)\n  };\n}"
+      },
+      "tests": [
+        {
+          "description": "Sets POST method in fetch options",
+          "expected": {
+            "type": "string",
+            "value": "POST"
+          },
+          "properties": {
+            "code": "buildPostOptions({ title: \"Hi\" }).method"
+          }
+        },
+        {
+          "description": "Serializes payload to JSON body",
+          "expected": {
+            "type": "string",
+            "value": "{\"title\":\"Hi\"}"
+          },
+          "properties": {
+            "code": "buildPostOptions({ title: \"Hi\" }).body"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "fetch_post_form_data": {
+      "id": "fetch_post_form_data",
+      "sectionId": "ajax_post",
+      "chapterIndex": 1,
+      "chapterTitle": "Modern Fetch API & Mutations",
+      "title": "Sending FormData with fetch POST",
+      "body": "<p>When submitting forms or uploading files, pass a <code>FormData</code> instance directly as the <code>body</code> of <code>fetch()</code>. The browser automatically sets the multipart <code>Content-Type</code> boundary.</p>",
+      "task": "<p>Write <code>buildFormRequest(name, email)</code> that creates a <code>FormData</code> object with <code>name</code> and <code>email</code> fields and returns <code>{ method: \"POST\", body: formData }</code>.</p>",
+      "hints": [
+        "Use const formData = new FormData(); formData.append(\"name\", name);"
+      ],
+      "starterCodes": {
+        "js": "function buildFormRequest(name, email) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function buildFormRequest(name, email) {\n  const formData = new FormData();\n  formData.append(\"name\", name);\n  formData.append(\"email\", email);\n  return { method: \"POST\", body: formData };\n}"
+      },
+      "tests": [
+        {
+          "description": "Sets method to POST with FormData body",
+          "expected": {
+            "type": "string",
+            "value": "POST"
+          },
+          "properties": {
+            "code": "buildFormRequest(\"Ada\", \"ada@dev.io\").method"
+          }
+        }
+      ]
+    },
+    "fetch_error_handling": {
+      "id": "fetch_error_handling",
+      "sectionId": "ajax_post",
+      "chapterIndex": 1,
+      "chapterTitle": "Modern Fetch API & Mutations",
+      "title": "Handling HTTP Status Codes & Errors",
+      "body": "<p><code>fetch()</code> only rejects on network failures, NOT on HTTP 404 or 500 responses! Always check <code>response.ok</code> before calling <code>response.json()</code>.</p>",
+      "task": "<p>Write an async function <code>parseResponse(res)</code> that throws an <code>Error(\"HTTP \" + res.status)</code> if <code>!res.ok</code>, otherwise returns <code>await res.json()</code>.</p>",
+      "hints": [
+        "Check if (!res.ok) throw new Error(`HTTP ${res.status}`);"
+      ],
+      "starterCodes": {
+        "js": "async function parseResponse(res) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "async function parseResponse(res) {\n  if (!res.ok) {\n    throw new Error(`HTTP ${res.status}`);\n  }\n  return await res.json();\n}"
+      },
+      "tests": [
+        {
+          "description": "Defines async parseResponse function",
+          "expected": {
+            "type": "string",
+            "value": "function"
+          },
+          "properties": {
+            "code": "typeof parseResponse"
+          }
+        }
+      ]
+    },
+    "fetch_put_and_delete": {
+      "id": "fetch_put_and_delete",
+      "sectionId": "ajax_post",
+      "chapterIndex": 1,
+      "chapterTitle": "Modern Fetch API & Mutations",
+      "title": "Updating & Deleting Resources (PUT / DELETE)",
+      "body": "<p>REST APIs use <code>PUT</code> or <code>PATCH</code> to update existing resources and <code>DELETE</code> to remove them.</p>",
+      "task": "<p>Write <code>buildDeleteOptions()</code> returning <code>{ method: \"DELETE\" }</code> and <code>buildUpdateOptions(data)</code> returning <code>{ method: \"PATCH\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify(data) }</code>.</p>",
+      "hints": [
+        "Return plain options objects with the appropriate HTTP method."
+      ],
+      "starterCodes": {
+        "js": "function buildDeleteOptions() {\n  \n}\n\nfunction buildUpdateOptions(data) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function buildDeleteOptions() {\n  return { method: \"DELETE\" };\n}\n\nfunction buildUpdateOptions(data) {\n  return {\n    method: \"PATCH\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(data)\n  };\n}"
+      },
+      "tests": [
+        {
+          "description": "DELETE method",
+          "expected": {
+            "type": "string",
+            "value": "DELETE"
+          },
+          "properties": {
+            "code": "buildDeleteOptions().method"
+          }
+        },
+        {
+          "description": "PATCH method",
+          "expected": {
+            "type": "string",
+            "value": "PATCH"
+          },
+          "properties": {
+            "code": "buildUpdateOptions({ active: true }).method"
+          }
+        }
+      ]
+    }
+  }
+}

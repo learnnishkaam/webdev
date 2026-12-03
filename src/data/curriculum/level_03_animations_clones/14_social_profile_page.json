@@ -1,0 +1,1286 @@
+{
+  "id": "social_profile_page",
+  "title": "Major Milestone: LearnNishkaam Social Profile",
+  "description": "Build a modern social profile page with HTML and CSS.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "styling_html_and_body",
+        "background_and_structure"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 7,
+      "lessonIds": [
+        "splitting_sections",
+        "profile_picture",
+        "name_and_buttons",
+        "css__style__spacing",
+        "numbers",
+        "bio",
+        "css__numbers__bio"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 3,
+      "lessonIds": [
+        "horizontal_line",
+        "bar_items",
+        "css__flex__style"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 2,
+      "lessonIds": [
+        "posts",
+        "css__flexbox"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 1,
+      "lessonIds": [
+        "conclusion"
+      ]
+    }
+  ],
+  "lessons": {
+    "styling_html_and_body": {
+      "id": "styling_html_and_body",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Styling HTML and body",
+      "body": "<p>Build a modern social profile page using HTML and CSS, featuring a profile header with an avatar, user bio, stats, and a responsive post grid.</p>\n<p>This project builds a clean social profile layout. Follow the structure and CSS styles below.</p>",
+      "task": "<ol><li>Style <code>body</code> with <code>padding: 0</code>, <code>display: flex</code>, <code>justify-content: center</code>, <code>align-items: center</code>, <code>background: lightgray</code>, and <code>font-family: sans-serif</code>.<img src=\"/media/nature/skyline.svg\" alt=\"Design Lesson: What's the Difference Between Serif and Sans-Serif Fonts?\" width=\"810\" height=\"400\"></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "sans-serif",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-family",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "background_and_structure": {
+      "id": "background_and_structure",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Background and structure",
+      "body": "<p>Because <code>body</code> uses <code>display: flex</code> and centers its child, a <code>div</code> with <code>width</code> and <code>height</code> set to <code>95%</code> acts as the main card canvas.</p><p>Inside it, the top section is <code>profileInfo</code> and the bottom section is <code>posts</code>.</p>",
+      "task": "<ol><li>In <code>head</code>, add a <code>title</code> tag with the text <code>Social Profile</code>.</li><li>In <code>body</code>, add a <code>div</code> with the ID <code>background</code>.</li><li>Set <code>#background</code> width to <code>935px</code> and center it horizontally with <code>margin: 0 auto;</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "div"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "background"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "background"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "15px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "background"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "splitting_sections": {
+      "id": "splitting_sections",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Splitting sections",
+      "body": "<p>Add the <code>profileInfo</code> and <code>posts</code> sections inside <code>background</code>. Split <code>profileInfo</code> into <code>left</code> for the profile picture and <code>right</code> for the account details.</p>",
+      "task": "<ol><li>Inside <code>background</code>, add two <code>section</code> elements with ids <code>profileInfo</code> and <code>posts</code>.</li><li>Inside <code>profileInfo</code>, add two <code>div</code> elements with ids <code>left</code> and <code>right</code>.</li><li>In <code>styles.css</code>, give <code>#profileInfo</code> a <code>width</code> of <code>80%</code>.</li><li>Set <code>margin</code> to <code>1em</code> top and bottom, and <code>auto</code> left and right.</li><li>Set <code>display</code> to <code>flex</code> and <code>justify-content</code> to <code>center</code>.</li><li>Set <code>gap</code> to <code>2em</code> and <code>flex-wrap</code> to <code>wrap</code> so items wrap into two rows when needed.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "section"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "profileInfo"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "posts"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "left"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "right"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "background"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "profileInfo"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "profileInfo"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "32px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "profileInfo"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "wrap",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-wrap",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "profileInfo"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "profile_picture": {
+      "id": "profile_picture",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Profile picture",
+      "body": "<p>Add the profile picture on the left with an <code>&lt;img&gt;</code> tag, and add the three detail containers on the right.</p>",
+      "task": "<ol><li>Inside <code>#left</code>, add an <code>&lt;img&gt;</code> tag using this URL (or your own image URL):<pre><code class=\"language-html\">/icons/user.svg</code></pre></li><li>Inside <code>#right</code>, add three <code>div</code> elements with ids <code>userTop</code>, <code>infoMid</code>, and <code>bioBot</code>.</li><li>Style <code>#left</code> with <code>width: 90%</code>, <code>display: flex</code>, <code>justify-content: center</code>, and <code>align-items: center</code>.</li><li>Style <code>#left img</code> with <code>width: 30%</code> and <code>border-radius: 50%</code> to make it circular.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "img"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "userTop"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "infoMid"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "bioBot"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "left"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "left"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "left"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "#left, img"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "name_and_buttons": {
+      "id": "name_and_buttons",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Name and buttons",
+      "body": "<p>Add the profile username and action buttons (<code>Follow</code>, <code>Message</code>, similar accounts, and options).</p>",
+      "task": "<ol><li>Under the profile image in <code>#left</code>, add an <code>&lt;h2&gt;</code> with id <code>username</code> and text <code>learnnishkaam</code> (or your own username).</li><li><p>Inside <code>#userTop</code>, add three <code>div</code> elements with class <code>button</code>: the first with text <code>Follow</code> and id <code>follow</code>, the second with text <code>Message</code>, and the third containing an <code>&lt;img&gt;</code> with this <code>src</code>:</p><pre><code class=\"language-html\">/assets/icons/chevron-down.svg</code></pre></li><li><p>Below the three <code>div</code> elements, add an <code>&lt;img&gt;</code> with id <code>more</code> and this <code>src</code>:</p><pre><code class=\"language-html\">/assets/icons/more-horizontal.svg</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "h2"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "button"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "follow"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "more"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "img"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "css__style__spacing": {
+      "id": "css__style__spacing",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "CSS: style and spacing",
+      "body": "<p>Style and align the elements inside <code>#right</code> and <code>#userTop</code>.</p>",
+      "task": "<h3>Username and alignment</h3><ol><li>Give <code>#right</code> a <code>width</code> of <code>90%</code>.</li><li>Give <code>#userTop</code> <code>display: flex</code>, <code>align-items: center</code>, and <code>justify-content: space-around</code>.</li></ol><h3>Buttons</h3><ol><li>Style <code>.button</code> with <code>padding</code> of <code>0.5em</code> top/bottom and <code>1.5em</code> left/right.</li><li>Set <code>margin</code> to <code>0</code> top/bottom and <code>0.5em</code> left/right.</li><li>Set <code>height</code> to <code>20px</code>.</li><li>Set <code>background</code> to <code>#EFEFEF</code> (or a color of your choice).</li><li>Set <code>border-radius</code> to <code>8px</code>.</li><li>Set <code>font-weight</code> to <code>bold</code>.</li><li>Set <code>cursor</code> to <code>pointer</code>.<ol><li>Style <code>.button:hover</code> with a darker background such as <code>#DFDFDF</code>.</li></ol></li></ol><h3>Follow</h3><ol><li>Give <code>#follow</code> a <code>background</code> of <code>#4193EF</code>.</li><li>Set its <code>color</code> to <code>white</code>.<ol><li>Style <code>#follow:hover</code> with <code>background: #4D9DF7</code>.</li></ol></li></ol><h3>Similar accounts</h3><ol><li>Set <code>.button img</code> <code>height</code> and <code>width</code> to <code>20px</code>.</li></ol><h3>Options button</h3><ol><li>Set <code>#more</code> <code>width</code> and <code>height</code> to <code>25px</code>.</li><li>Give it a <code>margin-left</code> of <code>10px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "userTop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "space-around",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "userTop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "userTop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "700",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "follow"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(65, 147, 239) none repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "follow"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".button img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".button img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "more"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "more"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "numbers": {
+      "id": "numbers",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Numbers",
+      "body": "<p>Add the post, follower, and following counts inside <code>#infoMid</code>.</p>",
+      "task": "<ol><li>Inside <code>#infoMid</code>, add three <code>p</code> elements.</li><li>In the first, write <code>3 posts</code>.</li><li>In the second, write <code>110 followers</code>.</li><li>In the third, write <code>35 following</code>.</li></ol><p><i>Tip: Wrap the numbers in <code>&lt;b&gt;...&lt;/b&gt;</code> to make them bold.</i></p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "p"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "posts",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "text",
+            "byValue": "#infoMid > p:nth-child(1)"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "followers",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "text",
+            "byValue": "#infoMid > p:nth-child(2)"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "following",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "text",
+            "byValue": "#infoMid > p:nth-child(3)"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "bio": {
+      "id": "bio",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Bio",
+      "body": "<p>Add the profile bio inside <code>#bioBot</code>, with the display name at the top, the category below it, and the bio text at the bottom.</p>",
+      "task": "<ol><li>Add one <code>&lt;p&gt;</code> inside <code>#bioBot</code> with the content below (or your own text):<pre><code class=\"language-html\">LearnNishkaam\nLead Instructor\nFreelancer, course creator and coding tutor 💻\nCoding | Courses | Websites | Apps\nOffline Tech Academy</code></pre></li><li>Use a single <code>&lt;p&gt;</code> tag and separate lines with <code>&lt;br&gt;</code>.</li><li>Wrap <code>LearnNishkaam</code> in <code>&lt;b&gt;...&lt;/b&gt;</code> to make it bold.</li><li>Wrap <code>Lead Instructor</code> in <code>&lt;span style=\"\"&gt;...&lt;/span&gt;</code> and set its color to <code>grey</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "#bioBot > p:nth-child(2)"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "#bioBot > p"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(128, 128, 128)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "#bioBot > p > span"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "700",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "#bioBot > p > b"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "css__numbers__bio": {
+      "id": "css__numbers__bio",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "CSS: numbers and bio",
+      "body": "<p>Style and align the counts and bio to finish <code>#profileInfo</code>.</p>",
+      "task": "<ol><li>Give <code>#infoMid</code> <code>display: flex</code>.</li><li>Set <code>#infoMid</code> <code>justify-content</code> to <code>space-evenly</code>.</li><li>Give <code>#bioBot</code> a <code>margin-left</code> of <code>0.5em</code> so it lines up with the elements above it.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "infoMid"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "space-evenly",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "infoMid"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "horizontal_line": {
+      "id": "horizontal_line",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Horizontal line",
+      "body": "<p>Use a horizontal rule (<code>&lt;hr&gt;</code>) to separate <code>profileInfo</code> from <code>posts</code>.</p>",
+      "task": "<ol><li>Add an <code>&lt;hr&gt;</code> tag between the <code>profileInfo</code> and <code>posts</code> sections.</li><li>In CSS, give <code>hr</code> a <code>height</code> of <code>1px</code>.</li><li>Set its <code>background</code> to <code>lightgrey</code>.</li><li>Set <code>border</code> to <code>none</code>.</li><li>Set <code>width</code> to <code>80%</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "hr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "hr"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "bar_items": {
+      "id": "bar_items",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Bar items",
+      "body": "<p>The <code>posts</code> section has two parts: a visual navigation bar (<code>bar</code>) and the post grid (<code>feed</code>).</p>",
+      "task": "<ol><li>Inside <code>posts</code>, add two <code>div</code> elements with ids <code>bar</code> and <code>feed</code>.</li><li>Inside <code>#bar</code>, add three <code>div</code> elements for the menu items.</li><li>Give all three the class <code>option</code>, and give the first one the id <code>active</code>.</li><li>Inside each <code>option</code> div, add an <code>img</code> and a <code>p</code> below it with uppercase labels: <code>POSTS</code>, <code>REELS</code>, and <code>TAGGED</code>.</li><li>Use these image URLs:</li></ol><h4>POSTS</h4><pre><code class=\"language-html\">/assets/icons/grid.svg</code></pre><h4>REELS</h4><pre><code class=\"language-html\">/assets/icons/film.svg</code></pre><h4>TAGGED</h4><pre><code class=\"language-html\">/assets/icons/user-check.svg</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "feed"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "active"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "option"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "#active img"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "#active p"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "css__flex__style": {
+      "id": "css__flex__style",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "CSS: flex and style",
+      "body": "<p>Style and align the navigation bar and its items.</p>",
+      "task": "<h3>Navigation bar</h3><ol><li>Give <code>#bar</code> <code>display: flex</code> so the items sit in one row.</li><li>Set <code>justify-content</code> to <code>space-around</code>.</li><li>Set <code>margin</code> to <code>auto</code> to center the bar.</li><li>Set <code>width</code> to <code>75%</code>.</li></ol><h3>Menu items</h3><ol><li>Give <code>.option img</code> a <code>width</code> and <code>height</code> of <code>20px</code>.</li><li>Add <code>margin-right: 5px</code> to separate the icon from the label.</li><li>Give <code>.option</code> <code>display: flex</code> and <code>align-items: center</code>.</li><li>Set <code>font-weight</code> to <code>bold</code>.</li><li>Set <code>color</code> to <code>grey</code> for inactive tabs.</li><li>Set <code>cursor</code> to <code>pointer</code>.<ol><li>Style <code>.option:hover</code> with <code>color: #AAAAAA</code>.</li></ol></li></ol><h3>Active item</h3><ol><li>Set <code>#active</code> <code>color</code> to <code>black</code> so the active tab stands out.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "space-around",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".option img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".option img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "option"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "option"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "700",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "option"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "option"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "posts": {
+      "id": "posts",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Posts",
+      "body": "<p>Add the three post images to <code>#feed</code>.</p>",
+      "task": "<ol><li>Inside <code>#feed</code>, add three <code>img</code> elements.</li><li>Give each image the class <code>post</code>.</li><li>Set their <code>src</code> attributes to the URLs below:</li></ol><h4>Post 1</h4><pre><code class=\"language-html\">/media/nature/mountain.webp</code></pre><h4>Post 2</h4><pre><code class=\"language-html\">/media/animals/dog.webp</code></pre><h4>Post 3</h4><pre><code class=\"language-html\">/media/travel/city.webp</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "feed"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "#feed > img:nth-child(1)"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "#feed > img:nth-child(2)"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "#feed > img:nth-child(3)"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "css__flexbox": {
+      "id": "css__flexbox",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "CSS: flexbox",
+      "body": "<p>Arrange and space the post images in <code>#feed</code>.</p>",
+      "task": "<ol><li>Give <code>#feed</code> <code>display: flex</code>.</li><li>Set <code>justify-content</code> to <code>space-evenly</code>.</li><li>Give <code>.post</code> a <code>width</code> of <code>30%</code>.</li><li>Give <code>.post</code> a <code>margin</code> of <code>0.3em</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "feed"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "space-evenly",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "feed"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "conclusion": {
+      "id": "conclusion",
+      "sectionId": "social_profile_page",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Conclusion",
+      "body": "<p>You built and styled a modern social profile page with HTML and CSS.</p>",
+      "task": "<p>Add the final document metadata:</p><ol><li>Inside <code>head</code>, add a <code>meta</code> tag with <code>charset=\"UTF-8\"</code>.</li><li>Add a <code>meta</code> <code>viewport</code> tag using the full device width and an initial scale of <code>1.0</code>.</li><li>Add <code>lang=\"en\"</code> to the <code>html</code> tag.</li></ol>",
+      "hints": [
+        "<pre><code class=\"language-html\">&lt;meta charset=\"UTF-8\"&gt;</code></pre>",
+        "<pre><code class=\"language-html\">&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"&gt;</code></pre>",
+        "<pre><code class=\"language-html\">&lt;html lang=\"en\"&gt;</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "en",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "lang",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "html"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "UTF-8",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "charset",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "meta"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

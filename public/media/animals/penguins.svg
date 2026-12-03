@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="polarSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="40%" stop-color="#38bdf8"/>
+      <stop offset="80%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#f0f9ff"/>
+    </linearGradient>
+    <linearGradient id="iceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <radialGradient id="auroraGlow" cx="60%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sky & Distant Glacier Mountains -->
+  <rect width="600" height="450" fill="url(#polarSky)"/>
+  <circle cx="360" cy="180" r="160" fill="url(#auroraGlow)"/>
+
+  <!-- Distant Icebergs -->
+  <polygon points="0,280 80,180 170,280" fill="#bae6fd" opacity="0.7"/>
+  <polygon points="120,290 240,150 360,290" fill="#e0f2fe" opacity="0.8"/>
+  <polygon points="400,285 490,190 590,285" fill="#bae6fd" opacity="0.7"/>
+
+  <!-- Crisp Ice Shelf Foreground -->
+  <polygon points="-20,450 -20,290 280,270 620,310 620,450" fill="url(#iceGrad)"/>
+  <path d="-20,290 Q280,270 620,310" stroke="#38bdf8" stroke-width="3" fill="none"/>
+
+  <!-- 1. Adult Emperor Penguin (Left x=220) -->
+  <g id="adult-penguin">
+    <!-- Shadow -->
+    <ellipse cx="230" cy="405" rx="55" ry="14" fill="#0284c7" opacity="0.3"/>
+
+    <!-- Black Body Outer -->
+    <path d="M190,180 C180,230 160,330 185,395 C205,405 255,405 275,395 C300,330 280,230 270,180 C265,130 195,130 190,180 Z" fill="#09090b"/>
+
+    <!-- Bright White Belly with Yellow/Orange Collar Gradient -->
+    <path d="M205,210 C200,260 190,340 205,385 C220,392 240,392 255,385 C270,340 260,260 255,210 C245,190 215,190 205,210 Z" fill="#ffffff"/>
+
+    <!-- Golden Emperor Auricular Patches (Sides of Head/Neck) -->
+    <path d="M195,160 C185,175 190,195 208,205 C202,190 198,175 195,160 Z" fill="#f59e0b"/>
+    <path d="M265,160 C275,175 270,195 252,205 C258,190 262,175 265,160 Z" fill="#f59e0b"/>
+
+    <!-- Flippers / Wings -->
+    <path d="M185,215 C165,260 160,315 178,325 C185,310 185,260 190,215 Z" fill="#09090b"/>
+    <path d="M275,215 C295,260 300,315 282,325 C275,310 275,260 270,215 Z" fill="#09090b"/>
+
+    <!-- Head Details: Eye and Beak -->
+    <circle cx="215" cy="155" r="4.5" fill="#ffffff"/>
+    <circle cx="214" cy="155" r="2.5" fill="#09090b"/>
+    <!-- Sleek Curved Beak -->
+    <path d="M198,160 L160,168 L198,174 Z" fill="#09090b"/>
+    <path d="M198,168 L168,171 L198,174 Z" fill="#f97316"/>
+
+    <!-- Feet -->
+    <path d="M195,395 L180,405 L215,405 Z" fill="#18181b"/>
+    <path d="M245,395 L230,405 L265,405 Z" fill="#18181b"/>
+  </g>
+
+  <!-- 2. Fluffy Baby Penguin Chick (Center Right x=330) -->
+  <g id="baby-penguin">
+    <!-- Chick Shadow -->
+    <ellipse cx="335" cy="410" rx="35" ry="10" fill="#0284c7" opacity="0.3"/>
+
+    <!-- Soft Grey Fluffy Body -->
+    <ellipse cx="335" cy="340" rx="45" ry="55" fill="#71717a"/>
+    <!-- White Face Mask -->
+    <circle cx="335" cy="275" r="28" fill="#09090b"/>
+    <ellipse cx="335" cy="278" rx="20" ry="18" fill="#ffffff"/>
+
+    <!-- Big Innocent Eyes -->
+    <circle cx="326" cy="274" r="4" fill="#09090b"/>
+    <circle cx="325" cy="273" r="1.5" fill="#ffffff"/>
+    <circle cx="344" cy="274" r="4" fill="#09090b"/>
+    <circle cx="343" cy="273" r="1.5" fill="#ffffff"/>
+
+    <!-- Cute Small Beak -->
+    <polygon points="330,282 340,282 335,292" fill="#18181b"/>
+
+    <!-- Fluffy Wings -->
+    <ellipse cx="292" cy="335" rx="10" ry="25" fill="#52525b" transform="rotate(15, 292, 335)"/>
+    <ellipse cx="378" cy="335" rx="10" ry="25" fill="#52525b" transform="rotate(-15, 378, 335)"/>
+
+    <!-- Feet -->
+    <ellipse cx="320" cy="398" rx="12" ry="5" fill="#27272a"/>
+    <ellipse cx="350" cy="398" rx="12" ry="5" fill="#27272a"/>
+  </g>
+</svg>

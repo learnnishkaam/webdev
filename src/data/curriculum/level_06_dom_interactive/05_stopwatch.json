@@ -1,0 +1,815 @@
+{
+  "id": "stopwatch_project",
+  "title": "Project: Millisecond Stopwatch",
+  "description": "Build a stopwatch using HTML, CSS, and JavaScript.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 3,
+      "lessonIds": [
+        "container",
+        "paragraph",
+        "buttons"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 3,
+      "lessonIds": [
+        "body",
+        "time",
+        "buttons_1"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 4",
+      "lessonCount": 3,
+      "lessonIds": [
+        "basic_start_and_stop",
+        "working_stopwatch",
+        "reset"
+      ]
+    }
+  ],
+  "lessons": {
+    "container": {
+      "id": "container",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Container",
+      "body": "<p>Build a stopwatch using HTML, CSS, and JavaScript with these features:</p><ul><li><strong>Start/Stop Button:</strong> Starts and pauses the stopwatch.</li><li><strong>Reset Button:</strong> Resets the timer to zero.</li><li><strong>Time Display:</strong> Shows elapsed time in hours, minutes, and seconds.</li></ul><p>This project covers:</p><ul><li>Structuring the page with HTML.</li><li>Styling elements with CSS.</li><li>Adding interactivity with JavaScript.</li></ul>",
+      "task": "<p>In the HTML file, create a <code>div</code> container for the stopwatch with <code>class=\"stopwatch-container\"</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "div"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "stopwatch-container"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "paragraph": {
+      "id": "paragraph",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Paragraph",
+      "body": "",
+      "task": "<p>Inside the container, add a <code>p</code> tag with the text <code>00:00:00</code> and <code>id=\"stopwatch\"</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "p"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "stopwatch"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/p"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:00",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "buttons": {
+      "id": "buttons",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Buttons",
+      "body": "",
+      "task": "<p>Below the paragraph, add a <code>div</code> with <code>class=\"buttons\"</code> containing two buttons:</p><ol><li>A button with the text <code>Start</code> and <code>id=\"startStop\"</code></li><li>A button with the text <code>Reset</code> and <code>id=\"reset\"</code></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "buttons"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/div"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/div/button[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/div/button[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Start",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "startStop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Reset",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "reset"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "body": {
+      "id": "body",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Body",
+      "body": "<p>Next, add CSS styles. Apply the required rules below and customize the rest.</p>",
+      "task": "<p>In the CSS file, target <code>body</code> and set:</p><ol><li>a font family of your choice</li><li><code>margin</code> to <code>0</code></li><li>a non-default background</li><li><code>height</code> to <code>100vh</code></li><li>flexbox centering for child elements</li></ol>",
+      "hints": [
+        "<p>Center elements with flexbox:</p><pre><code class=\"language-css\">display: flex;\njustify-content: center;\nalign-items: center;</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "time": {
+      "id": "time",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Time",
+      "body": "",
+      "task": "<p>In the CSS file, target <code>.stopwatch-container</code> and set:</p><ol><li><code>text-align</code> to <code>center</code></li></ol><p>Target <code>#stopwatch</code> and set:</p><ol><li>a larger <code>font-size</code></li><li>a non-default <code>margin-bottom</code></li><li>optional: color, border, or other styles</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "stopwatch-container"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "stopwatch"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "margin-bottom",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "stopwatch"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "buttons_1": {
+      "id": "buttons_1",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Buttons",
+      "body": "",
+      "task": "<p>Style the <code>button</code> tag with these required rules:</p><ol><li><code>cursor: pointer</code></li><li>non-default <code>padding</code></li><li>non-default <code>background-color</code></li><li>optional: a hover effect</li></ol><p>Example result:</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(239, 239, 239) none repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px 6px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "basic_start_and_stop": {
+      "id": "basic_start_and_stop",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Basic Start and Stop",
+      "body": "<p>Add the JavaScript logic step by step.</p>",
+      "task": "<p>In the JS file:</p><ul><li>Add a <code>click</code> event listener to the start/stop button.</li><li>On click, change the button text to <code>Stop</code>.</li><li>On the next click, change the button text back to <code>Start</code>, alternating on each click.</li></ul><p>Use a variable outside the listener to track the running state.</p>",
+      "hints": [
+        "<p>Select the button with <code>document.getElementById()</code>:</p><pre><code class=\"language-javascript\">const startStopButton = document.getElementById('startStop');\r</code></pre>",
+        "<p>Attach a click listener:</p><pre><code class=\"language-javascript\">startStopButton.addEventListener('click', () =&gt; {\r\n    // Listener code here\r\n});</code></pre>",
+        "<p>Update the element text:</p><pre><code class=\"language-javascript\">element.textContent = 'Something';</code></pre>",
+        "<p>Toggle a state variable:</p><pre><code class=\"language-javascript\">let isRunning = false;\n\n// More code here\r\n\r\nstartStopButton.addEventListener('click', () =&gt; {\r\n    if (isRunning) {\r\n        // More code here\r\n    } else {\r\n        // More code here\r\n    }\r\n    isRunning = !isRunning;\r\n});</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Start",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "id",
+            "type": "text",
+            "byValue": "startStop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "startStop",
+            "attr": "cursor"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Stop",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "id",
+            "type": "text",
+            "byValue": "startStop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "startStop",
+            "attr": "cursor"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Start",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "id",
+            "type": "text",
+            "byValue": "startStop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "working_stopwatch": {
+      "id": "working_stopwatch",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Working Stopwatch",
+      "body": "<p>Now add the timer logic using <code>setInterval</code>:</p><pre><code class=\"language-javascript\">const interval = setInterval(func, milliseconds)</code></pre><p><code>setInterval</code> takes a function and a delay in milliseconds, then runs that function repeatedly at the given interval.</p><p>Example:</p><pre><code class=\"language-javascript\">let count = 0\n\nfunction updateCount() {\n\tcount += 1;\n}\n\nconst interval = setInterval(updateCount, 1000)</code></pre><p>This increments <code>count</code> by 1 every second.</p><p>To stop an interval, pass its return value to <code>clearInterval</code>:</p><pre><code class=\"language-javascript\">const interval = setInterval(updateCount, 1000)\nclearInterval(interval)</code></pre>",
+      "task": "<p>Update your JS file:</p><ul><li>When the start/stop button is clicked to start, start an interval that updates the stopwatch text every second, <strong>formatted as <code>HH:MM:SS</code></strong>.</li><li>When the start/stop button is clicked <strong>again</strong>, clear the running interval.</li></ul><p>After adding <code>setInterval</code>, click the reset button in the web view:</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:00",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "startStop",
+            "attr": "cursor"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "delay",
+            "by": "id",
+            "actionValue": null,
+            "type": "action",
+            "byValue": "startStop",
+            "attr": "cursor"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:02",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "startStop",
+            "attr": "cursor"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "delay",
+            "by": "id",
+            "actionValue": null,
+            "type": "action",
+            "byValue": "startStop",
+            "attr": "cursor"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:02",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "startStop",
+            "attr": "cursor"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "delay",
+            "by": "id",
+            "actionValue": null,
+            "type": "action",
+            "byValue": "startStop",
+            "attr": "cursor"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:04",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "reset": {
+      "id": "reset",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Reset",
+      "body": "",
+      "task": "<p>Wire up the reset button. When clicked, it should:</p><ul><li>stop the interval if one is running</li><li>reset the display text to <code>00:00:00</code></li><li>set the start/stop button text to <code>Start</code></li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "startStop",
+            "attr": "cursor"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "delay",
+            "by": "id",
+            "actionValue": null,
+            "type": "action",
+            "byValue": "startStop",
+            "attr": "cursor"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:02",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Stop",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "id",
+            "type": "text",
+            "byValue": "startStop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "reset",
+            "attr": "cursor"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:00",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Start",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "id",
+            "type": "text",
+            "byValue": "startStop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "delay",
+            "by": "id",
+            "actionValue": null,
+            "type": "action",
+            "byValue": "startStop",
+            "attr": "cursor"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:00",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

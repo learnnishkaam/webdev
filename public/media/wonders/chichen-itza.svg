@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450">
+  <defs>
+    <linearGradient id="mexicoSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="85%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="pyramidSun" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="pyramidShadow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="700" height="450" fill="url(#mexicoSky)"/>
+  <circle cx="560" cy="140" r="45" fill="#fffbeb" opacity="0.9"/>
+
+  <!-- Jungle Grass Plateau -->
+  <rect x="0" y="320" width="700" height="130" fill="#15803d"/>
+  <path d="M0,320 Q350,310 700,320 L700,340 L0,340 Z" fill="#166534"/>
+
+  <!-- El Castillo Pyramid of Chichen Itza -->
+  <g id="pyramid">
+    <!-- Base Platform Tier 1 -->
+    <polygon points="350,330 120,330 150,305 350,305" fill="url(#pyramidSun)"/>
+    <polygon points="350,330 580,330 550,305 350,305" fill="url(#pyramidShadow)"/>
+    <!-- Tier 2 -->
+    <polygon points="350,305 150,305 175,280 350,280" fill="url(#pyramidSun)"/>
+    <polygon points="350,305 550,305 525,280 350,280" fill="url(#pyramidShadow)"/>
+    <!-- Tier 3 -->
+    <polygon points="350,280 175,280 200,255 350,255" fill="url(#pyramidSun)"/>
+    <polygon points="350,280 525,280 500,255 350,255" fill="url(#pyramidShadow)"/>
+    <!-- Tier 4 -->
+    <polygon points="350,255 200,255 225,230 350,230" fill="url(#pyramidSun)"/>
+    <polygon points="350,255 500,255 475,230 350,230" fill="url(#pyramidShadow)"/>
+    <!-- Tier 5 -->
+    <polygon points="350,230 225,230 250,205 350,205" fill="url(#pyramidSun)"/>
+    <polygon points="350,230 475,230 450,205 350,205" fill="url(#pyramidShadow)"/>
+    <!-- Tier 6 -->
+    <polygon points="350,205 250,205 275,180 350,180" fill="url(#pyramidSun)"/>
+    <polygon points="350,205 450,205 425,180 350,180" fill="url(#pyramidShadow)"/>
+
+    <!-- Central Grand Staircase -->
+    <polygon points="325,335 375,335 365,180 335,180" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+    <!-- Steps Texture -->
+    <line x1="327" y1="315" x2="373" y2="315" stroke="#78350f" stroke-width="1.5"/>
+    <line x1="329" y1="295" x2="371" y2="295" stroke="#78350f" stroke-width="1.5"/>
+    <line x1="331" y1="275" x2="369" y2="275" stroke="#78350f" stroke-width="1.5"/>
+    <line x1="333" y1="255" x2="367" y2="255" stroke="#78350f" stroke-width="1.5"/>
+    <line x1="335" y1="235" x2="365" y2="235" stroke="#78350f" stroke-width="1.5"/>
+    <line x1="337" y1="215" x2="363" y2="215" stroke="#78350f" stroke-width="1.5"/>
+    <line x1="339" y1="195" x2="361" y2="195" stroke="#78350f" stroke-width="1.5"/>
+
+    <!-- Top Sanctuary Temple -->
+    <rect x="315" y="145" width="70" height="35" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+    <!-- Temple Doors -->
+    <rect x="330" y="155" width="14" height="25" fill="#451a03"/>
+    <rect x="355" y="155" width="14" height="25" fill="#451a03"/>
+    <!-- Temple Roof Cornice -->
+    <polygon points="305,145 395,145 385,135 315,135" fill="#d97706"/>
+  </g>
+
+  <!-- Title Ribbon -->
+  <text x="350" y="420" font-family="-apple-system, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" letter-spacing="3" text-anchor="middle">CHICHÉN ITZÁ • MEXICO</text>
+</svg>

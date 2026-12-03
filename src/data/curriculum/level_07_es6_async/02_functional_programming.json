@@ -1,0 +1,2844 @@
+{
+  "id": "functional_programming",
+  "title": "Functional Programming in JavaScript",
+  "description": "Write functional JavaScript using pure functions, immutability, higher-order functions, composition, closures, currying, recursion, and algebraic error types.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 4,
+      "lessonIds": [
+        "pure_functions",
+        "immutability",
+        "firstclass_functions",
+        "proj_fp_basics_application"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "map_function",
+        "filter_function",
+        "reduce_function",
+        "proj_data_transformation"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 4,
+      "lessonIds": [
+        "composing_simple_functions",
+        "pointfree_style",
+        "composing_higherorder_funcs",
+        "proj_advanced_composition"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 4,
+      "lessonIds": [
+        "implementing_closures",
+        "intro_to_currying",
+        "currying_in_practice",
+        "proj_closure_and_currying"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 4,
+      "lessonIds": [
+        "simple_recursive_functions",
+        "tail_call_optimization",
+        "recursive_data_structures",
+        "proj_advanced_recursion"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Chapter 6",
+      "lessonCount": 4,
+      "lessonIds": [
+        "option_type",
+        "either_type",
+        "monads_in_error_handling",
+        "proj_functional_validation"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Chapter 7",
+      "lessonCount": 4,
+      "lessonIds": [
+        "functor_pattern",
+        "applicative_pattern",
+        "monad_pattern",
+        "proj_fp_pattern_application"
+      ]
+    }
+  ],
+  "lessons": {
+    "pure_functions": {
+      "id": "pure_functions",
+      "sectionId": "functional_programming",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Pure Functions",
+      "body": "<p>Functional programming (FP) structures programs around evaluating functions rather than mutating state.</p>\n\n<p>Three core ideas in FP:</p>\n<ul>\n <li>Immutability: Data is never modified after creation; updates return new values.</li>\n <li>Pure functions: A function always returns the same output for the same inputs and causes no side effects.</li>\n <li>First-class functions: Functions behave like values and can be stored in variables, passed as arguments, or returned from other functions.</li>\n</ul>\n\n<p>Instead of changing variables step by step with statements, FP combines expressions and function calls to produce results.</p>\n<p>A pure function always returns the same output for the same inputs and has no side effects, meaning it does not read or modify external state.</p><p>Properties of pure functions:</p><ul><li>Deterministic: Identical inputs always produce identical outputs.</li><li>No side effects: External variables, files, and global state stay untouched.</li><li>Referential transparency: Any call can be replaced with its return value without changing program behavior.</li></ul><p>Because pure functions depend only on their arguments, they are simple to test, debug, and memoize.</p><pre><code class=\"language-python\">// Pure function example\nfunction add(a, b) {\n  return a + b;\n}</code></pre>",
+      "task": "<p>Create a pure function named <code>calculateCircleArea</code> that takes a circle's radius and returns its area rounded to two decimal places.</p><p>Requirements:</p><ul><li>Accept one parameter: <code>radius</code></li><li>Compute the area with <code>π * radius^2</code></li><li>Round the result to two decimal places and return it</li></ul>",
+      "hints": [
+        "<p>Use <code>Math.PI</code> for π.</p>"
+      ],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Convert input string to a number\nconst radius = parseFloat(input);\n\n// TODO: Implement the calculateCircleArea function below\n\n// Call the function and output the result\nconst area = calculateCircleArea(radius);\nconsole.log(area);"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Convert input string to a number\nconst radius = parseFloat(input);\n\nfunction calculateCircleArea(radius) {\n    const pi = Math.PI;\n    return roundToTwoDecimals(pi * radius * radius);\n}\n\n// Function to round a number to two decimal places\nfunction roundToTwoDecimals(num) {\n    return Math.round(num * 100) / 100;\n}\n\n// Call the function and output the result\nconst area = calculateCircleArea(radius);\nconsole.log(area);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "3.14\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "78.54\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "314.16\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "19.63\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.03\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "31415.93\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "31.01\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3141592653589.79\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "immutability": {
+      "id": "immutability",
+      "sectionId": "functional_programming",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Immutability",
+      "body": "<p>Immutability means you do not modify existing data structures in place. Instead, you create new arrays or objects with the updated values.</p><p>In JavaScript, spread syntax creates shallow copies with updates:</p><pre><code class=\"language-python\">const originalArray = [1, 2, 3];\nconst newArray = [...originalArray, 4]; // [1, 2, 3, 4]\n\nconst originalObject = { x: 1, y: 2 };\nconst newObject = { ...originalObject, z: 3 }; // { x: 1, y: 2, z: 3 }</code></pre><p>Avoiding in-place mutations prevents accidental changes to shared data.</p>",
+      "task": "<p>Create a function named <code>updateUserProfile</code> that merges updates into a user profile without mutating the original object.</p>\n\n<ul>\n <li>Accept two parameters: the original user profile object and an updates object.</li>\n <li>Return a new object combining both, updating nested objects (such as <code>preferences</code>) immutably as well.</li>\n</ul>\n\n<p>Inputs:</p>\n<ul>\n <li>A JSON string representing the original user profile object</li>\n <li>A JSON string representing the updates object</li>\n</ul>\n\n<p>Output a JSON string representing the updated user profile object.</p>\n\n<p>User profile structure:</p>\n\n<pre><code class=\"language-js\">\n{\n  \"name\": \"John Doe\",\n  \"age\": 30,\n  \"email\": \"john@example.com\",\n  \"preferences\": {\n    \"theme\": \"light\",\n    \"notifications\": true\n  }\n}\n</code></pre>\n\n<p>The updates object may contain any subset of these fields, including nested fields inside <code>preferences</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst inp = stdinBuffer.toString().split('\\n')\n\n// Parse the JSON strings into objects\nconst originalProfile = JSON.parse(inp[0]);\nconst updates = JSON.parse(inp[1]);\n\n// TODO: Implement the updateUserProfile function\nfunction updateUserProfile(profile, updates) {\n  // Your code here\n}\n\n// Call the function with the input data\nconst updatedProfile = updateUserProfile(originalProfile, updates);\n\n// Output the result as a JSON string\nconsole.log(JSON.stringify(updatedProfile));"
+      },
+      "solutionCodes": {
+        "js": "function updateUserProfile(profile, updates) {\n  return {\n    ...profile,\n    ...updates,\n    preferences: {\n      ...profile.preferences,\n      ...updates.preferences\n    }\n  };\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "firstclass_functions": {
+      "id": "firstclass_functions",
+      "sectionId": "functional_programming",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "First-Class Functions",
+      "body": "<p>JavaScript treats functions as first-class values, so you can use them anywhere you use numbers, strings, or objects.</p>\n\n<p>First-class functions can be:</p>\n\n<ul>\n <li>Assigned to variables</li>\n <li>Passed as arguments to other functions</li>\n <li>Returned from functions</li>\n</ul>\n\n<pre><code class=\"language-js\">\n// Assigning a function to a variable\nconst greet = function(name) {\n  return `Hello, ${name}!`;\n};\n\n// Passing a function as an argument\nfunction executeFunction(fn, value) {\n  return fn(value);\n}\n\nconsole.log(executeFunction(greet, \"Alice\")); // Output: Hello, Alice!\n</code></pre>",
+      "task": "<p>Create a function named <code>createCalculator</code> that returns an object with four arithmetic methods: <code>add</code>, <code>subtract</code>, <code>multiply</code>, and <code>divide</code>. Each method takes two numbers and returns the result.</p>\n\n<ul>\n <li>Round the result of <code>divide</code> to two decimal places.</li>\n</ul>\n\n<p>Inputs:</p>\n<ul>\n <li>A string naming the operation (<code>\"add\"</code>, <code>\"subtract\"</code>, <code>\"multiply\"</code>, or <code>\"divide\"</code>)</li>\n <li>Two strings representing the operand numbers</li>\n</ul>\n\n<p>Output the result as a number.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst inp = stdinBuffer.toString().split('\\n')\nconst operation = inp[0]\nconst num1 = parseFloat(inp[1])\nconst num2 = parseFloat(inp[2])\n\nfunction createCalculator() {\n  // TODO: Implement the createCalculator function\n  // It should return an object with add, subtract, multiply, and divide methods\n  // Each method should be a first-class function that takes two numbers as arguments\n  // The divide method should return the result rounded to two decimal places\n}\n\n// Create a calculator instance\nconst calculator = createCalculator()\n\n// Perform the operation based on input\nlet result\nswitch (operation) {\n  case 'add':\n    result = calculator.add(num1, num2)\n    break\n  case 'subtract':\n    result = calculator.subtract(num1, num2)\n    break\n  case 'multiply':\n    result = calculator.multiply(num1, num2)\n    break\n  case 'divide':\n    result = calculator.divide(num1, num2)\n    break\n  default:\n    result = 'Invalid operation'\n}\n\n// Output the result\nconsole.log(result)"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst inp = stdinBuffer.toString().split('\\n')\nconst operation = inp[0]\nconst num1 = parseFloat(inp[1])\nconst num2 = parseFloat(inp[2])\n\nfunction createCalculator() {\n  return {\n    add: (a, b) => a + b,\n    subtract: (a, b) => a - b,\n    multiply: (a, b) => a * b,\n    divide: (a, b) => Number((a / b).toFixed(2))\n  };\n}\n\n// Create a calculator instance\nconst calculator = createCalculator()\n\n// Perform the operation based on input\nlet result\nswitch (operation) {\n  case 'add':\n    result = calculator.add(num1, num2)\n    break\n  case 'subtract':\n    result = calculator.subtract(num1, num2)\n    break\n  case 'multiply':\n    result = calculator.multiply(num1, num2)\n    break\n  case 'divide':\n    result = calculator.divide(num1, num2)\n    break\n  default:\n    result = 'Invalid operation'\n}\n\n// Output the result\nconsole.log(result)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "8",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "24",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "7.5",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-5",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-5",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3.33",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "300",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Infinity",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "proj_fp_basics_application": {
+      "id": "proj_fp_basics_application",
+      "sectionId": "functional_programming",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Proj: FP Basics Application",
+      "body": "<p>This task manager example combines pure functions, immutable array updates, and first-class filter callbacks:</p>\n\n<pre><code class=\"language-js\">\n// Pure function to create a task\nconst createTask = (id, title) => ({ id, title, completed: false });\n\n// Pure function to toggle task completion\nconst toggleTask = task => ({ ...task, completed: !task.completed });\n\n// First-class function to filter tasks\nconst filterTasks = (tasks, filterFn) => tasks.filter(filterFn);\n\n// Usage\nlet tasks = [\n  createTask(1, \"Learn FP\"),\n  createTask(2, \"Apply FP\")\n];\n\n// Add a task\ntasks = [...tasks, createTask(3, \"Master FP\")];\n\n// Toggle a task\ntasks = tasks.map(task => task.id === 1 ? toggleTask(task) : task);\n\n// Filter completed tasks\nconst completedTasks = filterTasks(tasks, task => task.completed);\n</code></pre>",
+      "task": "<p>Build a task management system with these pure functions:</p>\n\n<ul>\n <li><code>createTask(id, title, priority)</code>: Returns a task object with <code>id</code>, <code>title</code>, <code>priority</code>, and <code>completed: false</code>.</li>\n <li><code>toggleTask(task)</code>: Returns a new task object with <code>completed</code> flipped.</li>\n <li><code>assignPriority(task, newPriority)</code>: Returns a new task object with the updated <code>priority</code>.</li>\n <li><code>filterTasks(tasks, filterFn)</code>: Returns a new array of tasks matching <code>filterFn</code>.</li>\n</ul>\n\n<p>Next, implement <code>processTaskList</code>, which takes a JSON string of tasks and a JSON string of operations, applies all operations in order, and returns the final task list as a JSON string.</p>\n\n<p>Task object structure:</p>\n\n<pre><code class=\"language-js\">\n{\n  \"id\": 1,\n  \"title\": \"Task Title\",\n  \"priority\": \"low\",\n  \"completed\": false\n}\n</code></pre>\n\n<p>Operation object structure:</p>\n\n<pre><code class=\"language-js\">\n{\n  \"type\": \"create\" | \"toggle\" | \"assign\" | \"filter\",\n  \"payload\": {\n    // Depends on the operation type\n  }\n}\n</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst input = stdinBuffer.toString().split('\\n')\n\n// Parse input JSON strings\nconst tasks = JSON.parse(input[0]);\nconst operations = JSON.parse(input[1]);\n\n// TODO: Implement the following functions\nconst createTask = (id, title, priority) => {\n  // Your code here\n};\n\nconst toggleTask = (task) => {\n  // Your code here\n};\n\nconst assignPriority = (task, newPriority) => {\n  // Your code here\n};\n\nconst filterTasks = (tasks, filterFn) => {\n  // Your code here\n};\n\n// TODO: Implement the processTaskList function\nconst processTaskList = (tasks, operations) => {\n  // Your code here\n};\n\n// Process the task list and get the result\nconst result = processTaskList(tasks, operations);\n\n// Output the result as a JSON string\nconsole.log(JSON.stringify(result));"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst input = stdinBuffer.toString().split('\\n')\n\n// Parse input JSON strings\nconst tasks = JSON.parse(input[0]);\nconst operations = JSON.parse(input[1]);\n\nconst createTask = (id, title, priority) => ({\n  id,\n  title,\n  priority,\n  completed: false\n});\n\nconst toggleTask = (task) => ({\n  ...task,\n  completed: !task.completed\n});\n\nconst assignPriority = (task, newPriority) => ({\n  ...task,\n  priority: newPriority\n});\n\nconst filterTasks = (tasks, filterFn) => tasks.filter(filterFn);\n\nconst processTaskList = (tasks, operations) => {\n  return operations.reduce((currentTasks, operation) => {\n    switch (operation.type) {\n      case 'create':\n        return [...currentTasks, createTask(operation.payload.id, operation.payload.title, operation.payload.priority)];\n      case 'toggle':\n        return currentTasks.map(task => task.id === operation.payload.id ? toggleTask(task) : task);\n      case 'assign':\n        return currentTasks.map(task => task.id === operation.payload.id ? assignPriority(task, operation.payload.priority) : task);\n      case 'filter':\n        return filterTasks(currentTasks, task => {\n          if (operation.payload.completed !== undefined) {\n            return task.completed === operation.payload.completed;\n          }\n          if (operation.payload.priority) {\n            return task.priority === operation.payload.priority;\n          }\n          return true;\n        });\n      default:\n        return currentTasks;\n    }\n  }, tasks);\n};\n\n// Process the task list and get the result\nconst result = processTaskList(tasks, operations);\n\n// Output the result as a JSON string\nconsole.log(JSON.stringify(result));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"low\",\"completed\":true},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"high\",\"completed\":false}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"id\":1,\"title\":\"Buy groceries\",\"priority\":\"medium\",\"completed\":false},{\"id\":2,\"title\":\"Clean house\",\"priority\":\"high\",\"completed\":false},{\"id\":4,\"title\":\"Walk dog\",\"priority\":\"medium\",\"completed\":false}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"high\",\"completed\":false}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"id\":1,\"title\":\"New Task\",\"priority\":\"medium\",\"completed\":false},{\"id\":2,\"title\":\"Another Task\",\"priority\":\"low\",\"completed\":false}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"id\":3,\"title\":\"Task 3\",\"priority\":\"high\",\"completed\":false}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"low\",\"completed\":true},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"medium\",\"completed\":true}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"high\",\"completed\":false},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"high\",\"completed\":false},{\"id\":3,\"title\":\"Task 3\",\"priority\":\"high\",\"completed\":false}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"low\",\"completed\":false},{\"id\":3,\"title\":\"Task 3\",\"priority\":\"high\",\"completed\":false}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"high\",\"completed\":false},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"medium\",\"completed\":false},{\"id\":3,\"title\":\"Task 3\",\"priority\":\"low\",\"completed\":false}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"low\",\"completed\":true},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"low\",\"completed\":false},{\"id\":4,\"title\":\"Task 4\",\"priority\":\"medium\",\"completed\":false}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "map_function": {
+      "id": "map_function",
+      "sectionId": "functional_programming",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "map() Function",
+      "body": "<p>A higher-order function either takes one or more functions as arguments or returns a function.</p>\n\n<p>Higher-order functions let you pass behavior as an argument, which is how built-in array methods like <code>map</code>, <code>filter</code>, and <code>reduce</code> work.</p>\n\n<pre><code class=\"language-js\">\n// Example of a higher-order function\nfunction operateOnArray(arr, operation) {\n  return operation(arr);\n}\n\n// Using the higher-order function\nconst numbers = [1, 2, 3, 4, 5];\nconst sum = operateOnArray(numbers, arr => arr.reduce((a, b) => a + b, 0));\nconsole.log(sum); // Output: 15\n</code></pre>\n<p><code>map()</code> calls a callback on every element of an array and returns a new array of the same length with the transformed values. The original array stays unchanged.</p>\n\n<pre><code class=\"language-js\">\nconst numbers = [1, 2, 3, 4];\nconst doubled = numbers.map(num => num * 2);\nconsole.log(doubled); // [2, 4, 6, 8]\nconsole.log(numbers); // [1, 2, 3, 4] (original array is unmodified)\n</code></pre>",
+      "task": "<p>Create a function named <code>transformTemperatures</code> that converts an array of Celsius temperatures to Fahrenheit using <code>map()</code>:</p>\n\n<ul>\n <li>Convert each temperature using <code>(C * 9/5) + 32</code></li>\n <li>Round each converted value to one decimal place</li>\n <li>Return the new array</li>\n</ul>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing an array of Celsius temperatures</li>\n</ul>\n\n<p>Output a JSON string representing the converted Fahrenheit array.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Parse the input JSON string to get the array of Celsius temperatures\nconst celsiusTemperatures = JSON.parse(input);\n\n// TODO: Implement the transformTemperatures function\n\n// TODO: Call the function with celsiusTemperatures and store the result\n\n// Output the result as a JSON string\nconsole.log(JSON.stringify(result));"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Parse the input JSON string to get the array of Celsius temperatures\nconst celsiusTemperatures = JSON.parse(input);\n\nconst transformTemperatures = (temperatures) => {\n    return temperatures.map(celsius => {\n        const fahrenheit = (celsius * 9/5) + 32;\n        return Number(fahrenheit.toFixed(1));\n    });\n};\n\nconst result = transformTemperatures(celsiusTemperatures);\n\n// Output the result as a JSON string\nconsole.log(JSON.stringify(result));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[32,212,-40,98.6,70.7]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[-459.7]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[32,32.2,31.8,32.9,31.1]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[212,392,572,752,932]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[-148,-58,32,122,212]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[71.6,72.5,73,73.4,73.8]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[33.8,50,212,1832]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[-795.4,-459.7,32,523.7,703.7]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[97.7,98.6,99.5,100.4,101.3,102.2]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[-40,-22,-4,14,32,50,68,86,104]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "filter_function": {
+      "id": "filter_function",
+      "sectionId": "functional_programming",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "filter() Function",
+      "body": "<p><code>filter()</code> returns a new array containing only the elements for which the callback returns <code>true</code>. The original array stays unchanged.</p>\n\n<pre><code class=\"language-js\">\nconst numbers = [1, 2, 3, 4, 5];\nconst evenNumbers = numbers.filter(num => num % 2 === 0);\nconsole.log(evenNumbers); // [2, 4]\nconsole.log(numbers); // [1, 2, 3, 4, 5] (original array is unmodified)\n</code></pre>",
+      "task": "<p>Create a function named <code>filterBooks</code> that takes an array of book objects and a minimum rating, and uses <code>filter()</code> to return only books with <code>rating</code> greater than or equal to the minimum rating.</p>\n\n<p>Book object structure:</p>\n\n<pre><code class=\"language-js\">\n{\n  \"title\": \"Book Title\",\n  \"author\": \"Author Name\",\n  \"rating\": 4.5\n}\n</code></pre>\n\n<p>Inputs:</p>\n<ul>\n <li>A JSON string representing an array of book objects</li>\n <li>A string representing the minimum rating (a number between 0 and 5)</li>\n</ul>\n\n<p>Output a JSON string representing the filtered array of book objects.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst inp = stdinBuffer.toString().split('\\n')\n\n// Parse the JSON string of books\nconst books = JSON.parse(inp[0]);\nconst minRating = parseFloat(inp[1]);\n\n// TODO: Implement the filterBooks function\n\n// Function to filter books based on minimum rating\nfunction filterBooks(books, minRating) {\n  // TODO: Use the filter() function to create a new array of books\n  // with ratings greater than or equal to the minRating\n  \n  return []; // Placeholder return statement\n}\n\n// Call the function and store the result\nconst filteredBooks = filterBooks(books, minRating);\n\n// Output the result as a JSON string\nconsole.log(JSON.stringify(filteredBooks));"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst inp = stdinBuffer.toString().split('\\n')\n\n// Parse the JSON string of books\nconst books = JSON.parse(inp[0]);\nconst minRating = parseFloat(inp[1]);\n\n// Function to filter books based on minimum rating\nfunction filterBooks(books, minRating) {\n  return books.filter(book => book.rating >= minRating);\n}\n\n// Call the function and store the result\nconst filteredBooks = filterBooks(books, minRating);\n\n// Output the result as a JSON string\nconsole.log(JSON.stringify(filteredBooks));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"title\":\"Book A\",\"author\":\"Author 1\",\"rating\":4.5},{\"title\":\"Book C\",\"author\":\"Author 3\",\"rating\":4.2}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"title\":\"Book X\",\"author\":\"Author X\",\"rating\":5},{\"title\":\"Book Z\",\"author\":\"Author Z\",\"rating\":3.7}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"title\":\"Book 2\",\"author\":\"Author 2\",\"rating\":4.2},{\"title\":\"Book 3\",\"author\":\"Author 3\",\"rating\":4.3}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"title\":\"Book Gamma\",\"author\":\"Author Gamma\",\"rating\":4}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"title\":\"Book II\",\"author\":\"Author II\",\"rating\":4.9},{\"title\":\"Book III\",\"author\":\"Author III\",\"rating\":5}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"title\":\"Book Three\",\"author\":\"Author Three\",\"rating\":3}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"title\":\"Book Blue\",\"author\":\"Author Blue\",\"rating\":3.6},{\"title\":\"Book Green\",\"author\":\"Author Green\",\"rating\":3.9}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"title\":\"Single Book\",\"author\":\"Single Author\",\"rating\":4.5}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[{\"title\":\"High Book\",\"author\":\"High Author\",\"rating\":5}]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "reduce_function": {
+      "id": "reduce_function",
+      "sectionId": "functional_programming",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "reduce() Function",
+      "body": "<p><code>reduce()</code> combines all elements of an array into a single value by running a reducer callback on each element.</p>\n\n<pre><code class=\"language-js\">\nconst numbers = [1, 2, 3, 4];\nconst sum = numbers.reduce((accumulator, currentValue) => accumulator + currentValue, 0);\nconsole.log(sum); // 10\n</code></pre>\n\n<p>The reducer takes the running <code>accumulator</code> and the <code>currentValue</code>. You can pass an initial accumulator value as the second argument to <code>reduce()</code>.</p>",
+      "task": "<p>Create a function named <code>analyzeShoppingCart</code> that uses <code>reduce()</code> to summarize an array of cart items.</p>\n\n<p>Each cart item has this structure:</p>\n\n<pre><code class=\"language-js\">\n{\n  \"name\": \"Item Name\",\n  \"price\": 10.99,\n  \"quantity\": 2\n}\n</code></pre>\n\n<p>Return an object with these properties:</p>\n\n<ul>\n <li><code>totalCost</code>: Sum of <code>price * quantity</code> for all items, rounded to two decimal places</li>\n <li><code>mostExpensiveItem</code>: Name of the item with the highest unit <code>price</code></li>\n <li><code>totalItems</code>: Sum of all item quantities</li>\n</ul>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing an array of shopping cart items</li>\n</ul>\n\n<p>Output the summary object as a JSON string.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Parse the JSON input\nconst shoppingCart = JSON.parse(input);\n\n/**\n * Analyzes the shopping cart and returns statistics.\n * @param {Array} cart - Array of shopping cart items\n * @returns {Object} Cart statistics\n */\nfunction analyzeShoppingCart(cart) {\n  // TODO: Implement the analyzeShoppingCart function\n  // Use the reduce() function to calculate totalCost, mostExpensiveItem, and totalItems\n  \n  return {\n    totalCost: 0, // Replace with actual calculation\n    mostExpensiveItem: '', // Replace with actual calculation\n    totalItems: 0 // Replace with actual calculation\n  };\n}\n\n// Call the function with the input data\nconst result = analyzeShoppingCart(shoppingCart);\n\n// Output the result as a JSON string\nconsole.log(JSON.stringify(result));"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Parse the JSON input\nconst shoppingCart = JSON.parse(input);\n\nfunction analyzeShoppingCart(cart) {\n  return cart.reduce((acc, item) => {\n    const itemTotal = item.price * item.quantity;\n    return {\n      totalCost: acc.totalCost + itemTotal,\n      mostExpensiveItem: item.price > (acc.highestPrice || 0) ? item.name : acc.mostExpensiveItem,\n      highestPrice: Math.max(acc.highestPrice || 0, item.price),\n      totalItems: acc.totalItems + item.quantity\n    };\n  }, { totalCost: 0, mostExpensiveItem: '', highestPrice: 0, totalItems: 0 });\n}\n\nconst result = analyzeShoppingCart(shoppingCart);\n\nconsole.log(JSON.stringify({\n  totalCost: Number(result.totalCost.toFixed(2)),\n  mostExpensiveItem: result.mostExpensiveItem,\n  totalItems: result.totalItems\n}));\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"totalCost\":1109.96,\"mostExpensiveItem\":\"Laptop\",\"totalItems\":4}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"totalCost\":57.92,\"mostExpensiveItem\":\"Book\",\"totalItems\":8}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"totalCost\":684.94,\"mostExpensiveItem\":\"Smartphone\",\"totalItems\":6}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"totalCost\":1844.95,\"mostExpensiveItem\":\"TV\",\"totalItems\":5}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"totalCost\":147.93,\"mostExpensiveItem\":\"Coffee Maker\",\"totalItems\":7}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"totalCost\":9999.99,\"mostExpensiveItem\":\"Expensive Watch\",\"totalItems\":1}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"totalCost\":99,\"mostExpensiveItem\":\"Cheap Pen\",\"totalItems\":100}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"totalCost\":165.92,\"mostExpensiveItem\":\"Pants\",\"totalItems\":8}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"totalCost\":799.94,\"mostExpensiveItem\":\"Gaming Console\",\"totalItems\":6}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"totalCost\":0,\"mostExpensiveItem\":\"\",\"totalItems\":0}",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "proj_data_transformation": {
+      "id": "proj_data_transformation",
+      "sectionId": "functional_programming",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Proj: Data Transformation",
+      "body": "<p>You can combine <code>map()</code>, <code>filter()</code>, and <code>reduce()</code> to query and summarize datasets without mutating the original array:</p>\n\n<pre><code class=\"language-js\">\nconst books = [\n  { title: \"The Catcher in the Rye\", author: \"J.D. Salinger\", year: 1951, pages: 234 },\n  { title: \"To Kill a Mockingbird\", author: \"Harper Lee\", year: 1960, pages: 281 },\n  { title: \"1984\", author: \"George Orwell\", year: 1949, pages: 328 },\n  { title: \"Pride and Prejudice\", author: \"Jane Austen\", year: 1813, pages: 432 }\n];\n\n// Use map() to create an array of book titles\nconst titles = books.map(book => book.title);\n\n// Use filter() to get books published after 1950\nconst modernBooks = books.filter(book => book.year > 1950);\n\n// Use reduce() to calculate the total number of pages\nconst totalPages = books.reduce((sum, book) => sum + book.pages, 0);\n\nconsole.log(titles);\nconsole.log(modernBooks);\nconsole.log(totalPages);\n</code></pre>",
+      "task": "<p>Create a function named <code>analyzeLibrary</code> that uses <code>map()</code>, <code>filter()</code>, and <code>reduce()</code> on an array of book objects:</p>\n\n<ul>\n <li>Filter out books published before the year 2000</li>\n <li>Convert the remaining book titles to uppercase</li>\n <li>Compute the average page count of the filtered books</li>\n</ul>\n\n<p>Book object structure:</p>\n\n<pre><code class=\"language-js\">\n{\n  \"title\": \"Book Title\",\n  \"author\": \"Author Name\",\n  \"year\": 2005,\n  \"pages\": 300\n}\n</code></pre>\n\n<p>Return an object with:</p>\n\n<ul>\n <li><code>modernBooks</code>: Array of uppercase titles for books published in or after 2000</li>\n <li><code>averagePages</code>: Average page count, rounded to the nearest integer</li>\n</ul>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing an array of book objects</li>\n</ul>\n\n<p>Output the result object as a JSON string.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = JSON.parse(stdinBuffer.toString());\n\n// Function to analyze the library\nfunction analyzeLibrary(books) {\n  // TODO: Implement the analyzeLibrary function\n  // 1. Filter books published since 2000\n  // 2. Create an array of uppercase book titles\n  // 3. Calculate the average number of pages\n\n  // Placeholder for the result\n  const result = {\n    modernBooks: [],\n    averagePages: 0\n  };\n\n  return result;\n}\n\n// Call the function with the input\nconst result = analyzeLibrary(input);\n\n// Output the result as a JSON string\nconsole.log(JSON.stringify(result));"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = JSON.parse(stdinBuffer.toString());\n\nfunction analyzeLibrary(books) {\n  const filteredBooks = books.filter(book => book.year >= 2000);\n  \n  const modernBooks = filteredBooks.map(book => book.title.toUpperCase());\n  \n  const totalPages = filteredBooks.reduce((sum, book) => sum + book.pages, 0);\n  const averagePages = Math.round(totalPages / filteredBooks.length);\n\n  const result = {\n    modernBooks: modernBooks,\n    averagePages: averagePages\n  };\n\n  return result;\n}\n\nconst result = analyzeLibrary(input);\n\nconsole.log(JSON.stringify(result));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"modernBooks\":[\"THE DA VINCI CODE\",\"HARRY POTTER AND THE GOBLET OF FIRE\"],\"averagePages\":545}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"modernBooks\":[\"THE HUNGER GAMES\",\"THE HELP\"],\"averagePages\":413}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"modernBooks\":[\"THE GIRL WITH THE DRAGON TATTOO\",\"THE FAULT IN OUR STARS\"],\"averagePages\":493}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"modernBooks\":[\"TWILIGHT\",\"THE KITE RUNNER\",\"THE BOOK THIEF\"],\"averagePages\":474}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"modernBooks\":[\"THE MARTIAN\",\"GONE GIRL\"],\"averagePages\":401}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"modernBooks\":[\"DIVERGENT\",\"THE MAZE RUNNER\",\"THE CURIOUS INCIDENT OF THE DOG IN THE NIGHT-TIME\"],\"averagePages\":363}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"modernBooks\":[\"THE ROAD\",\"THE GIRL ON THE TRAIN\",\"THE LOVELY BONES\"],\"averagePages\":310}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"modernBooks\":[\"THE HUNGER GAMES\",\"CATCHING FIRE\",\"MOCKINGJAY\"],\"averagePages\":385}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"modernBooks\":[\"READY PLAYER ONE\"],\"averagePages\":374}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"modernBooks\":[\"ERAGON\",\"THE LIGHTNING THIEF\",\"THE GRAVEYARD BOOK\",\"THE FAULT IN OUR STARS\"],\"averagePages\":378}\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "composing_simple_functions": {
+      "id": "composing_simple_functions",
+      "sectionId": "functional_programming",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Composing Simple Functions",
+      "body": "<p>Function composition combines two or more functions so the output of one becomes the input of the next:</p>\n\n<pre><code class=\"language-js\">\nconst double = x => x * 2;\nconst addOne = x => x + 1;\n\nconst doubleThenAddOne = x => addOne(double(x));\n\nconsole.log(doubleThenAddOne(3)); // Output: 7\n</code></pre>\n\n<p>Here, <code>doubleThenAddOne</code> passes <code>x</code> to <code>double</code>, then passes that result to <code>addOne</code>.</p>\n<p>Composing small, single-purpose functions lets you build multi-step transformations from reusable parts:</p>\n\n<pre><code class=\"language-js\">\nconst capitalize = str => str.charAt(0).toUpperCase() + str.slice(1);\nconst exclaim = str => str + '!';\n\nconst shout = str => exclaim(capitalize(str));\n\nconsole.log(shout('hello')); // Output: \"Hello!\"\n</code></pre>\n\n<p>Here, <code>shout</code> capitalizes the string first and appends <code>'!'</code> second.</p>",
+      "task": "<p>Create a function named <code>processText</code> that composes three helper functions to transform a string in order:</p>\n\n<ul>\n <li>Convert the text to lowercase</li>\n <li>Remove all spaces</li>\n <li>Reverse the resulting string</li>\n</ul>\n\n<p>Input:</p>\n<ul>\n <li>A string to transform</li>\n</ul>\n\n<p>Output the transformed string.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst input = stdinBuffer.toString().trim()\n\n// TODO: Write your code here\nfunction processText(text) {\n    // Step 1: Convert to lowercase\n\n    // Step 2: Remove all spaces\n\n    // Step 3: Reverse the string\n\n    return text; // Replace this with the processed text\n}\n\n// Call the function with the input\nconst result = processText(input);\n\n// Output the result\nconsole.log(result);"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst input = stdinBuffer.toString().trim()\n\nfunction processText(text) {\n    const toLowerCase = str => str.toLowerCase();\n    const removeSpaces = str => str.replace(/\\s/g, '');\n    const reverseString = str => str.split('').reverse().join('');\n\n    return reverseString(removeSpaces(toLowerCase(text)));\n}\n\nconst result = processText(input);\n\nconsole.log(result);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "dlrowolleh\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "emosewasitpircsavaj\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "tpgtahcianepo\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "egnellahcgnidoc\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "gnimmargorpnohtyp\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "smhtirogladnaserutcurtsatad\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "gninraelenihcam\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "tnempolevedbew\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "ecnegilletnilaicifitra\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "gnireenigneerawtfos\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "pointfree_style": {
+      "id": "pointfree_style",
+      "sectionId": "functional_programming",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Point-Free Style",
+      "body": "<p>Point-free style (also called tacit programming) defines functions by combining other functions without naming the data parameter:</p>\n\n<pre><code class=\"language-js\">\nconst double = x => x * 2;\nconst addOne = x => x + 1;\n\n// Point-free style\nconst doubleThenAddOne = x => addOne(double(x));\n\n// Even more point-free\nconst compose = (f, g) => x => f(g(x));\nconst doubleThenAddOnePointFree = compose(addOne, double);\n\nconsole.log(doubleThenAddOnePointFree(3)); // Output: 7\n</code></pre>\n\n<p>In <code>doubleThenAddOnePointFree</code>, <code>compose(addOne, double)</code> wires the functions together directly without referencing <code>x</code>.</p>",
+      "task": "<p>Create a function named <code>composeOperations</code> that takes an array of operation names and returns a point-free composed function that applies those operations in sequence to a number.</p>\n\n<p>Supported operations:</p>\n<ul>\n <li><code>\"double\"</code>: Multiplies the number by 2</li>\n <li><code>\"square\"</code>: Squares the number</li>\n <li><code>\"addTen\"</code>: Adds 10 to the number</li>\n <li><code>\"half\"</code>: Divides the number by 2</li>\n</ul>\n\n<p>Build the returned function in point-free style without referencing the input argument directly.</p>\n\n<p>Inputs:</p>\n<ul>\n <li>A JSON string representing an array of operation names</li>\n <li>A number to pass to the composed function</li>\n</ul>\n\n<p>Output the final number.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst inp = stdinBuffer.toString().split('\\n')\n\n// Parse the JSON string to get the array of operations\nconst operations = JSON.parse(inp[0]);\n\n// Get the input number\nconst inputNumber = parseFloat(inp[1]);\n\n// TODO: Implement the composeOperations function\nconst composeOperations = (ops) => {\n  // Your code here\n};\n\n// TODO: Create the composed function using composeOperations\n\n// TODO: Apply the composed function to the input number\n\n// Output the result\nconsole.log(result);"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst inp = stdinBuffer.toString().split('\\n')\n\n// Parse the JSON string to get the array of operations\nconst operations = JSON.parse(inp[0]);\n\n// Get the input number\nconst inputNumber = parseFloat(inp[1]);\n\n// TODO: Implement the composeOperations function\nconst composeOperations = (ops) => {\n  const operationMap = {\n    \"double\": x => x * 2,\n    \"square\": x => x * x,\n    \"addTen\": x => x + 10,\n    \"half\": x => x / 2\n  };\n\n  return ops.reduce((composed, op) => x => composed(operationMap[op](x)), x => x);\n};\n\n// TODO: Create the composed function using composeOperations\nconst composedFunction = composeOperations(operations);\n\n// TODO: Apply the composed function to the input number\nconst result = composedFunction(inputNumber);\n\n// Output the result\nconsole.log(result);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "50\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "15\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "9\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "30\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "196\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "44.5\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "composing_higherorder_funcs": {
+      "id": "composing_higherorder_funcs",
+      "sectionId": "functional_programming",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Composing Higher-Order Funcs",
+      "body": "<p>You can chain <code>filter()</code>, <code>map()</code>, and <code>reduce()</code> so each step transforms the output of the previous step:</p>\n\n<pre><code class=\"language-js\">\nconst numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\n\nconst result = numbers\n  .filter(n => n % 2 === 0)\n  .map(n => n * 2)\n  .reduce((sum, n) => sum + n, 0);\n\nconsole.log(result); // Output: 60\n</code></pre>\n\n<p>This chain keeps even numbers, doubles each one, and sums the result.</p>",
+      "task": "<p>Create a function named <code>processStudentData</code> that uses <code>map()</code>, <code>filter()</code>, and <code>reduce()</code> on an array of student objects:</p>\n\n<ul>\n <li>Filter out students with a <code>grade</code> below 60</li>\n <li>Convert the remaining students' names to uppercase</li>\n <li>Calculate the average grade of the passing students</li>\n</ul>\n\n<p>Student object structure:</p>\n\n<pre><code class=\"language-js\">\n{\n  \"name\": \"Student Name\",\n  \"grade\": 85\n}\n</code></pre>\n\n<p>Return an object with:</p>\n\n<ul>\n <li><code>passingStudents</code>: Array of uppercase names of passing students</li>\n <li><code>averageGrade</code>: Average grade of passing students, rounded to two decimal places</li>\n</ul>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing an array of student objects</li>\n</ul>\n\n<p>Output the result object as a JSON string.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Parse the input JSON string into an array of student objects\nconst students = JSON.parse(input);\n\n// TODO: Implement the processStudentData function\n\nfunction processStudentData(students) {\n  // TODO: Write your code here\n  // Use map(), filter(), and reduce() to process the student data\n  // Remember to:\n  // 1. Filter out students with a grade below 60\n  // 2. Transform the remaining students' names to uppercase\n  // 3. Calculate the average grade of the passing students\n\n  // Placeholder for the result\n  const result = {\n    passingStudents: [],\n    averageGrade: 0\n  };\n\n  return result;\n}\n\n// Call the function and get the result\nconst result = processStudentData(students);\n\n// Output the result as a JSON string\nconsole.log(JSON.stringify(result));"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Parse the input JSON string into an array of student objects\nconst students = JSON.parse(input);\n\nfunction processStudentData(students) {\n  const passing = students.filter(student => student.grade >= 60);\n\n  const passingStudents = passing.map(student => student.name.toUpperCase());\n\n  const total = passing.reduce((sum, student) => sum + student.grade, 0);\n  const averageGrade = passing.length > 0 ? Number((total / passing.length).toFixed(2)) : 0;\n\n  return {\n    passingStudents,\n    averageGrade\n  };\n}\n\nconst result = processStudentData(students);\n\nconsole.log(JSON.stringify(result));\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"passingStudents\":[\"JOHN DOE\",\"JANE SMITH\"],\"averageGrade\":78.5}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"passingStudents\":[\"ALICE BROWN\",\"CHARLIE DAVIS\",\"EVA WHITE\"],\"averageGrade\":78.33}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"passingStudents\":[\"FRANK MILLER\",\"GRACE LEE\",\"IVY CHEN\"],\"averageGrade\":84.33}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"passingStudents\":[\"JACK TAYLOR\",\"KATE ANDERSON\",\"MIA GARCIA\"],\"averageGrade\":73.67}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"passingStudents\":[\"NOAH MARTINEZ\",\"OLIVIA ROBINSON\",\"PETER KIM\",\"QUINN LEWIS\"],\"averageGrade\":78}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"passingStudents\":[\"SAMUEL CLARK\",\"TINA NGUYEN\",\"UMA PATEL\",\"VICTOR RODRIGUEZ\",\"WENDY THOMPSON\"],\"averageGrade\":76.4}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"passingStudents\":[\"YARA HASSAN\",\"ZOE BAKER\",\"ADAM CHEN\",\"CALEB DAVIS\",\"DIANA WRIGHT\",\"ETHAN BROWN\"],\"averageGrade\":78.83}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"passingStudents\":[\"FIONA GARCIA\",\"GEORGE WILSON\",\"HANNAH LEE\",\"JULIA SMITH\",\"KEVIN JOHNSON\",\"LILY ANDERSON\",\"MASON DAVIS\"],\"averageGrade\":81.57}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"passingStudents\":[\"NORA ROBINSON\",\"OSCAR MARTINEZ\",\"PAIGE THOMPSON\",\"QUINCY WRIGHT\",\"RYAN CHEN\",\"SOPHIA KIM\",\"UMA PATEL\",\"VINCENT LEE\"],\"averageGrade\":78.63}",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"passingStudents\":[\"WILLOW DAVIS\",\"XAVIER GARCIA\",\"YASMIN ALI\",\"ZACHARY BROWN\",\"ABIGAIL WILSON\",\"BENJAMIN TAYLOR\",\"CHLOE ANDERSON\",\"EMMA THOMPSON\",\"FINN JOHNSON\"],\"averageGrade\":79.56}",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "proj_advanced_composition": {
+      "id": "proj_advanced_composition",
+      "sectionId": "functional_programming",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Proj: Advanced Composition",
+      "body": "<p>This example uses a variadic <code>compose</code> helper and curried functions to build a point-free pipeline:</p>\n\n<pre><code class=\"language-js\">\nconst products = [\n  { name: \"Laptop\", price: 1000, category: \"Electronics\" },\n  { name: \"Shirt\", price: 25, category: \"Clothing\" },\n  { name: \"Headphones\", price: 100, category: \"Electronics\" },\n  { name: \"Shoes\", price: 50, category: \"Clothing\" }\n];\n\nconst compose = (...fns) => x => fns.reduceRight((y, f) => f(y), x);\n\nconst filterByCategory = category => array => array.filter(item => item.category === category);\nconst calculateTotalPrice = array => array.reduce((sum, item) => sum + item.price, 0);\nconst applyDiscount = discount => price => price * (1 - discount);\n\nconst processProducts = compose(\n  applyDiscount(0.1),\n  calculateTotalPrice,\n  filterByCategory(\"Electronics\")\n);\n\nconsole.log(processProducts(products)); // Output: 990\n</code></pre>",
+      "task": "<p>Create a function named <code>analyzeShoppingCart</code> that uses function composition and point-free style to process an array of cart items:</p>\n\n<ul>\n <li>Filter out items priced at 10 or less</li>\n <li>Apply a 15% discount to the remaining items</li>\n <li>Calculate the total price of the discounted items</li>\n <li>Round the total to two decimal places</li>\n</ul>\n\n<p>Cart item structure:</p>\n\n<pre><code class=\"language-js\">\n{\n  \"name\": \"Item Name\",\n  \"price\": 25.99,\n  \"category\": \"Category Name\"\n}\n</code></pre>\n\n<p>Compose these helper functions:</p>\n<ul>\n <li><code>filterExpensiveItems</code>: Keeps items with <code>price &gt; 10</code></li>\n <li><code>applyDiscount</code>: Applies a 15% discount to each item</li>\n <li><code>calculateTotal</code>: Sums the item prices</li>\n <li><code>roundToTwoDecimals</code>: Rounds a number to two decimal places</li>\n</ul>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing an array of shopping cart items</li>\n</ul>\n\n<p>Output the final total price as a number rounded to two decimal places.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Parse the JSON input\nconst shoppingCart = JSON.parse(input);\n\n// Helper functions\nconst filterExpensiveItems = items => items.filter(item => item.price > 10);\nconst applyDiscount = items => items.map(item => ({ ...item, price: item.price * 0.85 }));\nconst calculateTotal = items => items.reduce((total, item) => total + item.price, 0);\nconst roundToTwoDecimals = num => Math.round(num * 100) / 100;\n\n// TODO: Implement the analyzeShoppingCart function using function composition and point-free style\n// Use the helper functions: filterExpensiveItems, applyDiscount, calculateTotal, and roundToTwoDecimals\nconst analyzeShoppingCart = // Your implementation here\n\n// Calculate the result\nconst result = analyzeShoppingCart(shoppingCart);\n\n// Output the result\nconsole.log(result);"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Parse the JSON input\nconst shoppingCart = JSON.parse(input);\n\n// Helper functions\nconst filterExpensiveItems = items => items.filter(item => item.price > 10);\nconst applyDiscount = items => items.map(item => ({ ...item, price: item.price * 0.85 }));\nconst calculateTotal = items => items.reduce((total, item) => total + item.price, 0);\nconst roundToTwoDecimals = num => Math.round(num * 100) / 100;\n\n// Implement the analyzeShoppingCart function using function composition and point-free style\nconst compose = (...fns) => x => fns.reduceRight((y, f) => f(y), x);\n\nconst analyzeShoppingCart = compose(\n  roundToTwoDecimals,\n  calculateTotal,\n  applyDiscount,\n  filterExpensiveItems\n);\n\n// Calculate the result\nconst result = analyzeShoppingCart(shoppingCart);\n\n// Output the result\nconsole.log(result);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "29.75\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "85\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "30.6\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "68\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8.51\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "850\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1275\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "9.44\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "implementing_closures": {
+      "id": "implementing_closures",
+      "sectionId": "functional_programming",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Implementing Closures",
+      "body": "<p>A closure is created when a function remembers and accesses variables from its outer lexical scope even after the outer function has returned.</p>\n\n<pre><code class=\"language-js\">\nfunction outerFunction(x) {\n  return function innerFunction(y) {\n    return x + y;\n  };\n}\n\nconst addFive = outerFunction(5);\nconsole.log(addFive(3)); // Output: 8\n</code></pre>\n\n<p>Here, <code>innerFunction</code> closes over <code>x</code>, so <code>addFive</code> still has access to <code>5</code> when called later.</p>\n\n<p>Closures are commonly used to keep internal state private so external code can only interact with it through returned functions.</p>\n<p>You can use a closure to hide state inside a factory function while exposing methods that read or update it:</p>\n\n<pre><code class=\"language-js\">\nfunction createCounter() {\n  let count = 0;  // Private variable\n\n  return {\n    increment: function() {\n      count++;\n      return count;\n    },\n    decrement: function() {\n      count--;\n      return count;\n    },\n    getCount: function() {\n      return count;\n    }\n  };\n}\n\nconst counter = createCounter();\nconsole.log(counter.increment()); // Output: 1\nconsole.log(counter.increment()); // Output: 2\nconsole.log(counter.decrement()); // Output: 1\nconsole.log(counter.getCount()); // Output: 1\n</code></pre>\n\n<p>Nothing outside <code>createCounter</code> can read or change <code>count</code> directly; it is only accessible through <code>increment</code>, <code>decrement</code>, and <code>getCount</code>.</p>",
+      "task": "<p>Create a function named <code>createPasswordManager</code> that stores website passwords privately in a closure and returns an object with five methods:</p>\n\n<ul>\n <li><code>addPassword(website, password)</code>: Stores a password for a website</li>\n <li><code>getPassword(website)</code>: Returns the stored password for a website</li>\n <li><code>updatePassword(website, newPassword)</code>: Updates the password for an existing website</li>\n <li><code>removePassword(website)</code>: Deletes the password for a website</li>\n <li><code>getWebsiteCount()</code>: Returns the count of stored websites</li>\n</ul>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing an array of operation objects</li>\n</ul>\n\n<p>Operation object structure:</p>\n\n<pre><code class=\"language-js\">\n{\n  \"operation\": \"operationName\",\n  \"website\": \"example.com\",\n  \"password\": \"password123\"\n}\n</code></pre>\n\n<p>Output a JSON string representing an array of results, one per operation:</p>\n\n<ul>\n <li><code>addPassword</code>: <code>\"Password added for example.com\"</code></li>\n <li><code>getPassword</code>: The password, or <code>\"Password not found for example.com\"</code></li>\n <li><code>updatePassword</code>: <code>\"Password updated for example.com\"</code>, or <code>\"Website not found\"</code></li>\n <li><code>removePassword</code>: <code>\"Password removed for example.com\"</code>, or <code>\"Website not found\"</code></li>\n <li><code>getWebsiteCount</code>: The number of stored websites</li>\n</ul>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = JSON.parse(stdinBuffer.toString());\n\nfunction createPasswordManager() {\n  // TODO: Implement the password manager using closures\n  // Return an object with the required methods:\n  // addPassword, getPassword, updatePassword, removePassword, getWebsiteCount\n}\n\n// Create a password manager instance\nconst passwordManager = createPasswordManager();\n\n// Process the input operations and store results\nconst results = input.map(operation => {\n  switch (operation.operation) {\n    case 'addPassword':\n      return passwordManager.addPassword(operation.website, operation.password);\n    case 'getPassword':\n      return passwordManager.getPassword(operation.website);\n    case 'updatePassword':\n      return passwordManager.updatePassword(operation.website, operation.password);\n    case 'removePassword':\n      return passwordManager.removePassword(operation.website);\n    case 'getWebsiteCount':\n      return passwordManager.getWebsiteCount();\n    default:\n      return 'Invalid operation';\n  }\n});\n\n// Output the results as a JSON string\nconsole.log(JSON.stringify(results));\n"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = JSON.parse(stdinBuffer.toString());\n\nfunction createPasswordManager() {\n  const passwords = {};\n\n  return {\n    addPassword: function(website, password) {\n      passwords[website] = password;\n      return `Password added for ${website}`;\n    },\n    getPassword: function(website) {\n      return passwords[website] || `Password not found for ${website}`;\n    },\n    updatePassword: function(website, newPassword) {\n      if (website in passwords) {\n        passwords[website] = newPassword;\n        return `Password updated for ${website}`;\n      }\n      return \"Website not found\";\n    },\n    removePassword: function(website) {\n      if (website in passwords) {\n        delete passwords[website];\n        return `Password removed for ${website}`;\n      }\n      return \"Website not found\";\n    },\n    getWebsiteCount: function() {\n      return Object.keys(passwords).length;\n    }\n  };\n}\n\nconst passwordManager = createPasswordManager();\n\nconst results = input.map(operation => {\n  switch (operation.operation) {\n    case 'addPassword':\n      return passwordManager.addPassword(operation.website, operation.password);\n    case 'getPassword':\n      return passwordManager.getPassword(operation.website);\n    case 'updatePassword':\n      return passwordManager.updatePassword(operation.website, operation.password);\n    case 'removePassword':\n      return passwordManager.removePassword(operation.website);\n    case 'getWebsiteCount':\n      return passwordManager.getWebsiteCount();\n    default:\n      return 'Invalid operation';\n  }\n});\n\nconsole.log(JSON.stringify(results));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Password added for example.com\",\"password123\",1]",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Password added for example.com\",\"Password added for facebook.com\",2,\"Password not found for twitter.com\"]",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Password added for github.com\",\"Password updated for github.com\",\"newgitpass\",\"Password removed for github.com\",0]",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Password added for linkedin.com\",\"Website not found\",\"Website not found\",1]",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Password added for amazon.com\",\"Password added for netflix.com\",\"Password removed for amazon.com\",\"Password not found for amazon.com\",1]",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Password added for site1.com\",\"Password added for site2.com\",\"Password added for site3.com\",3,\"Password removed for site2.com\",2]",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Password added for example.com\",\"Password added for example.com\",\"pass2\",1]",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Password added for site1.com\",\"Password updated for site1.com\",\"newpass1\",\"Password updated for site1.com\",\"newpass2\"]",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Password added for site1.com\",\"Password added for site2.com\",\"Password removed for site1.com\",\"Password removed for site2.com\",0,\"Password not found for site1.com\",\"Password not found for site2.com\"]",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[0,\"Password not found for nonexistent.com\",\"Website not found\",\"Website not found\"]",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "intro_to_currying": {
+      "id": "intro_to_currying",
+      "sectionId": "functional_programming",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Intro to Currying",
+      "body": "<p>Currying transforms a function that takes multiple arguments into a chain of functions that each take one argument.</p>\n\n<pre><code class=\"language-js\">\n// Non-curried function\nconst add = (a, b) => a + b;\n\n// Curried version\nconst curriedAdd = a => b => a + b;\n\nconsole.log(curriedAdd(2)(3)); // Output: 5\n</code></pre>\n\n<p>Because each call returns a new function until all arguments are supplied, currying makes partial application simple.</p>",
+      "task": "<p>Create a curried function named <code>curriedMultiply</code> that takes three numbers one at a time and returns their product.</p>\n\n<ul>\n <li><code>curriedMultiply(a)(b)(c)</code> returns <code>a * b * c</code>.</li>\n <li><code>curriedMultiply(a)(b)</code> returns a function waiting for <code>c</code>.</li>\n <li><code>curriedMultiply(a)</code> returns a function waiting for <code>b</code> and <code>c</code>.</li>\n</ul>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing an array of three numbers</li>\n</ul>\n\n<p>Output the product of the three numbers.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst input = JSON.parse(stdinBuffer.toString());\n\n// TODO: Implement the curriedMultiply function\n\n// Example usage (you need to implement the function)\nconst result = curriedMultiply(input[0])(input[1])(input[2]);\n\n// Output the result\nconsole.log(result);"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst input = JSON.parse(stdinBuffer.toString());\n\nconst curriedMultiply = a => b => c => a * b * c;\n\nconst result = curriedMultiply(input[0])(input[1])(input[2]);\n\nconsole.log(result);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "6\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "6\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.1\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-30\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "12.06781128\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "997.002999\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "currying_in_practice": {
+      "id": "currying_in_practice",
+      "sectionId": "functional_programming",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Currying in Practice",
+      "body": "<p>With a curried function, you can fix the first argument once and reuse the resulting specialized function:</p>\n\n<pre><code class=\"language-js\">\nconst multiply = a => b => a * b;\n\nconst double = multiply(2);\nconst triple = multiply(3);\n\nconsole.log(double(5));  // Output: 10\nconsole.log(triple(5));  // Output: 15\n</code></pre>\n\n<p>Here, <code>multiply(2)</code> and <code>multiply(3)</code> produce <code>double</code> and <code>triple</code> without rewriting the multiplication logic.</p>",
+      "task": "<p>Create a curried function named <code>createMathOperations</code> that takes a base number and returns a function accepting an operation string, which in turn returns a function accepting a second number.</p>\n\n<p>Supported operations:</p>\n<ul>\n <li><code>\"add\"</code>: <code>base + input</code></li>\n <li><code>\"subtract\"</code>: <code>base - input</code></li>\n <li><code>\"multiply\"</code>: <code>base * input</code></li>\n <li><code>\"divide\"</code>: <code>base / input</code> (rounded to two decimal places)</li>\n</ul>\n\n<p>Return <code>\"Invalid operation\"</code> for any other operation name.</p>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing a 3-element array: <code>[baseNumber, operation, secondNumber]</code></li>\n</ul>\n\n<p>Output the numeric result, or <code>\"Invalid operation\"</code> if the operation is unsupported.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "Here's a suitable starter code for the challenge:\n\n```javascript\nconst fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = JSON.parse(stdinBuffer.toString());\n\nconst [baseNumber, operation, secondNumber] = input;\n\n// TODO: Implement the createMathOperations function below\nfunction createMathOperations(base) {\n    // Your code here\n}\n\n// TODO: Use the createMathOperations function with the input\nconst result = // Your code here\n\n// Output the result\nconsole.log(result);\n```"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = JSON.parse(stdinBuffer.toString());\n\nconst [baseNumber, operation, secondNumber] = input;\n\nfunction createMathOperations(base) {\n    return (op) => {\n        return (num) => {\n            switch(op) {\n                case \"add\":\n                    return base + num;\n                case \"subtract\":\n                    return base - num;\n                case \"multiply\":\n                    return base * num;\n                case \"divide\":\n                    return Number((base / num).toFixed(2));\n                default:\n                    return \"Invalid operation\";\n            }\n        };\n    };\n}\n\nconst result = createMathOperations(baseNumber)(operation)(secondNumber);\n\nconsole.log(result);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "15\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "13\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "33.33\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "7\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-25\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "142.86\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Invalid operation\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "proj_closure_and_currying": {
+      "id": "proj_closure_and_currying",
+      "sectionId": "functional_programming",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Proj: Closure and Currying",
+      "body": "<p>This expense tracker uses a closure to keep <code>expenses</code> private and currying to create category-specific helpers like <code>addFood</code>:</p>\n\n<pre><code class=\"language-js\">\nconst createExpenseTracker = () => {\n  let expenses = [];\n\n  const addExpense = (category) => (amount) => {\n    expenses.push({ category, amount });\n    return `Added ${amount} to ${category}`;\n  };\n\n  const getTotal = () => \n    expenses.reduce((total, expense) => total + expense.amount, 0);\n\n  const getExpensesByCategory = (category) =>\n    expenses.filter(expense => expense.category === category);\n\n  return { addExpense, getTotal, getExpensesByCategory };\n};\n\nconst tracker = createExpenseTracker();\nconst addFood = tracker.addExpense('Food');\n\nconsole.log(addFood(20));  // Output: Added 20 to Food\nconsole.log(addFood(30));  // Output: Added 30 to Food\nconsole.log(tracker.getTotal());  // Output: 50\n</code></pre>",
+      "task": "<p>Create a function named <code>createBudgetTracker</code> that keeps expenses private in a closure and returns an object with these methods:</p>\n\n<ul>\n <li><code>addExpense(category)</code>: Curried function that returns a function taking <code>amount</code> to record an expense</li>\n <li><code>getTotalExpenses()</code>: Returns the sum of all expenses</li>\n <li><code>getExpensesByCategory(category)</code>: Returns the sum of expenses for <code>category</code></li>\n <li><code>getCategories()</code>: Returns an array of unique expense categories sorted alphabetically</li>\n</ul>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing an array of operation objects</li>\n</ul>\n\n<p>Operation object structure:</p>\n\n<pre><code class=\"language-js\">\n{\n  \"operation\": \"operationName\",\n  \"category\": \"categoryName\",\n  \"amount\": 100\n}\n</code></pre>\n\n<p>Output a JSON string representing an array of results:</p>\n\n<ul>\n <li><code>addExpense</code>: <code>\"Added 100 to categoryName\"</code></li>\n <li><code>getTotalExpenses</code>: Total amount of all expenses</li>\n <li><code>getExpensesByCategory</code>: Total amount for the given category</li>\n <li><code>getCategories</code>: Sorted array of all expense categories</li>\n</ul>",
+      "hints": [],
+      "starterCodes": {
+        "js": "Here's a suitable starter code for the challenge:\n\n```javascript\nconst fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = JSON.parse(stdinBuffer.toString());\n\n// TODO: Implement the createBudgetTracker function\nfunction createBudgetTracker() {\n    // Your code here\n    return {\n        addExpense: (category) => (amount) => {\n            // Implement addExpense\n        },\n        getTotalExpenses: () => {\n            // Implement getTotalExpenses\n        },\n        getExpensesByCategory: (category) => {\n            // Implement getExpensesByCategory\n        },\n        getCategories: () => {\n            // Implement getCategories\n        }\n    };\n}\n\nconst budgetTracker = createBudgetTracker();\nconst results = [];\n\nfor (const operation of input) {\n    switch (operation.operation) {\n        case 'addExpense':\n            results.push(budgetTracker.addExpense(operation.category)(operation.amount));\n            break;\n        case 'getTotalExpenses':\n            results.push(budgetTracker.getTotalExpenses());\n            break;\n        case 'getExpensesByCategory':\n            results.push(budgetTracker.getExpensesByCategory(operation.category));\n            break;\n        case 'getCategories':\n            results.push(budgetTracker.getCategories());\n            break;\n    }\n}\n\n// Output the results as a JSON string\nconsole.log(JSON.stringify(results));\n```"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = JSON.parse(stdinBuffer.toString());\n\nfunction createBudgetTracker() {\n    let expenses = [];\n\n    return {\n        addExpense: (category) => (amount) => {\n            expenses.push({ category, amount });\n            return `Added ${amount} to ${category}`;\n        },\n        getTotalExpenses: () => {\n            return expenses.reduce((total, expense) => total + expense.amount, 0);\n        },\n        getExpensesByCategory: (category) => {\n            return expenses\n                .filter(expense => expense.category === category)\n                .reduce((total, expense) => total + expense.amount, 0);\n        },\n        getCategories: () => {\n            return [...new Set(expenses.map(expense => expense.category))].sort();\n        }\n    };\n}\n\nconst budgetTracker = createBudgetTracker();\nconst results = [];\n\nfor (const operation of input) {\n    switch (operation.operation) {\n        case 'addExpense':\n            results.push(budgetTracker.addExpense(operation.category)(operation.amount));\n            break;\n        case 'getTotalExpenses':\n            results.push(budgetTracker.getTotalExpenses());\n            break;\n        case 'getExpensesByCategory':\n            results.push(budgetTracker.getExpensesByCategory(operation.category));\n            break;\n        case 'getCategories':\n            results.push(budgetTracker.getCategories());\n            break;\n    }\n}\n\nconsole.log(JSON.stringify(results));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Added 50 to food\",\"Added 30 to transport\",80,50,[\"food\",\"transport\"]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Added 1000 to rent\",\"Added 200 to groceries\",\"Added 150 to utilities\",1350,200,[\"groceries\",\"rent\",\"utilities\"]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Added 75.5 to entertainment\",\"Added 50 to entertainment\",125.5,125.5,[\"entertainment\"]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Added 500 to travel\",\"Added 100 to food\",\"Added 300 to travel\",800,900,[\"food\",\"travel\"]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Added 200 to health\",\"Added 1000 to education\",\"Added 50 to health\",250,1250,[\"education\",\"health\"]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Added 25.75 to misc\",\"Added 10.25 to misc\",\"Added 15 to misc\",51,51,[\"misc\"]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Added 30 to food\",\"Added 20 to transport\",\"Added 45 to food\",75,20,95,[\"food\",\"transport\"]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[0,[],\"Added 800 to rent\",800,[\"rent\"]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Added 50 to gifts\",\"Added 30 to gifts\",\"Added 20 to gifts\",100,100,[\"gifts\"],\"Added 25 to food\",[\"food\",\"gifts\"]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\"Added 100 to bills\",\"Added 75 to groceries\",\"Added 50 to bills\",\"Added 30 to entertainment\",255,150,75,[\"bills\",\"entertainment\",\"groceries\"]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "simple_recursive_functions": {
+      "id": "simple_recursive_functions",
+      "sectionId": "functional_programming",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Simple Recursive Functions",
+      "body": "<p>Recursion is when a function calls itself to solve a smaller version of the same problem.</p>\n\n<p>Every recursive function needs two parts:</p>\n\n<ol>\n <li>A base case that stops the recursion</li>\n <li>A recursive case that moves closer to the base case</li>\n</ol>\n\n<pre><code class=\"language-js\">\nfunction factorial(n) {\n  if (n === 0 || n === 1) {\n    return 1;  // Base case\n  }\n  return n * factorial(n - 1);  // Recursive case\n}\n\nconsole.log(factorial(5));  // Output: 120\n</code></pre>\n\n<p>Recursion lets you repeat work or walk nested structures without mutable loop counters.</p>\n<p>Here is a recursive function that sums integers from <code>1</code> to <code>n</code>:</p>\n\n<pre><code class=\"language-js\">\nfunction sumToN(n) {\n  if (n === 1) {\n    return 1;  // Base case\n  }\n  return n + sumToN(n - 1);  // Recursive case\n}\n\nconsole.log(sumToN(5));  // Output: 15\n</code></pre>\n\n<p>When <code>n</code> reaches <code>1</code>, the base case returns <code>1</code> and the pending additions unwind back up the call stack.</p>",
+      "task": "<p>Create a recursive function named <code>fibonacci</code> that returns the <code>n</code>th number in the Fibonacci sequence (0-indexed, starting with <code>0</code> and <code>1</code>).</p>\n\n<p>Input:</p>\n<ul>\n <li>A number <code>n</code> representing the 0-based position in the sequence</li>\n</ul>\n\n<p>Output the Fibonacci number at position <code>n</code> using recursion.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst inp = stdinBuffer.toString().split('\\n')\nconst n = parseInt(inp[0]);\n\nfunction fibonacci(n) {\n  // TODO: Implement the recursive fibonacci function here\n  // Remember: The function should return the nth Fibonacci number\n}\n\n// Calculate the result\nconst result = fibonacci(n);\n\n// Output the result\nconsole.log(result);"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst inp = stdinBuffer.toString().split('\\n')\nconst n = parseInt(inp[0]);\n\nfunction fibonacci(n) {\n  if (n <= 1) {\n    return n;\n  }\n  return fibonacci(n - 1) + fibonacci(n - 2);\n}\n\nconst result = fibonacci(n);\n\nconsole.log(result);\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "13",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "55",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "610",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "6765",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "832040",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "tail_call_optimization": {
+      "id": "tail_call_optimization",
+      "sectionId": "functional_programming",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Tail Call Optimization",
+      "body": "<p>A tail call happens when a function's final action is calling another function (including itself) and returning that result directly. Tail call optimization (TCO) reuses the current stack frame instead of pushing a new one, preventing stack overflows on deep recursion.</p>\n\n<pre><code class=\"language-js\">\n// Non-optimized recursive function\nfunction factorial(n) {\n  if (n === 0) return 1;\n  return n * factorial(n - 1); // Not in tail position\n}\n\n// Tail call optimized version\nfunction factorialTCO(n, acc = 1) {\n  if (n === 0) return acc;\n  return factorialTCO(n - 1, n * acc); // In tail position\n}\n</code></pre>\n\n<p>In <code>factorialTCO</code>, the multiplication happens before the recursive call and is passed in <code>acc</code>, leaving no work to do after the call returns.</p>",
+      "task": "<p>Create a tail-recursive function named <code>sumRange</code> that computes the sum of integers from <code>1</code> to <code>n</code>, inclusive. It should take <code>n</code> and an accumulator <code>acc</code> (defaulting to <code>0</code>).</p>\n\n<p>Make the recursive call the final action in the function by passing the running total in <code>acc</code>. Node.js does not perform tail call optimization, so very deep recursion can still overflow the stack; the tests keep <code>n</code> at 5000 or below.</p>\n\n<p>Input:</p>\n<ul>\n <li>A single number <code>n</code></li>\n</ul>\n\n<p>Output the sum of all integers from <code>1</code> to <code>n</code>, inclusive.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst n = parseInt(stdinBuffer.toString().trim());\n\n// TODO: Implement the sumRange function here\nfunction sumRange(n, acc = 0) {\n    // Your code here\n}\n\n// TODO: Call the sumRange function with the input n and print the result\nconsole.log(/* Your result here */);"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst n = parseInt(stdinBuffer.toString().trim());\n\nfunction sumRange(n, acc = 0) {\n    if (n === 0) return acc;\n    return sumRange(n - 1, acc + n);\n}\n\nconsole.log(sumRange(n));\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "15",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "55",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5050",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "500500",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3126250",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "12502500",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recursive_data_structures": {
+      "id": "recursive_data_structures",
+      "sectionId": "functional_programming",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Recursive Data Structures",
+      "body": "<p>Recursive data structures contain references to smaller instances of the same shape, such as trees.</p>\n\n<p>In a binary tree, each node holds a value plus <code>left</code> and <code>right</code> child references:</p>\n\n<pre><code class=\"language-js\">\nconst createNode = (value, left = null, right = null) => ({ value, left, right });\n\nconst tree = createNode(1,\n  createNode(2, createNode(4), createNode(5)),\n  createNode(3, createNode(6), createNode(7))\n);\n</code></pre>\n\n<p>Recursive functions match this structure naturally. This function sums every value in the tree:</p>\n\n<pre><code class=\"language-js\">\nconst sumTree = (node) => {\n  if (node === null) return 0;\n  return node.value + sumTree(node.left) + sumTree(node.right);\n};\n\nconsole.log(sumTree(tree)); // Output: 28\n</code></pre>",
+      "task": "<p>Create a recursive function named <code>treeDepth</code> that returns the maximum depth of a binary tree (the number of nodes along the longest path from root to leaf). An empty tree (<code>null</code>) has depth <code>0</code>.</p>\n\n<p>Provided helper:</p>\n<pre><code class=\"language-js\">\nconst createNode = (value, left = null, right = null) => ({ value, left, right });\n</code></pre>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing a binary tree</li>\n</ul>\n\n<p>Example input:</p>\n<pre><code class=\"language-js\">\n{\"value\": 1, \"left\": {\"value\": 2, \"left\": {\"value\": 4}, \"right\": {\"value\": 5}}, \"right\": {\"value\": 3}}\n</code></pre>\n\n<p>Output the maximum depth as a number.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst input = stdinBuffer.toString().trim();\n\n// Parse the JSON input\nconst tree = JSON.parse(input);\n\n// Helper function to create a node\nconst createNode = (value, left = null, right = null) => ({ value, left, right });\n\n// TODO: Implement the treeDepth function\nfunction treeDepth(root) {\n    // Write your code here\n}\n\n// Calculate the depth of the tree\nconst depth = treeDepth(tree);\n\n// Output the result\nconsole.log(depth);"
+      },
+      "solutionCodes": {
+        "js": "function treeDepth(root) {\n    if (root === null) {\n        return 0;\n    }\n    \n    const leftDepth = treeDepth(root.left);\n    const rightDepth = treeDepth(root.right);\n    \n    return Math.max(leftDepth, rightDepth) + 1;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "proj_advanced_recursion": {
+      "id": "proj_advanced_recursion",
+      "sectionId": "functional_programming",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Proj: Advanced Recursion",
+      "body": "<p>Recursion also handles arbitrarily nested objects. This function flattens a nested object into dot-separated keys:</p>\n\n<pre><code class=\"language-js\">\nfunction flattenObject(obj, prefix = '') {\n  return Object.keys(obj).reduce((acc, key) => {\n    const newKey = prefix ? `${prefix}.${key}` : key;\n    if (typeof obj[key] === 'object' && obj[key] !== null) {\n      Object.assign(acc, flattenObject(obj[key], newKey));\n    } else {\n      acc[newKey] = obj[key];\n    }\n    return acc;\n  }, {});\n}\n\nconst nestedObj = {\n  a: 1,\n  b: { c: 2, d: { e: 3 } },\n  f: 4\n};\n\nconsole.log(flattenObject(nestedObj));\n// Output: { a: 1, 'b.c': 2, 'b.d.e': 3, f: 4 }\n</code></pre>",
+      "task": "<p>Create a recursive function named <code>deepClone</code> that deep-clones any nested object or array while handling circular references.</p>\n\n<p>Requirements:</p>\n<ul>\n <li>Accept a single object or array with arbitrary nesting and return a deep copy of all nested structures and primitive values.</li>\n <li>Detect circular references to prevent infinite recursion, replacing circular links in the output with the string <code>\"[Circular]\"</code>.</li>\n</ul>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing an object or array to clone</li>\n</ul>\n\n<p>Example input:</p>\n<pre><code class=\"language-js\">\n{\"a\": 1, \"b\": {\"c\": 2, \"d\": [3, 4]}, \"e\": {\"f\": {\"g\": 5}}}\n</code></pre>\n\n<p>Output the cloned object or array as a JSON string.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst input = JSON.parse(stdinBuffer.toString().trim());\n\nfunction deepClone(obj) {\n  // TODO: Implement the deepClone function\n  // Remember to handle circular references and use recursion\n}\n\n// Clone the input object\nconst clonedObj = deepClone(input);\n\n// Output the result as a JSON string\nconsole.log(JSON.stringify(clonedObj));"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst input = JSON.parse(stdinBuffer.toString().trim());\n\nfunction deepClone(obj, cache = new WeakMap()) {\n  if (obj === null || typeof obj !== 'object') {\n    return obj;\n  }\n\n  if (cache.has(obj)) {\n    return \"[Circular]\";\n  }\n\n  cache.set(obj, true);\n\n  if (Array.isArray(obj)) {\n    const arrCopy = obj.map(item => deepClone(item, cache));\n    cache.delete(obj);\n    return arrCopy;\n  }\n\n  const objCopy = {};\n  for (const [key, value] of Object.entries(obj)) {\n    objCopy[key] = deepClone(value, cache);\n  }\n\n  cache.delete(obj);\n  return objCopy;\n}\n\nconst clonedObj = deepClone(input);\n\nconsole.log(JSON.stringify(clonedObj));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"a\":1,\"b\":{\"c\":2,\"d\":[3,4]},\"e\":{\"f\":{\"g\":5}}}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"simple\":\"value\"}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"array\":[1,2,3,4,5]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"nested\":{\"object\":{\"deep\":{\"value\":42}}}}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"circular\":{\"ref\":{}}}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"mixed\":{\"number\":42,\"string\":\"hello\",\"boolean\":true,\"null\":null,\"array\":[1,\"two\",3.14]}}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"a\":1,\"b\":2,\"c\":{\"d\":3,\"e\":4,\"f\":{\"g\":5,\"h\":6}}}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[1,{\"a\":2},[3,4,{\"b\":5}]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"complex\":{\"array\":[1,{\"nested\":{\"object\":[2,3]}},4],\"sibling\":{\"cousin\":5}}}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"circular1\":{\"circular2\":{}},\"normal\":\"value\"}\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "option_type": {
+      "id": "option_type",
+      "sectionId": "functional_programming",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Option Type",
+      "body": "<p>Functional error handling treats errors as return values instead of throwing exceptions with <code>try</code>/<code>catch</code>.</p>\n\n<p>Throwing exceptions breaks functional style for three reasons:</p>\n\n<ol>\n <li>Exceptions are side effects, so throwing functions are not pure.</li>\n <li>Control flow jumps out of the normal call chain, making behavior harder to trace.</li>\n <li>Functions that throw do not compose cleanly with <code>map</code> or function pipelines.</li>\n</ol>\n\n<p>Wrapping success and failure states in container types such as <code>Option</code> and <code>Either</code> keeps error handling explicit and composable.</p>\n<p>The <code>Option</code> type represents a value that may or may not exist, avoiding scattered <code>null</code> and <code>undefined</code> checks.</p>\n\n<p>An <code>Option</code> has two variants:</p>\n\n<ul>\n <li><code>Some</code>: Wraps a present value</li>\n <li><code>None</code>: Represents a missing value</li>\n</ul>\n\n<pre><code class=\"language-js\">\nconst Some = value => ({\n  map: fn => Some(fn(value)),\n  getOrElse: () => value,\n  isNone: () => false\n});\n\nconst None = {\n  map: () => None,\n  getOrElse: defaultValue => defaultValue,\n  isNone: () => true\n};\n\nconst Option = value => value == null ? None : Some(value);\n</code></pre>\n\n<p>Calling <code>map</code> on <code>None</code> does nothing and returns <code>None</code>, so you can chain transformations safely without checking for <code>null</code> at every step.</p>",
+      "task": "<p>Implement the <code>Option</code> type (<code>Some</code> and <code>None</code>) and a function named <code>findUserById</code> that takes an array of user objects and a user ID. Return <code>Some(user)</code> if found, or <code>None</code> if not found.</p>\n\n<p>Next, implement <code>getUserName</code>, which takes the <code>Option</code> returned by <code>findUserById</code> and returns the user's name if present, or <code>\"User not found\"</code> otherwise.</p>\n\n<p>Inputs:</p>\n<ul>\n <li>A JSON string representing an array of user objects</li>\n <li>A number representing the user ID to look up</li>\n</ul>\n\n<p>Example input:</p>\n<pre><code class=\"language-js\">\n[{\"id\": 1, \"name\": \"Alice\"}, {\"id\": 2, \"name\": \"Bob\"}, {\"id\": 3, \"name\": \"Charlie\"}]\n</code></pre>\n\n<p>Output the result of calling <code>getUserName</code> on the result of <code>findUserById</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "Here's a suitable starter code for the challenge:\n\n```javascript\nconst fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().split('\\n');\n\n// Parse input\nconst users = JSON.parse(input[0]);\nconst searchId = parseInt(input[1]);\n\n// TODO: Implement the Option type with Some and None variants\n\n// TODO: Implement the findUserById function\n\n// TODO: Implement the getUserName function\n\n// Example usage (update this with your implementation)\nconst result = findUserById(users, searchId);\nconst output = getUserName(result);\n\n// Output the result\nconsole.log(output);\n```"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().split('\\n');\n\n// Parse input\nconst users = JSON.parse(input[0]);\nconst searchId = parseInt(input[1]);\n\n// Implement the Option type with Some and None variants\nconst Some = value => ({\n  map: fn => Some(fn(value)),\n  getOrElse: () => value,\n  isNone: () => false\n});\n\nconst None = {\n  map: () => None,\n  getOrElse: defaultValue => defaultValue,\n  isNone: () => true\n};\n\nconst Option = value => value == null ? None : Some(value);\n\n// Implement the findUserById function\nconst findUserById = (users, id) => {\n  const user = users.find(user => user.id === id);\n  return Option(user);\n};\n\n// Implement the getUserName function\nconst getUserName = option => option.getOrElse({ name: \"User not found\" }).name;\n\n// Example usage\nconst result = findUserById(users, searchId);\nconst output = getUserName(result);\n\n// Output the result\nconsole.log(output);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Bob\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "User not found\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Alice\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Eve\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "User not found\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Grace\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Charlie\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Alice\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Zero\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Negative\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "either_type": {
+      "id": "either_type",
+      "sectionId": "functional_programming",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Either Type",
+      "body": "<p>The <code>Either</code> type represents a value that is one of two cases: a failure or a success.</p>\n\n<ul>\n <li><code>Left</code>: Holds an error or failure value</li>\n <li><code>Right</code>: Holds a valid result</li>\n</ul>\n\n<pre><code class=\"language-js\">\nconst Left = value => ({\n  map: () => Left(value),\n  fold: (f, _) => f(value),\n  isLeft: () => true,\n  isRight: () => false\n});\n\nconst Right = value => ({\n  map: f => Right(f(value)),\n  fold: (_, g) => g(value),\n  isLeft: () => false,\n  isRight: () => true\n});\n\nconst Either = {\n  left: Left,\n  right: Right\n};\n</code></pre>\n\n<p><code>map</code> transforms a <code>Right</code> value and skips a <code>Left</code>, while <code>fold(onLeft, onRight)</code> extracts the final value from either branch.</p>",
+      "task": "<p>Implement <code>divideNumbers(numerator, denominator)</code> using <code>Either</code>. Return <code>Right(result)</code> when division succeeds, or <code>Left(\"Division by zero\")</code> when <code>denominator</code> is <code>0</code>.</p>\n\n<p>Next, implement <code>processResult</code>, which takes the <code>Either</code> returned by <code>divideNumbers</code> and returns <code>\"Result: [value]\"</code> for <code>Right</code> or <code>\"Error: [error message]\"</code> for <code>Left</code>.</p>\n\n<p>Inputs:</p>\n<ul>\n <li>Two numbers as strings: numerator and denominator</li>\n</ul>\n\n<p>Output the string returned by <code>processResult</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst inp = stdinBuffer.toString().split('\\n')\nconst numerator = parseFloat(inp[0]);\nconst denominator = parseFloat(inp[1]);\n\n// Either type implementation\nclass Either {\n  constructor(left, right) {\n    this.left = left;\n    this.right = right;\n  }\n\n  static Left(value) {\n    return new Either(value, null);\n  }\n\n  static Right(value) {\n    return new Either(null, value);\n  }\n}\n\n// TODO: Implement the divideNumbers function\n\n// TODO: Implement the processResult function\n\n// TODO: Call divideNumbers and processResult, then print the result\nconsole.log(/* Your output here */);"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst inp = stdinBuffer.toString().split('\\n')\nconst numerator = parseFloat(inp[0]);\nconst denominator = parseFloat(inp[1]);\n\n// Either type implementation\nclass Either {\n  constructor(left, right) {\n    this.left = left;\n    this.right = right;\n  }\n\n  static Left(value) {\n    return new Either(value, null);\n  }\n\n  static Right(value) {\n    return new Either(null, value);\n  }\n}\n\nfunction divideNumbers(numerator, denominator) {\n  if (denominator === 0) {\n    return Either.Left(\"Division by zero\");\n  }\n  return Either.Right(numerator / denominator);\n}\n\nfunction processResult(result) {\n  if (result.right !== null) {\n    return `Result: ${result.right}`;\n  } else {\n    return `Error: ${result.left}`;\n  }\n}\n\nconst result = divideNumbers(numerator, denominator);\nconsole.log(processResult(result));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Result: 5\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Result: 5\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Result: 2\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Result: 4\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Error: Division by zero\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Result: 0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Result: -5\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Result: 1.57\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Result: 1000\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Result: 5\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "monads_in_error_handling": {
+      "id": "monads_in_error_handling",
+      "sectionId": "functional_programming",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Monads in Error Handling",
+      "body": "<p>An error monad wraps a value or an <code>Error</code> and lets you chain transformations with <code>map</code> and <code>flatMap</code> while short-circuiting on failure:</p>\n\n<pre><code class=\"language-js\">\nconst ErrorMonad = value => ({\n  flatMap: fn => {\n    try {\n      return fn(value);\n    } catch (e) {\n      return ErrorMonad(e);\n    }\n  },\n  map: fn => ErrorMonad(value).flatMap(x => ErrorMonad(fn(x))),\n  getOrElse: defaultValue => value instanceof Error ? defaultValue : value\n});\n</code></pre>\n\n<pre><code class=\"language-js\">\nconst result = ErrorMonad(5)\n  .map(x => x + 1)\n  .flatMap(x => x > 5 ? ErrorMonad(x * 2) : ErrorMonad(new Error(\"Too small\")))\n  .getOrElse(\"Error occurred\");\n\nconsole.log(result); // 12\n</code></pre>\n\n<p>If any step throws or returns a wrapped <code>Error</code>, <code>getOrElse</code> returns the fallback value.</p>",
+      "task": "<p>Implement <code>processUserData</code> using the provided <code>ErrorMonad</code> to process a user JSON string:</p>\n\n<ol>\n <li>Parse the JSON string into a user object.</li>\n <li>Capitalize the first letter of each word in <code>name</code>. If <code>name</code> is not a string, throw <code>new Error('Invalid name')</code>.</li>\n <li>Calculate the user's age in 2024 (<code>2024 - birthYear</code>). If <code>birthYear</code> is not a number, throw <code>new Error('Invalid birth year')</code>.</li>\n <li>Format the result as a string.</li>\n</ol>\n\n<p>Provided helper:</p>\n\n<pre><code class=\"language-js\">\nconst ErrorMonad = value => ({\n  flatMap: fn => {\n    if (value instanceof Error) return ErrorMonad(value);\n    try {\n      return fn(value);\n    } catch (e) {\n      return ErrorMonad(e);\n    }\n  },\n  map: fn => ErrorMonad(value).flatMap(x => ErrorMonad(fn(x))),\n  getOrElse: defaultValue => value instanceof Error ? defaultValue : value,\n  fold: (onError, onSuccess) => value instanceof Error ? onError(value) : onSuccess(value)\n});\n</code></pre>\n\n<p>Once the wrapped value is an <code>Error</code>, <code>map</code> and <code>flatMap</code> pass it through without calling your callback. Use <code>fold</code> at the end to convert either the error or the final value into a string.</p>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing a user object</li>\n</ul>\n\n<p>Example input:</p>\n<pre><code class=\"language-js\">\n{\"name\": \"john doe\", \"birthYear\": 1990}\n</code></pre>\n\n<p>Output <code>\"Name: [Capitalized Name], Age: [Calculated Age]\"</code> on success, or <code>\"Error: [Error Message]\"</code> on failure.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// ErrorMonad implementation\nconst ErrorMonad = value => ({\n  flatMap: fn => {\n    if (value instanceof Error) return ErrorMonad(value);\n    try {\n      return fn(value);\n    } catch (e) {\n      return ErrorMonad(e);\n    }\n  },\n  map: fn => ErrorMonad(value).flatMap(x => ErrorMonad(fn(x))),\n  getOrElse: defaultValue => value instanceof Error ? defaultValue : value,\n  fold: (onError, onSuccess) => value instanceof Error ? onError(value) : onSuccess(value)\n});\n\n// TODO: Implement the processUserData function\nfunction processUserData(jsonString) {\n  // Your code here\n  // Use ErrorMonad to handle potential errors at each step\n  // 1. Parse the input JSON string\n  // 2. Capitalize the user's name\n  // 3. Calculate the user's age in 2024\n  // 4. Format the result as a string\n}\n\n// Process the input and get the result\nconst result = processUserData(input);\n\n// Output the result\nconsole.log(result);\n"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// ErrorMonad implementation\nconst ErrorMonad = value => ({\n  flatMap: fn => {\n    if (value instanceof Error) return ErrorMonad(value);\n    try {\n      return fn(value);\n    } catch (e) {\n      return ErrorMonad(e);\n    }\n  },\n  map: fn => ErrorMonad(value).flatMap(x => ErrorMonad(fn(x))),\n  getOrElse: defaultValue => value instanceof Error ? defaultValue : value,\n  fold: (onError, onSuccess) => value instanceof Error ? onError(value) : onSuccess(value)\n});\n\nconst capitalizeWords = str =>\n  str.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');\n\nfunction processUserData(jsonString) {\n  return ErrorMonad(jsonString)\n    .map(json => JSON.parse(json))\n    .map(user => {\n      if (typeof user.name !== 'string') throw new Error('Invalid name');\n      return { ...user, name: capitalizeWords(user.name) };\n    })\n    .map(user => {\n      if (typeof user.birthYear !== 'number') throw new Error('Invalid birth year');\n      return { ...user, age: 2024 - user.birthYear };\n    })\n    .map(user => `Name: ${user.name}, Age: ${user.age}`)\n    .fold(error => `Error: ${error.message}`, text => text);\n}\n\nconst result = processUserData(input);\n\nconsole.log(result);\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Name: John Doe, Age: 34",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Name: Alice Smith, Age: 39",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Name: Bob Johnson, Age: 24",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Name: Emma Wilson, Age: 49",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Name: Michael Brown, Age: 14",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Name: Sarah Lee, Age: 29",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Error: Invalid birth year",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Error: Invalid birth year",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Error: Invalid name",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Name: Extremely Long Name That Might Cause Issues With Processing, Age: 1",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "proj_functional_validation": {
+      "id": "proj_functional_validation",
+      "sectionId": "functional_programming",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Proj: Functional Validation",
+      "body": "<p>You can combine <code>Option</code> and <code>Either</code> to validate input fields without <code>try</code>/<code>catch</code>:</p>\n\n<pre><code class=\"language-js\">\nconst Some = value => ({\n  map: fn => Some(fn(value)),\n  getOrElse: () => value\n});\n\nconst None = {\n  map: () => None,\n  getOrElse: defaultValue => defaultValue\n};\n\nconst Left = error => ({\n  map: () => Left(error),\n  fold: (f, _) => f(error)\n});\n\nconst Right = value => ({\n  map: f => Right(f(value)),\n  fold: (_, g) => g(value)\n});\n</code></pre>\n\n<pre><code class=\"language-js\">\nconst validate = (value, predicate, error) =>\n  predicate(value) ? Right(value) : Left(error);\n\nconst validateUsername = username =>\n  validate(username, u => u.length >= 3, \"Username must be at least 3 characters\");\n\nconst validateEmail = email =>\n  validate(email, e => e.includes('@'), \"Invalid email format\");\n\nconst validateUser = (username, email) =>\n  validateUsername(username)\n    .map(u => validateEmail(email).map(e => ({ username: u, email: e })))\n    .fold(\n      error => `Validation failed: ${error}`,\n      result => result.fold(\n        error => `Validation failed: ${error}`,\n        user => `Valid user: ${JSON.stringify(user)}`\n      )\n    );\n</code></pre>",
+      "task": "<p>Implement <code>validateUserRegistration</code> using the provided <code>Option</code> and <code>Either</code> types to check three rules:</p>\n\n<ol>\n <li>Username must be at least 3 characters long</li>\n <li>Email must contain an <code>@</code> symbol</li>\n <li>Password must be at least 8 characters long</li>\n</ol>\n\n<p>Provided helpers:</p>\n\n<pre><code class=\"language-js\">\nconst Some = value => ({\n  map: fn => Some(fn(value)),\n  getOrElse: () => value\n});\n\nconst None = {\n  map: () => None,\n  getOrElse: defaultValue => defaultValue\n};\n\nconst Left = error => ({\n  map: () => Left(error),\n  fold: (f, _) => f(error)\n});\n\nconst Right = value => ({\n  map: f => Right(f(value)),\n  fold: (_, g) => g(value)\n});\n\nconst validate = (value, predicate, error) =>\n  predicate(value) ? Right(value) : Left(error);\n</code></pre>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing a user registration object</li>\n</ul>\n\n<p>Example input:</p>\n<pre><code class=\"language-js\">\n{\"username\": \"johndoe\", \"email\": \"john@example.com\", \"password\": \"password123\"}\n</code></pre>\n\n<p>Output <code>\"Registration successful\"</code> if all checks pass, or <code>\"Registration failed: [error message]\"</code> if any check fails.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "Here's a suitable starter code for the challenge:\n\n```javascript\nconst fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Provided utility functions and types\nconst Some = value => ({\n  map: fn => Some(fn(value)),\n  getOrElse: () => value\n});\n\nconst None = {\n  map: () => None,\n  getOrElse: defaultValue => defaultValue\n};\n\nconst Left = error => ({\n  map: () => Left(error),\n  fold: (f, _) => f(error)\n});\n\nconst Right = value => ({\n  map: f => Right(f(value)),\n  fold: (_, g) => g(value)\n});\n\nconst validate = (value, predicate, error) =>\n  predicate(value) ? Right(value) : Left(error);\n\n// TODO: Implement the validateUserRegistration function\nfunction validateUserRegistration(userDataJson) {\n  // Parse the JSON input\n  const userData = JSON.parse(userDataJson);\n\n  // TODO: Implement the validation logic using Option and Either types\n  // Hint: Use the validate function for each field\n\n  // TODO: Return \"Registration successful\" if all validations pass\n  // or \"Registration failed: [error message]\" if any validation fails\n}\n\n// Call the function with the input and print the result\nconst result = validateUserRegistration(input);\nconsole.log(result);\n```"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\nconst Some = value => ({\n  map: fn => Some(fn(value)),\n  getOrElse: () => value\n});\n\nconst None = {\n  map: () => None,\n  getOrElse: defaultValue => defaultValue\n};\n\nconst Left = error => ({\n  map: () => Left(error),\n  fold: (f, _) => f(error)\n});\n\nconst Right = value => ({\n  map: f => Right(f(value)),\n  fold: (_, g) => g(value)\n});\n\nconst validate = (value, predicate, error) =>\n  predicate(value) ? Right(value) : Left(error);\n\nfunction validateUserRegistration(userDataJson) {\n  const userData = JSON.parse(userDataJson);\n\n  const validateUsername = username =>\n    validate(username, u => u.length >= 3, \"Username must be at least 3 characters long\");\n\n  const validateEmail = email =>\n    validate(email, e => e.includes('@'), \"Email must contain an '@' symbol\");\n\n  const validatePassword = password =>\n    validate(password, p => p.length >= 8, \"Password must be at least 8 characters long\");\n\n  return validateUsername(userData.username)\n    .map(() => validateEmail(userData.email))\n    .map(() => validatePassword(userData.password))\n    .fold(\n      error => `Registration failed: ${error}`,\n      () => \"Registration successful\"\n    );\n}\n\nconst result = validateUserRegistration(input);\nconsole.log(result);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Registration successful\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Registration failed: Username must be at least 3 characters long\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Registration successful\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Registration successful\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Registration successful\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Registration successful\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Registration failed: Username must be at least 3 characters long\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Registration successful\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Registration failed: Username must be at least 3 characters long\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Registration successful\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "functor_pattern": {
+      "id": "functor_pattern",
+      "sectionId": "functional_programming",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Functor Pattern",
+      "body": "<p>Functional design patterns focus on transforming immutable data and composing functions rather than organizing mutable state in classes.</p>\n\n<p>How FP patterns differ from object-oriented (OO) patterns:</p>\n\n<ul>\n <li>Data vs. Behavior: FP keeps data immutable and separate from pure functions, while OO bundles mutable state with methods.</li>\n <li>Composition: FP builds behavior by composing functions, while OO relies on inheritance and polymorphism.</li>\n <li>Side Effects: FP isolates or minimizes side effects, while OO often encapsulates them inside objects.</li>\n</ul>\n\n<p>The next lessons cover three standard FP patterns: Functors, Applicatives, and Monads.</p>\n<p>A Functor is a wrapper around a value that implements a <code>map</code> method, letting you transform the wrapped value without mutating it:</p>\n\n<pre><code class=\"language-js\">\nconst Functor = value => ({\n  map: fn => Functor(fn(value)),\n  getValue: () => value\n});\n</code></pre>\n\n<p>A Functor has three properties:</p>\n<ul>\n <li>It wraps a value in a context.</li>\n <li>Its <code>map</code> method applies a function to the wrapped value.</li>\n <li><code>map</code> returns a new Functor holding the transformed value.</li>\n</ul>",
+      "task": "<p>Implement <code>NumberFunctor</code> and a function named <code>processNumber</code> that chains three operations on a number using the functor:</p>\n\n<pre><code class=\"language-js\">\nconst NumberFunctor = value => ({\n  map: fn => NumberFunctor(fn(value)),\n  getValue: () => value\n});\n</code></pre>\n\n<p>Operations in sequence:</p>\n<ol>\n <li>Double the number</li>\n <li>Add 5</li>\n <li>Square the result</li>\n</ol>\n\n<p>Input:</p>\n<ul>\n <li>A string representing a number</li>\n</ul>\n\n<p>Output the final number.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst input = stdinBuffer.toString().trim();\n\n// NumberFunctor implementation\nconst NumberFunctor = value => ({\n  map: fn => NumberFunctor(fn(value)),\n  getValue: () => value\n});\n\n// TODO: Implement the processNumber function\n\n// Example usage (you need to implement the actual logic):\nconst result = processNumber(input);\n\n// Output the result\nconsole.log(result);"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0)\nconst input = stdinBuffer.toString().trim();\n\n// NumberFunctor implementation\nconst NumberFunctor = value => ({\n  map: fn => NumberFunctor(fn(value)),\n  getValue: () => value\n});\n\nconst processNumber = (num) => {\n  return NumberFunctor(Number(num))\n    .map(x => x * 2)\n    .map(x => x + 5)\n    .map(x => x * x)\n    .getValue();\n};\n\nconst result = processNumber(input);\n\nconsole.log(result);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "25\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "49\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "81\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "225\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "625\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "9\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "127.23840000000003\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "42025\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4020025\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "applicative_pattern": {
+      "id": "applicative_pattern",
+      "sectionId": "functional_programming",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Applicative Pattern",
+      "body": "<p>An Applicative extends a Functor by adding an <code>ap</code> method, which applies a wrapped function to a wrapped value:</p>\n\n<pre><code class=\"language-js\">\nconst Applicative = value => ({\n  ap: otherApplicative => Applicative(value(otherApplicative.getValue())),\n  map: fn => Applicative(fn(value)),\n  getValue: () => value\n});\n</code></pre>\n\n<p>Because both the function and its arguments live inside the wrapper, Applicatives let you apply multi-argument functions across multiple wrapped values.</p>",
+      "task": "<p>Implement <code>ApplicativePair</code> and a function named <code>processUserData</code> that combines a user's first and last names:</p>\n\n<pre><code class=\"language-js\">\nconst ApplicativePair = (first, second) => ({\n  ap: otherApplicative => ApplicativePair(\n    first(otherApplicative.getFirst()),\n    second(otherApplicative.getSecond())\n  ),\n  map: fn => ApplicativePair(fn(first), fn(second)),\n  getFirst: () => first,\n  getSecond: () => second\n});\n</code></pre>\n\n<p><code>processUserData</code> should:</p>\n<ol>\n <li>Create an <code>ApplicativePair</code> with the user's first and last name</li>\n <li>Capitalize both names</li>\n <li>Combine them into a full name</li>\n</ol>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing a user object</li>\n</ul>\n\n<p>Example input:</p>\n<pre><code class=\"language-js\">\n{\"firstName\": \"john\", \"lastName\": \"doe\"}\n</code></pre>\n\n<p>Output <code>\"Full Name: [Capitalized Full Name]\"</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Parse the JSON input\nconst userData = JSON.parse(input);\n\n// ApplicativePair implementation\nconst ApplicativePair = (first, second) => ({\n  ap: otherApplicative => ApplicativePair(\n    first(otherApplicative.getFirst()),\n    second(otherApplicative.getSecond())\n  ),\n  map: fn => ApplicativePair(fn(first), fn(second)),\n  getFirst: () => first,\n  getSecond: () => second\n});\n\n// Function to capitalize a string\nconst capitalize = str => str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();\n\n// TODO: Implement the processUserData function\n// It should use ApplicativePair to process the user's first and last name\nconst processUserData = (userData) => {\n  // Write your code here\n};\n\nconst result = processUserData(userData);\nconsole.log(`Full Name: ${result}`);\n"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Parse the JSON input\nconst userData = JSON.parse(input);\n\n// ApplicativePair implementation\nconst ApplicativePair = (first, second) => ({\n  ap: otherApplicative => ApplicativePair(\n    first(otherApplicative.getFirst()),\n    second(otherApplicative.getSecond())\n  ),\n  map: fn => ApplicativePair(fn(first), fn(second)),\n  getFirst: () => first,\n  getSecond: () => second\n});\n\n// Function to capitalize a string\nconst capitalize = str => str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();\n\n// Implement the processUserData function\nconst processUserData = (userData) => {\n  const namePair = ApplicativePair(userData.firstName, userData.lastName);\n  const capitalizedPair = namePair.map(capitalize);\n  // A pair of functions applied to the pair of capitalized names\n  const combiner = ApplicativePair(\n    first => `${first} ${capitalizedPair.getSecond()}`,\n    second => second\n  );\n  const combinedName = combiner.ap(capitalizedPair);\n  return combinedName.getFirst();\n};\n\nconst result = processUserData(userData);\nconsole.log(`Full Name: ${result}`);\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Full Name: John Doe",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Full Name: Alice Smith",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Full Name: Robert Johnson",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Full Name: Emma Watson",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Full Name: Michael Jackson",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Full Name: Sarah Connor",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Full Name: Tony Stark",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Full Name: Hermione Granger",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Full Name: Peter Parker",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Full Name: Daenerys Targaryen",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "monad_pattern": {
+      "id": "monad_pattern",
+      "sectionId": "functional_programming",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Monad Pattern",
+      "body": "<p>A Monad extends Functor and Applicative with a <code>flatMap</code> method for chaining operations that each return a new Monad:</p>\n\n<pre><code class=\"language-js\">\nconst Monad = value => ({\n  flatMap: fn => fn(value),\n  map: fn => Monad(fn(value)),\n  valueOf: () => value\n});\n</code></pre>\n\n<p>Unlike <code>map</code>, which would wrap a Monad inside another Monad, <code>flatMap</code> flattens the result into a single layer.</p>",
+      "task": "<p>Implement <code>TaskMonad</code> and a function named <code>processTaskList</code> to update and filter a list of tasks:</p>\n\n<pre><code class=\"language-js\">\nconst TaskMonad = (status, description) => ({\n  flatMap: fn => fn({ status, description }),\n  map: fn => TaskMonad(status, fn(description)),\n  valueOf: () => ({ status, description })\n});\n</code></pre>\n\n<p><code>processTaskList</code> should:</p>\n<ol>\n <li>Parse the input JSON string into an array of tasks</li>\n <li>Wrap each task in a <code>TaskMonad</code></li>\n <li>Change every <code>'pending'</code> task's status to <code>'in progress'</code></li>\n <li>Filter out <code>'completed'</code> tasks</li>\n <li>Return each remaining task on its own line in the format <code>\"[status] - [description]\"</code></li>\n</ol>\n\n<p>Example input:</p>\n<pre><code class=\"language-js\">\n[\n  {\"status\": \"pending\", \"description\": \"Task 1\"},\n  {\"status\": \"completed\", \"description\": \"Task 2\"},\n  {\"status\": \"in progress\", \"description\": \"Task 3\"},\n  {\"status\": \"pending\", \"description\": \"Task 4\"}\n]\n</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Parse the input JSON string\nconst tasks = JSON.parse(input);\n\n// TaskMonad implementation\nconst TaskMonad = (status, description) => ({\n  flatMap: fn => fn({ status, description }),\n  map: fn => TaskMonad(status, fn(description)),\n  valueOf: () => ({ status, description })\n});\n\n// TODO: Implement the processTaskList function\nconst processTaskList = (tasks) => {\n  // Convert tasks to TaskMonads, update status, filter, and format output\n  // Your code here\n};\n\n// Process the tasks and get the result\nconst result = processTaskList(tasks);\n\n// Output the result\nconsole.log(result);"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Parse the input JSON string\nconst tasks = JSON.parse(input);\n\n// TaskMonad implementation\nconst TaskMonad = (status, description) => ({\n  flatMap: fn => fn({ status, description }),\n  map: fn => TaskMonad(status, fn(description)),\n  valueOf: () => ({ status, description })\n});\n\nconst processTaskList = (tasks) => {\n  return tasks\n    .map(task => TaskMonad(task.status, task.description))\n    .map(taskMonad => \n      taskMonad.flatMap(({ status, description }) => \n        TaskMonad(status === 'pending' ? 'in progress' : status, description)\n      )\n    )\n    .filter(taskMonad => \n      taskMonad.valueOf().status !== 'completed'\n    )\n    .map(taskMonad => \n      taskMonad.valueOf()\n    )\n    .map(({ status, description }) => \n      `${status} - ${description}`\n    )\n    .join('\\n');\n};\n\n// Process the tasks and get the result\nconst result = processTaskList(tasks);\n\n// Output the result\nconsole.log(result);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "in progress - Task 1\nin progress - Task 3\nin progress - Task 4\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "in progress - Buy groceries\nin progress - Write report\nin progress - Schedule meeting\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "in progress - Start project\nin progress - Research topic\nin progress - Create outline\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "in progress - Develop feature\nin progress - Test functionality\nin progress - Review code\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "in progress - Task X\nin progress - Task Z\nin progress - Task W\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "in progress - Learn JavaScript\nin progress - Practice coding\nin progress - Build portfolio project\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "in progress - Design UI\nin progress - Implement backend\nin progress - Optimize performance\nin progress - Deploy application\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "in progress - Task 1\nin progress - Task 2\nin progress - Task 3\nin progress - Task 4\nin progress - Task 5\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "in progress - Task B\nin progress - Task C\nin progress - Task D\nin progress - Task F\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "proj_fp_pattern_application": {
+      "id": "proj_fp_pattern_application",
+      "sectionId": "functional_programming",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Proj: FP Pattern Application",
+      "body": "<p>This structure implements <code>map</code> (Functor), <code>ap</code> (Applicative), and <code>chain</code> (Monad) on a single <code>Task</code> container:</p>\n\n<pre><code class=\"language-js\">\nconst Task = value => ({\n  map: fn => Task(fn(value)),\n  ap: other => Task(value(other.getValue())),\n  chain: fn => fn(value),\n  getValue: () => value\n});\n\nconst taskSystem = {\n  createTask: description => Task({ id: Date.now(), description, completed: false }),\n  completeTask: task => task.map(t => ({ ...t, completed: true })),\n  addDueDate: (task, date) => task.map(t => ({ ...t, dueDate: date })),\n  combineTasks: (task1, task2) => task2.map(t2 => t1 => [t1, t2]).ap(task1)\n};\n</code></pre>",
+      "task": "<p>Using the provided <code>Task</code> and <code>taskSystem</code> helpers, implement <code>processTaskList</code>:</p>\n\n<pre><code class=\"language-js\">\nconst Task = value => ({\n  map: fn => Task(fn(value)),\n  ap: other => Task(value(other.getValue())),\n  chain: fn => fn(value),\n  getValue: () => value\n});\n\nconst taskSystem = {\n  createTask: description => Task({ id: Date.now(), description, completed: false }),\n  completeTask: task => task.map(t => ({ ...t, completed: true })),\n  addDueDate: (task, date) => task.map(t => ({ ...t, dueDate: date })),\n  combineTasks: (task1, task2) => task2.map(t2 => t1 => [t1, t2]).ap(task1)\n};\n</code></pre>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing an array of task objects</li>\n</ul>\n\n<p>Example input:</p>\n<pre><code class=\"language-js\">\n[\n  {\"description\": \"Complete project\", \"dueDate\": \"2023-12-31\"},\n  {\"description\": \"Review code\", \"dueDate\": \"2023-12-15\"},\n  {\"description\": \"Update documentation\", \"dueDate\": \"2023-12-20\"}\n]\n</code></pre>\n\n<p><code>processTaskList</code> should:</p>\n<ol>\n <li>Parse the input JSON string</li>\n <li>Create <code>Task</code> objects with the Functor pattern</li>\n <li>Attach due dates using <code>addDueDate</code></li>\n <li>Combine the first two tasks using the Applicative pattern (ignore any tasks after the first two)</li>\n <li>Mark the combined task as completed using the Monad pattern</li>\n <li>Return a string in this format:</li>\n</ol>\n\n<pre><code class=\"language-js\">\n\"Combined Task: [description1] and [description2] - Due: [earlierDueDate] - Completed: true\"\n</code></pre>\n\n<p>If there are fewer than two tasks, return <code>\"Insufficient tasks provided\"</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\n// Provided Task and taskSystem implementations\nconst Task = value => ({\n  map: fn => Task(fn(value)),\n  ap: other => Task(value(other.getValue())),\n  chain: fn => fn(value),\n  getValue: () => value\n});\n\nconst taskSystem = {\n  createTask: description => Task({ id: Date.now(), description, completed: false }),\n  completeTask: task => task.map(t => ({ ...t, completed: true })),\n  addDueDate: (task, date) => task.map(t => ({ ...t, dueDate: date })),\n  combineTasks: (task1, task2) => task2.map(t2 => t1 => [t1, t2]).ap(task1)\n};\n\nfunction processTaskList(input) {\n  // TODO: Implement the processTaskList function\n  // 1. Parse the input JSON string\n  // 2. Create Task objects for each task using the Functor pattern\n  // 3. Add due dates to the tasks\n  // 4. Combine the first two tasks using the Applicative pattern\n  // 5. Mark the combined task as completed using the Monad pattern\n  // 6. Return a string representation of the final combined task\n\n  // Placeholder return statement (replace with your implementation)\n  return \"Implement processTaskList function\";\n}\n\n// Call the function and output the result\nconst result = processTaskList(input);\nconsole.log(result);\n"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = stdinBuffer.toString().trim();\n\nconst Task = value => ({\n  map: fn => Task(fn(value)),\n  ap: other => Task(value(other.getValue())),\n  chain: fn => fn(value),\n  getValue: () => value\n});\n\nconst taskSystem = {\n  createTask: description => Task({ id: Date.now(), description, completed: false }),\n  completeTask: task => task.map(t => ({ ...t, completed: true })),\n  addDueDate: (task, date) => task.map(t => ({ ...t, dueDate: date })),\n  combineTasks: (task1, task2) => task2.map(t2 => t1 => [t1, t2]).ap(task1)\n};\n\nfunction processTaskList(input) {\n  const tasks = JSON.parse(input);\n\n  if (tasks.length < 2) {\n    return \"Insufficient tasks provided\";\n  }\n\n  const createTaskWithDate = task => \n    taskSystem.addDueDate(taskSystem.createTask(task.description), task.dueDate);\n\n  const task1 = createTaskWithDate(tasks[0]);\n  const task2 = createTaskWithDate(tasks[1]);\n\n  const combinedTask = taskSystem.combineTasks(task1, task2);\n  // Monad: chain into a new Task holding both tasks marked as completed\n  const completedTask = combinedTask.chain(([t1, t2]) =>\n    Task([taskSystem.completeTask(Task(t1)).getValue(), taskSystem.completeTask(Task(t2)).getValue()])\n  );\n\n  return completedTask.chain(([t1, t2]) => {\n    const earlierDueDate = t1.dueDate < t2.dueDate ? t1.dueDate : t2.dueDate;\n    return Task(`Combined Task: ${t1.description} and ${t2.description} - Due: ${earlierDueDate} - Completed: ${t1.completed}`);\n  }).getValue();\n}\n\nconst result = processTaskList(input);\nconsole.log(result);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Combined Task: Complete project and Review code - Due: 2023-12-15 - Completed: true",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Combined Task: Task 1 and Task 2 - Due: 2023-11-30 - Completed: true",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Combined Task: Urgent task and Long-term project - Due: 2023-10-01 - Completed: true",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Insufficient tasks provided",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Insufficient tasks provided",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Combined Task: Task A and Task B - Due: 2023-12-01 - Completed: true",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Combined Task: Very long task description that exceeds normal length and Another very long task description to test handling of lengthy inputs - Due: 2023-11-30 - Completed: true",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Combined Task: Task with special characters: @#$%^&*() and Another task with quotes: 'single' and \"double\" - Due: 2023-12-10 - Completed: true",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Combined Task: Past due task and Future task - Due: 2022-01-01 - Completed: true",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Combined Task: Task 1 and Task 2 - Due: 2023-12-01 - Completed: true",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    }
+  }
+}

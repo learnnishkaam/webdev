@@ -1,0 +1,285 @@
+{
+  "id": "tauri2_desktop_bridge",
+  "title": "Tauri 2.0 Native Desktop Bridge",
+  "description": "Build desktop apps with Tauri 2.0, Rust IPC, file system access, and native OS features.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Tauri Architecture & Inter-Process Communication",
+      "lessonCount": 2,
+      "lessonIds": [
+        "ipc_calling_rust_with_invoke",
+        "handling_tauri_events_and_listeners"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Native OS Capabilities & Security",
+      "lessonCount": 6,
+      "lessonIds": [
+        "native_filesystem_access_and_dialogs",
+        "tauri_security_model_and_permissions",
+        "tauri_window_management",
+        "tauri_app_state_management",
+        "tauri_os_notifications_and_clipboard",
+        "tauri_system_tray_and_menus"
+      ]
+    }
+  ],
+  "lessons": {
+    "ipc_calling_rust_with_invoke": {
+      "id": "ipc_calling_rust_with_invoke",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 1,
+      "chapterTitle": "Tauri Architecture & Inter-Process Communication",
+      "title": "Inter-Process Communication (IPC): invoke()",
+      "body": "<h1>Tauri vs. Electron: native webviews</h1>\n<p>Tauri differs from Electron in backend runtime, webview bundling, and resource usage:</p>\n<p>| Feature | Electron | Tauri 2.0 | |:--- |:--- |:--- | | <strong>Backend Engine</strong> | Node.js (heavy, memory-intensive) | Rust (fast, memory safe) | | <strong>Webview</strong> | Bundles Chromium (~150MB+ bundle) | Uses native OS webviews (WebKit / WebView2) | | <strong>Bundle Size</strong> | 100MB - 200MB+ | <strong>&lt; 10MB</strong> | | <strong>RAM Usage</strong> | 150MB - 500MB+ | <strong>20MB - 40MB</strong> | | <strong>Security</strong> | Vulnerable to arbitrary Node exploits | Strict capabilities &amp; Rust memory safety |</p>\n<h1>Inter-Process Communication (IPC): invoke()</h1>\n<p>Your frontend (HTML/CSS/JS or Svelte) calls the Rust backend through <code>invoke()</code> from <code>@tauri-apps/api/core</code>:</p>\n<pre><code class=\"language-rust\">// src-tauri/src/main.rs\n#[tauri::command]\nfn greet(name: &amp;str) -&gt; String {\n    format!(&quot;Hello, {}! You are running native!&quot;, name)\n}</code></pre>\n<pre><code class=\"language-javascript\">// In your frontend:\nimport { invoke } from &#x27;@tauri-apps/api/core&#x27;;\n\nconst message = await invoke(&#x27;greet&#x27;, { name: &#x27;Nishkaam&#x27; });\nconsole.log(message); // &#x27;Hello, Nishkaam! You are running native!&#x27;</code></pre>",
+      "task": "Create a mock IPC invoker `mockInvoke(commandName, args)` that returns `'2.0.0'` for `'get_app_version'` and returns `args.input` in uppercase for `'calculate_hash'`.",
+      "hints": [
+        "Branch on commandName and return the matching result."
+      ],
+      "starterCodes": {
+        "js": "async function mockInvoke(commandName, args = {}) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "async function mockInvoke(commandName, args = {}) {\n  if (commandName === 'get_app_version') return '2.0.0';\n  if (commandName === 'calculate_hash') return (args.input || '').toUpperCase();\n  throw new Error(`Unknown command: ${commandName}`);\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "mockInvoke('get_app_version').then(v => v === '2.0.0')"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "handling_tauri_events_and_listeners": {
+      "id": "handling_tauri_events_and_listeners",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 1,
+      "chapterTitle": "Tauri Architecture & Inter-Process Communication",
+      "title": "Two-way events and listeners",
+      "body": "<h1>Two-way events and listeners</h1>\n<p>For continuous data streams (such as CPU metrics, download progress, or hardware sensors), Rust emits events and the frontend subscribes with <code>listen()</code>:</p>\n<pre><code class=\"language-javascript\">import { listen } from &#x27;@tauri-apps/api/event&#x27;;\n\nconst unlisten = await listen(&#x27;download-progress&#x27;, (event) =&gt; {\n  console.log(`Progress: ${event.payload.percentage}%`);\n});\n\n// When unmounting:\nunlisten();</code></pre>",
+      "task": "Write `createEventManager()` implementing `emit(eventName, payload)` and `listen(eventName, callback)` returning an unlisten function.",
+      "hints": [
+        "Store a Map where keys are event names and values are Sets of callbacks."
+      ],
+      "starterCodes": {
+        "js": "function createEventManager() {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createEventManager() {\n  const listeners = new Map();\n  return {\n    listen(event, cb) {\n      if (!listeners.has(event)) listeners.set(event, new Set());\n      listeners.get(event).add(cb);\n      return () => listeners.get(event).delete(cb);\n    },\n    emit(event, payload) {\n      if (listeners.has(event)) {\n        listeners.get(event).forEach(cb => cb({ payload }));\n      }\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "const em = createEventManager(); let received = null; const un = em.listen('test', e => received = e.payload); em.emit('test', 42); received === 42"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "native_filesystem_access_and_dialogs": {
+      "id": "native_filesystem_access_and_dialogs",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Native OS Capabilities & Security",
+      "title": "Native filesystem access and file dialogs",
+      "body": "<h1>Native filesystem access and file dialogs</h1>\n<p>Unlike web pages inside a browser sandbox, Tauri apps can read and write local files through <code>@tauri-apps/plugin-fs</code> and open native OS dialogs with <code>@tauri-apps/plugin-dialog</code>:</p>\n<pre><code class=\"language-javascript\">import { open } from &#x27;@tauri-apps/plugin-dialog&#x27;;\nimport { readTextFile } from &#x27;@tauri-apps/plugin-fs&#x27;;\n\nconst selected = await open({\n  multiple: false,\n  filters: [{ name: &#x27;Text Documents&#x27;, extensions: [&#x27;txt&#x27;, &#x27;md&#x27;, &#x27;json&#x27;] }]\n});\n\nif (selected) {\n  const contents = await readTextFile(selected);\n}</code></pre>",
+      "task": "Write `formatFileFilter(categoryName, extensions)` returning `{ name: categoryName, extensions }`.",
+      "hints": [
+        "Return { name: categoryName, extensions }."
+      ],
+      "starterCodes": {
+        "js": "function formatFileFilter(categoryName, extensions) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function formatFileFilter(categoryName, extensions) {\n  return { name: categoryName, extensions };\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "formatFileFilter('Markdown', ['md']).extensions[0] === 'md'"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "tauri_security_model_and_permissions": {
+      "id": "tauri_security_model_and_permissions",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Native OS Capabilities & Security",
+      "title": "The Tauri security model: scopes and capabilities",
+      "body": "<h1>The Tauri security model: scopes and capabilities</h1>\n<p>Tauri restricts frontend access to OS resources using <strong>capabilities and scopes</strong>.</p>\n<p>Even when filesystem access is enabled, the frontend can touch only directories listed in <code>src-tauri/capabilities/default.json</code> (such as <code>$APPDATA</code> or <code>$DOWNLOAD</code>). An XSS payload cannot read private SSH keys or <code>/etc/passwd</code> because the Rust core enforces those path scopes.</p>",
+      "task": "Write `isPathAllowedInScope(filePath, allowedPrefixes)` returning `true` only if `filePath` starts with any prefix in `allowedPrefixes`.",
+      "hints": [
+        "Return allowedPrefixes.some(prefix => filePath.startsWith(prefix))."
+      ],
+      "starterCodes": {
+        "js": "function isPathAllowedInScope(filePath, allowedPrefixes) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function isPathAllowedInScope(filePath, allowedPrefixes) {\n  if (!filePath || !Array.isArray(allowedPrefixes)) return false;\n  return allowedPrefixes.some(prefix => filePath.startsWith(prefix));\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPathAllowedInScope('/home/user/app/data.txt', ['/home/user/app'])"
+          }
+        },
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "false",
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPathAllowedInScope('/etc/passwd', ['/home/user/app'])"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "tauri_window_management": {
+      "id": "tauri_window_management",
+      "title": "Window Controls, Titles & Multi-Window State",
+      "body": "<p>Tauri's <code>getCurrentWindow()</code> API lets the frontend set window titles, toggle fullscreen, or minimize/maximize custom titlebars.</p>",
+      "task": "<p>Write <code>async function updateTitle(win, title)</code> that calls <code>await win.setTitle(title)</code>.</p>",
+      "hints": [
+        "Call await win.setTitle(title)."
+      ],
+      "starterCodes": {
+        "js": "async function updateTitle(win, title) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "async function updateTitle(win, title) {\n  await win.setTitle(title);\n}"
+      },
+      "tests": [
+        {
+          "description": "Defines async updateTitle function",
+          "expected": {
+            "type": "string",
+            "value": "function"
+          },
+          "properties": {
+            "code": "typeof updateTitle"
+          }
+        }
+      ],
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Native OS Capabilities & Security"
+    },
+    "tauri_app_state_management": {
+      "id": "tauri_app_state_management",
+      "title": "Managing Rust State Across Commands",
+      "body": "<p>In Tauri backends, shared state is registered with <code>.manage(AppState::default())</code> and accessed inside <code>#[tauri::command]</code> handlers via <code>tauri::State&lt;AppState&gt;</code>.</p>",
+      "task": "<p>Write <code>rustCommandSignature</code> as a string containing <code>state: tauri::State&lt;AppState&gt;</code>.</p>",
+      "hints": [
+        "Include state: tauri::State<AppState> in the string."
+      ],
+      "starterCodes": {
+        "js": "const rustCommandSignature = ``;"
+      },
+      "solutionCodes": {
+        "js": "const rustCommandSignature = `#[tauri::command] fn get_count(state: tauri::State<AppState>) -> usize { *state.count.lock().unwrap() }`;"
+      },
+      "tests": [
+        {
+          "description": "Uses tauri::State<AppState>",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "rustCommandSignature.includes(\"tauri::State<AppState>\")"
+          }
+        }
+      ],
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Native OS Capabilities & Security"
+    },
+    "tauri_os_notifications_and_clipboard": {
+      "id": "tauri_os_notifications_and_clipboard",
+      "title": "Native OS Notifications & Clipboard API",
+      "body": "<p>Tauri 2.0 plugins like <code>@tauri-apps/plugin-notification</code> and <code>@tauri-apps/plugin-clipboard-manager</code> expose native OS notifications and clipboard access with capability permissions.</p>",
+      "task": "<p>Write <code>buildNotification(title, body)</code> returning <code>{ title, body }</code> after trimming both strings.</p>",
+      "hints": [
+        "Return { title: title.trim(), body: body.trim() }."
+      ],
+      "starterCodes": {
+        "js": "function buildNotification(title, body) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function buildNotification(title, body) {\n  return { title: title.trim(), body: body.trim() };\n}"
+      },
+      "tests": [
+        {
+          "description": "Trims notification title",
+          "expected": {
+            "type": "string",
+            "value": "Saved"
+          },
+          "properties": {
+            "code": "buildNotification(\"  Saved  \", \"Done\").title"
+          }
+        }
+      ],
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Native OS Capabilities & Security"
+    },
+    "tauri_system_tray_and_menus": {
+      "id": "tauri_system_tray_and_menus",
+      "title": "System Tray Icons & Native Menus",
+      "body": "<p>Desktop utilities often live in the OS menu bar or system tray using Tauri's <code>TrayIconBuilder</code> and <code>MenuBuilder</code>.</p>",
+      "task": "<p>Write <code>createTrayMenuItems()</code> returning an array of menu item configs: <code>[{ id: \"show\", label: \"Show Window\" }, { id: \"quit\", label: \"Quit\" }]</code>.</p>",
+      "hints": [
+        "Return the two menu item objects in an array."
+      ],
+      "starterCodes": {
+        "js": "function createTrayMenuItems() {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function createTrayMenuItems() {\n  return [\n    { id: \"show\", label: \"Show Window\" },\n    { id: \"quit\", label: \"Quit\" }\n  ];\n}"
+      },
+      "tests": [
+        {
+          "description": "Returns 2 tray menu items",
+          "expected": {
+            "type": "integer",
+            "value": 2
+          },
+          "properties": {
+            "code": "createTrayMenuItems().length"
+          }
+        }
+      ],
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Native OS Capabilities & Security"
+    }
+  }
+}

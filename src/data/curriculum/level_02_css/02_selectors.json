@@ -1,0 +1,894 @@
+{
+  "id": "css_selectors",
+  "title": "CSS Selectors Deep Dive",
+  "description": "Target HTML elements on a page with CSS selectors.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "type_selectors",
+        "class_selectors",
+        "id_selectors",
+        "universal_selectors"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 4,
+      "lessonIds": [
+        "child_selector",
+        "descendant_selector",
+        "adjacent_sibling_selector",
+        "general_sibling_selector_"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 4",
+      "lessonCount": 4,
+      "lessonIds": [
+        "presence_and_exact_values",
+        "attribute_value_selectors_",
+        "attribute_value_selectors_ii",
+        "attribute_value_selectors_iii"
+      ]
+    }
+  ],
+  "lessons": {
+    "type_selectors": {
+      "id": "type_selectors",
+      "sectionId": "css_selectors",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Type selectors",
+      "body": "<p>CSS selectors let you style specific HTML elements instead of styling every element on a page.</p><p>For example, the selector <code>h1</code> styles all <code>h1</code> elements red without affecting other elements.</p><p>You can also select elements by their <code>class</code> or <code>id</code> attributes. The selector <code>.my-class</code> targets every element with the class <code>my-class</code>.</p>\n<h3>What are CSS Selectors?</h3><p>CSS selectors are patterns that match HTML elements on a web page so you can style them.</p><p>You can combine selectors to target specific elements. Common selector types include:</p><ol><li>Type selectors</li><li>Class selectors</li><li>ID selectors</li><li>Universal selectors</li></ol>\n<p>Type selectors target HTML elements by their tag name. For example, <code>h1</code> selects all <code>h1</code> elements on the page.</p><p>Examples:</p><ul><li><code>h1</code> selects all <code>h1</code> elements</li><li><code>p</code> selects all <code>p</code> elements</li><li><code>img</code> selects all <code>img</code> elements</li><li><code>div</code> selects all <code>div</code> elements</li></ul><p>Write the tag name followed by curly braces containing style declarations:</p><pre><code class=\"language-css\">tagname {\n   /* styling properties */\n}</code></pre><p>This rule styles all <code>&lt;h1&gt;</code> elements with red text and a 34px font size:</p><pre><code class=\"language-css\">h1 {\n   color: red;\n   font-size: 34px;\n}</code></pre><p>You can combine a type selector with a pseudo-class. This rule styles the first <code>h1</code> element blue:</p><pre><code class=\"language-css\">h1:first-child {\n color: blue;\n}</code></pre><p>To apply the same styles to multiple tag types, separate the selectors with commas:</p><pre><code class=\"language-css\">h2, h3, h4 {\n    font-style: italic;\n}</code></pre>",
+      "task": "<p>Write a CSS rule to style all <code>h1</code>, <code>h2</code>, and <code>h3</code> elements with red text and bold font weight.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Type Selector Exercise</title>\n  <style>\n    /* CSS Code goes here */\n  </style>\n</head>\n<body>\n  <h1>This is a heading</h1>\n  <h2>This is a subheading</h3>\n  <h3>This is another subheading</h3>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Type Selector Exercise</title>\n  <style>\n    h1, h2, h3 {\n      color: red;\n      font-weight: bold;\n    }\n  </style>\n</head>\n<body>\n  <h1>This is a heading</h1>\n  <h2>This is a subheading</h3>\n  <h3>This is another subheading</h3>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h1"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h2"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h3"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "700",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h1"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "700",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h2"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "700",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h3"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_selectors": {
+      "id": "class_selectors",
+      "sectionId": "css_selectors",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Class selectors",
+      "body": "<p>A class selector matches elements that have a specific <code>class</code> attribute. You can add the same class to multiple HTML elements to style them as a group.</p><p>Write a period (<code>.</code>) followed by the class name. For example, <code>.my-class</code> selects all elements with <code>class=\"my-class\"</code>:</p><pre><code class=\"language-css\">.my-class {\n  color: red;\n  font-size: 2em;\n}</code></pre><p>Add the class to an HTML element like this:</p><pre><code class=\"language-css\">&lt;div class=\"my-class\"&gt;&lt;/div&gt;</code></pre><p>All elements with <code>my-class</code> will have red text and a font size of <code>2em</code>.</p>",
+      "task": "<ul><li>Create a web page with three <code>h1</code> elements.</li><li>Add a class to the first <code>h1</code> element.</li><li>Add another class to the second <code>h1</code> element.</li><li>Use a CSS class selector to make the first <code>h1</code> element red with a font size of <code>64px</code>.</li><li>Use another CSS class selector to make the second <code>h1</code> element blue with a font size of <code>32px</code>.</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n  <title>Class Selector Exercise</title>\n  <style>\n    /* CSS Code goes here */\n  </style>\n</head>\n<body>\n  \n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n  <title>Class Selector Exercise</title>\n  <style>\n    .my-class {\n      color: red;\n      font-size: 64px;\n    }\n    .your-class {\n      color: blue;\n      font-size: 32px;\n    }\n  </style>\n</head>\n<body>\n  <h1 class=\"my-class\">This is my first h1.</h1>\n  <h1 class=\"your-class\">This is my second h1.</h1>\n  <h1>This is my third h1.</h1>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//h1[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//h1[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "64px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//h1[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//h1[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "32px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//h1[2]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "id_selectors": {
+      "id": "id_selectors",
+      "sectionId": "css_selectors",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "ID selectors",
+      "body": "<p>An ID selector matches a single HTML element with a specific <code>id</code> attribute. An <code>id</code> uniquely identifies one element on a page.</p><p>Write a hash symbol (<code>#</code>) followed by the ID value. For example, <code>#my-id</code> selects the element with <code>id=\"my-id\"</code>:</p><pre><code class=\"language-css\">#my-id {\n  color: red;\n  font-size: 2em;\n}</code></pre><p>Add an ID to an HTML element like this:</p><pre><code class=\"language-css\">&lt;div id=\"my-id\"&gt;&lt;/div&gt;</code></pre><p>The element with <code>id=\"my-id\"</code> will have red text and a font size of <code>2em</code>.</p>",
+      "task": "<ul><li>Create a web page with two <code>div</code> elements.</li><li>Give the first <code>div</code> element the ID <code>my-id</code>.</li><li>Use an ID selector to give the <code>div</code> with ID <code>my-id</code> any text color other than black and a font size of <code>30px</code>.</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n  <title>ID Selector Exercise</title>\n  <style>\n    /* CSS Code goes here */\n  </style>\n</head>\n<body>\n    \n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n  <title>ID Selector Exercise</title>\n  <style>\n    #my-id {\n      color: red;\n      font-size: 30px;\n    }\n  </style>\n</head>\n<body>\n  <div id=\"my-id\">This is my first div.</div>\n  <div>This is my second div.</div>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "my-id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "my-id"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "universal_selectors": {
+      "id": "universal_selectors",
+      "sectionId": "css_selectors",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Universal selectors",
+      "body": "<p>The universal selector (<code>*</code>) selects every element on a web page.</p><pre><code class=\"language-css\">* {\r\n  color: red;\r\n  font-size: 2em;\r\n}</code></pre><p>This rule makes all elements on the page red with a font size of <code>2em</code>.</p><p><strong>When to use universal selectors</strong></p><p>Use the universal selector to apply default styles across the whole page, such as setting a base font size of <code>16px</code> on every element, or styling elements that have no class or ID.</p>",
+      "task": "<ul><li>Create a web page with two <code>div</code> elements.</li><li>Do not give either <code>div</code> a class or ID attribute.</li><li>Use a universal selector to make all <code>div</code> elements red with a font size of <code>80px</code>.</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n  <title>Universal Selector Exercise</title>\n  <style>\n    /* CSS Code goes here */\n  </style>\n</head>\n<body>\n \n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n  <title>Universal Selector Exercise</title>\n  <style>\n    * {\n      color: red;\n      font-size: 80px;\n    }\n  </style>\n</head>\n<body>\n  <div>This is my first div.</div>\n  <div>This is my second div.</div>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "80px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "80px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div[2]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "child_selector": {
+      "id": "child_selector",
+      "sectionId": "css_selectors",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Child selector",
+      "body": "<p>A child selector matches elements that are direct children of a specified element. Write a greater-than sign (<code>&gt;</code>) between two selectors.</p><p>Consider this HTML:</p><pre><code class=\"language-html\">&lt;div class=\"parent\"&gt;\n   &lt;p&gt;This is a direct child paragraph.&lt;/p&gt;\n   &lt;div&gt;\n       &lt;p&gt;This is an indirect child paragraph.&lt;/p&gt;\n   &lt;/div&gt;\n&lt;/div&gt;</code></pre><p>Target only the direct child paragraph with the child combinator:</p><pre><code class=\"language-css\">.parent &gt; p {\n    color: blue;\n}</code></pre><p>Only the direct child paragraph turns blue. The paragraph nested inside the inner <code>&lt;div&gt;</code> stays unchanged.</p><p>Child selectors keep styles from leaking into deeper nested elements. For example, <code>p &gt; a</code> styles links that sit directly inside a <code>p</code> element without affecting links nested elsewhere.</p>",
+      "task": "<p>Given the HTML structure, write a CSS rule using the child combinator to give the direct <code>&lt;li&gt;</code> children inside the <code>&lt;ul&gt;</code> element a yellow background color.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n  <title>Child Selector Exercise</title>\n  <style>\n    /* CSS Code goes here */\n  </style>\n</head>\n<body>\n  <ul class=\"list\">\n    <li>This is a direct list item.</li>\n    <div>\n        <li>This is an indirect list item.</li>\n    </div>\n</ul>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n  <title>Child Selector Exercise</title>\n  <style>\n    .list > li {\n    background-color: yellow;\n}\n  </style>\n</head>\n<body>\n  <ul class=\"list\">\n    <li>This is a direct list item.</li>\n    <div>\n        <li>This is an indirect list item.</li>\n    </div>\n</ul>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//li[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div/li"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "descendant_selector": {
+      "id": "descendant_selector",
+      "sectionId": "css_selectors",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Descendant selector",
+      "body": "<p>A descendant selector uses a space between two selectors to match elements nested inside another element at any depth, not just direct children.</p><h3>Syntax</h3><pre><code class=\"language-css\">selector1 selector2 {\n  /* property declarations */\n}</code></pre><p>Example:</p><pre><code class=\"language-html\">&lt;html&gt;\n&lt;head&gt;\n  &lt;title&gt;Combinator&lt;/title&gt;\n  &lt;style&gt;\n    div p {\n      color: red;\n      font-size: 2em;\n    }\n  &lt;/style&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div&gt;\n    &lt;p&gt;This is a paragraph.&lt;/p&gt;\n    &lt;p&gt;This is another paragraph.&lt;/p&gt;\n  &lt;/div&gt;\n&lt;/body&gt;\n&lt;/html&gt;</code></pre><p>Both paragraphs inside the <code>&lt;div&gt;</code> get red text and a font size of <code>2em</code>.</p><p><strong>Child selector vs. descendant selector</strong></p><p>A descendant selector (<code>div p</code>) matches every <code>p</code> inside a <code>div</code> at any nesting depth. A child selector (<code>div &gt; p</code>) matches only <code>p</code> elements that are direct children of a <code>div</code>.</p>",
+      "task": "<p>Using the same HTML structure, write a CSS rule with a descendant selector to style all <code>&lt;p&gt;</code> elements inside <code>.list</code> at any nesting depth. Give them a custom color, font size, and font family.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n    <title>Descendant Selector Exercise</title>\n    <style>\n        /* CSS Code goes here */\n    </style>\n</head>\n<body>\n<div>\n    <p>This paragraph is not inside a list</p>\n    <ul class=\"list\">\n        <li>\n            <p>This is a paragraph inside a list item.</p>\n        </li>\n        <li>\n            <div>\n                <p>This is a paragraph inside a nested div within a list item.</p>\n            </div>\n        </li>\n    </ul>\n</div>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n    <title>Descendant Selector Exercise</title>\n    <style>\n        .list p {\n            color: green;\n            font-size: 24px;\n            font-family: consolas;\n        }\n    </style>\n</head>\n<body>\n<div>\n    <p>This paragraph is not inside a list</p>\n    <ul class=\"list\">\n        <li>\n            <p>This is a paragraph inside a list item.</p>\n        </li>\n        <li>\n            <div>\n                <p>This is a paragraph inside a nested div within a list item.</p>\n            </div>\n        </li>\n    </ul>\n</div>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div/p"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div/p"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div/ul/li/p"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div/ul/li/p"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//li/p[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div/ul/li/div/p"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "adjacent_sibling_selector": {
+      "id": "adjacent_sibling_selector",
+      "sectionId": "css_selectors",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Adjacent sibling selector",
+      "body": "<p>An adjacent sibling selector matches an element that shares the same parent as another element and appears immediately after it. Write a plus sign (<code>+</code>) between the two selectors.</p><h3>Syntax</h3><pre><code class=\"language-css\">former_element + target_element {\n  /* style properties */\n}</code></pre><p>Consider this HTML:</p><pre><code class=\"language-html\">&lt;div class=\"container\"&gt;\n   &lt;p&gt;First paragraph&lt;/p&gt;\n   &lt;span&gt;Adjacent span&lt;/span&gt;\n   &lt;p&gt;Second paragraph&lt;/p&gt;\n&lt;/div&gt;</code></pre><p>To style the <code>&lt;span&gt;</code> that comes immediately after a paragraph:</p><pre><code class=\"language-css\">p + span {\n   font-weight: bold;\n}</code></pre><p>The \"Adjacent span\" text becomes bold.</p>",
+      "task": "<ul><li>Create a web page with a <code>p</code> element and a <code>span</code> element.</li><li>Use an adjacent sibling selector to give the <code>span</code> element immediately following the <code>p</code> element a red border.</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n    <title>Adjacent Sibling Selector Exercise</title>\n    <style>\n        /* CSS Code goes here */\n    </style>\n</head>\n<body>\n    \n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n    <title>Adjacent Sibling Selector Exercise</title>\n    <style>\n        p + span {\n          border: 1px solid red;\n        }\n    </style>\n</head>\n<body>\n    <p>This is a paragraph.</p>\n    <span>This is a span.</span>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "span"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "general_sibling_selector_": {
+      "id": "general_sibling_selector_",
+      "sectionId": "css_selectors",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "General sibling selector",
+      "body": "<p>A general sibling selector targets elements that share the same parent and appear anywhere after a specified element. Write a tilde (<code>~</code>) between the two selectors.</p><p><strong>Syntax:</strong></p><pre><code class=\"language-css\">element ~ target-element {\n    /* Styles applied to target-element */\n}</code></pre><p><strong>Example:</strong></p><p>HTML:</p><pre><code class=\"language-html\">&lt;div class=\"box\"&gt;&lt;/div&gt;\n&lt;p&gt;Paragraph 1&lt;/p&gt;\n&lt;p&gt;Paragraph 2&lt;/p&gt;\n&lt;p&gt;Paragraph 3&lt;/p&gt;\n&lt;div class=\"highlight\"&gt;&lt;/div&gt;\n&lt;p&gt;Paragraph 4&lt;/p&gt;</code></pre><p>CSS:</p><pre><code class=\"language-css\">.box ~ p {\n    color: gray;\n}</code></pre><p>Every <code>&lt;p&gt;</code> element after <code>&lt;div class=\"box\"&gt;</code> gets gray text.</p>",
+      "task": "<p>Given the HTML structure, set a custom background color on all <code>&lt;h3&gt;</code> elements that come after the <code>&lt;h2&gt;</code> element.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "\n<html>\n<head>\n  <title>General Sibling Selector Exercise</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n  <div class=\"content\">\n    <h2>Introduction</h2>\n    <p>Content goes here...</p>\n    <h3>Subsection 1</h3>\n    <p>More content...</p>\n    <h3>Subsection 2</h3>\n    <p>Even more content...</p>\n</div>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n  <title>General Sibling Selector Exercise</title>\n  <style>\n    h2 ~ h3 {\n        background-color: lightgray;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"content\">\n    <h2>Introduction</h2>\n    <p>Content goes here...</p>\n    <h3>Subsection 1</h3>\n    <p>More content...</p>\n    <h3>Subsection 2</h3>\n    <p>Even more content...</p>\n</div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "h2"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "h3"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "presence_and_exact_values": {
+      "id": "presence_and_exact_values",
+      "sectionId": "css_selectors",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Presence and Exact Values",
+      "body": "<p>Attribute selectors target HTML elements based on their attributes or attribute values. You can match elements that have a given attribute, an exact attribute value, or a value matching a pattern.</p><p>Select all elements with a <code>class</code> attribute:</p><pre><code class=\"language-css\">[class]</code></pre><p>Select all elements where <code>class</code> equals <code>my-class</code>:</p><pre><code class=\"language-css\">[class=\"my-class\"]</code></pre><p>Select all elements where <code>href</code> starts with <code>https://</code>:</p><pre><code class=\"language-css\">[href^=\"https://\"]</code></pre><h3>When to use attribute selectors</h3><p>Use attribute selectors when you want to:</p><ul><li>Style form inputs by their <code>type</code> attribute</li><li>Target links based on their URL prefix or file extension</li><li>Match elements with custom <code>data-*</code> attributes</li><li>Select elements that do not have dedicated classes or IDs</li></ul>\n<p>You can select elements based on whether an attribute exists or whether it equals an exact value.</p><p><strong>Attribute presence selector</strong></p><p>Put the attribute name in square brackets to match every element that has that attribute, regardless of its value:</p><pre><code class=\"language-css\">/* Selects all elements with a \"target\" attribute */\n[target] {\n   color: blue;\n}</code></pre><p><strong>Exact value selector</strong></p><p>Add <code>=</code> and a quoted value inside the brackets to match elements with that exact attribute value:</p><pre><code class=\"language-css\">/* Selects the element with \"data-type\" attribute having the value \"important\" */\n[data-type=\"important\"] {\n   font-weight: bold;\n}</code></pre><p><strong>Example</strong></p><p>HTML:</p><pre><code class=\"language-html\">&lt;p&gt;This is a &lt;span target=\"link\"&gt;link&lt;/span&gt; element.&lt;/p&gt;\n&lt;p data-type=\"important\"&gt;This is an important paragraph.&lt;/p&gt;</code></pre><p>CSS:</p><pre><code class=\"language-css\">[target] {\n   text-decoration: underline;\n}\n[data-type=\"important\"] {\n   color: red;\n}</code></pre>",
+      "task": "<p>Style the HTML form using attribute selectors:</p><ol><li>Add a <code>green</code> border to input fields where <code>type</code> is <code>\"text\"</code>.</li><li>Set the background color of input fields where <code>type</code> is <code>\"email\"</code> to <code>lightblue</code>.</li><li>Set the text color of input fields where <code>type</code> is <code>\"password\"</code> to <code>red</code>.</li></ol>",
+      "hints": [
+        "<p>Combine a tag selector and an attribute selector like this:</p><pre><code class=\"language-css\">input[type=\"text\"]</code></pre>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n<title>Styled Form</title>\n<style>\n    /* Apply styles to form fields based on attribute values */\n</style>\n</head>\n<body>\n<form>\n    <label for=\"name\">Name:</label>\n    <input type=\"text\" name=\"name\" id=\"name\">\n    \n    <label for=\"email\">Email:</label>\n    <input type=\"email\" name=\"email\" id=\"email\">\n    \n    <label for=\"password\">Password:</label>\n    <input type=\"password\" name=\"password\" id=\"password\">\n    \n    <input type=\"submit\" value=\"Submit\">\n</form>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n<title>Styled Form</title>\n<style>\n    /* Apply styles to form fields based on attribute values */\n\n    /* Green border for input fields with attribute \"type\" set to \"text\" */\n    input[type=\"text\"] {\n        border: 2px solid green; /* Green border */\n        padding: 5px;\n    }\n    \n    /* Light blue background for input fields with attribute \"type\" set to \"email\" */\n    input[type=\"email\"] {\n        background-color: lightblue; /* Light blue background */\n        padding: 5px;\n    }\n    \n    /* Red text color for input fields with attribute \"type\" set to \"password\" */\n    input[type=\"password\"] {\n        color: red; /* Red text color */\n        padding: 5px;\n    }\n</style>\n</head>\n<body>\n<form>\n    <label for=\"name\">Name:</label>\n    <input type=\"text\" name=\"name\" id=\"name\">\n\n    <label for=\"email\">Email:</label>\n    <input type=\"email\" name=\"email\" id=\"email\">\n    \n    <label for=\"password\">Password:</label>\n    <input type=\"password\" name=\"password\" id=\"password\">\n    \n    <input type=\"submit\" value=\"Submit\">\n</form>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "input[type=\"text\"]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(173, 216, 230)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "input[type=\"email\"]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "input[type=\"password\"]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "attribute_value_selectors_": {
+      "id": "attribute_value_selectors_",
+      "sectionId": "css_selectors",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Attribute Value Selectors",
+      "body": "<p>You can match elements whose attribute value starts with a specific string using the <code>[attribute^=\"value\"]</code> syntax.</p><p><strong>HTML:</strong></p><pre><code class=\"language-html\">&lt;button class=\"btn-primary\"&gt;Primary Button&lt;/button&gt;\n&lt;button class=\"btn-secondary\"&gt;Secondary Button&lt;/button&gt;\n&lt;button class=\"btn-tertiary\"&gt;Tertiary Button&lt;/button&gt;</code></pre><p><strong>CSS:</strong></p><pre><code class=\"language-css\">/* Selects buttons with class attribute values starting with \"btn-\" */\n[class^=\"btn-\"] {\n   background-color: lightgray;\n}</code></pre><p>All three buttons get a <code>lightgray</code> background because their <code>class</code> values start with <code>\"btn-\"</code>.</p>",
+      "task": "<p>Given the HTML list, use a CSS attribute selector to give a custom background color to list items whose <code>data-category</code> attribute starts with <code>\"fruit-\"</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Attribute Value Starting With Selector</title>\n    <style>\n        /* Your CSS code here */\n    </style>\n</head>\n<body>\n    <ul>\n        <li data-category=\"fruit-apple\">Apple</li>\n        <li data-category=\"vegetable-carrot\">Carrot</li>\n        <li data-category=\"fruit-banana\">Banana</li>\n        <li data-category=\"fruit-orange\">Orange</li>\n        <li data-category=\"grain-rice\">Rice</li>\n    </ul>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Attribute Value Starting With Selector</title>\n    <style>\n        /* Selects <li> elements with data-category attribute values starting with \"fruit-\" */\n        li[data-category^=\"fruit-\"] {\n            background-color: lightgreen;\n        }\n    </style>\n</head>\n<body>\n    <ul>\n        <li data-category=\"fruit-apple\">Apple</li>\n        <li data-category=\"vegetable-carrot\">Carrot</li>\n        <li data-category=\"fruit-banana\">Banana</li>\n        <li data-category=\"fruit-orange\">Orange</li>\n        <li data-category=\"grain-rice\">Rice</li>\n    </ul>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//li[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//li[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//li[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//li[4]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//li[5]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "attribute_value_selectors_ii": {
+      "id": "attribute_value_selectors_ii",
+      "sectionId": "css_selectors",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Attribute Value Selectors II",
+      "body": "<p>You can match elements whose attribute value ends with a specific string using the <code>[attribute$=\"value\"]</code> syntax.</p><p><strong>HTML:</strong></p><pre><code class=\"language-html\">&lt;button class=\"btn-primary\"&gt;Primary Button&lt;/button&gt;\n&lt;button class=\"btn-secondary\"&gt;Secondary Button&lt;/button&gt;\n&lt;button class=\"btn-tertiary\"&gt;Tertiary Button&lt;/button&gt;</code></pre><p><strong>CSS:</strong></p><pre><code class=\"language-css\">/* Selects buttons with class attribute values ending with \"-tertiary\" */\n[class$=\"-tertiary\"] {\n   background-color: lightcoral;\n}</code></pre><p>Only the button with <code>class=\"btn-tertiary\"</code> gets a <code>lightcoral</code> background.</p>",
+      "task": "<p>Each music track is a <code>&lt;div&gt;</code> with a <code>data-track</code> attribute indicating its format (<code>\"mp3\"</code>, <code>\"wav\"</code>, or <code>\"flac\"</code>).</p><p>Use attribute selectors that match the end of the value to:</p><ol><li>Give a unique background color to tracks whose <code>data-track</code> ends with <code>\"mp3\"</code>.</li><li>Give a unique background color to tracks whose <code>data-track</code> ends with <code>\"wav\"</code>.</li><li>Give a unique background color to tracks whose <code>data-track</code> ends with <code>\"flac\"</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Music Tracks</title>\n    <style>\n        /* Your CSS code here */\n    </style>\n</head>\n<body>\n    <div data-track=\"a-mp3\">Track 1 (MP3)</div>\n    <div data-track=\"a-wav\">Track 2 (WAV)</div>\n    <div data-track=\"a-flac\">Track 3 (FLAC)</div>\n    <div data-track=\"b-mp3\">Track 4 (MP3)</div>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Music Tracks</title>\n    <style>\n        /* Styles for MP3 tracks */\n        [data-track$=\"mp3\"] {\n            background-color: lightblue;\n            color: white;\n        }\n\n        /* Styles for WAV tracks */\n        [data-track$=\"wav\"] {\n            background-color: lightgreen;\n        }\n\n        /* Styles for FLAC tracks */\n        [data-track$=\"flac\"] {\n            background-color: lightcoral;\n            color: white;\n        }\n    </style>\n</head>\n<body>\n    <div data-track=\"mp3\">Track 1 (MP3)</div>\n    <div data-track=\"wav\">Track 2 (WAV)</div>\n    <div data-track=\"flac\">Track 3 (FLAC)</div>\n    <div data-track=\"mp3\">Track 4 (MP3)</div>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div[4]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "attribute_value_selectors_iii": {
+      "id": "attribute_value_selectors_iii",
+      "sectionId": "css_selectors",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Attribute Value Selectors III",
+      "body": "<p>You can match elements whose attribute value contains a specific substring anywhere inside it using the <code>[attribute*=\"value\"]</code> syntax.</p><p><strong>HTML:</strong></p><pre><code class=\"language-html\">&lt;div class=\"tag fruit\"&gt;Apple&lt;/div&gt;\n&lt;div class=\"tag vegetable\"&gt;Carrot&lt;/div&gt;\n&lt;div class=\"tag fruit\"&gt;Banana&lt;/div&gt;\n&lt;div class=\"tag fruit\"&gt;Orange&lt;/div&gt;\n&lt;div class=\"tag grain\"&gt;Rice&lt;/div&gt;</code></pre><p><strong>CSS:</strong></p><pre><code class=\"language-css\">/* Selects &lt;div&gt; elements with class attribute values containing \"fruit\" */\n[class*=\"fruit\"] {\n   color: green;\n}</code></pre><p>The <code>&lt;div&gt;</code> elements whose <code>class</code> contains <code>\"fruit\"</code> get green text.</p>",
+      "task": "<p>Each product is a <code>&lt;div&gt;</code> with a <code>data-tags</code> attribute (such as <code>\"electronics\"</code>, <code>\"clothing\"</code>, or <code>\"accessories\"</code>).</p><p>Use attribute substring selectors to:</p><ol><li>Give a unique background color to products whose <code>data-tags</code> contains <code>\"electronics\"</code>.</li><li>Give a unique border to products whose <code>data-tags</code> contains <code>\"clothing\"</code>.</li><li>Give a unique background color to products whose <code>data-tags</code> contains <code>\"accessories\"</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Product List</title>\n    <style>\n        /* Your CSS code here */\n    </style>\n</head>\n<body>\n    <div data-tags=\"electronics\">Smartphone</div>\n    <div data-tags=\"clothing\">T-Shirt</div>\n    <div data-tags=\"accessories\">Sunglasses</div>\n    <div data-tags=\"electronics clothing\">Headphones</div>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Product List</title>\n    <style>\n        /* Styles for electronics products */\n        [data-tags*=\"electronics\"] {\n            background-color: lightblue;\n            color: white;\n        }\n\n        /* Styles for clothing products */\n        [data-tags*=\"clothing\"] {\n            border: 4px solid black\n        }\n\n        /* Styles for accessories products */\n        [data-tags*=\"accessories\"] {\n            background-color: lightcoral;\n            color: white;\n        }\n    </style>\n</head>\n<body>\n    <div data-tags=\"electronics\">Smartphone</div>\n    <div data-tags=\"clothing\">T-Shirt</div>\n    <div data-tags=\"accessories\">Sunglasses</div>\n    <div data-tags=\"electronics clothing\">Headphones</div>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px none rgb(255, 255, 255)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div[4]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px none rgb(255, 255, 255)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div[4]"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

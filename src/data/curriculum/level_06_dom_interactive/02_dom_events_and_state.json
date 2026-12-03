@@ -1,0 +1,1496 @@
+{
+  "id": "js_in_action",
+  "title": "JavaScript in Action",
+  "description": "Use JavaScript with HTML and CSS to build interactive page components.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 4,
+      "lessonIds": [
+        "tabs",
+        "accordion_expandcollapse",
+        "modal_openclose",
+        "dropdown"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 3,
+      "lessonIds": [
+        "input_validation",
+        "custom_error_messages",
+        "submit_buttons"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 3,
+      "lessonIds": [
+        "toast_message",
+        "dismissible_banners",
+        "loading_indicators"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 2,
+      "lessonIds": [
+        "show_the_toast_message",
+        "hide_the_toast_message"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 3,
+      "lessonIds": [
+        "mobile_burger_menu_toggle",
+        "collapsible_side_navigation",
+        "dropdown_menus"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Chapter 6",
+      "lessonCount": 2,
+      "lessonIds": [
+        "darklight_themes",
+        "save_theme_choice"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Chapter 7",
+      "lessonCount": 3,
+      "lessonIds": [
+        "css_transitions",
+        "animate_elements_on_scroll",
+        "button_click_animations"
+      ]
+    },
+    {
+      "index": 8,
+      "title": "Chapter 8",
+      "lessonCount": 3,
+      "lessonIds": [
+        "variables",
+        "event_listeners_",
+        "css_transition"
+      ]
+    },
+    {
+      "index": 9,
+      "title": "Chapter 9",
+      "lessonCount": 4,
+      "lessonIds": [
+        "interactive_faq_accordion",
+        "login_form",
+        "responsive_navbar",
+        "blog_page_with_theme"
+      ]
+    }
+  ],
+  "lessons": {
+    "tabs": {
+      "id": "tabs",
+      "sectionId": "js_in_action",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Tabs",
+      "body": "<p>Tabs let users switch between panels of content without leaving the page. Here we build them with JavaScript:</p><ol><li data-list-item-id=\"e64eac23f968db74639f160791ba07666\">Use the CSS <code>display</code> property (<code>none</code> and <code>block</code>) to hide and show panels.</li><li data-list-item-id=\"eec5f259bd00444fe9fe262983a238929\">Pass the target panel's ID when a tab button is clicked.</li><li data-list-item-id=\"e44373e9e15f625727c26bdea04e5a758\">Hide all tab panels with <code>querySelectorAll</code> and <code>forEach</code>.</li><li data-list-item-id=\"e283b9f9a051fff553a71283c10639878\">Show the panel that matches the passed ID.</li></ol><pre><code class=\"language-html\">&lt;div class=\"tabs\"&gt;\n  &lt;button class=\"tab\" onclick=\"openTab('services')\"&gt;Services&lt;/button&gt;\n  &lt;button class=\"tab\" onclick=\"openTab('contact')\"&gt;Contact&lt;/button&gt;\n&lt;/div&gt;\n\n&lt;div id=\"services\" class=\"tab-content\"&gt;Our services are listed here.&lt;/div&gt;\n&lt;div id=\"contact\" class=\"tab-content\" style=\"display:none;\"&gt;Contact us at contact@example.com.&lt;/div&gt;\n\n&lt;script&gt;\n  function openTab(tabId) {\n    // Hide all tab contents\n    document.querySelectorAll('.tab-content').forEach(el =&gt; el.style.display = 'none');\n    // Show the selected tab\n    document.getElementById(tabId).style.display = 'block';\n  }\n&lt;/script&gt;</code></pre>",
+      "task": "<p>The <code>openTab()</code> function is already written. Wire up the buttons:</p><ol><li data-list-item-id=\"eeddbcf7d1fb00b0d489c57010cbc707f\">Add an <code>onclick</code> attribute to each tab button.</li><li data-list-item-id=\"e69da4b8c5c2a5402a8f3b7e6db8371c8\">Call <code>openTab()</code> inside each handler.</li><li data-list-item-id=\"e0d80efbef9a01870cfb3c929e843f679\">Pass the matching panel ID (<code>home</code>, <code>about</code>, or <code>contact</code>).</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div//button[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "onclick"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div//button[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "onclick"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div//button[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "onclick"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "accordion_expandcollapse": {
+      "id": "accordion_expandcollapse",
+      "sectionId": "js_in_action",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Accordion (expand/collapse)",
+      "body": "<p>An <strong>accordion</strong> expands and collapses content sections when the user clicks a header, which is common for FAQ lists.</p><ol><li data-list-item-id=\"e6bc8bcf0d3d17648aa3bcb620585420f\">Pair each toggle <strong>button</strong> with a hidden <strong>content element</strong> (<code>display: none</code>).</li><li data-list-item-id=\"e8f00fc1a2582c9fec842ab88964ba446\">Clicking the button calls a function with the content element's ID.</li><li data-list-item-id=\"e05d6ddb7557138c70229ff1fa93880e4\">The function toggles visibility:<ul><li data-list-item-id=\"eb6dfdbe228b80ea7eb47e02cabe0be15\">If <code>display</code> is <code>block</code>, set it to <code>none</code>.</li><li data-list-item-id=\"ec13b0478c8c1a300b7676b50e81d29b7\">Otherwise, set it to <code>block</code>.</li></ul></li></ol><pre><code class=\"language-html\">&lt;button onclick=\"toggle('p1')\"&gt;Question 1&lt;/button&gt;\n&lt;div id=\"p1\" style=\"display:none;\"&gt;Answer 1&lt;/div&gt;\n\n&lt;script&gt;\n  function toggle(id) {\n    const element = document.getElementById(id);\n    if (element.style.display === \"block\") {\n      element.style.display = \"none\";\n    } else {\n      element.style.display = \"block\";\n    }\n  }\n&lt;/script&gt;</code></pre>",
+      "task": "<p>The accordion currently has three questions. Add a fourth one:</p><ol><li data-list-item-id=\"e956f40be4a512755599a70b028549233\">Add a <code>&lt;button&gt;</code> with the text: <i>Should I add milk or drink it black?</i></li><li data-list-item-id=\"e7bfea0dceda6ee740d9e4c65d8be2977\">Set <code>onclick=\"togglePanel('q4')\"</code> on the button.</li><li data-list-item-id=\"e0c2bd2e22657421f20ff4b6b7f5514e7\">Create a <code>&lt;div&gt;</code> with <code>id=\"q4\"</code> and class <code>panel</code>.</li><li data-list-item-id=\"e918aa5005147bf10bd34b692edbc573a\">Inside the div, add the answer:<br><i>It depends on your taste! Black coffee has stronger flavor, while milk softens the bitterness.</i></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "It depends on your taste! Black coffee has stronger flavor, while milk softens the bitterness.",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div[4]",
+            "by": "xpath",
+            "type": "text",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "q4",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div[4]",
+            "by": "xpath",
+            "type": "attr",
+            "action": "click",
+            "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "panel",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div[4]",
+            "by": "xpath",
+            "type": "attr",
+            "action": "click",
+            "attr": "class"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Should I add milk or drink it black?",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//button[4]",
+            "by": "xpath",
+            "type": "text",
+            "attr": "class"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "togglePanel('q4')",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//button[4]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "onclick"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "modal_openclose": {
+      "id": "modal_openclose",
+      "sectionId": "js_in_action",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Modal (open/close)",
+      "body": "<p>A <strong>modal</strong> is a dialog box overlaid on top of the page for login forms, alerts, or confirmations:</p><ol><li data-list-item-id=\"e6c2c6955f40d5509404cacad040bf4d2\">The modal starts hidden (<code>display: none</code>).</li><li data-list-item-id=\"e785735b56ff746788987c84d72bbaed9\">Clicking the open button calls <code>openModal()</code>, which sets <code>display: block</code>.</li><li data-list-item-id=\"e1541588580392ccb335735dc96fa506a\">Clicking the close button (×) calls <code>closeModal()</code>, which sets <code>display: none</code>.</li><li data-list-item-id=\"e9efbbbf280be0b0b25ecc085a84b69e1\">Modals often also close when the user clicks the dark overlay outside the dialog.</li></ol><pre><code class=\"language-html\">&lt;!-- Button to open modal --&gt;\n&lt;button onclick=\"openModal()\"&gt;Open Modal&lt;/button&gt;\n&lt;!-- Modal overlay + content --&gt;\n&lt;div id=\"overlay\" style=\"display:none;\"&gt;\n  &lt;div class=\"modal\"&gt;\n    &lt;span onclick=\"closeModal()\"&gt;×&lt;/span&gt;\n    &lt;p&gt;This is a modal window.&lt;/p&gt;\n  &lt;/div&gt;\n&lt;/div&gt;\n&lt;script&gt;\n  function openModal() {\n    document.getElementById(\"overlay\").style.display = \"block\";\n  }\n  function closeModal() {\n    document.getElementById(\"overlay\").style.display = \"none\";\n  }\n&lt;/script&gt;</code></pre>",
+      "task": "<p>You have a page with space-themed buttons that call <code>openModal</code> when clicked. Complete <code>openModal</code> so the modal becomes visible:</p><ul><li data-list-item-id=\"e25a8f9014e2e1ac178934871c084837e\">Set the <code>display</code> style of the element with ID <code>\"fact\"</code> to <code>\"block\"</code>.</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "button",
+            "by": "tag",
+            "type": "action",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "block",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "fact",
+            "by": "id",
+            "type": "css_prop",
+            "action": "click",
+            "attr": "display"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "dropdown": {
+      "id": "dropdown",
+      "sectionId": "js_in_action",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Dropdown",
+      "body": "<p>A click-triggered dropdown toggles a menu's visibility when the user clicks its button.</p><p>HTML:</p><pre><code class=\"language-html\">&lt;div class=\"dropdown\"&gt;\n  &lt;button class=\"dropdown-toggle\"&gt;Select an option&lt;/button&gt;\n  &lt;div class=\"dropdown-menu\"&gt;\n    &lt;a href=\"#\"&gt;Option 1&lt;/a&gt;\n    &lt;a href=\"#\"&gt;Option 2&lt;/a&gt;\n    &lt;a href=\"#\"&gt;Option 3&lt;/a&gt;\n  &lt;/div&gt;\n&lt;/div&gt;</code></pre><p>CSS:</p><pre><code class=\"language-css\">.dropdown {\n  position: relative;\n  display: inline-block;\n}\n.dropdown-menu {\n  display: none;\n  position: absolute;\n  background-color: #f9f9f9;\n  z-index: 1;\n}\n.show {\n  display: block;\n}</code></pre><p>JavaScript:</p><pre><code class=\"language-javascript\">const dropdownToggle = document.querySelector('.dropdown-toggle');\nconst dropdownMenu = document.querySelector('.dropdown-menu');\n\ndropdownToggle.addEventListener('click', function() {\n  dropdownMenu.classList.toggle('show');\n});</code></pre><p>Each click adds or removes the <code>show</code> class on <code>.dropdown-menu</code>.</p>",
+      "task": "<p>Your task:</p><ol><li data-list-item-id=\"e9b0905fbe24b923c7717724980ec3cda\">Add a third option named <strong>\"Logout\"</strong> with class <code>logout</code> inside the dropdown menu.</li><li data-list-item-id=\"ef70924fe2807ea989cdce60f9dcc4990\">Inside the click event listener, add the line that toggles the <code>\"show\"</code> class on the dropdown menu.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Logout",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div//div//a[3]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Logout",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div//div//a[3]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div//button",
+            "by": "xpath",
+            "type": "action",
+            "action": "click",
+            "attr": "class"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dropdown-menu show",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div//div",
+            "by": "xpath",
+            "type": "attr",
+            "action": "click",
+            "attr": "class"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "input_validation": {
+      "id": "input_validation",
+      "sectionId": "js_in_action",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Input validation",
+      "body": "<p><strong>Real-time validation</strong> checks form input as the user types instead of waiting for submission.</p><p>HTML input:</p><pre><code class=\"language-html\">&lt;input type=\"text\" id=\"username\" placeholder=\"Enter username\"&gt;</code></pre><p>JavaScript listener checking for at least 5 characters:</p><pre><code class=\"language-javascript\">const usernameInput = document.getElementById('username');\nconst usernameError = document.getElementById('usernameError');\n\nusernameInput.addEventListener('input', function() {\n    // Get the current value\n    const value = this.value;\n    \n    // Check if it meets our criteria\n \tif (value.length &lt; 5) {\r\n        usernameInput.style.borderColor = \"red\";\r\n      } else {\r\n        usernameInput.style.borderColor = \"green\";\r\n      }\n});</code></pre><p>The border turns <strong>red</strong> when the value is under 5 characters and <strong>green</strong> when valid.</p>",
+      "task": "<p>You have a page with an email input field.</p><p><strong>Complete the line inside the existing <code>if</code> block</strong> so that:</p><ul><li data-list-item-id=\"eadfe3771b7278499ea937d44c60b73f9\">When the email contains <code>\"@\"</code>,</li><li data-list-item-id=\"e8f35cd861017ff7cfa0618aa9abb7f0c\">the input's border becomes <code>\"2px solid rgb(0, 250, 0)\"</code>.</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "2px solid rgb(204, 204, 204)",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "email",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "border"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2px solid rgb(0, 250, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "email",
+            "by": "id",
+            "type": "css_prop",
+            "action": "type",
+            "actionValue": "@",
+            "attr": "border"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "custom_error_messages": {
+      "id": "custom_error_messages",
+      "sectionId": "js_in_action",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Custom error messages",
+      "body": "<p>Custom error messages tell users why an input value is invalid.</p><p>HTML with an input and a message span:</p><pre><code class=\"language-python\">&lt;input type=\"text\" id=\"username\" placeholder=\"Enter username\"&gt;\n&lt;span id=\"usernameError\" class=\"error\"&gt;&lt;/span&gt;</code></pre><p>JavaScript validation:</p><pre><code class=\"language-python\">const usernameInput = document.getElementById('username');\nconst usernameError = document.getElementById('usernameError');\n\nusernameInput.addEventListener('input', function() {\n    if (this.value.length &lt; 5) {\n        usernameError.textContent = \"Username must be at least 5 characters long\";\n        usernameError.style.color = \"red\";\n    } else {\n        usernameError.textContent = \"\";\n    }\n});</code></pre><p>If the username has fewer than 5 characters, the span displays a red error message.</p>",
+      "task": "<p>You have an email input field and a message element below it.</p><p>Inside the event listener, add an <strong>if-else statement</strong> that checks if the input value includes <strong><code>@</code></strong>:</p><ul><li data-list-item-id=\"ed7b8c7a0cceed001f49cc9303128ae83\">If it does, display \"Looks good!\"</li><li data-list-item-id=\"ecd37e74d54635bba7990a05d18d3a272\">Otherwise, display \"Please enter a valid email address\"</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "input",
+            "by": "tag",
+            "type": "action",
+            "typeValue": "@",
+            "action": "type",
+            "actionValue": "@"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Looks good!",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "message",
+            "by": "class",
+            "type": "text",
+            "typeValue": "@",
+            "action": "type",
+            "actionValue": "@"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "submit_buttons": {
+      "id": "submit_buttons",
+      "sectionId": "js_in_action",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Submit buttons",
+      "body": "<p>Submit buttons send form data when clicked or when the user presses Enter.</p><p>HTML form:</p><pre><code class=\"language-html\">&lt;form id=\"myForm\"&gt;\n  &lt;input type=\"text\" placeholder=\"Enter your name\"&gt;\n  &lt;button type=\"submit\"&gt;Submit&lt;/button&gt;\n&lt;/form&gt;</code></pre><p><code>type=\"submit\"</code> marks the button as the form's submit trigger.</p><p>Handle the submission in JavaScript:</p><pre><code class=\"language-javascript\">const form = document.getElementById('myForm');\n\nform.addEventListener('submit', function(event) {\n  event.preventDefault(); // Prevents the default form submission\n  console.log('Form submitted!'); // This prints a message in the console\n});</code></pre><p><code>preventDefault()</code> stops the browser from reloading the page so JavaScript can handle the form instead.</p>",
+      "task": "<p>Your task:</p><ol><li data-list-item-id=\"eeee0b5c86a4cde34977799939ad4642e\">Add a Submit button to the form with <code>type=\"submit\"</code>.</li><li data-list-item-id=\"eaeb0c2882a05e8249a9882f4d908ecc4\">Inside the submit listener, set the <code>textContent</code> of <code>message</code> to \"Submitted successfully\".</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "button",
+            "by": "tag",
+            "type": "action",
+            "action": "submit",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Submitted successfully",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "message",
+            "by": "class",
+            "type": "text",
+            "action": "submit",
+            "attr": "type"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "toast_message": {
+      "id": "toast_message",
+      "sectionId": "js_in_action",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Toast message",
+      "body": "<p>A <strong>toast message</strong> is a brief notification that appears on screen and disappears after a few seconds.</p><p>HTML:</p><pre><code class=\"language-html\">&lt;div class=\"container\"&gt;\n    &lt;button id=\"showToast\"&gt;Show Toast&lt;/button&gt;\n    &lt;div id=\"toast\" class=\"hidden\"&gt;This is a toast message!&lt;/div&gt;\n&lt;/div&gt;</code></pre><p>CSS with <code>.hidden</code> and <code>.show</code> classes:</p><pre><code class=\"language-css\">.toast {\n    position: fixed;\n    bottom: 20px;\n    left: 50%;\n    background-color: #333;\n    color: white;\n    padding: 15px 25px;\n}\n.show {\n    opacity: 1;\n}\n.hidden {\n    display: none;\n}</code></pre><p>JavaScript to show the toast and hide it after 3 seconds:</p><pre><code class=\"language-javascript\">const showToastBtn = document.getElementById('showToast');\nconst toast = document.getElementById('toast');\n\nshowToastBtn.addEventListener('click', function() {\r\n    toast.classList.remove('hidden');\r\n    toast.classList.add('show');\r\n\r\n    setTimeout(function() {\r\n        toast.classList.remove('show');\r\n        toast.classList.add('hidden');\r\n    }, 3000);\r\n});</code></pre>",
+      "task": "<p>Style the toast so it is ready to be shown and hidden:</p><ol><li data-list-item-id=\"ec6ff87892b91e803f9f91e53a2251d6d\">Position it at the <strong>bottom center</strong> of the page using <code>position: fixed</code>, <code>bottom</code>, and <code>left</code>.</li><li data-list-item-id=\"e3787271f1b52a6f8240081fe8a3ab91f\">Set a readable <strong>background color</strong> and <strong>text color</strong>.</li><li data-list-item-id=\"e47e159df99f21fe5f18673fe443ada7e\">Add <strong>padding</strong>.</li><li data-list-item-id=\"e169bc48485bdbb0b16b66588a7d81ace\">Round the corners.</li><li data-list-item-id=\"e08f12baf52ed5327b8036465cff57fae\">Set <code>opacity</code> to <code>0</code> so it starts hidden before JavaScript shows it.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "fixed",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "toast",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "position"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "auto",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "toast",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "left"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "auto",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "toast",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "bottom"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "toast",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "padding"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "toast",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "opacity"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "toast",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "border-radius"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "dismissible_banners": {
+      "id": "dismissible_banners",
+      "sectionId": "js_in_action",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Dismissible banners",
+      "body": "<p>A <strong>dismissible banner</strong> sits at the top or bottom of a page and includes a close (×) button so the user can hide it without reloading.</p><p>HTML:</p><pre><code class=\"language-html\">&lt;div class=\"banner\" id=\"banner\"&gt;\n  &lt;p&gt;This is an important announcement!&lt;/p&gt;\n  &lt;button id=\"closeBanner\"&gt;X&lt;/button&gt;\n&lt;/div&gt;</code></pre><p>CSS:</p><pre><code class=\"language-css\">.banner {\n  background-color: #1e90ff;\n  color: white;\n  padding: 15px 20px;\n  text-align: center;\n  position: relative;\n\n}\n\n.banner button {\n  position: absolute;\n  right: 10px;\n  top: 10px;\n  border: none;\n\n  cursor: pointer;\n}</code></pre><p>JavaScript:</p><pre><code class=\"language-javascript\">const banner = document.getElementById('banner');\nconst closeBtn = document.getElementById('closeBanner');\n\ncloseBtn.addEventListener('click', function() {\n  banner.style.display = 'none';\n});\n</code></pre><p>Clicking the close button sets <code>display: none</code> on the banner.</p>",
+      "task": "<p>Hide the banner when the close button is clicked:</p><ol><li data-list-item-id=\"ea1d375c0d33b623c8f269f8ad8bf5093\">Attach a click event listener to the close button.</li><li data-list-item-id=\"e48309717ec52556d00ea92c3acf2b49a\">Inside the handler, set the banner's <code>display</code> style to <code>none</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "closeBanner",
+            "by": "id",
+            "type": "action",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "banner",
+            "by": "id",
+            "type": "css_prop",
+            "action": "click",
+            "attr": "display"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "loading_indicators": {
+      "id": "loading_indicators",
+      "sectionId": "js_in_action",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Loading indicators",
+      "body": "<p>Loading indicators (such as spinners) show that a form submission or data request is still running.</p><p>HTML:</p><pre><code class=\"language-html\">&lt;button id=\"loadBtn\"&gt;Load Data&lt;/button&gt;\n&lt;div id=\"loading-spinner\" class=\"spinner-hidden\"&gt;\n  &lt;div class=\"spinner\"&gt;&lt;/div&gt;\n&lt;/div&gt;</code></pre><p>CSS for the spinning wheel and a <code>.hidden</code> helper class:</p><pre><code class=\"language-css\">.spinner {\n  width: 40px;\n  height: 40px;\n  border: 4px solid #f3f3f3;\n  border-top: 4px solid #3498db;\n  border-radius: 50%;\n  animation: spin 1s linear infinite;\n}\n.hidden {\n  display: none;\n}\n@keyframes spin {\n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(360deg); }\n}</code></pre><p>JavaScript to show and hide the spinner:</p><pre><code class=\"language-javascript\">const loadBtn = document.getElementById(\"loadBtn\");\nconst spinner = document.getElementById(\"spinner\");\n\nloadBtn.addEventListener(\"click\", function () {\n  // Show spinner\n  spinner.classList.remove(\"hidden\");\n\n  // After 3 seconds, hide spinner and show alert\n  setTimeout(function () {\n    spinner.classList.add(\"hidden\");\n    alert(\"Data loaded successfully!\");\n  }, 3000);\n});</code></pre><p>Clicking the button shows the spinner for 3 seconds, then hides it and triggers an alert.</p>",
+      "task": "<p>Your task:</p><ol><li data-list-item-id=\"e1b37f31ca505ba4c0fbf8a1f410e3512\">Inside the button's click event listener, remove the <code>\"hidden\"</code> class from the spinner <strong>before</strong> the <code>setTimeout</code> call.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "loadBtn",
+            "by": "id",
+            "type": "action",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "block",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "spinner",
+            "by": "id",
+            "type": "css_prop",
+            "action": "click",
+            "attr": "display"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "show_the_toast_message": {
+      "id": "show_the_toast_message",
+      "sectionId": "js_in_action",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Show the Toast Message",
+      "body": "",
+      "task": "<p>Build a form that displays a toast notification for 3 seconds when submitted.</p><p>JavaScript steps:</p><ol><li class=\"ck-list-marker-bold\" data-list-item-id=\"ea89327b84287a41caf12e81644e75434\"><strong>Add the event listener:</strong><ul><li data-list-item-id=\"e7941aeed0626e1a68d578708acaa5efa\">Store the <strong>form</strong> element in a variable.</li><li data-list-item-id=\"ec9db2fcd31afb9327fe1f87968e2d81b\">Store the <strong>toast</strong> element in a variable.</li><li data-list-item-id=\"e2e342a5dd3f20c03e4afc0a419191b47\">Attach a <code>\"submit\"</code> event listener to the form.</li></ul></li><li class=\"ck-list-marker-bold\" data-list-item-id=\"ebea1aac1c98647ff3c7528eda94649c9\"><strong>Inside the event listener:</strong><ul><li data-list-item-id=\"ea035fdb9e6516371e4ef051cc6cb50a2\">Call <code>event.preventDefault()</code> to stop the page from reloading.</li><li data-list-item-id=\"e1ea589b75afeef05fd68523bece7e1a6\">Add the <code>\"show\"</code> class to the toast.</li><li data-list-item-id=\"ebc654a60702532a2bdc0004483dcded7\">Remove the <code>\"hidden\"</code> class from the toast.</li></ul></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "button",
+            "by": "tag",
+            "type": "action",
+            "action": "submit"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "toast",
+            "by": "class",
+            "type": "css_prop",
+            "action": "submit",
+            "attr": "opacity"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "hide_the_toast_message": {
+      "id": "hide_the_toast_message",
+      "sectionId": "js_in_action",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Hide the Toast Message",
+      "body": "",
+      "task": "<p><strong>Hide the Toast After 3 Seconds</strong></p><ol><li data-list-item-id=\"eb07227a6e536056e658a1dd5243b85ff\">Use <code>setTimeout()</code> for a 3-second delay.</li><li data-list-item-id=\"e9e6a80925e220af763c7a456120490e4\">Inside the timeout callback, add the <code>\"hidden\"</code> class to the toast element.</li><li data-list-item-id=\"eafa87af2fcee193f6fc5e908eb70439b\">Remove the <code>\"show\"</code> class from the toast element.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "button",
+            "by": "tag",
+            "type": "action",
+            "action": "submit"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "button",
+            "by": "tag",
+            "type": "action",
+            "action": "delay",
+            "actionValue": "3"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "toast hidden",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "toast",
+            "by": "id",
+            "type": "attr",
+            "action": "delay",
+            "actionValue": "3",
+            "attr": "class"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "mobile_burger_menu_toggle": {
+      "id": "mobile_burger_menu_toggle",
+      "sectionId": "js_in_action",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Mobile burger menu toggle",
+      "body": "<p>On small screens, websites often replace the full navigation bar with a <strong>burger icon</strong>. Clicking it toggles the menu's visibility with JavaScript.</p><p>HTML with a three-bar button and a hidden <code>&lt;nav&gt;</code>:</p><pre><code class=\"language-html\">&lt;button id=\"burger-btn\" class=\"burger-menu\"&gt;\n  &lt;span class=\"bar\"&gt;&lt;/span&gt;\n  &lt;span class=\"bar\"&gt;&lt;/span&gt;\n  &lt;span class=\"bar\"&gt;&lt;/span&gt;\n&lt;/button&gt;\n\n&lt;nav id=\"mobile-nav\" class=\"hidden\"&gt;\n  &lt;ul&gt;\n    &lt;li&gt;&lt;a href=\"#\"&gt;Home&lt;/a&gt;&lt;/li&gt;\n    &lt;li&gt;&lt;a href=\"#\"&gt;About&lt;/a&gt;&lt;/li&gt;\n    &lt;li&gt;&lt;a href=\"#\"&gt;Services&lt;/a&gt;&lt;/li&gt;\n    &lt;li&gt;&lt;a href=\"#\"&gt;Contact&lt;/a&gt;&lt;/li&gt;\n  &lt;/ul&gt;\n&lt;/nav&gt;</code></pre><p>CSS:</p><pre><code class=\"language-css\">.burger-menu {\n  display: block;\n  cursor: pointer;\n  background: none;\n  border: none;\n  padding: 10px;\n}\n\n.bar {\n  display: block;\n  width: 25px;\n  height: 3px;\n  margin: 5px 0;\n  background-color: #333;\n}\n\n.hidden {\n  display: none;\n}\n\n/* Show the navigation when it doesn't have the hidden class */\nnav:not(.hidden) {\n  display: block;\n}</code></pre><p>JavaScript:</p><pre><code class=\"language-javascript\">// Select the burger button and mobile navigation\nconst burgerBtn = document.getElementById('burger-btn');\nconst mobileNav = document.getElementById('mobile-nav');\n\n// Add click event listener to the burger button\nburgerBtn.addEventListener('click', function() {\n  // Toggle the hidden class on the mobile navigation\n  mobileNav.classList.toggle('hidden');\n});</code></pre><p>Each click toggles the <code>hidden</code> class on the navigation menu.</p>",
+      "task": "<p>Inside the burger button's click event listener, add two lines:</p><ol><li data-list-item-id=\"e6f0c19f97e390861bdff8de927df3c59\">Toggle the <code>\"active\"</code> class on the <strong>button</strong> to animate the three lines into an \"X\".</li><li data-list-item-id=\"e3d6a727c530005b01c68c9ca73f0fc64\">Toggle the <code>\"active\"</code> class on the <strong>menu</strong> to show and hide it.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "myButton",
+            "by": "id",
+            "type": "action",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "block",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "myMenu",
+            "by": "id",
+            "type": "css_prop",
+            "action": "click",
+            "attr": "display"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "collapsible_side_navigation": {
+      "id": "collapsible_side_navigation",
+      "sectionId": "js_in_action",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Collapsible side navigation",
+      "body": "<p>A collapsible side navigation panel stays hidden off-screen (<code>width: 0</code>) and slides open when a button is clicked.</p><p>HTML:</p><pre><code class=\"language-html\">&lt;button id=\"toggleNav\"&gt;☰ Menu&lt;/button&gt;\n\n&lt;nav id=\"sideNav\" class=\"sidenav\"&gt;\n  &lt;a href=\"#\"&gt;Home&lt;/a&gt;\n  &lt;a href=\"#\"&gt;About&lt;/a&gt;\n  &lt;a href=\"#\"&gt;Services&lt;/a&gt;\n  &lt;a href=\"#\"&gt;Contact&lt;/a&gt;\n&lt;/nav&gt;</code></pre><p>CSS:</p><pre><code class=\"language-css\">.sidenav {\n  height: 100%;\n  width: 0;\n  position: fixed;\n  top: 0;\n  left: 0;\n  background-color: #111;\n  overflow-x: hidden;\n  transition: 0.3s;\n  padding-top: 60px;\n}\n\n.sidenav.open {\n  width: 250px;\n}</code></pre><p>JavaScript:</p><pre><code class=\"language-javascript\">const toggleBtn = document.getElementById('toggleNav');\nconst sideNav = document.getElementById('sideNav');\n\ntoggleBtn.addEventListener('click', function() {\n  sideNav.classList.toggle('open');\n});</code></pre>",
+      "task": "<p>Wire up the menu button:</p><p><strong>HTML:</strong> Connect the menu button to a JavaScript function using <code>onclick</code>.</p><p><strong>JavaScript:</strong> Write a function that opens the side navigation by setting its width to <code>250px</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "open-btn",
+            "by": "class",
+            "type": "action",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "250px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sideNav",
+            "by": "id",
+            "type": "css_prop",
+            "action": "click",
+            "attr": "width"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "dropdown_menus": {
+      "id": "dropdown_menus",
+      "sectionId": "js_in_action",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Dropdown menus",
+      "body": "<p><strong>Dropdown menus</strong> show extra options when clicked without taking up permanent layout space.</p><p>HTML:</p><pre><code class=\"language-html\">&lt;div class=\"dropdown\"&gt;\n  &lt;button class=\"dropdown-toggle\"&gt;Menu&lt;/button&gt;\n  &lt;div class=\"dropdown-menu\"&gt;\n    &lt;a href=\"#\"&gt;Option 1&lt;/a&gt;\n    &lt;a href=\"#\"&gt;Option 2&lt;/a&gt;\n    &lt;a href=\"#\"&gt;Option 3&lt;/a&gt;\n  &lt;/div&gt;\n&lt;/div&gt;</code></pre><p>JavaScript:</p><pre><code class=\"language-javascript\">// Get the dropdown toggle button\nconst dropdownToggle = document.querySelector('.dropdown-toggle');\n\n// Get the dropdown menu\nconst dropdownMenu = document.querySelector('.dropdown-menu');\n\n// Add click event listener to the toggle button\ndropdownToggle.addEventListener('click', function() {\n  // Toggle the 'show' class on the dropdown menu\n  dropdownMenu.classList.toggle('show');\n});</code></pre><p>CSS:</p><pre><code class=\"language-css\">.dropdown-menu {\n  display: none;\n}\n\n.dropdown-menu.show {\n  display: block;\n}</code></pre><p>Clicking \"Menu\" shows the dropdown; clicking again hides it.</p>",
+      "task": "<p>Create a dropdown menu that toggles when a button is clicked.</p><p><strong>Steps:</strong></p><ol><li class=\"ck-list-marker-bold\" data-list-item-id=\"ed22419e4a00a539d85ffe4d534ef75bb\"><strong>In HTML:</strong><ul><li data-list-item-id=\"e2a591f2d24a56df3fde6cbe513cf308f\">Add an <code>onclick</code> attribute to the button that calls <code>toggleDropdown</code>.</li></ul></li><li class=\"ck-list-marker-bold\" data-list-item-id=\"e2edac7101f637746452ad25c8d2b1bf2\"><strong>In JavaScript:</strong><ul><li data-list-item-id=\"e250f1c55ed37171df1e7c78968319a00\">Create a function named <code>toggleDropdown</code>.</li><li data-list-item-id=\"e2c7484a71ef0d633aaa55af8f5ea9620\">Inside it, toggle the <code>\"show\"</code> class on the element with ID <code>\"myDropdown\"</code>.</li></ul></li></ol>",
+      "hints": [
+        "<p>Use <code>classList.toggle()</code> to add or remove the <code>\"show\"</code> class.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "dropbtn",
+            "by": "class",
+            "type": "action",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dropdown-content show",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "myDropdown",
+            "by": "id",
+            "type": "attr",
+            "action": "click",
+            "attr": "class"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "darklight_themes": {
+      "id": "darklight_themes",
+      "sectionId": "js_in_action",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Dark/light themes",
+      "body": "<p>You can toggle a dark theme with JavaScript by switching a class on <code>document.body</code>.</p><p>HTML:</p><pre><code class=\"language-html\">&lt;button id=\"themeToggle\"&gt;Theme Toggle&lt;/button&gt;</code></pre><p>CSS:</p><pre><code class=\"language-html\">&lt;style&gt;\n  :root {\n    --background-color: #ffffff;\n    --text-color: #333333;\n  }\n  \n  body {\n    background-color: var(--background-color);\n    color: var(--text-color);\n    transition: background-color 0.3s, color 0.3s;\n  }\n  \n  .dark-theme {\n    --background-color: #222222;\n    --text-color: #f5f5f5;\n  }\n&lt;/style&gt;</code></pre><p>JavaScript:</p><pre><code class=\"language-javascript\">\nconst themeToggle = document.getElementById('themeToggle');\n  \nthemeToggle.addEventListener('click', function() {\n  document.body.classList.toggle('dark-theme');\n});</code></pre>",
+      "task": "<p>Inside the button's click event listener, toggle the <code>\"dark-mode\"</code> class on <code>document.body</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "themeToggle",
+            "by": "id",
+            "type": "action",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(34, 34, 34)",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "body",
+            "by": "tag",
+            "type": "css_prop",
+            "action": "click",
+            "attr": "background-color"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "save_theme_choice": {
+      "id": "save_theme_choice",
+      "sectionId": "js_in_action",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Save theme choice",
+      "body": "<p>To keep a user's light or dark theme choice across reloads, store it in <strong><code>localStorage</code></strong>.</p><ol><li data-list-item-id=\"e54e9353b9cacc06a59a302865278c9e7\">When the user toggles the theme, save the new value in <code>localStorage</code>.</li><li data-list-item-id=\"e8118540daa16477c21a4211623426986\">On page load, read <code>localStorage</code> and apply the saved theme.</li></ol><p>HTML:</p><pre><code class=\"language-html\">&lt;button id=\"themeToggle\"&gt;Toggle Theme&lt;/button&gt;</code></pre><p>CSS:</p><pre><code class=\"language-css\">body.dark-mode {\n  background-color: #222;\n  color: #fff;\n}</code></pre><p>JavaScript:</p><pre><code class=\"language-javascript\">const button = document.getElementById(\"themeToggle\");\n\n// Apply saved theme on page load\nif (localStorage.getItem(\"theme\") === \"dark\") {\n  document.body.classList.add(\"dark-mode\");\n}\n\nbutton.addEventListener(\"click\", function () {\n  document.body.classList.toggle(\"dark-mode\");\n\n  // Save preference\n  if (document.body.classList.contains(\"dark-mode\")) {\n    localStorage.setItem(\"theme\", \"dark\");\n  } else {\n    localStorage.setItem(\"theme\", \"light\");\n  }\n});</code></pre>",
+      "task": "<p>Build a theme toggle that persists the user's choice:</p><ol><li data-list-item-id=\"e9ebea6b9b5e132b637c2bb5fd3b24578\"><strong>On page load:</strong><ol><li data-list-item-id=\"ee722bc528d8d06c115a08ca0950262c4\">If <code>\"dark\"</code> is stored in <code>localStorage</code>, add the <code>\"dark-mode\"</code> class to <code>body</code>.</li></ol></li><li data-list-item-id=\"e47a55632ca9b9ce046a6cbec24f32e10\"><strong>On toggle button click:</strong><ol><li data-list-item-id=\"e0f5b93d2cdeb4f8208495ba63eb648cb\">Toggle the <code>\"dark-mode\"</code> class on <code>body</code>.</li><li data-list-item-id=\"eae784d42b3f11ca9bd62bf00a35b6281\">Save the current theme in <code>localStorage</code>.</li></ol></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "themeToggle",
+            "by": "id",
+            "type": "action",
+            "action": "click",
+            "attr": "background-color"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dark-mode",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "body",
+            "by": "tag",
+            "type": "attr",
+            "action": "click",
+            "attr": "class"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "css_transitions": {
+      "id": "css_transitions",
+      "sectionId": "js_in_action",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "CSS transitions",
+      "body": "<p>CSS transitions animate property changes (such as fading, sliding, or resizing) when JavaScript adds or removes a class.</p><p>HTML:</p><pre><code class=\"language-html\">&lt;button id=\"toggleBtn\"&gt;Toggle Box&lt;/button&gt;\n&lt;div id=\"box\" class=\"box\"&gt;&lt;/div&gt;</code></pre><p><code>.box</code> defines a transition on <code>opacity</code>, so adding <code>.hidden</code> (<code>opacity: 0</code>) fades the box out instead of hiding it immediately:</p><pre><code class=\"language-css\">.box {\n  width: 100px;\n  height: 100px;\n  background-color: teal;\n  transition: opacity 0.5s ease; /* for class toggle */\n  opacity: 1;\n}\n\n.hidden {\n  opacity: 0;\n}</code></pre><p>JavaScript:</p><pre><code class=\"language-javascript\">const button = document.getElementById(\"toggleBtn\");\nconst box = document.getElementById(\"box\");\n\nbutton.addEventListener(\"click\", function () {\n  // opacity fades\n  box.classList.toggle(\"hidden\");\n});</code></pre>",
+      "task": "<p>Create a toggle button that fades a box in and out:</p><ol><li data-list-item-id=\"ec6e38ae0ff2caa3ea85e57bd75c8a15c\">Store two elements in variables using <code>document.getElementById()</code>:<ul><li data-list-item-id=\"e7eea5e1dc12476302cf98036825bef06\">The toggle button</li><li data-list-item-id=\"e4d158850b3906a3a522ed6d22f856a81\">The fade box</li></ul></li><li data-list-item-id=\"e3555ca625103aaaf03736da1a3426a39\">Attach a <code>click</code> event listener to the toggle button.</li><li data-list-item-id=\"edb0afe22ddd91a9ea0c5de818e1f98fa\">Toggle the <code>\"hidden\"</code> class on the fade box when clicked.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "toggleBtn",
+            "by": "id",
+            "type": "action",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "box hidden",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "fadeBox",
+            "by": "id",
+            "type": "attr",
+            "action": "click",
+            "attr": "class"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "animate_elements_on_scroll": {
+      "id": "animate_elements_on_scroll",
+      "sectionId": "js_in_action",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Animate elements on scroll",
+      "body": "<p>To animate elements when they enter the viewport, check their position on scroll and add a class that triggers a CSS transition.</p><p>HTML:</p><pre><code class=\"language-html\">&lt;div class=\"animate-on-scroll\"&gt;This element will animate when scrolled into view&lt;/div&gt;</code></pre><p>CSS:</p><pre><code class=\"language-css\">.animate-on-scroll {\n  opacity: 0;\n  transform: translateY(20px);\n  transition: opacity 0.5s ease, transform 0.5s ease;\n}\n\n.animate-on-scroll.visible {\n  opacity: 1;\n  transform: translateY(0);\n}</code></pre><p>JavaScript loops over each element with <code>forEach</code> and checks its position with <code>getBoundingClientRect()</code>:</p><pre><code class=\"language-javascript\">function checkScroll() {\n  const elements = document.querySelectorAll('.animate-on-scroll');\n  \n  elements.forEach(element =&gt; {\n    // Get element position relative to viewport\n    const position = element.getBoundingClientRect();\n    \n    // If element is in viewport\n    if(position.top &lt; window.innerHeight) {\n      element.classList.add('visible');\n    }\n  });\n}\n\n// Run on scroll\nwindow.addEventListener('scroll', checkScroll);\n\n// Run once on page load\ncheckScroll();</code></pre>",
+      "task": "<p>Inside the loop, add an <strong>if statement</strong>:</p><ol><li data-list-item-id=\"e4ec446009fc0eacf5634caf540622438\">Check whether the element's <strong>top position</strong> is less than <code>window.innerHeight - 50</code>.</li><li data-list-item-id=\"ea18ef8cde34497243bf3f1f56e9f42f4\">If true, call <code>.classList.add(\"active\")</code> on the element.</li></ol><p>Elements within 50px of the bottom of the viewport will fade in as you scroll.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div[1]//div[3]",
+            "by": "xpath",
+            "type": "action",
+            "action": "scroll_to"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "fade-in card active",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div[1]//div[3]",
+            "by": "xpath",
+            "type": "attr",
+            "action": "scroll_to",
+            "attr": "class"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "button_click_animations": {
+      "id": "button_click_animations",
+      "sectionId": "js_in_action",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Button click animations",
+      "body": "<p>You can trigger a short CSS transition on button click by adding a class and removing it with <code>setTimeout</code>.</p><p>HTML:</p><pre><code class=\"language-html\">&lt;button id=\"animatedButton\"&gt;Click Me&lt;/button&gt;</code></pre><p>CSS:</p><pre><code class=\"language-css\">#animatedButton {\n  padding: 10px 20px;\n  background-color: #4CAF50;\n  color: white;\n  border: none;\n  border-radius: 4px;\n  cursor: pointer;\n  transition: transform 0.2s, background-color 0.2s;\n}</code></pre><p>JavaScript:</p><pre><code class=\"language-javascript\">const button = document.getElementById('animatedButton');\n\nbutton.addEventListener('click', function() {\n  // Add a class for the click effect\n  button.classList.add('button-clicked');\n  \n  // Remove the class after animation completes\n  setTimeout(function() {\n    button.classList.remove('button-clicked');\n  }, 200);\n});</code></pre><p>The combined selector <code>#animatedButton.button-clicked</code> has higher specificity than <code>#animatedButton</code>, so its <code>background-color</code> overrides the default while the class is active:</p><pre><code class=\"language-css\">#animatedButton.button-clicked {\n  transform: scale(0.95);\n  background-color: #45a049;\n}</code></pre>",
+      "task": "<p>Inside the click event listener, add the <code>\"button-clicked\"</code> class to the button.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "animatedButton",
+            "by": "id",
+            "type": "action",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "btn button-clicked",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "animatedButton",
+            "by": "id",
+            "type": "attr",
+            "action": "click",
+            "attr": "class"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "variables": {
+      "id": "variables",
+      "sectionId": "js_in_action",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Variables",
+      "body": "<p>Build a collapsible side navigation menu with a CSS transition for smooth opening and closing.</p>",
+      "task": "<ol><li data-list-item-id=\"eb9b4a43ec9a07b43770d848aa64608aa\">Give the menu <code>div</code> the ID <code>sideNav</code>.</li><li data-list-item-id=\"e189d0406914d3364c9a87e4483b4a298\">Create three variables in your script:</li></ol><ul><li data-list-item-id=\"efd580e4c267b66346a1169a7a31bf384\"><code>sideNav</code> for the side navigation element</li><li data-list-item-id=\"ef915cb7e085ea1703238740e778442ea\"><code>openBtn</code> for the open button</li><li data-list-item-id=\"ee63900867e88876b3bd398ac85977607\"><code>closeBtn</code> for the close button</li></ul>",
+      "hints": [
+        "<p>Use <code>document.getElementById()</code> for each variable.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "sideNav",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidenav",
+            "by": "class",
+            "type": "attr",
+            "attr": "id"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "event_listeners_": {
+      "id": "event_listeners_",
+      "sectionId": "js_in_action",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Event listeners",
+      "body": "",
+      "task": "<p>Add click handlers to open and close the navigation:</p><ol><li data-list-item-id=\"e63ffd29a49faddea86725d045f0a9b90\">When <code>openBtn</code> is clicked, set <code>sideNav</code> width to <code>250px</code>.</li><li data-list-item-id=\"eec28a89514de3a1323ae9d5ca85454de\">When <code>closeBtn</code> is clicked, set <code>sideNav</code> width back to <code>0</code>.</li></ol><p>Use arrow functions with <code>.addEventListener()</code> for both buttons.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "openBtn",
+            "by": "id",
+            "type": "action",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "250px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sideNav",
+            "by": "id",
+            "type": "css_prop",
+            "action": "click",
+            "attr": "width"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "closeBtn",
+            "by": "id",
+            "type": "action",
+            "action": "click",
+            "attr": "width"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sideNav",
+            "by": "id",
+            "type": "css_prop",
+            "action": "click",
+            "attr": "width"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "css_transition": {
+      "id": "css_transition",
+      "sectionId": "js_in_action",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "CSS transition",
+      "body": "",
+      "task": "<p>Animate the side navigation width:</p><ol><li data-list-item-id=\"e47764427aa22ca851bd68e407593ae2f\">Add the <code>transition</code> property to the side navigation CSS.</li><li data-list-item-id=\"e20cc28b233a79421ad50a4763c15397c\">Transition the <code>width</code> property over 0.3 to 0.5 seconds.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "all",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "sidenav",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "transition"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "interactive_faq_accordion": {
+      "id": "interactive_faq_accordion",
+      "sectionId": "js_in_action",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Interactive FAQ accordion",
+      "body": "",
+      "task": "<p>Make the FAQ question interactive so clicking it toggles the answer and rotates the \"+\" icon into \"×\":</p><p><strong>In JavaScript:</strong></p><ul><li data-list-item-id=\"e9db3bc10abaecdedc0cb2c3dd4108fb0\">Attach a click event listener to the FAQ question.</li><li data-list-item-id=\"eae329b68d59ba0c97b5f1e6ed3f3983b\">Toggle the <code>\"show\"</code> class on the answer when clicked.</li></ul><p><strong>In CSS:</strong></p><ul><li data-list-item-id=\"e12f1d678a417b722c8c39211097e6d36\">When the FAQ answer has the <code>\"show\"</code> class, set <code>opacity</code> to <code>1</code> and <code>max-height</code> to <code>300px</code>.</li></ul>",
+      "hints": [
+        "<p>Use <code>classList.toggle()</code> on the answer element.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "faq-question",
+            "by": "class",
+            "type": "action",
+            "action": "click",
+            "attr": "transition"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div//div//div[2]",
+            "by": "xpath",
+            "type": "css_prop",
+            "action": "click",
+            "attr": "opacity"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "300px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div//div//div[2]",
+            "by": "xpath",
+            "type": "css_prop",
+            "action": "click",
+            "attr": "max-height"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//div[1]//div[1]//div[1]",
+            "by": "xpath",
+            "type": "action",
+            "action": "click"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "login_form": {
+      "id": "login_form",
+      "sectionId": "js_in_action",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Login Form",
+      "body": "",
+      "task": "<p>Validate a login form when the login button is clicked. The username is pre-filled as <code>\"admin\"</code>.</p><ol><li class=\"ck-list-marker-bold\" data-list-item-id=\"eceb07e478e66145f07980b04979e8f09\"><strong>In JavaScript:</strong><ul><li data-list-item-id=\"eefd1009e0f940698bd479f9250c4267e\">Store references to the password input, login button, and message element.</li><li data-list-item-id=\"e0844e5a87cb40b63079cbcaa15fbbf92\">Attach a click event listener to the login button.</li></ul></li><li class=\"ck-list-marker-bold\" data-list-item-id=\"eef0464f95b4347a7c3521caaeb330da3\"><strong>On click:</strong><ul><li data-list-item-id=\"ee61ad1d40724b3a2645fa77ba0db8699\">Check if the password equals <code>\"admin123\"</code>.</li><li data-list-item-id=\"e1229ee51050e5db3453f0233d6ca3098\">If it matches, set the message text to <code>\"Logged in successfully!\"</code> and its class to <code>\"success\"</code>.</li><li data-list-item-id=\"e3d13e130fee983697ccd86a99c83ec88\">Otherwise, set the message text to <code>\"Invalid password\"</code> and its class to <code>\"error\"</code>.</li></ul></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "loginBtn",
+            "by": "id",
+            "type": "action",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "loginMsg",
+            "by": "id",
+            "type": "text",
+            "action": "click"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "responsive_navbar": {
+      "id": "responsive_navbar",
+      "sectionId": "js_in_action",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Responsive Navbar",
+      "body": "",
+      "task": "<p>You have the HTML and CSS for a burger menu and navigation bar on a Maya civilization page. Add the JavaScript:</p><ol><li data-list-item-id=\"e4e6dee1b6805ec9d3777a388319b4bc9\">Store the burger button using <code>getElementById(\"burger\")</code>.</li><li data-list-item-id=\"ecd0a89436464de2150aa16b550c5f630\">Store the navigation menu using <code>getElementById(\"navMenu\")</code>.</li><li data-list-item-id=\"ebd185c06f12066b4530c556dc71c9b67\">Add a click event listener to the button.</li><li data-list-item-id=\"efe53f0fff5e94ce2132092f55655ddeb\">Inside the listener:<ul><li data-list-item-id=\"ea7dd16881e6c8e21d15796bea4ef25f3\">Toggle the <code>\"active\"</code> class on the button to animate the three lines into an \"X\".</li><li data-list-item-id=\"e1f2e5b2e975e5f8157709ff1cc400c54\">Toggle the <code>\"active\"</code> class on the menu to show or hide the links.</li></ul></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "burger",
+            "by": "id",
+            "type": "action",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "nav-links",
+            "by": "class",
+            "type": "css_prop",
+            "action": "click",
+            "attr": "display"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "blog_page_with_theme": {
+      "id": "blog_page_with_theme",
+      "sectionId": "js_in_action",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Blog Page with Theme",
+      "body": "",
+      "task": "<p>You have the HTML and CSS for a photography blog page (<i>Lens &amp; Light</i>) with a theme toggle button and a newsletter signup form. Add the JavaScript:</p><ol><li data-list-item-id=\"edc50d9109ac108f8efdcf0a96aba4070\"><strong>Theme switch</strong>: Add a click event listener to the toggle button that toggles <code>dark-mode</code> on <code>&lt;body&gt;</code>.</li><li data-list-item-id=\"e718a673bbe159075236507f67cb6c20b\"><strong>Toast message</strong>: When the form is submitted, show the toast by removing <code>\"hidden\"</code> and adding <code>\"show\"</code> on the toast element.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "themeToggle",
+            "by": "id",
+            "type": "action",
+            "action": "click"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(34, 34, 34)",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "body",
+            "by": "tag",
+            "type": "css_prop",
+            "action": "click",
+            "attr": "background-color"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body//main//section//form//button",
+            "by": "xpath",
+            "type": "action",
+            "action": "submit"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "toast",
+            "by": "id",
+            "type": "css_prop",
+            "action": "submit",
+            "attr": "opacity"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "webdev",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "audit": "node --experimental-strip-types scripts/audit-curriculum.ts",
+    "lint": "oxlint --import-plugin",
+    "tauri": "tauri",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build"
+  },
+  "dependencies": {
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.9",
+    "@codemirror/lang-javascript": "^6.2.3",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/theme-one-dark": "^6.1.2",
+    "@codemirror/view": "^6.36.4",
+    "@lucide/svelte": "^1.81.0",
+    "canvas-confetti": "^1.9.4",
+    "clsx": "^2.1.1",
+    "codemirror": "^6.0.1",
+    "tailwind-merge": "^3.0.2"
+  },
+  "devDependencies": {
+    "@oxlint/plugins": "^1.95.0",
+    "@sveltejs/vite-plugin-svelte": "^4.0.0",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^22.13.4",
+    "autoprefixer": "^10.4.20",
+    "jsdom": "^26.0.0",
+    "oxlint": "^1.95.0",
+    "postcss": "^8.5.1",
+    "svelte": "^5.0.0",
+    "svelte-check": "^4.1.4",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^5.4.14",
+    "vitest": "^2.1.8"
+  }
+}

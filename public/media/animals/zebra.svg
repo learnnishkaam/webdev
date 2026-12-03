@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="savannaSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c2410c"/>
+      <stop offset="40%" stop-color="#ea580c"/>
+      <stop offset="70%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.25 0"/>
+    </filter>
+  </defs>
+
+  <!-- Savanna Backdrop -->
+  <rect width="600" height="450" fill="url(#savannaSky)"/>
+  <circle cx="480" cy="160" r="100" fill="url(#sunGlow)"/>
+
+  <!-- Acacia Silhouette & Distant Savanna Horizon -->
+  <g fill="#7c2d12" opacity="0.45">
+    <!-- Acacia tree right -->
+    <ellipse cx="480" cy="270" rx="55" ry="12"/>
+    <ellipse cx="505" cy="265" rx="35" ry="9"/>
+    <path d="M478,270 L480,320 L484,320 L482,270 Z"/>
+    <!-- Savanna ground line -->
+    <rect x="0" y="320" width="600" height="130"/>
+  </g>
+
+  <!-- Zebra Side Portrait (Crisp, Elegant Anatomical Contours) -->
+  <g id="zebra" transform="translate(110, 30)">
+    <!-- Shadow underneath -->
+    <ellipse cx="200" cy="400" rx="140" ry="18" fill="#000000" filter="url(#softShadow)"/>
+
+    <!-- 1. Right Ear (Behind) -->
+    <path d="M120,65 C115,20 135,10 145,50 Z" fill="#ffffff" stroke="#18181b" stroke-width="3"/>
+    <path d="M125,55 C122,30 132,25 138,50 Z" fill="#18181b"/>
+
+    <!-- 2. Zebra Mane (Standing Stiff Along Crest of Neck) -->
+    <!-- Base black strip along neck crest -->
+    <path d="M100,75 Q85,190 70,350 L102,350 Q112,190 120,75 Z" fill="#18181b"/>
+    <!-- Alternating Crisp White Mane Spikes -->
+    <polygon points="106,85 78,80 110,98" fill="#ffffff"/>
+    <polygon points="103,115 74,110 107,128" fill="#ffffff"/>
+    <polygon points="100,145 70,140 104,158" fill="#ffffff"/>
+    <polygon points="96,175 66,170 100,188" fill="#ffffff"/>
+    <polygon points="92,205 62,200 96,218" fill="#ffffff"/>
+    <polygon points="88,235 58,230 92,248" fill="#ffffff"/>
+    <polygon points="84,265 54,260 88,278" fill="#ffffff"/>
+    <polygon points="80,295 50,290 84,308" fill="#ffffff"/>
+    <polygon points="76,325 46,320 80,338" fill="#ffffff"/>
+
+    <!-- 3. Head & Arching Neck Base (Clean Ivory White) -->
+    <path d="
+      M 115,75
+      C 145,70 185,95 210,135
+      C 235,175 295,225 315,255
+      C 325,270 315,295 290,295
+      C 260,295 235,265 210,240
+      C 195,280 190,320 195,350
+      L 85,350
+      Q 105,190 115,75 Z
+    " fill="#ffffff" stroke="#18181b" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- 4. Left Ear (Foreground) -->
+    <path d="M140,70 C135,15 160,10 170,55 Z" fill="#ffffff" stroke="#18181b" stroke-width="3"/>
+    <path d="M145,60 C142,28 155,22 162,55 Z" fill="#18181b"/>
+
+    <!-- 5. Iconic Striping (Clean, Curved, Natural, Non-tangling) -->
+    <g fill="#18181b">
+      <!-- Neck Stripe 1 (Lowest) -->
+      <path d="M85,320 Q130,325 185,335 L182,348 Q130,338 85,335 Z"/>
+      <!-- Neck Stripe 2 -->
+      <path d="M88,280 Q135,285 188,300 L186,312 Q135,298 88,295 Z"/>
+      <!-- Neck Stripe 3 -->
+      <path d="M92,240 Q140,248 195,268 L192,280 Q140,260 92,255 Z"/>
+      <!-- Neck Stripe 4 -->
+      <path d="M96,200 Q145,210 205,235 L202,246 Q145,222 96,215 Z"/>
+      <!-- Neck Stripe 5 -->
+      <path d="M100,160 Q150,172 215,205 L212,216 Q150,185 100,175 Z"/>
+      <!-- Neck Stripe 6 (Upper) -->
+      <path d="M105,125 Q150,138 200,175 L196,186 Q150,150 105,138 Z"/>
+
+      <!-- Cheek Stripe 1 -->
+      <path d="M175,145 Q220,185 245,220 L238,226 Q215,192 170,152 Z"/>
+      <!-- Cheek Stripe 2 -->
+      <path d="M195,130 Q240,175 270,210 L264,216 Q235,182 190,138 Z"/>
+
+      <!-- Muzzle / Nose Bridge Stripes -->
+      <path d="M225,148 Q260,185 292,225 L286,230 Q255,192 220,154 Z"/>
+      <path d="M255,178 L298,225 L292,230 L250,182 Z"/>
+    </g>
+
+    <!-- 6. Soft Velvety Black Muzzle -->
+    <path d="
+      M 282,238
+      C 295,225 320,245 318,268
+      C 316,290 295,298 280,288
+      C 272,280 270,260 282,238 Z
+    " fill="#27272a"/>
+    <!-- Nostril -->
+    <ellipse cx="298" cy="265" rx="6" ry="3.5" fill="#09090b" transform="rotate(-25, 298, 265)"/>
+    <!-- Mouth curve -->
+    <path d="M292,282 Q302,285 312,278" stroke="#09090b" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+    <!-- 7. Expressive Dark Eye with Eyelash & Highlight -->
+    <ellipse cx="185" cy="115" rx="11" ry="8" fill="#18181b" transform="rotate(-15, 185, 115)"/>
+    <ellipse cx="185" cy="115" rx="9" ry="6.5" fill="#451a03" transform="rotate(-15, 185, 115)"/>
+    <circle cx="182" cy="112" r="3" fill="#ffffff"/>
+    <!-- Gentle brow arch -->
+    <path d="M172,105 Q185,98 198,107" stroke="#18181b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

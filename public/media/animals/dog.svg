@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 450" width="500" height="450">
+  <defs>
+    <radialGradient id="dogBg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="60%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </radialGradient>
+    <radialGradient id="furGolden" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="40%" stop-color="#f59e0b"/>
+      <stop offset="85%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+    <radialGradient id="furDark" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </radialGradient>
+    <filter id="furShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.15 0"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="500" height="450" fill="url(#dogBg)"/>
+  <ellipse cx="250" cy="400" rx="160" ry="24" fill="#000000" filter="url(#furShadow)"/>
+
+  <!-- Dog Body & Chest -->
+  <path d="M160,320 Q140,410 130,420 L370,420 Q360,410 340,320 Z" fill="url(#furGolden)"/>
+  <path d="M200,340 C230,370 270,370 300,340 C270,410 230,410 200,340 Z" fill="#fffbeb"/>
+
+  <!-- Floppy Ears (Behind Head) -->
+  <path d="M140,170 C90,190 70,270 110,310 C135,330 160,280 155,230 Z" fill="url(#furDark)"/>
+  <path d="M360,170 C410,190 430,270 390,310 C365,330 340,280 345,230 Z" fill="url(#furDark)"/>
+
+  <!-- Head Base -->
+  <ellipse cx="250" cy="220" rx="110" ry="100" fill="url(#furGolden)"/>
+
+  <!-- White Fur Blaze on Forehead -->
+  <path d="M235,130 C242,160 238,200 230,225 L270,225 C262,200 258,160 265,130 Z" fill="#fffbeb"/>
+
+  <!-- Snout / Muzzle -->
+  <ellipse cx="250" cy="265" rx="55" ry="42" fill="#fffbeb" stroke="#fef08a" stroke-width="1.5"/>
+
+  <!-- Cute Nose -->
+  <path d="M232,238 C238,234 262,234 268,238 C273,245 264,258 250,258 C236,258 227,245 232,238 Z" fill="#18181b"/>
+  <ellipse cx="244" cy="242" rx="4" ry="2.5" fill="#52525b"/>
+  <ellipse cx="256" cy="242" rx="4" ry="2.5" fill="#52525b"/>
+  <!-- Nose Specular Highlight -->
+  <circle cx="242" cy="239" r="2" fill="#ffffff"/>
+
+  <!-- Mouth & Happy Tongue -->
+  <path d="M250,258 L250,272" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M228,272 Q250,284 272,272" stroke="#18181b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Pink Tongue -->
+  <path d="M240,276 C240,305 260,305 260,276 Z" fill="#fb7185" stroke="#e11d48" stroke-width="1.5"/>
+  <line x1="250" y1="278" x2="250" y2="295" stroke="#e11d48" stroke-width="1.5"/>
+
+  <!-- Expressive Big Puppy Eyes -->
+  <!-- Left Eye -->
+  <circle cx="195" cy="195" r="19" fill="#18181b"/>
+  <circle cx="195" cy="195" r="17" fill="#451a03"/>
+  <circle cx="191" cy="191" r="6.5" fill="#ffffff"/>
+  <circle cx="203" cy="201" r="2.5" fill="#ffffff"/>
+  <!-- Right Eye -->
+  <circle cx="305" cy="195" r="19" fill="#18181b"/>
+  <circle cx="305" cy="195" r="17" fill="#451a03"/>
+  <circle cx="301" cy="191" r="6.5" fill="#ffffff"/>
+  <circle cx="313" cy="201" r="2.5" fill="#ffffff"/>
+
+  <!-- Cute Eyebrows -->
+  <ellipse cx="190" cy="168" rx="14" ry="6" fill="#fef08a" transform="rotate(-10, 190, 168)"/>
+  <ellipse cx="310" cy="168" rx="14" ry="6" fill="#fef08a" transform="rotate(10, 310, 168)"/>
+
+  <!-- Whiskers Dots -->
+  <circle cx="225" cy="265" r="2" fill="#d97706"/>
+  <circle cx="220" cy="272" r="2" fill="#d97706"/>
+  <circle cx="275" cy="265" r="2" fill="#d97706"/>
+  <circle cx="280" cy="272" r="2" fill="#d97706"/>
+
+  <!-- Stylish Turquoise Bandana Collar -->
+  <path d="M170,325 Q250,370 330,325 L250,400 Z" fill="#06b6d4" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="250" cy="355" r="7" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+</svg>

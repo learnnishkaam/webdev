@@ -1,0 +1,1757 @@
+{
+  "id": "loaders",
+  "title": "UI Drill: Animated Loaders & Progress Bars",
+  "description": "Build a CSS loader animation and animate UI elements.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 7,
+      "lessonIds": [
+        "code_setup",
+        "main_container_loader",
+        "loading_text",
+        "loader_dots",
+        "loading_bar_background",
+        "inner_loading_bar",
+        "white_loading_bars"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 12,
+      "lessonIds": [
+        "universal_tag",
+        "html_tag",
+        "body_tag",
+        "main_container_loader_class",
+        "loadingtext_class",
+        "dot_class_and_blink_animation",
+        "2nd_and_3rd_dot_child_class",
+        "bar_background_class",
+        "loadingbar_class",
+        "loadingbar_animation",
+        "whitebarscontainer_class",
+        "whitebar_class"
+      ]
+    }
+  ],
+  "lessons": {
+    "code_setup": {
+      "id": "code_setup",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Code setup",
+      "body": "<p>Build a loader animation using HTML and CSS.</p>\n<p>Set up the page title and stylesheet link.</p>",
+      "task": "<ol><li><p>Create a <code>&lt;title&gt;</code> tag with any text (for example, \"Loader Animation\").</p></li><li><p>Below the <code>&lt;title&gt;</code> tag, add this <code>&lt;link&gt;</code> element:</p><pre><code class=\"language-html\">&lt;link rel=\"stylesheet\" href=\"styles.css\"&gt;</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "title"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//head/title"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//head/link"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "stylesheet",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "rel",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//head/link"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "main_container_loader": {
+      "id": "main_container_loader",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Main container loader",
+      "body": "<p>Create the outer container for the loader.</p>",
+      "task": "<ol><li>Inside the <code>body</code> tag, create a <code>div</code> tag.</li><li>Give it the class name <code>loader</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "loader",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "loading_text": {
+      "id": "loading_text",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Loading text",
+      "body": "",
+      "task": "<p>Inside the <code>loader</code> div:</p><ol><li>Create a <code>div</code> element.</li><li>Add the class name <code>loading-text</code> to it.</li><li>Add the text \"Loading\" inside the div.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[1]/div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "loading-text",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[1]/div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Loading",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div[1]/div"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "loader_dots": {
+      "id": "loader_dots",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Loader dots",
+      "body": "",
+      "task": "<p>Inside the <code>loading-text</code> div, after the \"Loading\" text:</p><ol><li>Create three <code>span</code> elements.</li><li>Add the class name <code>dot</code> to each <code>span</code>.</li><li>Add a dot (<code>.</code>) inside each <code>span</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/div/span[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dot",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//div/div/span[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": ".",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//div/div/span[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/div/span[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dot",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//div/div/span[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": ".",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//div/div/span[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/div/span[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dot",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//div/div/span[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": ".",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//div/div/span[3]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "loading_bar_background": {
+      "id": "loading_bar_background",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Loading bar background",
+      "body": "",
+      "task": "<p>Below the <code>loading-text</code> <code>&lt;div&gt;</code>:</p><ol><li>Create a <code>div</code> element.</li><li>Add the class name <code>loading-bar-background</code> to it.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "loading-bar-background",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "inner_loading_bar": {
+      "id": "inner_loading_bar",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Inner loading bar",
+      "body": "",
+      "task": "<p>Inside the <code>loading-bar-background</code> <code>&lt;div&gt;</code>:</p><ol><li>Create a <code>&lt;div&gt;</code> element with the class name <code>loading-bar</code>.</li><li>Inside the <code>loading-bar</code> div, create another <code>&lt;div&gt;</code> element.</li><li>Give this second <code>&lt;div&gt;</code> the class name <code>white-bars-container</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "loading-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bars-container",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "white_loading_bars": {
+      "id": "white_loading_bars",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "White loading bars",
+      "body": "",
+      "task": "<p>Inside the <code>white-bars-container</code> <code>&lt;div&gt;</code>:</p><ol><li>Create ten (10) <code>&lt;div&gt;</code> elements.</li><li>Give each <code>&lt;div&gt;</code> the class name <code>white-bar</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[4]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[4]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[5]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[5]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[6]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[6]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[7]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[7]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[8]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[8]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[9]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[9]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[10]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[10]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "universal_tag": {
+      "id": "universal_tag",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Universal tag",
+      "body": "<p>Style the page with CSS.</p>",
+      "task": "<p>Target the universal selector (<code>*</code>):</p><ol><li>Set margin and padding to <code>0px</code>.</li><li>Set <code>box-sizing</code> to <code>inherit</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "content-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "html_tag": {
+      "id": "html_tag",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "html tag",
+      "body": "",
+      "task": "<p>Target the <code>html</code> tag:</p><ol><li>Set margin and padding to <code>0px</code>.</li><li>Set height to <code>100%</code>.</li><li>Set <code>box-sizing</code> to <code>border-box</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "html"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "720px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "body_tag": {
+      "id": "body_tag",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "body tag",
+      "body": "",
+      "task": "<p>Target the <code>body</code> tag:</p><ol><li>Set the background color to <code>#212121</code>.</li><li>Set <code>overflow</code> to <code>hidden</code> to hide content outside the body.</li><li>Set the font family to <code>'Open Sans', sans-serif</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(33, 33, 33) none repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hidden",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "overflow",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Open Sans\", sans-serif",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-family",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "main_container_loader_class": {
+      "id": "main_container_loader_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Main container .loader class",
+      "body": "",
+      "task": "<p>Target the <code>.loader</code> class:</p><ol><li>Set the left margin to <code>80px</code>.</li><li>Set the top margin to <code>200px</code>.</li><li>Use flexbox and set <code>align-items</code> to <code>center</code>.</li><li>Set <code>justify-content</code> to <code>center</code>.</li><li>Set <code>flex-direction</code> to <code>column</code>.</li><li>Add a <code>gap</code> of <code>5px</code> between items.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".loader"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "110px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-left",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loader"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "200px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-top",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loader"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loader"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loader"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "column",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-direction",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loader"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loader"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "loadingtext_class": {
+      "id": "loadingtext_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": ".loading-text class",
+      "body": "",
+      "task": "<p>Target the <code>.loading-text</code> class:</p><ol><li>Set the text color to white (<code>rgb: 255, 255, 255</code>).</li><li>Set the font size to <code>20px</code>.</li><li>Set the font weight to <code>600</code>.</li><li>Add a left margin of <code>10px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".loading-text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "600",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-left",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "dot_class_and_blink_animation": {
+      "id": "dot_class_and_blink_animation",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": ".dot class and blink animation",
+      "body": "",
+      "task": "<p>Target the <code>.dot</code> class:</p><ol><li>Add a left margin of <code>3px</code>.</li><li>Apply <code>blink-animation</code> with a duration of <code>1.5</code> seconds and repeat it <code>infinitely</code>.</li></ol><p>Create a keyframe animation named <code>blink-animation</code>:</p><ol><li>Set opacity to <code>0</code> at <code>100%</code>.</li><li>Set opacity to <code>1</code> at <code>50%</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".dot"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-left",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".dot"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1.5s ease 0s infinite normal none running blink-animation",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".dot"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "2nd_and_3rd_dot_child_class": {
+      "id": "2nd_and_3rd_dot_child_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "2nd and 3rd .dot child classes",
+      "body": "",
+      "task": "<p>Target the second child of <code>.dot</code>:</p><ol><li>Set the animation delay to <code>0.3</code> seconds.</li></ol><p>Target the third child of <code>.dot</code>:</p><ol><li>Set the animation delay to <code>0.6</code> seconds.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".dot:nth-child(2)"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.3s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation-delay",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".dot:nth-child(2)"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".dot:nth-child(3)"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.6s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation-delay",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".dot:nth-child(3)"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "bar_background_class": {
+      "id": "bar_background_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Bar background class",
+      "body": "",
+      "task": "<p>Target the <code>.loading-bar-background</code> class:</p><ol><li>Set height to <code>30px</code> and width to <code>200px</code>.</li><li>Add a left margin of <code>80px</code>.</li><li>Add padding of <code>5px</code>.</li><li>Set border radius to <code>20px</code>.</li><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>align-items: center</code>.</li><li>Set <code>box-sizing</code> to <code>border-box</code> so total size includes padding and border.</li><li>Set the background color to <code>#212121</code>.</li><li><p>Add an inset box shadow with <code>#0c0c0c</code>:</p><pre><code class=\"language-html\">box-shadow: #0c0c0c -2px 2px 4px 0px inset;</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".loading-bar-background"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "200px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "80px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-left",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(33, 33, 33)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(12, 12, 12) -2px 2px 4px 0px inset",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "loadingbar_class": {
+      "id": "loadingbar_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": ".loading-bar class",
+      "body": "",
+      "task": "<p>Target the <code>.loading-bar</code> class:</p><ol><li>Set <code>position</code> to <code>relative</code>.</li><li>Set <code>display</code> to <code>flex</code> and <code>justify-content: center</code>.</li><li>Set <code>flex-direction</code> to <code>column</code>.</li><li>Set height to <code>20px</code>.</li><li>Set width to <code>0%</code>.</li><li>Set border radius to <code>20px</code>.</li><li>Set <code>overflow</code> to <code>hidden</code>.</li><li>Set the background color to <code>rgb(222, 74, 15)</code>.</li><li><p>Add a <code>linear-gradient</code> background:</p><pre><code class=\"language-html\">background: linear-gradient(\n      0deg,\n      rgba(222, 74, 15, 1) 0%,\n      rgba(249, 199, 79, 1) 100%\n    );</code></pre></li><li>Apply <code>loading-animation</code> for <code>4</code> seconds, using <code>ease-out</code>, repeating <code>infinitely</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".loading-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "column",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-direction",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hidden",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "overflow",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) linear-gradient(0deg, rgb(222, 74, 15) 0%, rgb(249, 199, 79) 100%) repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) linear-gradient(0deg, rgb(222, 74, 15) 0%, rgb(249, 199, 79) 100%) repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4s ease-out 0s infinite normal none running loading-animation",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "loadingbar_animation": {
+      "id": "loadingbar_animation",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "loading-bar animation",
+      "body": "",
+      "task": "<p>Create an animation named <code>loading-animation</code>:</p><ol><li>At <code>0%</code>, set <code>width</code> to <code>0</code>.</li><li>At <code>80%</code>, set <code>width</code> to <code>100%</code>.</li><li>At <code>100%</code>, keep <code>width</code> at <code>100%</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".loading-bar"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "whitebarscontainer_class": {
+      "id": "whitebarscontainer_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": ".white-bars-container class",
+      "body": "",
+      "task": "<p>Target the <code>.white-bars-container</code> class:</p><ol><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>align-items: center</code>.</li><li>Set <code>gap</code> to <code>18px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".white-bars-container"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bars-container"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bars-container"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bars-container"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "18px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bars-container"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "whitebar_class": {
+      "id": "whitebar_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": ".white-bar class",
+      "body": "",
+      "task": "<p>Target the <code>.white-bar</code> class:</p><ol><li>Set width to <code>10px</code> and height to <code>45px</code>.</li><li>Set opacity to <code>0.5</code>.</li><li>Rotate the bar by <code>45deg</code>.</li><li>Set the background color to <code>rgb(255, 255, 255)</code>.</li><li><p>Apply a <code>-45deg</code> linear gradient background:</p><pre><code class=\"language-html\">background: linear-gradient(\r\n      -45deg,\r\n      rgba(255, 255, 255, 1) 0%,\r\n      rgba(255, 255, 255, 0) 70%\r\n    );</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".white-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) linear-gradient(-45deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0) 70%) repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "45px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.5",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "opacity",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bar"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "45deg",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "rotate",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bar"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

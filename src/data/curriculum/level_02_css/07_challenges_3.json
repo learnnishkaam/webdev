@@ -1,0 +1,874 @@
+{
+  "id": "css_challenges_pack3",
+  "title": "CSS Drills & Challenges Pack III",
+  "description": "Practice HTML and CSS with a third set of challenges.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 5,
+      "lessonIds": [
+        "heading",
+        "complex_layout",
+        "circle_image",
+        "experience_card",
+        "snowman"
+      ]
+    }
+  ],
+  "lessons": {
+    "heading": {
+      "id": "heading",
+      "sectionId": "css_challenges_pack3",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Heading",
+      "body": "",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>One <code>&lt;p&gt;</code> element with text <code>Code Makes Perfect</code> in gray (<code>color: gray</code>).</li><li>Wrap each of the three words in a <code>&lt;b&gt;</code> tag styled with color <code>black</code>.</li></ul><svg viewBox=\"0 0 220 36\" class=\"w-56 h-9 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"5\" y=\"24\" font-family=\"sans-serif\" font-size=\"16\" fill=\"gray\"><tspan font-weight=\"bold\" fill=\"#000\">Code</tspan> <tspan font-weight=\"bold\" fill=\"#000\">Makes</tspan> <tspan font-weight=\"bold\" fill=\"#000\">Perfect</tspan></text></svg>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "p"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Code Makes Perfect",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "text",
+            "byValue": "p"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(128, 128, 128)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//p/b[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//p/b[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//p/b[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "b"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "b"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "complex_layout": {
+      "id": "complex_layout",
+      "sectionId": "css_challenges_pack3",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Complex Layout",
+      "body": "",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>Seven green <code>&lt;div&gt;</code> elements.</li><li>Arrange using Flexbox rows and nested column container with <code>gap</code> spacing.</li></ul><svg viewBox=\"0 0 200 120\" class=\"w-48 h-28 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"40\" height=\"110\" fill=\"green\" rx=\"3\"/><rect x=\"55\" y=\"5\" width=\"40\" height=\"50\" fill=\"green\" rx=\"3\"/><rect x=\"55\" y=\"65\" width=\"40\" height=\"50\" fill=\"green\" rx=\"3\"/><rect x=\"105\" y=\"5\" width=\"85\" height=\"110\" fill=\"green\" rx=\"3\"/></svg>",
+      "hints": [
+        "<p>Set both <code>width</code> and <code>height</code> on the container <code>div</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0 1 auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0 1 auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "row",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-direction",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0 1 auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]/div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0 1 auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]/div[1]/div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0 1 auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]/div[1]/div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]/div[1]/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0 1 auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]/div[1]/div[2]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "circle_image": {
+      "id": "circle_image",
+      "sectionId": "css_challenges_pack3",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Circle Image",
+      "body": "",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>One <code>&lt;img&gt;</code> element with an image source of your choice.</li><li>Double black border (<code>border: 4px double black</code>).</li><li>Circular shape using <code>border-radius: 50%</code> and <code>object-fit: cover</code>.</li></ul><svg viewBox=\"0 0 100 100\" class=\"w-24 h-24 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"#E5E7EB\" stroke=\"#000000\" stroke-width=\"4\" stroke-dasharray=\"0\" style=\"outline: 2px solid #000; outline-offset: 3px;\"/></svg>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "cover",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "object-fit",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "double",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-style",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "img"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "experience_card": {
+      "id": "experience_card",
+      "sectionId": "css_challenges_pack3",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Experience Card",
+      "body": "",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>One <code>&lt;div&gt;</code> card with red background (<code>background-color: red</code>) and rounded corners.</li><li>One <code>&lt;h3&gt;</code> heading and one <code>&lt;p&gt;</code> paragraph, both with centered white text.</li></ul><svg viewBox=\"0 0 180 100\" class=\"w-44 h-24 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"170\" height=\"90\" fill=\"red\" rx=\"6\"/><text x=\"90\" y=\"42\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#FFF\" text-anchor=\"middle\">Experience</text><text x=\"90\" y=\"68\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#FFF\" text-anchor=\"middle\">Senior Frontend Engineer</text></svg>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "h3"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "h3"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "h3"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "snowman": {
+      "id": "snowman",
+      "sectionId": "css_challenges_pack3",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Snowman",
+      "body": "",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>Body background set to black (<code>background-color: black</code>).</li><li>Seven <code>&lt;div&gt;</code> elements: three white circles for head, torso, and base; two black circles for eyes; one orange shape for the carrot nose.</li></ul><svg viewBox=\"0 0 120 160\" class=\"w-28 h-36 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"120\" height=\"160\" fill=\"#000\" rx=\"6\"/><circle cx=\"60\" cy=\"120\" r=\"30\" fill=\"#FFF\"/><circle cx=\"60\" cy=\"72\" r=\"22\" fill=\"#FFF\"/><circle cx=\"60\" cy=\"34\" r=\"15\" fill=\"#FFF\"/><circle cx=\"55\" cy=\"30\" r=\"2\" fill=\"#000\"/><circle cx=\"65\" cy=\"30\" r=\"2\" fill=\"#000\"/><polygon points=\"60,34 68,36 60,38\" fill=\"orange\"/></svg>",
+      "hints": [
+        "<p>Include a container <code>div</code> around the snowman parts.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[1]/div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[1]/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 165, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[1]/div[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[1]/div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[1]/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[1]/div[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[1]/div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[1]/div[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[1]/div[3]"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

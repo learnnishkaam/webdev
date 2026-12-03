@@ -1,0 +1,4473 @@
+{
+  "id": "html_fundamentals",
+  "title": "HTML Core Fundamentals",
+  "description": "Learn HTML structure, elements, forms, and tables to build web pages from scratch.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 4,
+      "lessonIds": [
+        "basic_structure_of_an_html",
+        "tags_and_elements",
+        "nesting_and_closing_tags",
+        "comments_in_html"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "headings",
+        "paragraphs",
+        "bold_and_italic_text",
+        "recap__formatting"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 4,
+      "lessonIds": [
+        "unordered_list",
+        "ordered_list",
+        "nested_lists",
+        "recap__lists"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 3,
+      "lessonIds": [
+        "recipe_title_and_description",
+        "ingredients",
+        "steps"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 3,
+      "lessonIds": [
+        "links",
+        "links_target_blank",
+        "images"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Chapter 6",
+      "lessonCount": 5,
+      "lessonIds": [
+        "divisions",
+        "semantic_tags",
+        "sections_and_articles",
+        "semantic_landmarks_figures",
+        "recap__layout"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Chapter 7",
+      "lessonCount": 4,
+      "lessonIds": [
+        "header_section",
+        "profile_picture",
+        "about_me_section",
+        "social_links"
+      ]
+    },
+    {
+      "index": 8,
+      "title": "Chapter 8",
+      "lessonCount": 5,
+      "lessonIds": [
+        "text_inputs",
+        "input_attributes",
+        "password_field",
+        "labels_for_inputs",
+        "recap__basic_form"
+      ]
+    },
+    {
+      "index": 9,
+      "title": "Chapter 9",
+      "lessonCount": 8,
+      "lessonIds": [
+        "radio_buttons",
+        "checkboxes",
+        "dropdowns",
+        "buttons",
+        "form_buttons",
+        "practice_forms_radios",
+        "practice_forms_selects",
+        "recap__forms_2"
+      ]
+    },
+    {
+      "index": 10,
+      "title": "Chapter 10",
+      "lessonCount": 5,
+      "lessonIds": [
+        "table_basics",
+        "adding_captions",
+        "spanning_columns",
+        "spanning_rows",
+        "recap__tables"
+      ]
+    },
+    {
+      "index": 11,
+      "title": "Chapter 11",
+      "lessonCount": 4,
+      "lessonIds": [
+        "header_section_1",
+        "event_details_section",
+        "registration_form",
+        "footer_section"
+      ]
+    },
+    {
+      "index": 12,
+      "title": "Chapter 12",
+      "lessonCount": 4,
+      "lessonIds": [
+        "simple_profile_card",
+        "event_invitation_card",
+        "simple_article_page",
+        "favorite_books_list"
+      ]
+    }
+  ],
+  "lessons": {
+    "basic_structure_of_an_html": {
+      "id": "basic_structure_of_an_html",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Basic Structure of an HTML Document",
+      "body": "<p>HTML (HyperText Markup Language) defines the structure and content of web pages.</p>\n<p>Every HTML document follows a standard structure:</p><ul><li><code>&lt;!DOCTYPE html&gt;</code> declares the HTML version.</li><li><code>&lt;html&gt;</code> wraps all content on the page.</li><li><code>&lt;body&gt;</code> holds the visible page content.</li></ul><pre><code class=\"language-html\">&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    &lt;body&gt;\n        This is some text.\n    &lt;/body&gt;\n&lt;/html&gt;</code></pre><p>The text inside <code>&lt;body&gt;</code> appears on the web page.</p>",
+      "task": "<p>Replace <code>REPLACE THIS TEXT</code> inside <code>&lt;body&gt;</code> with a sentence of your own, for example:</p><pre><code class=\"language-html\">To Infinity And Beyond!</code></pre><p>Use plain text only (no tags or quotation marks), and delete all of <code>REPLACE THIS TEXT</code>.</p>",
+      "hints": [
+        "<p>Type your text directly between <code>&lt;body&gt;</code> and <code>&lt;/body&gt;</code> without adding tags.</p>",
+        "<p>Delete all of <code>REPLACE THIS TEXT</code>.</p>",
+        "<p>Use plain text only: no quotation marks, brackets, or extra tags.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Replace the line below with any sentence -->\n        REPLACE THIS TEXT\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Replace the line below with any sentence -->\n        To Infinity And Beyond!\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "body",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "REPLACE THIS TEXT",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "body",
+            "by": "tag",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "tags_and_elements": {
+      "id": "tags_and_elements",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Tags and Elements",
+      "body": "<p>In HTML, <strong>tags</strong> are keywords inside angle brackets, such as <code>&lt;html&gt;</code>. <strong>Elements</strong> are the building blocks of a document. Most elements have a start tag, content, and an end tag, though a few like <code>&lt;br&gt;</code> have only a start tag.</p><pre><code class=\"language-html\">&lt;p&gt;This is a paragraph.&lt;/p&gt;</code></pre><p>Here, <code>&lt;p&gt;</code> is the start tag, <code>This is a paragraph.</code> is the content, and <code>&lt;/p&gt;</code> is the end tag. Together they form a paragraph element.</p>",
+      "task": "<p>Change the text inside the <code>&lt;p&gt;</code> tag to:</p><pre><code class=\"language-html\">Hello, HTML!</code></pre><blockquote><p>Keep the start and end <code>&lt;p&gt;</code> tags.</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <p>This is some text</p>\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <p>Hello, HTML!</p>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "p",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "This is some text",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "p",
+            "by": "tag",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "nesting_and_closing_tags": {
+      "id": "nesting_and_closing_tags",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Nesting and Closing Tags",
+      "body": "<p><strong>Nesting</strong> means placing one HTML element inside another. For example, you can place a <code>&lt;strong&gt;</code> element inside a <code>&lt;p&gt;</code> element:</p><pre><code class=\"language-html\">&lt;p&gt;This is &lt;strong&gt;bold&lt;/strong&gt; text.&lt;/p&gt;</code></pre><p>Every element that wraps content needs a closing tag, which adds a forward slash (<code>/</code>) before the tag name (such as <code>&lt;/p&gt;</code>). Empty elements like <code>&lt;br&gt;</code> and <code>&lt;img&gt;</code> have no closing tag.</p><p>Always close inner tags before outer tags so the browser renders the page properly.</p><p>Correct nesting:</p><pre><code class=\"language-html\">&lt;p&gt;This is &lt;strong&gt;bold&lt;/strong&gt; text.&lt;/p&gt;</code></pre><p>Incorrect nesting:</p><pre><code class=\"language-html\">&lt;p&gt;This is &lt;strong&gt;bold text.&lt;/p&gt;&lt;/strong&gt;</code></pre>",
+      "task": "<p>Inside the paragraph, wrap the word <code>important</code> in a <code>&lt;strong&gt;</code> tag.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <p>This is an important message.</p>\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <p>This is an <strong>important</strong> message.</p>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "strong",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "important",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "strong",
+            "by": "tag",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "comments_in_html": {
+      "id": "comments_in_html",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Comments in HTML",
+      "body": "<p>Comments are notes in your code that browsers do not display on the page. They are useful for explaining code, leaving notes, or temporarily disabling elements.</p><p>Write HTML comments between <code>&lt;!--</code> and <code>--&gt;</code>:</p><pre><code class=\"language-html\">&lt;!-- This is a comment --&gt;\n&lt;p&gt;This is a paragraph.&lt;/p&gt;</code></pre>",
+      "task": "<p>Add an HTML comment inside <code>&lt;body&gt;</code> with your name and today's date.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <p>The comment goes below this paragraph</p>\n        \n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n         <p>The comment goes below this paragraph</p>\n        <!-- Name: John Doe, Date: March 12, 2025 -->\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "body",
+            "by": "tag",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "headings": {
+      "id": "headings",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Headings",
+      "body": "<p>HTML provides six heading levels, from <code>&lt;h1&gt;</code> (highest importance) to <code>&lt;h6&gt;</code> (lowest importance).</p><pre><code class=\"language-html\">&lt;h1&gt;This is a main heading&lt;/h1&gt;\n&lt;h2&gt;This is a subheading&lt;/h2&gt;\n&lt;h3&gt;This is a sub-subheading&lt;/h3&gt;</code></pre><p>Use <code>&lt;h1&gt;</code> for the main page title and <code>&lt;h2&gt;</code> through <code>&lt;h6&gt;</code> for subsections. Headings help both readers and search engines understand your page structure.</p>",
+      "task": "<p>Add a main heading (<code>&lt;h1&gt;</code>) with the text <code>Welcome to My Page</code> and a subheading (<code>&lt;h2&gt;</code>) with the text <code>Introduction</code>.</p>",
+      "hints": [
+        "<p>Add this to <code>&lt;body&gt;</code> and add the missing text:</p><pre><code class=\"language-html\">&lt;h1&gt;...&lt;/h1&gt;\n&lt;h2&gt;...&lt;/h2&gt;</code></pre>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Welcome to My Page</h1>\n        <h2>Introduction</h2>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Welcome to My Page",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Introduction",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h2",
+            "by": "tag",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "paragraphs": {
+      "id": "paragraphs",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Paragraphs and Line Breaks",
+      "body": "<p>The <code>&lt;p&gt;</code> tag defines a paragraph. Browsers display each paragraph on its own block with space above and below.</p><pre><code class=\"language-html\">&lt;p&gt;This is a paragraph.&lt;/p&gt;\n&lt;p&gt;This is another paragraph.&lt;/p&gt;</code></pre>\n<p>The <code>&lt;br&gt;</code> tag inserts a line break inside text without starting a new paragraph.</p><pre><code class=\"language-html\">&lt;p&gt;This is a line.&lt;br&gt;This is another line.&lt;/p&gt;</code></pre><p><code>&lt;br&gt;</code> is an empty element, so it has no closing tag.</p>",
+      "task": "<p>Add two paragraphs inside <code>&lt;body&gt;</code>. The first should say <code>Welcome to our pizza restaurant!</code> and the second should say <code>Explore our menu today.</code></p>\n<p>Also add a <code>&lt;br&gt;</code> line break inside one of your paragraphs.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <p>Welcome to our pizza restaurant!</p>\n        <p>Explore our menu today.<br>Freshly baked daily.</p>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Welcome to our pizza restaurant!",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//p[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Explore our menu today.",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//p[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "br",
+            "by": "tag",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "bold_and_italic_text": {
+      "id": "bold_and_italic_text",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Semantic Bold and Italic Text",
+      "body": "<p>Use <code>&lt;strong&gt;</code> to mark important text (displayed in bold) and <code>&lt;em&gt;</code> to emphasize text (displayed in italics).</p><pre><code class=\"language-html\">&lt;p&gt;This is normal text&lt;/p&gt;\n&lt;p&gt;This is &lt;strong&gt;bold&lt;/strong&gt; text&lt;/p&gt;\n&lt;p&gt;This is &lt;em&gt;italic&lt;/em&gt; text&lt;/p&gt;</code></pre>\n<p>You can also style text as bold or italic with the <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> tags:</p><pre><code class=\"language-html\">&lt;p&gt;This is normal text. &lt;b&gt;This is bold text&lt;/b&gt;. &lt;i&gt;This is italic text&lt;/i&gt;.&lt;/p&gt;</code></pre><p><code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> convey semantic importance and emphasis, while <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> only change visual styling. Prefer <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> when the words carry emphasis.</p>",
+      "task": "<p>Update the quote in the paragraph:</p><ol><li>Wrap <code>difficulty</code> in <code>&lt;strong&gt;</code>.</li><li>Wrap <code>opportunity</code> in <code>&lt;em&gt;</code>.</li></ol> <p>Style words in the paragraph using both <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n        <p>In the middle of every difficulty lies opportunity.</p>\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <p>In the middle of <strong>difficulty</strong> lies <em>opportunity</em>. <b>HTML</b> is <i>fun</i> to learn!</p>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "difficulty",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "strong",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "opportunity",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "em",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "b",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "i",
+            "by": "tag",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "recap__formatting": {
+      "id": "recap__formatting",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Practice - Formatting",
+      "body": "",
+      "task": "<p>Create an HTML document with:</p><ol><li>A main heading (<code>&lt;h1&gt;</code>) with the text <code>Formatting Practice</code>.</li><li>A paragraph (<code>&lt;p&gt;</code>) that says <code>This is a paragraph with bold and italic text.</code> Wrap <code>bold</code> in <code>&lt;strong&gt;</code> or <code>&lt;b&gt;</code>, and wrap <code>italic</code> in <code>&lt;em&gt;</code> or <code>&lt;i&gt;</code>.</li><li>A second paragraph that says <code>Here is a line break:</code>, followed by a <code>&lt;br&gt;</code> tag and <code>This is a new line.</code></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Formatting Practice</h1>\n        <p>This is a paragraph with <strong>bold</strong> and <em>italic</em> text.</p>\n        <p>Here is a line break:<br>This is a new line.</p>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Formatting Practice",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "p",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "br",
+            "by": "tag",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "unordered_list": {
+      "id": "unordered_list",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Unordered List",
+      "body": "<p>An <strong>unordered list</strong> displays items with bullet points. Create one with <code>&lt;ul&gt;</code> and wrap each item in <code>&lt;li&gt;</code>:</p><pre><code class=\"language-html\">&lt;ul&gt;\n  &lt;li&gt;Item 1&lt;/li&gt;\n  &lt;li&gt;Item 2&lt;/li&gt;\n  &lt;li&gt;Item 3&lt;/li&gt;\n&lt;/ul&gt;</code></pre><p>Output:</p><ul><li>Item 1</li><li>Item 2</li><li>Item 3</li></ul><p>Use unordered lists when item order does not matter.</p>",
+      "task": "<p>Create an unordered list (<code>&lt;ul&gt;</code>) containing <code>Apple</code>, <code>Banana</code>, and <code>Orange</code> in that order.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <ul>\n            <li>Apple</li>\n            <li>Banana</li>\n            <li>Orange</li>\n        </ul>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "ul",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Apple",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//li[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Banana",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//li[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Orange",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//li[3]",
+            "by": "xpath",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "ordered_list": {
+      "id": "ordered_list",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Ordered List",
+      "body": "<p>An <strong>ordered list</strong> displays numbered items. Create one with <code>&lt;ol&gt;</code> and wrap each item in <code>&lt;li&gt;</code>:</p><pre><code class=\"language-html\">&lt;ol&gt;\n  &lt;li&gt;First item&lt;/li&gt;\n  &lt;li&gt;Second item&lt;/li&gt;\n  &lt;li&gt;Third item&lt;/li&gt;\n&lt;/ol&gt;</code></pre><p>Output:</p><ol><li>First item</li><li>Second item</li><li>Third item</li></ol><p>Use ordered lists when sequence matters, such as steps or rankings.</p>",
+      "task": "<p>Create an ordered list (<code>&lt;ol&gt;</code>) containing <code>First</code>, <code>Second</code>, and <code>Third</code> in that order.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <ol>\n            <li>First</li>\n            <li>Second</li>\n            <li>Third</li>\n        </ol>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "ol",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "First",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//li[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Second",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//li[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Third",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//li[3]",
+            "by": "xpath",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "nested_lists": {
+      "id": "nested_lists",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Nested Lists",
+      "body": "<p>A <strong>nested list</strong> places one list inside another, which is useful for outlines and submenus. Put the inner <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code> inside an <code>&lt;li&gt;</code> of the outer list:</p><pre><code class=\"language-html\">&lt;ul&gt;\n  &lt;li&gt;Item 1&lt;/li&gt;\n  &lt;li&gt;Item 2\n    &lt;ul&gt;\n      &lt;li&gt;Subitem 2.1&lt;/li&gt;\n      &lt;li&gt;Subitem 2.2&lt;/li&gt;\n    &lt;/ul&gt;\n  &lt;/li&gt;\n  &lt;li&gt;Item 3&lt;/li&gt;\n&lt;/ul&gt;</code></pre><p>Output:</p><ul><li>Item 1</li><li>Item 2<ul><li>Subitem 2.1</li><li>Subitem 2.2</li></ul></li><li>Item 3</li></ul><p>You can nest ordered lists, unordered lists, or a mix of both.</p>",
+      "task": "<p>Create the following nested list structure:</p><ul><li>Fruits<ol><li>Apple</li><li>Banana</li><li>Orange</li></ol></li><li>Vegetables<ul><li>Carrot</li><li>Broccoli</li><li>Spinach</li></ul></li><li>Grains</li></ul><p>Place each sub-list inside its parent <code>&lt;li&gt;</code> before the closing <code>&lt;/li&gt;</code> tag.</p>",
+      "hints": [
+        "<p>Start with an unordered list (<code>&lt;ul&gt;</code>) containing <code>Fruits</code>, <code>Vegetables</code>, and <code>Grains</code>.</p>",
+        "<p>Use an ordered list (<code>&lt;ol&gt;</code>) inside <code>Fruits</code> and an unordered list (<code>&lt;ul&gt;</code>) inside <code>Vegetables</code>.</p>",
+        "<p>Place each nested list inside its parent <code>&lt;li&gt;</code> before the closing <code>&lt;/li&gt;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <ul>\n            <li>Fruits\n                <ol>\n                    <li>Apple</li>\n                    <li>Banana</li>\n                    <li>Orange</li>\n                </ol>\n            </li>\n            <li>Vegetables\n                <ul>\n                    <li>Carrot</li>\n                    <li>Broccoli</li>\n                    <li>Spinach</li>\n                </ul>\n            </li>\n            <li>Grains</li>\n        </ul>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "//ul/li/ol",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "//ul/li/ul",
+            "by": "xpath",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "recap__lists": {
+      "id": "recap__lists",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Practice - Lists",
+      "body": "",
+      "task": "<p>Create an HTML document with these nested lists:</p><ol><li>An unordered list (<code>&lt;ul&gt;</code>) with items <code>Electronics</code> and <code>Books</code>.</li><li>Inside <code>Electronics</code>, a nested ordered list (<code>&lt;ol&gt;</code>) with <code>Phone</code>, <code>Tablet</code>, and <code>Laptop</code>.</li><li>Inside <code>Books</code>, a nested unordered list (<code>&lt;ul&gt;</code>) with <code>Fiction</code>, <code>Non-Fiction</code>, and <code>Reference</code>.</li></ol><p>Use the exact spelling and capitalization shown above.</p>",
+      "hints": [
+        "<p>The tests check for exact text matches, including spelling and capitalization.</p>",
+        "<p>Verify every item: <code>Electronics</code>, <code>Books</code>, <code>Phone</code>, <code>Tablet</code>, <code>Laptop</code>, <code>Fiction</code>, <code>Non-Fiction</code>, and <code>Reference</code>.</p>",
+        "<p>If your structure is right but tests fail, check for missing hyphens, extra spaces, or capitalization differences.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<html>\n    <body>\n        <ul>\n            <li>Electronics\n                <ol>\n                    <li>Phone</li>\n                    <li>Tablet</li>\n                    <li>Laptop</li>\n                </ol>\n            </li>\n            <li>Books\n                <ul>\n                    <li>Fiction</li>\n                    <li>Non-Fiction</li>\n                    <li>Reference</li>\n                </ul>\n            </li>\n        </ul>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "RWxlY3Ryb25pY3MgUGhvbmUgVGFibGV0IExhcHRvcA==",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//ul/li[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Qm9va3MgRmljdGlvbiBOb24tRmljdGlvbiBSZWZlcmVuY2U=",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//ul/li[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "recipe_title_and_description": {
+      "id": "recipe_title_and_description",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Project: Recipe Page - Title & Description",
+      "body": "<p><strong>Project: Recipe Page</strong> — Build a structured recipe page using headings, paragraphs, and lists.</p>",
+      "task": "<p>Add an <code>&lt;h1&gt;</code> title and a <code>&lt;p&gt;</code> description for your recipe (or use the example below):</p><ul><li>Title: <code>Chocolate Chip Cookies</code></li><li>Description: <code>This is a simple recipe for making delicious chocolate chip cookies at home.</code></li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    \n  </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Chocolate Chip Cookies</h1>\n        <p>This is a simple recipe for making delicious chocolate chip cookies at home.</p>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "p",
+            "by": "tag",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "ingredients": {
+      "id": "ingredients",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Project: Recipe Page - Ingredients",
+      "body": "",
+      "task": "<p>Keep your <code>&lt;h1&gt;</code> title and <code>&lt;p&gt;</code> description from the previous step.</p><p>Below them, add an <code>&lt;h2&gt;</code> heading with the exact text <code>Ingredients:</code> and an unordered list (<code>&lt;ul&gt;</code>) of ingredients, for example:</p><ul><li>1 cup of butter</li><li>1 cup of sugar</li><li>2 cups of flour</li><li>1 cup of chocolate chips</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Chocolate Chip Cookies</h1>\n        <p>This is a simple recipe for making delicious chocolate chip cookies at home.</p>\n        \n        <h2>Ingredients:</h2>\n        <ul>\n            <li>1 cup of butter</li>\n            <li>1 cup of sugar</li>\n            <li>2 cups of flour</li>\n            <li>1 cup of chocolate chips</li>\n        </ul>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "p",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Ingredients:",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h2",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "ul",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "li",
+            "by": "tag",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "steps": {
+      "id": "steps",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Project: Recipe Page - Steps",
+      "body": "",
+      "task": "<p>Keep your title, description, and <code>Ingredients:</code> section from the previous steps.</p><p>Add an <code>&lt;h2&gt;</code> heading with the exact text <code>Steps:</code> and an ordered list (<code>&lt;ol&gt;</code>) with these five items:</p><ol><li><code>Preheat the oven to 350°F (175°C).</code></li><li><code>Mix the butter and sugar together in a bowl.</code></li><li><code>Add the flour and chocolate chips, and mix well.</code></li><li><code>Scoop the dough onto a baking sheet.</code></li><li><code>Bake for 10-12 minutes or until golden brown.</code></li></ol>",
+      "hints": [
+        "Keep the <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, and <code>Ingredients:</code> section from the previous step.",
+        "Make sure the second <code>&lt;h2&gt;</code> reads <code>Steps:</code> with the colon and no extra spaces.",
+        "Place <code>&lt;ol&gt;</code> directly inside <code>&lt;body&gt;</code>, not inside a <code>&lt;p&gt;</code> tag.",
+        "Include all five <code>&lt;li&gt;</code> items with the exact text and punctuation shown."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Chocolate Chip Cookies</h1>\n        <p>This is a simple recipe for making delicious chocolate chip cookies at home.</p>\n        \n        <h2>Ingredients:</h2>\n        <ul>\n            <li>1 cup of butter</li>\n            <li>1 cup of sugar</li>\n            <li>2 cups of flour</li>\n            <li>1 cup of chocolate chips</li>\n        </ul>\n        \n        <h2>Steps:</h2>\n        <ol>\n            <li>Preheat the oven to 350°F (175°C).</li>\n            <li>Mix the butter and sugar together in a bowl.</li>\n            <li>Add the flour and chocolate chips, and mix well.</li>\n            <li>Scoop the dough onto a baking sheet.</li>\n            <li>Bake for 10-12 minutes or until golden brown.</li>\n        </ol>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "p",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Ingredients:",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h2",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "ul",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "li",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Steps:",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//h2[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "ol",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//ol/li",
+            "by": "xpath",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "links": {
+      "id": "links",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Links and Anchor Tags",
+      "body": "<p>HTML <strong>attributes</strong> add extra information to an element, such as a link destination, size, or identifier. Write attributes in the start tag as <code>name=\"value\"</code> pairs:</p><pre><code class=\"language-html\">&lt;tagname attribute1=\"value1\" attribute2=\"value2\"&gt;Content&lt;/tagname&gt;</code></pre>\n<p>The <code>&lt;a&gt;</code> (anchor) tag creates a hyperlink to another page, file, or URL:</p><pre><code class=\"language-html\">&lt;a href=\"url\"&gt;Link text&lt;/a&gt;</code></pre><ul><li><code>href</code> sets the destination URL.</li><li>The text between <code>&lt;a&gt;</code> and <code>&lt;/a&gt;</code> is the clickable link text.</li></ul><pre><code class=\"language-html\">&lt;a href=\"https://developer.mozilla.org\"&gt;Visit MDN&lt;/a&gt;</code></pre>\n<p>To open a link in a new browser tab or window, add <code>target=\"_blank\"</code>:</p><pre><code class=\"language-html\">&lt;a href=\"https://www.example.com\" target=\"_blank\"&gt;Visit Example&lt;/a&gt;</code></pre>",
+      "task": "<p>Add two links inside <code>&lt;body&gt;</code>:</p><ol><li>A link to <code>https://learnnishkaam.org</code> with the text <code>Visit Nishkaam</code>.</li><li>A link to <code>https://developer.mozilla.org</code> with the text <code>Visit MDN</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <a href=\"https://learnnishkaam.org\">Visit Nishkaam</a>\n        <a href=\"https://developer.mozilla.org\">Visit MDN</a>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "https://learnnishkaam.org",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "(//a)[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "href"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Visit Nishkaam",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "(//a)[1]",
+            "by": "xpath",
+            "type": "text",
+            "attr": "href"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "https://developer.mozilla.org",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "(//a)[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "href"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Visit MDN",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "(//a)[2]",
+            "by": "xpath",
+            "type": "text",
+            "attr": "href"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "images": {
+      "id": "images",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Images and Attributes",
+      "body": "<p>The <code>&lt;img&gt;</code> tag embeds an image on a page. Set the image URL or file path using the <code>src</code> attribute:</p><pre><code class=\"language-html\">&lt;img src=\"/icons/bit.svg\" /&gt;</code></pre><p><code>&lt;img&gt;</code> is an empty (self-closing) element with no closing tag. In HTML5, both <code>&lt;img src=\"/icons/bit.svg\"&gt;</code> and <code>&lt;img src=\"/icons/bit.svg\" /&gt;</code> are valid.</p>\n<p>Common attributes for <code>&lt;img&gt;</code> include:</p><ul><li><code>alt</code>: alternative text shown if the image fails to load and read by screen readers.</li><li><code>width</code> and <code>height</code>: image dimensions in pixels.</li></ul><pre><code class=\"language-html\">&lt;img src=\"img.jpg\" alt=\"A scenic view of mountains\" width=\"600\" height=\"400\" /&gt;</code></pre><p>Always include <code>alt</code> text for accessibility.</p>",
+      "task": "<p>Add an <code>&lt;img&gt;</code> tag to <code>&lt;body&gt;</code> using the example URL or any valid image URL.</p> <p>Add these attributes to the <code>&lt;img&gt;</code> tag:</p><ol><li><code>alt=\"A beautiful bird\"</code></li><li><code>width=\"400\"</code></li><li><code>height=\"250\"</code></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n         <img src=\"/media/nature/bird.svg\" alt=\"A beautiful bird\" width=\"400\" height=\"250\">\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "attr",
+            "attr": "src"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "A beautiful bird",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "attr",
+            "attr": "alt"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "400",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "attr",
+            "attr": "width"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "250",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "attr",
+            "attr": "height"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "divisions": {
+      "id": "divisions",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Divisions and Inline Spans",
+      "body": "<p>The <code>&lt;div&gt;</code> tag is a generic block container for grouping elements together into layout sections.</p><pre><code class=\"language-html\">&lt;div&gt;\n\t&lt;h1&gt;Header&lt;/h1&gt;\n&lt;/div&gt;\n&lt;div&gt;\n\t&lt;p&gt;Main content goes here.&lt;/p&gt;\n&lt;/div&gt;\n&lt;div&gt;\n\t&lt;p&gt;Footer&lt;/p&gt;\n&lt;/div&gt;</code></pre>\n<p>The <code>&lt;span&gt;</code> tag is an inline container for grouping part of a text so you can style or target it without breaking the line.</p><pre><code class=\"language-html\">&lt;p&gt;This is a &lt;span style=\"color: blue;\"&gt;blue&lt;/span&gt; word.&lt;/p&gt;</code></pre><p>In this example, only the word \"blue\" gets the blue color.</p>",
+      "task": "<p>Create 3 <code>&lt;div&gt;</code> elements in <code>&lt;body&gt;</code>. Inside each <code>&lt;div&gt;</code>, add a <code>&lt;p&gt;</code> tag with the name of a movie.</p>\n<p>Inside one of the paragraphs, wrap <code>qwerty12345</code> in a <code>&lt;span&gt;</code> tag.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <div>\n            <p>The Shawshank Redemption</p>\n        </div>\n        <div>\n            <p>Inception</p>\n        </div>\n        <div>\n            <p>The Dark Knight <span>qwerty12345</span></p>\n        </div>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "//div[1]/p",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "//div[2]/p",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "//div[3]/p",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "qwerty12345",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "span",
+            "by": "tag",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "semantic_tags": {
+      "id": "semantic_tags",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Semantic Tags",
+      "body": "<p>Semantic tags describe the role of the content they wrap, making pages easier to read for developers, browsers, and screen readers.</p><ul><li><code>&lt;header&gt;</code>: introductory content at the top of a page or section.</li><li><code>&lt;nav&gt;</code>: navigation links.</li><li><code>&lt;main&gt;</code>: primary page content.</li><li><code>&lt;article&gt;</code>: self-contained content such as a blog post or review.</li><li><code>&lt;section&gt;</code>: a thematic group of content, usually with a heading.</li><li><code>&lt;footer&gt;</code>: bottom content such as copyright or contact links.</li></ul><pre><code class=\"language-html\">&lt;header&gt;\n\t&lt;nav&gt;\n\t\t&lt;ul&gt;\n\t\t\t&lt;li&gt;&lt;a href=\"#\"&gt;Home&lt;/a&gt;&lt;/li&gt;\n\t\t\t&lt;li&gt;&lt;a href=\"#\"&gt;About&lt;/a&gt;&lt;/li&gt;\n\t\t\t&lt;li&gt;&lt;a href=\"#\"&gt;Contact&lt;/a&gt;&lt;/li&gt;\n\t\t&lt;/ul&gt;\n\t&lt;/nav&gt;\n&lt;/header&gt;\n&lt;main&gt;\n\t&lt;article&gt;\n\t\t&lt;h2&gt;Article Title&lt;/h2&gt;\n\t\t&lt;p&gt;Article content goes here.&lt;/p&gt;\n\t&lt;/article&gt;\n&lt;/main&gt;\n&lt;footer&gt;\n\t&lt;p&gt;Copyright 2023&lt;/p&gt;\n&lt;/footer&gt;</code></pre>",
+      "task": "<p>Build a movie review page using semantic HTML:</p><ol><li><code>&lt;header&gt;</code> containing an <code>&lt;h1&gt;</code> with <code>Movie Reviews</code> and a <code>&lt;nav&gt;</code> with links for <code>Home</code>, <code>Reviews</code>, and <code>Top Picks</code>.</li><li><code>&lt;main&gt;</code> containing an <code>&lt;article&gt;</code> with an <code>&lt;h2&gt;</code> movie title and a <code>&lt;p&gt;</code> review.</li><li><code>&lt;footer&gt;</code> containing a <code>&lt;p&gt;</code> with <code>Copyright 2023 Movie Reviews</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    <header>\n        <h1>Movie Reviews</h1>\n        <nav>\n            <a href=\"#\">Home</a> | \n            <a href=\"#\">Reviews</a> | \n            <a href=\"#\">Top Picks</a>\n        </nav>\n    </header>\n    <main>\n        <article>\n            <h2>Forrest Gump</h2>\n            <p>A heartwarming and inspiring tale of a man with a kind soul who inadvertently influences many of the pivotal moments in American history.</p>\n        </article>\n    </main>\n    <footer>\n        <p>Copyright 2023 Movie Reviews</p>\n    </footer>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//header/h1",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//header/nav",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//main/article/h2",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//main/article/p",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "footer",
+            "by": "tag",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "sections_and_articles": {
+      "id": "sections_and_articles",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Sections and Articles",
+      "body": "<p><code>&lt;section&gt;</code> groups related content around a topic, usually with a heading:</p><pre><code class=\"language-html\">&lt;section&gt;\n\t&lt;h2&gt;Section Heading&lt;/h2&gt;\n\t&lt;p&gt;Section content goes here.&lt;/p&gt;\n&lt;/section&gt;</code></pre><p><code>&lt;article&gt;</code> wraps independent, self-contained content that makes sense on its own, such as a blog post, news item, or comment:</p><pre><code class=\"language-html\">&lt;article&gt;\n\t&lt;h2&gt;Article Title&lt;/h2&gt;\n\t&lt;p&gt;Article content goes here.&lt;/p&gt;\n&lt;/article&gt;</code></pre>",
+      "task": "<p>Create a page structured with <code>&lt;section&gt;</code> and <code>&lt;article&gt;</code>:</p><ol><li>Add a <code>&lt;main&gt;</code> element.</li><li>Inside <code>&lt;main&gt;</code>, add a <code>&lt;section&gt;</code> with an <code>&lt;h2&gt;</code> heading that says <code>Upcoming Events</code>.</li><li>Inside the <code>&lt;section&gt;</code>, add two <code>&lt;article&gt;</code> elements.</li><li>Give the first article an <code>&lt;h3&gt;</code> saying <code>Event 1</code> and a <code>&lt;p&gt;</code> saying <code>Event 1 details...</code>, and the second an <code>&lt;h3&gt;</code> saying <code>Event 2</code> and a <code>&lt;p&gt;</code> saying <code>Event 2 details...</code></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    <main>\n      <section>\n        <h2>Upcoming Events</h2>\n        <article>\n          <h3>Event 1</h3>\n          <p>Event 1 details...</p>\n        </article>\n        <article>\n          <h3>Event 2</h3>\n          <p>Event 2 details...</p>\n        </article>\n      </section>\n    </main>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Upcoming Events",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h2",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Event 1",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//section/article[1]/h3",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Event 2",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//section/article[2]/h3",
+            "by": "xpath",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "recap__layout": {
+      "id": "recap__layout",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Practice - Layout",
+      "body": "",
+      "task": "<p>Create an HTML document with these layout elements:</p><ol><li>A <code>&lt;header&gt;</code> with an <code>&lt;h1&gt;</code> saying <code>My Website</code> and a <code>&lt;nav&gt;</code> containing an unordered list of links for <code>Home</code>, <code>About</code>, and <code>Contact</code>.</li><li>A <code>&lt;main&gt;</code> element with a <code>&lt;div&gt;</code> containing a <code>&lt;p&gt;</code> that says <code>This is the main content area.</code> Wrap the word <code>main</code> in a <code>&lt;span&gt;</code> tag.</li><li>Inside <code>&lt;main&gt;</code>, add a <code>&lt;section&gt;</code> with an <code>&lt;h2&gt;</code> saying <code>About Us</code> and an <code>&lt;article&gt;</code> with an <code>&lt;h3&gt;</code> saying <code>Our Mission</code> and a <code>&lt;p&gt;</code> of text.</li><li>A <code>&lt;footer&gt;</code> with a <code>&lt;p&gt;</code> saying <code>Copyright 2024 My Website</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    <header>\n      <h1>My Website</h1>\n      <nav>\n        <ul>\n          <li><a href=\"#\">Home</a></li>\n          <li><a href=\"#\">About</a></li>\n          <li><a href=\"#\">Contact</a></li>\n        </ul>\n      </nav>\n    </header>\n    <main>\n      <div>\n        <p>This is the <span>main</span> content area.</p>\n      </div>\n      <section>\n        <h2>About Us</h2>\n        <article>\n          <h3>Our Mission</h3>\n          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod, diam id aliquam ultricies, nisl nunc ullamcorper nunc, quis aliquam nisl nunc quis nisl.</p>\n        </article>\n      </section>\n    </main>\n    <footer>\n      <p>Copyright 2024 My Website</p>\n    </footer>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "My Website",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Home About Contact",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "nav",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "About Us",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h2",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Our Mission",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h3",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Copyright 2024 My Website",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "footer",
+            "by": "tag",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "header_section": {
+      "id": "header_section",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Project: Personal Profile - Header",
+      "body": "<p><strong>Project: Personal Profile</strong> — Build a personal profile page with a header, bio, and social links.</p>",
+      "task": "<p>Add a <code>&lt;div&gt;</code> containing an <code>&lt;h1&gt;</code> with your name and a <code>&lt;p&gt;</code> with a short tagline, for example:</p><pre><code class=\"language-html\">John Doe\nWeb Developer | Creative Thinker</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    \n  </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Header Section -->\n        <div>\n            <h1>John Doe</h1>\n            <p>Web Developer | Creative Thinker</p>\n        </div>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "div",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "p",
+            "by": "tag",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "profile_picture": {
+      "id": "profile_picture",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Project: Personal Profile - Profile Badge",
+      "body": "",
+      "task": "<p>After the header <code>&lt;div&gt;</code>, add a second <code>&lt;div&gt;</code> containing an <code>&lt;img&gt;</code> tag with <code>src</code>, <code>width</code>, and <code>height</code> attributes, for example:</p><ul><li><code>src</code>: <code>/icons/code.svg</code></li><li><code>width</code>: <code>200</code></li><li><code>height</code>: <code>200</code></li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Header Section -->\n        <div>\n            <h1>John Doe</h1>\n            <p>Web Developer | Creative Thinker</p>\n        </div>\n        \n        <!-- Profile Picture -->\n        <div>\n            <img src=\"/icons/code.svg\" alt=\"My profile picture\" width=\"200\" height=\"200\" />\n        </div>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//div/img",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "//div/img",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "src"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "about_me_section": {
+      "id": "about_me_section",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Project: Personal Profile - About Me",
+      "body": "",
+      "task": "<p>Complete the three sections inside <code>&lt;body&gt;</code> in this order:</p><ol><li><strong>Header Section:</strong> a <code>&lt;div&gt;</code> with an <code>&lt;h1&gt;</code> for your name and a <code>&lt;p&gt;</code> tagline.</li><li><strong>Profile Badge:</strong> a <code>&lt;div&gt;</code> with an <code>&lt;img&gt;</code> tag (including <code>src</code>, <code>width</code>, and <code>height</code>).</li><li><strong>About Me Section:</strong> a <code>&lt;div&gt;</code> with an <code>&lt;h2&gt;</code> saying <code>About Me</code> and a <code>&lt;p&gt;</code> about yourself.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- This is a continuation of your project. Please structure your page using the three sections below. -->\n        \n        <!-- Header Section: Add an <h1> and a <p> tag inside this div -->\n        <div>\n            \n        </div>\n        \n        <!-- Profile Picture Section: Add an <img> tag inside this div -->\n        <div>\n            \n        </div>\n        \n        <!-- About Me Section: Add an <h2> and a <p> tag inside this div -->\n        <div>\n            \n        </div>\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Header Section -->\n        <div>\n            <h1>John Doe</h1>\n            <p>Web Developer | Creative Thinker</p>\n        </div>\n        \n        <!-- Profile Picture -->\n        <div>\n            <img src=\"/icons/code.svg\" alt=\"My profile picture\" width=\"200\" height=\"200\" />\n        </div>\n        \n        <!-- About Me Section -->\n        <div>\n            <h2>About Me</h2>\n            <p>Hello! I'm a passionate web developer learning HTML basics. I enjoy coding and building creative projects.</p>\n        </div>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "About Me",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//div[3]/h2",
+            "by": "xpath",
+            "type": "text",
+            "attr": "height"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "//div[3]/p",
+            "by": "xpath",
+            "type": "text",
+            "attr": "height"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "div",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "p",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "attr",
+            "attr": "src"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "attr",
+            "attr": "width"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "attr",
+            "attr": "height"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "social_links": {
+      "id": "social_links",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Project: Personal Profile - Social Links",
+      "body": "",
+      "task": "<p>Keep your three existing sections and add a fourth <code>&lt;div&gt;</code> at the bottom:</p><ol><li>Add an <code>&lt;h2&gt;</code> with the text <code>Connect with Me</code>.</li><li>Add social links using <code>&lt;a&gt;</code> tags with <code>target=\"_blank\"</code> so they open in a new tab (for example, LinkedIn, Twitter, Instagram, or Facebook).</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Header Section -->\n        <div>\n            <h1>John Doe</h1>\n            <p>Web Developer | Creative Thinker</p>\n        </div>\n        \n        <!-- Profile Picture -->\n        <div>\n            <img src=\"/icons/code.svg\" alt=\"My profile picture\" width=\"200\" height=\"200\" />\n        </div>\n        \n        <!-- About Me Section -->\n        <div>\n            <h2>About Me</h2>\n            <p>Hello! I'm a passionate web developer learning HTML basics. I enjoy coding and building creative projects.</p>\n        </div>\n        \n        <!-- Social Links -->\n        <div>\n            <h2>Connect with Me</h2>\n            <a href=\"https://twitter.com\" target=\"_blank\">Twitter</a> |\n            <a href=\"https://linkedin.com\" target=\"_blank\">LinkedIn</a>\n        </div>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "div",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "p",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "attr",
+            "attr": "src"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "(//h2)[2]",
+            "by": "xpath",
+            "type": "exist",
+            "attr": "height"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "//h2/following-sibling::p",
+            "by": "xpath",
+            "type": "text",
+            "attr": "height"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "(//h2)[2]",
+            "by": "xpath",
+            "type": "text",
+            "attr": "height"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "//body//a",
+            "by": "xpath",
+            "type": "text",
+            "attr": "height"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "text_inputs": {
+      "id": "text_inputs",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Text Inputs",
+      "body": "<p>HTML <strong>forms</strong> collect user input using controls such as text fields, checkboxes, and buttons. Wrap form controls in a <code>&lt;form&gt;</code> tag:</p><pre><code class=\"language-html\">&lt;form&gt;\n\t&lt;!-- Form elements go here --&gt;\n&lt;/form&gt;</code></pre>\n<p>Use <code>&lt;input type=\"text\"&gt;</code> to create a single-line text field:</p><pre><code class=\"language-html\">&lt;input type=\"text\" name=\"fieldname\"&gt;</code></pre><ul><li><code>type=\"text\"</code> creates a text input.</li><li><code>name</code> identifies the field when the form is submitted.</li></ul><blockquote><p><code>&lt;input&gt;</code> is an empty element and has no closing tag.</p></blockquote>",
+      "task": "<p>Create a <code>&lt;form&gt;</code> with two text inputs:</p><ol><li>An <code>&lt;input type=\"text\"&gt;</code> with <code>name=\"firstname\"</code>.</li><li>An <code>&lt;input type=\"text\"&gt;</code> with <code>name=\"lastname\"</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <input type=\"text\" name=\"firstname\">\n            <input type=\"text\" name=\"lastname\">\n        </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "text",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "firstname",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "name"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "text",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "lastname",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "name"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "input_attributes": {
+      "id": "input_attributes",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Input Attributes",
+      "body": "<p>Common attributes for text inputs:</p><ul><li><code>placeholder</code>: hint text shown inside an empty field until the user types.</li><li><code>value</code>: initial value of the field.</li><li><code>maxlength</code>: maximum number of characters allowed.</li></ul><pre><code class=\"language-html\">&lt;input type=\"text\" name=\"username\" placeholder=\"Enter username\"&gt;</code></pre>",
+      "task": "<p>Create a <code>&lt;form&gt;</code> with three text inputs:</p><ol><li><code>name=\"firstname\"</code> with <code>placeholder=\"Enter your first name\"</code>.</li><li><code>name=\"lastname\"</code> with <code>placeholder=\"Enter your last name\"</code>.</li><li><code>name=\"email\"</code> with <code>placeholder=\"Enter your email\"</code> and <code>maxlength=\"50\"</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <input type=\"text\" name=\"firstname\" placeholder=\"Enter your first name\">\n            <input type=\"text\" name=\"lastname\" placeholder=\"Enter your last name\">\n            <input type=\"text\" name=\"email\" placeholder=\"Enter your email\" maxlength=\"50\">\n        </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Enter your first name",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "placeholder"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Enter your last name",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "placeholder"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Enter your email",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "placeholder"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "maxlength"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "password_field": {
+      "id": "password_field",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Password Field",
+      "body": "<p>Use <code>&lt;input type=\"password\"&gt;</code> for password fields. Browsers mask typed characters as dots or asterisks:</p><pre><code class=\"language-html\">&lt;input type=\"password\" name=\"passwordfield\"&gt;</code></pre>",
+      "task": "<p>Create a <code>&lt;form&gt;</code> with a password input that has <code>type=\"password\"</code>, <code>name=\"userpassword\"</code>, <code>placeholder=\"Enter your password\"</code>, and <code>maxlength=\"20\"</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <input type=\"password\" name=\"userpassword\" placeholder=\"Enter your password\" maxlength=\"20\">\n        </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "password",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "input",
+            "by": "tag",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "userpassword",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "input",
+            "by": "tag",
+            "type": "attr",
+            "attr": "name"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Enter your password",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "input",
+            "by": "tag",
+            "type": "attr",
+            "attr": "placeholder"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "input",
+            "by": "tag",
+            "type": "attr",
+            "attr": "maxlength"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "labels_for_inputs": {
+      "id": "labels_for_inputs",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Labels for Inputs",
+      "body": "<p>The <code>&lt;label&gt;</code> tag describes a form control. Set its <code>for</code> attribute to match the input's <code>id</code> so clicking the label focuses the input:</p><pre><code class=\"language-html\">&lt;label for=\"field\"&gt;Label text&lt;/label&gt;\n&lt;input type=\"text\" id=\"field\"&gt;</code></pre>",
+      "task": "<p>Inside <code>&lt;form&gt;</code>, add:</p><ul><li>A <code>&lt;label&gt;</code> with <code>for=\"firstname\"</code> and the text <code>First Name:</code>.</li><li>An <code>&lt;input&gt;</code> with <code>type=\"text\"</code> and <code>id=\"firstname\"</code>.</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n        <!-- Write code here -->\n        \n        </form>\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <label for=\"firstname\">First Name:</label>\n            <input type=\"text\" id=\"firstname\">\n        </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "First Name:",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "label",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "firstname",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "label",
+            "by": "tag",
+            "type": "attr",
+            "attr": "for"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "firstname",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "input",
+            "by": "tag",
+            "type": "attr",
+            "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "text",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "input",
+            "by": "tag",
+            "type": "attr",
+            "attr": "type"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "recap__basic_form": {
+      "id": "recap__basic_form",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Practice - Basic Form",
+      "body": "",
+      "task": "<p>Create an HTML form with the following elements:</p><p>Include three label-input pairs separated by <code>&lt;br&gt;</code>:</p><ol><li>Label <code>Full Name:</code> paired with a text input (<code>name=\"fullname\"</code>, <code>placeholder=\"Enter your full name\"</code>).</li><li>Label <code>Email:</code> paired with a text input (<code>name=\"email\"</code>, <code>placeholder=\"Enter your email\"</code>).</li><li>Label <code>Password:</code> paired with a password input (<code>name=\"userpassword\"</code>, <code>placeholder=\"Enter your password\"</code>, <code>maxlength=\"20\"</code>).</li></ol>",
+      "hints": [
+        "<p>Add <code>&lt;br&gt;</code> between each label-input pair.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <label for=\"fullname\">Full Name:</label>\n            <input type=\"text\" id=\"fullname\" name=\"fullname\" placeholder=\"Enter your full name\">\n            <br>\n            <label for=\"email\">Email:</label>\n            <input type=\"text\" id=\"email\" name=\"email\" placeholder=\"Enter your email\">\n            <br>\n            <label for=\"userpassword\">Password:</label>\n            <input type=\"password\" id=\"userpassword\" name=\"userpassword\" placeholder=\"Enter your password\" maxlength=\"20\">\n        </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Full Name:",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "(//label)[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Email:",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "(//label)[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Password:",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "(//label)[3]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Enter your full name",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "(//input)[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "placeholder"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Enter your email",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "(//input)[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "placeholder"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Enter your password",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "(//input)[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "placeholder"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "password",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "(//input)[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "(//input)[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "maxlength"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "br",
+            "by": "tag",
+            "type": "exist",
+            "attr": "maxlength"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "radio_buttons": {
+      "id": "radio_buttons",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Radio Buttons",
+      "body": "<p><strong>Radio buttons</strong> let users pick one option from a group. Create them with <code>&lt;input type=\"radio\"&gt;</code> and give every button in the group the same <code>name</code> attribute:</p><pre><code class=\"language-html\">&lt;form&gt;\n\t&lt;input type=\"radio\" id=\"option1\" name=\"mygroup\" value=\"option1\"&gt;\n\t&lt;label for=\"option1\"&gt;Option 1&lt;/label&gt;&lt;br&gt;\n\t\n\t&lt;input type=\"radio\" id=\"option2\" name=\"mygroup\" value=\"option2\"&gt;\n\t&lt;label for=\"option2\"&gt;Option 2&lt;/label&gt;&lt;br&gt;\n\t\n\t&lt;input type=\"radio\" id=\"option3\" name=\"mygroup\" value=\"option3\"&gt;\n\t&lt;label for=\"option3\"&gt;Option 3&lt;/label&gt;&lt;br&gt;\n&lt;/form&gt;</code></pre><ul><li><code>id</code> links each button to its <code>&lt;label for=\"...\"&gt;</code>.</li><li><code>name</code> groups the buttons so only one can be selected at a time.</li><li><code>value</code> sets the value submitted with the form.</li></ul>",
+      "task": "<p>Create a <code>&lt;form&gt;</code> with three radio buttons all sharing <code>name=\"color\"</code>:</p><ol><li><code>id=\"red\"</code>, <code>value=\"red\"</code>, and label <code>Red</code>.</li><li><code>id=\"green\"</code>, <code>value=\"green\"</code>, and label <code>Green</code>.</li><li><code>id=\"blue\"</code>, <code>value=\"blue\"</code>, and label <code>Blue</code>.</li></ol><p>Add a <code>&lt;br&gt;</code> tag after each label.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <input type=\"radio\" id=\"red\" name=\"color\" value=\"red\">\n            <label for=\"red\">Red</label><br>\n            <input type=\"radio\" id=\"green\" name=\"color\" value=\"green\">\n            <label for=\"green\">Green</label><br>\n            <input type=\"radio\" id=\"blue\" name=\"color\" value=\"blue\">\n            <label for=\"blue\">Blue</label><br>\n        </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "br",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "radio",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "radio",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "radio",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "color",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "name"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "color",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "name"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "color",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "name"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "red",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "green",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "blue",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "red",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//label[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "for"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "green",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//label[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "for"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "blue",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//label[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "for"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "checkboxes": {
+      "id": "checkboxes",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Checkboxes",
+      "body": "<p><strong>Checkboxes</strong> let users select zero, one, or multiple options from a group. Create them with <code>&lt;input type=\"checkbox\"&gt;</code>:</p><pre><code class=\"language-html\">&lt;form&gt;\n\t&lt;input type=\"checkbox\" id=\"option1\" name=\"mygroup\" value=\"option1\"&gt;\n\t&lt;label for=\"option1\"&gt;Option 1&lt;/label&gt;&lt;br&gt;\n\t\n\t&lt;input type=\"checkbox\" id=\"option2\" name=\"mygroup\" value=\"option2\"&gt;\n\t&lt;label for=\"option2\"&gt;Option 2&lt;/label&gt;&lt;br&gt;\n\t\n\t&lt;input type=\"checkbox\" id=\"option3\" name=\"mygroup\" value=\"option3\"&gt;\n\t&lt;label for=\"option3\"&gt;Option 3&lt;/label&gt;&lt;br&gt;\n&lt;/form&gt;</code></pre><p>Unlike radio buttons, multiple checkboxes with the same <code>name</code> can be checked at once.</p>",
+      "task": "<p>Create a <code>&lt;form&gt;</code> with three checkboxes all sharing <code>name=\"toppings\"</code>:</p><ol><li><code>id=\"cheese\"</code>, <code>value=\"cheese\"</code>, and label <code>Cheese</code>.</li><li><code>id=\"pepperoni\"</code>, <code>value=\"pepperoni\"</code>, and label <code>Pepperoni</code>.</li><li><code>id=\"mushrooms\"</code>, <code>value=\"mushrooms\"</code>, and label <code>Mushrooms</code>.</li></ol><p>Add a <code>&lt;br&gt;</code> tag after each label.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <input type=\"checkbox\" id=\"cheese\" name=\"toppings\" value=\"cheese\">\n            <label for=\"cheese\">Cheese</label><br>\n            <input type=\"checkbox\" id=\"pepperoni\" name=\"toppings\" value=\"pepperoni\">\n            <label for=\"pepperoni\">Pepperoni</label><br>\n            <input type=\"checkbox\" id=\"mushrooms\" name=\"toppings\" value=\"mushrooms\">\n            <label for=\"mushrooms\">Mushrooms</label><br>\n        </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "checkbox",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "checkbox",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "checkbox",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "toppings",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "name"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "toppings",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "name"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "toppings",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "name"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "cheese",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pepperoni",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "mushrooms",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "cheese",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//label[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "for"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pepperoni",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//label[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "for"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "mushrooms",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//label[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "for"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "dropdowns": {
+      "id": "dropdowns",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Dropdowns",
+      "body": "<p>Create a <strong>dropdown menu</strong> using <code>&lt;select&gt;</code> with nested <code>&lt;option&gt;</code> tags:</p><pre><code class=\"language-html\">&lt;select name=\"colors\"&gt;\n\t&lt;option value=\"red\"&gt;Red&lt;/option&gt;\n\t&lt;option value=\"green\"&gt;Green&lt;/option&gt;\n\t&lt;option value=\"blue\"&gt;Blue&lt;/option&gt;\n&lt;/select&gt;</code></pre><ul><li><code>name</code> on <code>&lt;select&gt;</code> identifies the field when submitted.</li><li><code>value</code> on each <code>&lt;option&gt;</code> sets the submitted value, while the inner text is what the user sees.</li></ul>",
+      "task": "<p>Create a <code>&lt;form&gt;</code> with a <code>&lt;select name=\"fruits\"&gt;</code> dropdown containing four options:</p><ul><li><code>value=\"apple\"</code>, text <code>Apple</code></li><li><code>value=\"banana\"</code>, text <code>Banana</code></li><li><code>value=\"orange\"</code>, text <code>Orange</code></li><li><code>value=\"grape\"</code>, text <code>Grape</code></li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <select name=\"fruits\">\n                <option value=\"apple\">Apple</option>\n                <option value=\"banana\">Banana</option>\n                <option value=\"orange\">Orange</option>\n                <option value=\"grape\">Grape</option>\n            </select>\n        </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "fruits",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "select",
+            "by": "tag",
+            "type": "attr",
+            "attr": "name"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "apple",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//option[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "value"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "banana",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//option[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "value"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "orange",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//option[3]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "value"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "grape",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//option[4]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "value"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "buttons": {
+      "id": "buttons",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Basic Buttons (<button>)",
+      "body": "<p>The <code>&lt;button&gt;</code> tag creates a clickable button:</p><pre><code class=\"language-html\">&lt;button&gt;Click Me&lt;/button&gt;</code></pre>\n<p>Inside a form, the <code>type</code> attribute controls what a button does:</p><ul><li><code>type=\"submit\"</code> submits the form data.</li><li><code>type=\"reset\"</code> resets all form fields to their default values.</li></ul><pre><code class=\"language-html\">&lt;form&gt;\n\t&lt;input type=\"text\" name=\"username\" placeholder=\"Enter username\"&gt;\n\t&lt;button type=\"submit\"&gt;Submit&lt;/button&gt;\n\t&lt;button type=\"reset\"&gt;Reset&lt;/button&gt;\n&lt;/form&gt;</code></pre>",
+      "task": "<p>Add a <code>&lt;button&gt;</code> element with the text <code>Press Me</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <button>Press Me</button>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "button",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Press Me",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "button",
+            "by": "tag",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "recap__forms_2": {
+      "id": "recap__forms_2",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Practice - Forms #2",
+      "body": "",
+      "task": "<p>Build a registration form with the following elements:</p><ol><li>Wrap everything in a <code>&lt;form&gt;</code> tag.</li><li>Add a Username field: label <code>Username:</code> (<code>for=\"username\"</code>) and text input (<code>id=\"username\"</code>, <code>name=\"username\"</code>, <code>type=\"text\"</code>, <code>placeholder=\"Enter your username\"</code>).</li><li>Add an Email field: label <code>Email:</code> (<code>for=\"email\"</code>) and email input (<code>id=\"email\"</code>, <code>name=\"email\"</code>, <code>type=\"email\"</code>, <code>placeholder=\"Enter your email\"</code>).</li><li>Add a Password field: label <code>Password:</code> (<code>for=\"userpassword\"</code>) and password input (<code>id=\"userpassword\"</code>, <code>name=\"userpassword\"</code>, <code>type=\"password\"</code>, <code>placeholder=\"Enter your password\"</code>).</li><li>Add a heading or paragraph <code>User Type:</code> followed by two radio buttons with <code>name=\"usertype\"</code>: <code>Student</code> (<code>id=\"student\"</code>, <code>value=\"student\"</code>) and <code>Teacher</code> (<code>id=\"teacher\"</code>, <code>value=\"teacher\"</code>), each with a matching label.</li><li>Add a heading or paragraph <code>Interests:</code> followed by three checkboxes with <code>name=\"interests\"</code>: <code>Sports</code> (<code>id=\"sports\"</code>, <code>value=\"sports\"</code>), <code>Music</code> (<code>id=\"music\"</code>, <code>value=\"music\"</code>), and <code>Technology</code> (<code>id=\"technology\"</code>, <code>value=\"technology\"</code>), each with a matching label.</li><li>Add a <code>Sign Up</code> button (<code>type=\"submit\"</code>) and a <code>Clear</code> button (<code>type=\"reset\"</code>).</li></ol>",
+      "hints": [
+        "<p>Example radio button: <code>&lt;input type=\"radio\" id=\"student\" name=\"usertype\" value=\"student\"&gt;</code></p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <label for=\"username\">Username:</label>\n            <input type=\"text\" id=\"username\" name=\"username\" placeholder=\"Enter your username\">\n            <br>\n            <label for=\"email\">Email:</label>\n            <input type=\"email\" id=\"email\" name=\"email\" placeholder=\"Enter your email\">\n            <br>\n            <label for=\"userpassword\">Password:</label>\n            <input type=\"password\" id=\"userpassword\" name=\"userpassword\" placeholder=\"Enter your password\">\n            <br>\n            <p>User Type:</p>\n            <input type=\"radio\" id=\"student\" name=\"usertype\" value=\"student\">\n            <label for=\"student\">Student</label><br>\n            <input type=\"radio\" id=\"teacher\" name=\"usertype\" value=\"teacher\">\n            <label for=\"teacher\">Teacher</label><br>\n            \n            <p>Interests:</p>\n            <input type=\"checkbox\" id=\"sports\" name=\"interests\" value=\"sports\">\n            <label for=\"sports\">Sports</label><br>\n            <input type=\"checkbox\" id=\"music\" name=\"interests\" value=\"music\">\n            <label for=\"music\">Music</label><br>\n            <input type=\"checkbox\" id=\"technology\" name=\"interests\" value=\"technology\">\n            <label for=\"technology\">Technology</label><br>\n            <br>\n            <button type=\"submit\">Sign Up</button>\n            <button type=\"reset\">Clear</button>\n        </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Enter your username",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[@name='username']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "placeholder"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Enter your email",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[@name='email']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "placeholder"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Enter your password",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[@name='userpassword']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "placeholder"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "password",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[@name='userpassword']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "radio",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[@id='student']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "usertype",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[@id='student']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "name"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "student",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[@name='usertype' and @value='student']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "teacher",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[@name='usertype' and @value='teacher']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "checkbox",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[@id='sports']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "interests",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[@id='sports']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "name"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "sports",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[@name='interests' and @value='sports']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "music",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[@name='interests' and @value='music']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "technology",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//input[@name='interests' and @value='technology']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "submit",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//button[@type='submit']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "reset",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//button[@type='reset']",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "table_basics": {
+      "id": "table_basics",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "Table Basics",
+      "body": "<p>HTML <strong>tables</strong> organize data into rows and columns using <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code> (row), <code>&lt;th&gt;</code> (header cell), and <code>&lt;td&gt;</code> (data cell):</p><pre><code class=\"language-html\">&lt;table&gt;\n\t&lt;tr&gt;\n\t\t&lt;th&gt;Header 1&lt;/th&gt;\n\t\t&lt;th&gt;Header 2&lt;/th&gt;\n\t&lt;/tr&gt;\n\t&lt;tr&gt;\n\t\t&lt;td&gt;Row 1, Cell 1&lt;/td&gt;\n\t\t&lt;td&gt;Row 1, Cell 2&lt;/td&gt;\n\t&lt;/tr&gt;\n\t&lt;tr&gt;\n\t\t&lt;td&gt;Row 2, Cell 1&lt;/td&gt;\n\t\t&lt;td&gt;Row 2, Cell 2&lt;/td&gt;\n\t&lt;/tr&gt;\n&lt;/table&gt;</code></pre><p>Output:</p><figure class=\"table\"><table><thead><tr><th>Header 1</th><th>Header 2</th></tr></thead><tbody><tr><td>Row 1, Cell 1</td><td>Row 1, Cell 2</td></tr><tr><td>Row 2, Cell 1</td><td>Row 2, Cell 2</td></tr></tbody></table></figure>",
+      "task": "<p>Create a <code>&lt;table&gt;</code> with three rows:</p><ol><li>A header row with two <code>&lt;th&gt;</code> cells: <code>Name</code> and <code>Age</code>.</li><li>A data row with two <code>&lt;td&gt;</code> cells: <code>John</code> and <code>30</code>.</li><li>A data row with two <code>&lt;td&gt;</code> cells: <code>Jane</code> and <code>25</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <table>\n            <tr>\n                <th>Name</th>\n                <th>Age</th>\n            </tr>\n            <tr>\n                <td>John</td>\n                <td>30</td>\n            </tr>\n            <tr>\n                <td>Jane</td>\n                <td>25</td>\n            </tr>\n        </table>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Name",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//th[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Age",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//th[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "John",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[2]/td[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "30",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[2]/td[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Jane",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[3]/td[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[3]/td[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "adding_captions": {
+      "id": "adding_captions",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "Adding Captions",
+      "body": "<p>The <code>&lt;caption&gt;</code> tag adds a title to a table. Place it immediately after the opening <code>&lt;table&gt;</code> tag:</p><pre><code class=\"language-html\">&lt;table&gt;\n\t&lt;caption&gt;Table Caption&lt;/caption&gt;\n\t&lt;tr&gt;\n\t\t&lt;th&gt;Header 1&lt;/th&gt;\n\t\t&lt;th&gt;Header 2&lt;/th&gt;\n\t&lt;/tr&gt;\n\t&lt;tr&gt;\n\t\t&lt;td&gt;Row 1, Cell 1&lt;/td&gt;\n\t\t&lt;td&gt;Row 1, Cell 2&lt;/td&gt;\n\t&lt;/tr&gt;\n&lt;/table&gt;</code></pre>",
+      "task": "<p>Create a <code>&lt;table&gt;</code> with:</p><ol><li>A <code>&lt;caption&gt;</code> with the text <code>Product Inventory</code>.</li><li>A header row with <code>&lt;th&gt;</code> cells <code>Product Name</code> and <code>Quantity</code>.</li><li>A data row with <code>&lt;td&gt;</code> cells <code>Laptop</code> and <code>5</code>.</li><li>A data row with <code>&lt;td&gt;</code> cells <code>Mouse</code> and <code>10</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <table>\n            <caption>Product Inventory</caption>\n            <tr>\n                <th>Product Name</th>\n                <th>Quantity</th>\n            </tr>\n            <tr>\n                <td>Laptop</td>\n                <td>5</td>\n            </tr>\n            <tr>\n                <td>Mouse</td>\n                <td>10</td>\n            </tr>\n        </table>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Product Inventory",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//table/caption",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Product Name Quantity",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Laptop 5",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Mouse 10",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[3]",
+            "by": "xpath",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "recap__tables": {
+      "id": "recap__tables",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "Practice - Tables",
+      "body": "",
+      "task": "<p>Create a <code>&lt;table border=\"1\"&gt;</code> with:</p><ol><li>A <code>&lt;caption&gt;</code> saying <code>Employee Information</code>.</li><li>Row 1: an <code>&lt;th&gt;</code> spanning 2 columns saying <code>Employee Details</code>, then <code>Department</code> and <code>Salary</code>.</li><li>Row 2: a <code>&lt;td&gt;</code> spanning 2 rows and 2 columns saying <code>John Doe</code>, then <code>Sales</code> and <code>$50,000</code>.</li><li>Row 3: two <code>&lt;td&gt;</code> cells saying <code>Marketing</code> and <code>$60,000</code>.</li><li>Row 4: a <code>&lt;td&gt;</code> spanning 2 columns saying <code>Jane Smith</code>, then <code>IT</code> and <code>$70,000</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <table border=\"1\">\n            <caption>Employee Information</caption>\n            <tr>\n                <th colspan=\"2\">Employee Details</th>\n                <th>Department</th>\n                <th>Salary</th>\n            </tr>\n            <tr>\n                <td rowspan=\"2\" colspan=\"2\">John Doe</td>\n                <td>Sales</td>\n                <td>$50,000</td>\n            </tr>\n            <tr>\n                <td>Marketing</td>\n                <td>$60,000</td>\n            </tr>\n            <tr>\n                <td colspan=\"2\">Jane Smith</td>\n                <td>IT</td>\n                <td>$70,000</td>\n            </tr>\n        </table>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Employee Information",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "caption",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[1]/th[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "colspan"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Employee Details",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[1]/th[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Department",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[1]/th[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Salary",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[1]/th[3]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "John Doe",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[2]/td[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Sales",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[2]/td[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "$50,000",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[2]/td[3]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Marketing",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[3]/td[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "$60,000",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[3]/td[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Jane Smith",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[4]/td[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "IT",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[4]/td[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "$70,000",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[4]/td[3]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//tr[2]/td[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "rowspan"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "header_section_1": {
+      "id": "header_section_1",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Project: Event Page - Header",
+      "body": "<p><strong>Project: Event Page</strong> — Build a complete event registration page using semantic HTML and forms.</p>",
+      "task": "<p>Add a <code>&lt;header&gt;</code> containing an <code>&lt;h1&gt;</code> for the event name, a <code>&lt;p&gt;</code> tagline, and an <code>&lt;img&gt;</code> banner with <code>width</code> and <code>height</code> attributes, for example:</p><ul><li>Title: <code>Code Camp 2024</code></li><li>Tagline: <code>Learn. Build. Innovate.</code></li><li>Image URL: <code>/media/nature/mountain.svg</code></li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    \n  </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Header Section -->\n        <header>\n            <h1>Code Camp 2024</h1>\n            <p>Learn. Build. Innovate.</p>\n            <img src=\"/media/nature/mountain.svg\" alt=\"Code Camp banner\" width=\"320\" />\n        </header>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "html",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "header",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "body",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "event_details_section": {
+      "id": "event_details_section",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Project: Event Page - Event Details",
+      "body": "",
+      "task": "<p>After <code>&lt;header&gt;</code>, add a <code>&lt;div&gt;</code> containing an <code>&lt;h2&gt;</code> saying <code>Event Schedule</code> and a <code>&lt;table&gt;</code> with columns for <code>Time</code>, <code>Activity</code>, and <code>Location</code>:</p><figure class=\"table\"><table><thead><tr><th>Time</th><th>Activity</th><th>Location</th></tr></thead><tbody><tr><td>10:00 AM</td><td>Welcome Speech</td><td>Main Hall</td></tr><tr><td>11:00 AM</td><td>Workshop: Intro to HTML</td><td>Room A</td></tr></tbody></table></figure><blockquote><p>Add <code>border=\"1\"</code> on <code>&lt;table&gt;</code> to show borders.</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Header Section -->\n        <header>\n            <h1>Code Camp 2024</h1>\n            <p>Learn. Build. Innovate.</p>\n            <img src=\"/media/nature/mountain.svg\" alt=\"Code Camp banner\" width=\"320\" />\n        </header>\n        \n        <!-- Event Details Section -->\n        <div>\n            <h2>Event Schedule</h2>\n            <table border=\"1\">\n                <tr>\n                    <th>Time</th>\n                    <th>Activity</th>\n                    <th>Location</th>\n                </tr>\n                <tr>\n                    <td>10:00 AM</td>\n                    <td>Welcome Speech</td>\n                    <td>Main Hall</td>\n                </tr>\n                <tr>\n                    <td>11:00 AM</td>\n                    <td>Workshop: Intro to HTML</td>\n                    <td>Room A</td>\n                </tr>\n            </table>\n        </div>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "html",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "body",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "//div[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "table",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "tr",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "th",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "td",
+            "by": "tag",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "registration_form": {
+      "id": "registration_form",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Project: Event Page - Registration Form",
+      "body": "",
+      "task": "<p>After the event details <code>&lt;div&gt;</code>, add a <code>&lt;section&gt;</code> with the following elements:</p><p>Inside <code>&lt;section&gt;</code>, add:</p><ol><li>An <code>&lt;h2&gt;</code> with the text <code>Register Now</code>.</li><li>A <code>&lt;form&gt;</code> containing:<ul><li>A text input with <code>type=\"text\"</code> and <code>name=\"name\"</code>.</li><li>An email input with <code>type=\"email\"</code> and <code>name=\"email\"</code>.</li><li>A <code>&lt;select&gt;</code> dropdown with <code>Morning</code> and <code>Afternoon</code> options.</li><li>A checkbox with a <code>&lt;label&gt;</code> to agree to the terms.</li><li>A submit <code>&lt;button&gt;</code>.</li></ul></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Header Section -->\n        <header>\n            <h1>Code Camp 2024</h1>\n            <p>Learn. Build. Innovate.</p>\n            <img src=\"/media/nature/mountain.svg\" alt=\"Code Camp banner\" width=\"320\" />\n        </header>\n        \n        <!-- Event Details Section -->\n        <div>\n            <h2>Event Schedule</h2>\n            <table border=\"1\">\n                <tr>\n                    <th>Time</th>\n                    <th>Activity</th>\n                    <th>Location</th>\n                </tr>\n                <tr>\n                    <td>10:00 AM</td>\n                    <td>Welcome Speech</td>\n                    <td>Main Hall</td>\n                </tr>\n                <tr>\n                    <td>11:00 AM</td>\n                    <td>Workshop: Intro to HTML</td>\n                    <td>Room A</td>\n                </tr>\n            </table>\n        </div>\n        \n        <!-- Registration Form -->\n        <section>\n            <h2>Register Now</h2>\n            <form>\n                <label for=\"name\">Name:</label>\n                <input type=\"text\" id=\"name\" name=\"name\"><br><br>\n\n                <label for=\"email\">Email:</label>\n                <input type=\"email\" id=\"email\" name=\"email\"><br><br>\n\n                <label for=\"session\">Choose a session:</label>\n                <select id=\"session\" name=\"session\">\n                    <option value=\"morning\">Morning</option>\n                    <option value=\"afternoon\">Afternoon</option>\n                </select><br><br>\n\n                <input type=\"checkbox\" id=\"terms\" name=\"terms\">\n                <label for=\"terms\">I agree to the terms and conditions</label><br><br>\n\n                <button type=\"submit\">Submit</button>\n            </form>\n        </section>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "html",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "body",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h2",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Register Now",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//h2[normalize-space(text())='Register Now']",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "form",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "input",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "select",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "option",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "button",
+            "by": "tag",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "footer_section": {
+      "id": "footer_section",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Project: Event Page - Footer",
+      "body": "",
+      "task": "<p>After the registration <code>&lt;section&gt;</code>, add a <code>&lt;footer&gt;</code> containing:</p><ol><li>An <code>&lt;h2&gt;</code> with the text <code>Follow Us</code>.</li><li>Two social profile links (<code>&lt;a&gt;</code>) that open in a new tab using <code>target=\"_blank\"</code>.</li></ol>",
+      "hints": [
+        "<p>Add <code>target=\"_blank\"</code> to each <code>&lt;a&gt;</code> tag so links open in a new tab.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Header Section -->\n        <header>\n            <h1>Code Camp 2024</h1>\n            <p>Learn. Build. Innovate.</p>\n            <img src=\"/media/nature/mountain.svg\" alt=\"Code Camp banner\" width=\"320\" />\n        </header>\n        \n        <!-- Event Details Section -->\n        <div>\n            <h2>Event Schedule</h2>\n            <table border=\"1\">\n                <tr>\n                    <th>Time</th>\n                    <th>Activity</th>\n                    <th>Location</th>\n                </tr>\n                <tr>\n                    <td>10:00 AM</td>\n                    <td>Welcome Speech</td>\n                    <td>Main Hall</td>\n                </tr>\n                <tr>\n                    <td>11:00 AM</td>\n                    <td>Workshop: Intro to HTML</td>\n                    <td>Room A</td>\n                </tr>\n            </table>\n        </div>\n        \n        <!-- Registration Form -->\n        <section>\n            <h2>Register Now</h2>\n            <form>\n                <label for=\"name\">Name:</label>\n                <input type=\"text\" id=\"name\" name=\"name\"><br><br>\n\n                <label for=\"email\">Email:</label>\n                <input type=\"email\" id=\"email\" name=\"email\"><br><br>\n\n                <label for=\"session\">Choose a session:</label>\n                <select id=\"session\" name=\"session\">\n                    <option value=\"morning\">Morning</option>\n                    <option value=\"afternoon\">Afternoon</option>\n                </select><br><br>\n\n                <input type=\"checkbox\" id=\"terms\" name=\"terms\">\n                <label for=\"terms\">I agree to the terms and conditions</label><br><br>\n\n                <button type=\"submit\">Submit</button>\n            </form>\n        </section>\n        \n        <!-- Footer Section -->\n        <footer>\n            <h2>Follow Us</h2>\n            <a href=\"https://twitter.com\" target=\"_blank\">Twitter</a> |\n            <a href=\"https://facebook.com\" target=\"_blank\">Facebook</a>\n        </footer>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "footer",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Follow Us",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//footer/h2",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//footer/a[1]",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//footer/a[2]",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "_blank",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//footer/a[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "target"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "_blank",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//footer/a[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "target"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "simple_profile_card": {
+      "id": "simple_profile_card",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "Simple Developer Card",
+      "body": "",
+      "task": "<p>Build a developer card using HTML, with a heading (<code>&lt;h1&gt;Jane Doe&lt;/h1&gt;</code>), an icon badge (<code>&lt;img src=\"/icons/user.svg\"&gt;</code>), and an introductory paragraph (starting with <code>Hello</code>):</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <div>\n            <h1>Jane Doe</h1>\n            <img src=\"/icons/user.svg\" alt=\"Profile picture\" width=\"150\" height=\"150\">\n            <p>Hello! I'm Jane, a beginner learning HTML. Excited to build amazing web pages!</p>\n        </div>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Jane Doe",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Hello",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "p",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "event_invitation_card": {
+      "id": "event_invitation_card",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "Event Invitation Card",
+      "body": "",
+      "task": "<p>Recreate the event invitation card below using HTML, with a heading, a paragraph, and a table for date and time:</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <div>\n            <h1>You're Invited!</h1>\n            <p>Join us for an amazing evening filled with fun and excitement.</p>\n            <table border=\"1\">\n                <tr>\n                    <th>Date</th>\n                    <th>Time</th>\n                </tr>\n                <tr>\n                    <td>25th December 2024</td>\n                    <td>7:00 PM</td>\n                </tr>\n            </table>\n        </div>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "You're Invited!",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Join us",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "p",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "table",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "th",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "tr",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "td",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Date",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//th[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Time",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//th[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "simple_article_page": {
+      "id": "simple_article_page",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "Simple Article Page",
+      "body": "",
+      "task": "<p>Recreate the article page below using HTML, with an <code>&lt;h1&gt;</code>, an <code>&lt;img&gt;</code>, an <code>&lt;h2&gt;</code>, and two <code>&lt;p&gt;</code> elements:</p><blockquote><p>Use any nature image URL.</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>The Wonders of Nature</h1>\n        <img src=\"/media/nature/forest.svg\" alt=\"Beautiful nature view\" width=\"300\">\n        <h2>Discovering the Beauty</h2>\n        <p>Nature is filled with breathtaking landscapes and incredible biodiversity. Exploring the outdoors can inspire and refresh the mind.</p>\n        <p>From serene forests to majestic mountains, every corner of the Earth has its unique charm waiting to be uncovered.</p>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "The Wonders of Nature",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Discovering the Beauty",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h2",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "img",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//p[1]",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//p[2]",
+            "by": "xpath",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "favorite_books_list": {
+      "id": "favorite_books_list",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "Favorite Books List",
+      "body": "",
+      "task": "<p>Recreate the book list page below using HTML, with a heading, a short introduction paragraph, and an ordered list of three books:</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>My Favorite Books</h1>\n        <p>Here are three books I absolutely love and recommend to everyone:</p>\n        <ol>\n            <li>To Kill a Mockingbird</li>\n            <li>1984</li>\n            <li>The Great Gatsby</li>\n        </ol>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "My Favorite Books",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "h1",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Here are",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "p",
+            "by": "tag",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "ol",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//li[1]",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//li[2]",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//li[3]",
+            "by": "xpath",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "links_target_blank": {
+      "id": "links_target_blank",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Opening Links in New Tabs (target=\"_blank\")",
+      "body": "<p>Use the <code>target=\"_blank\"</code> attribute on an <code>&lt;a&gt;</code> tag to open external links in a new browser tab.</p>",
+      "task": "<p>Add a link to <code>https://www.example.com</code> with the text <code>Open Example</code> that opens in a new tab (<code>target=\"_blank\"</code>).</p>",
+      "hints": [
+        "Set href=\"https://www.example.com\" and target=\"_blank\" on the <a> tag."
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        \n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <a href=\"https://www.example.com\" target=\"_blank\">Open Example</a>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "https://www.example.com",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "a",
+            "by": "tag",
+            "type": "attr",
+            "attr": "href"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "_blank",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "a",
+            "by": "tag",
+            "type": "attr",
+            "attr": "target"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Open Example",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "a",
+            "by": "tag",
+            "type": "text",
+            "attr": "target"
+          }
+        }
+      ]
+    },
+    "form_buttons": {
+      "id": "form_buttons",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Form Submit and Reset Buttons",
+      "body": "<p>Inside a <code>&lt;form&gt;</code>, <code>type=\"submit\"</code> sends the form, <code>type=\"reset\"</code> clears all fields, and a button with no <code>type</code> defaults to submit.</p>",
+      "task": "<p>Create a <code>&lt;form&gt;</code> with:</p><ol><li>A text input with <code>name=\"message\"</code> and <code>placeholder=\"Enter your message\"</code>.</li><li>A button with <code>type=\"submit\"</code> and the text <code>Send</code>.</li><li>A button with <code>type=\"reset\"</code> and the text <code>Clear</code>.</li><li>A button with no <code>type</code> attribute and the text <code>Click Me</code>.</li></ol>",
+      "hints": [
+        "Place the input and all three buttons inside a <form> element."
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            \n        </form>\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <input type=\"text\" name=\"message\" placeholder=\"Enter your message\">\n            <button type=\"submit\">Send</button>\n            <button type=\"reset\">Clear</button>\n            <button>Click Me</button>\n        </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "text",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "input",
+            "by": "tag",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "message",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "input",
+            "by": "tag",
+            "type": "attr",
+            "attr": "name"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Enter your message",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "input",
+            "by": "tag",
+            "type": "attr",
+            "attr": "placeholder"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "submit",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//button[1]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "reset",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//button[2]",
+            "by": "xpath",
+            "type": "attr",
+            "attr": "type"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Send",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//button[1]",
+            "by": "xpath",
+            "type": "text",
+            "attr": ""
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Clear",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//button[2]",
+            "by": "xpath",
+            "type": "text",
+            "attr": ""
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Click Me",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//button[3]",
+            "by": "xpath",
+            "type": "text",
+            "attr": ""
+          }
+        }
+      ]
+    },
+    "semantic_landmarks_figures": {
+      "id": "semantic_landmarks_figures",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Semantic Landmarks & Figures (<main>, <figure>)",
+      "body": "<p>Use <code>&lt;main&gt;</code> to wrap the primary content of a page (helping screen readers skip navigation), and pair <code>&lt;figure&gt;</code> with <code>&lt;figcaption&gt;</code> for self-contained images or diagrams with captions.</p>",
+      "task": "<p>Create a <code>&lt;main&gt;</code> element containing a <code>&lt;figure&gt;</code> with an <code>&lt;img&gt;</code> (<code>src=\"/media/nature/mountain.svg\"</code>, <code>alt=\"Mountain\"</code>) and a <code>&lt;figcaption&gt;</code> with text <code>Alpine Peak</code>.</p>",
+      "hints": [
+        "Nest <figure> inside <main>, and put both <img> and <figcaption> inside <figure>."
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    \n  </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    <main>\n      <figure>\n        <img src=\"/media/nature/mountain.svg\" alt=\"Mountain\">\n        <figcaption>Alpine Peak</figcaption>\n      </figure>\n    </main>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "main",
+            "type": "exist"
+          },
+          "description": "Has <main> landmark"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "figure",
+            "type": "exist"
+          },
+          "description": "Has <figure> element"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Alpine Peak"
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "figcaption",
+            "type": "text"
+          },
+          "description": "Has <figcaption> text"
+        }
+      ]
+    },
+    "spanning_columns": {
+      "id": "spanning_columns",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "Spanning Columns (colspan)",
+      "body": "<p>Use <code>colspan</code> and <code>rowspan</code> on <code>&lt;th&gt;</code> or <code>&lt;td&gt;</code> cells to merge cells across multiple columns or rows.</p><p><code>colspan</code> sets how many columns a cell spans:</p><pre><code class=\"language-html\">&lt;table border=\"1\"&gt;\n\t&lt;tr&gt;\n\t\t&lt;th colspan=\"2\"&gt;Name&lt;/th&gt;\n\t&lt;/tr&gt;\n\t&lt;tr&gt;\n\t\t&lt;td&gt;John&lt;/td&gt;\n\t\t&lt;td&gt;Doe&lt;/td&gt;\n\t&lt;/tr&gt;\n&lt;/table&gt;</code></pre><p><code>rowspan</code> sets how many rows a cell spans:</p><pre><code class=\"language-html\">&lt;table border=\"1\"&gt;\n  &lt;tr&gt;\n    &lt;th&gt;Employee&lt;/th&gt;\n    &lt;th&gt;Shift&lt;/th&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td rowspan=\"2\"&gt;Alex&lt;/td&gt;\n    &lt;td&gt;Morning&lt;/td&gt;\n  &lt;/tr&gt;\n  &lt;tr&gt;\n    &lt;td&gt;Evening&lt;/td&gt;\n  &lt;/tr&gt;\n&lt;/table&gt;</code></pre><p>Reduce the cell count in subsequent rows to account for spanned cells.</p>",
+      "task": "<p>Build a table inside <code>&lt;table border=\"1\"&gt;</code> with two rows:</p><ol><li>A header cell (<code>&lt;th&gt;</code>) with <code>colspan=\"3\"</code> and text <code>Student Report</code>.</li><li>Three header cells (<code>&lt;th&gt;</code>): <code>Name</code>, <code>Subject</code>, and <code>Grade</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <table border=\"1\">\n            <!-- Write code here -->\n        </table>\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    <table border=\"1\">\n      <tr>\n        <th colspan=\"3\">Student Report</th>\n      </tr>\n      <tr>\n        <th>Name</th>\n        <th>Subject</th>\n        <th>Grade</th>\n      </tr>\n    </table>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "3"
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "th",
+            "type": "attr",
+            "attr": "colspan"
+          },
+          "description": "Header spans 3 columns"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Student Report"
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "th",
+            "type": "text"
+          },
+          "description": "Header text is Student Report"
+        }
+      ],
+      "questions": []
+    },
+    "spanning_rows": {
+      "id": "spanning_rows",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "Spanning Rows (rowspan)",
+      "body": "<p>Use the <code>rowspan</code> attribute on a <code>&lt;td&gt;</code> or <code>&lt;th&gt;</code> cell to make it span vertically across multiple table rows.</p>",
+      "task": "<p>Inside <code>&lt;table border=\"1\"&gt;</code>, add two rows where the first data cell (<code>&lt;td&gt;</code>) has <code>rowspan=\"2\"</code> with text <code>Jane Smith</code>, followed by <code>Science</code> and <code>B</code> in row 1, and <code>History</code> and <code>A</code> in row 2.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <table border=\"1\">\n            <!-- Write code here -->\n        </table>\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    <table border=\"1\">\n      <tr>\n        <td rowspan=\"2\">Jane Smith</td>\n        <td>Science</td>\n        <td>B</td>\n      </tr>\n      <tr>\n        <td>History</td>\n        <td>A</td>\n      </tr>\n    </table>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "2"
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "td",
+            "type": "attr",
+            "attr": "rowspan"
+          },
+          "description": "Cell spans 2 rows"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Jane Smith"
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "td",
+            "type": "text"
+          },
+          "description": "Spanning cell text is Jane Smith"
+        }
+      ],
+      "questions": []
+    },
+    "practice_forms_radios": {
+      "id": "practice_forms_radios",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Practice - Drink Radio Form",
+      "body": "",
+      "task": "<p>Build a drink selector form with:</p><ol><li>Radio buttons (<code>name=\"drink\"</code>) for <code>Water</code>, <code>Coke</code>, and <code>Sprite</code> (lowercase <code>id</code>s).</li><li>A submit button labeled <code>Place Order</code> and a reset button labeled <code>Clear</code>.</li></ol>",
+      "hints": [
+        "<p>Use <code>&lt;br&gt;</code> to place options on separate lines.</p>",
+        "<p>Give each input an <code>id</code> matching its lowercase value, such as <code>water</code> or <code>ice</code>.</p>",
+        "<p>Place all controls inside one outer <code>&lt;form&gt;</code> tag. Nested <code>&lt;form&gt;</code> tags are invalid in HTML.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <p>Select a drink: </p>\n            <!-- Write code here -->\n            \n            <p>Select extras: </p>\n            <!-- Write code here -->\n            \n            <p>Select size: </p>\n            <!-- Write code here -->\n            \n        </form>\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    <form>\n      <input type=\"radio\" id=\"water\" name=\"drink\" value=\"water\">\n      <label for=\"water\">Water</label>\n      <input type=\"radio\" id=\"coke\" name=\"drink\" value=\"coke\">\n      <label for=\"coke\">Coke</label>\n      <input type=\"radio\" id=\"sprite\" name=\"drink\" value=\"sprite\">\n      <label for=\"sprite\">Sprite</label>\n      <button type=\"submit\">Place Order</button>\n      <button type=\"reset\">Clear</button>\n    </form>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "form",
+            "type": "exist"
+          },
+          "description": "Form exists"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "drink"
+          },
+          "properties": {
+            "by": "id",
+            "byValue": "water",
+            "type": "attr",
+            "attr": "name"
+          },
+          "description": "Water radio name"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Place Order"
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "button",
+            "type": "text"
+          },
+          "description": "Submit button text"
+        }
+      ],
+      "questions": []
+    },
+    "practice_forms_selects": {
+      "id": "practice_forms_selects",
+      "sectionId": "html_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Practice - Extras & Size Dropdown",
+      "body": "",
+      "task": "<p>Build a form with checkboxes (<code>name=\"extras\"</code>) for <code>Ice</code>, <code>Lemon</code>, and <code>Sugar</code>, plus a <code>&lt;select name=\"size\"&gt;</code> dropdown with <code>Small</code>, <code>Medium</code>, and <code>Large</code>.</p>",
+      "hints": [
+        "<p>Use <code>&lt;br&gt;</code> to place options on separate lines.</p>",
+        "<p>Give each input an <code>id</code> matching its lowercase value, such as <code>water</code> or <code>ice</code>.</p>",
+        "<p>Place all controls inside one outer <code>&lt;form&gt;</code> tag. Nested <code>&lt;form&gt;</code> tags are invalid in HTML.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <p>Select a drink: </p>\n            <!-- Write code here -->\n            \n            <p>Select extras: </p>\n            <!-- Write code here -->\n            \n            <p>Select size: </p>\n            <!-- Write code here -->\n            \n        </form>\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    <form>\n      <input type=\"checkbox\" id=\"ice\" name=\"extras\" value=\"ice\">\n      <label for=\"ice\">Ice</label>\n      <input type=\"checkbox\" id=\"lemon\" name=\"extras\" value=\"lemon\">\n      <label for=\"lemon\">Lemon</label>\n      <input type=\"checkbox\" id=\"sugar\" name=\"extras\" value=\"sugar\">\n      <label for=\"sugar\">Sugar</label>\n      <select name=\"size\">\n        <option value=\"small\">Small</option>\n        <option value=\"medium\">Medium</option>\n        <option value=\"large\">Large</option>\n      </select>\n    </form>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "extras"
+          },
+          "properties": {
+            "by": "id",
+            "byValue": "ice",
+            "type": "attr",
+            "attr": "name"
+          },
+          "description": "Ice checkbox name"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "size"
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "select",
+            "type": "attr",
+            "attr": "name"
+          },
+          "description": "Select name is size"
+        }
+      ],
+      "questions": []
+    }
+  }
+}

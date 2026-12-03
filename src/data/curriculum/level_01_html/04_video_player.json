@@ -1,0 +1,422 @@
+{
+  "id": "video_player_project",
+  "title": "Project: Custom Video Player & Embed Shell",
+  "description": "Build an interactive video player page using HTML iframes and URL query parameters.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 3,
+      "lessonIds": [
+        "iframe",
+        "autoplay_and_mute",
+        "loop_and_controls"
+      ]
+    }
+  ],
+  "lessons": {
+    "iframe": {
+      "id": "iframe",
+      "sectionId": "video_player_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Iframe",
+      "body": "<p>Create an interactive video player in HTML using an <code>&lt;iframe&gt;</code> and URL query parameters to control mute, autoplay, looping, and player controls.</p>\n<p>Embed a video player on a page with the <code>&lt;iframe&gt;</code> tag:</p><pre><code class=\"language-html\">&lt;iframe width=\"560\" height=\"315\" src=\"/embed/player.html\"&gt;\n&lt;/iframe&gt;</code></pre><ul><li><code>width</code> and <code>height</code> set the player dimensions in pixels.</li><li><code>src</code> sets the video player URL. On the web, video services like YouTube and Vimeo use similar embed URLs (e.g. <code>https://www.youtube.com/embed/id</code>).</li></ul>",
+      "task": "<p>Add an <code>&lt;iframe&gt;</code> video player with <code>src</code>, <code>width</code>, and <code>height</code> attributes. You can use <code>/embed/player.html</code> or any video embed URL.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <iframe width=\"560\" height=\"315\" src=\"/embed/player.html\">\n        </iframe>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "autoplay_and_mute": {
+      "id": "autoplay_and_mute",
+      "sectionId": "video_player_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Playback Parameters: Autoplay and Mute",
+      "body": "<p>Add <code>autoplay=1</code> to start playing the video when the page loads:</p><pre><code class=\"language-html\">/embed/player.html?autoplay=1</code></pre><p>Separate multiple query parameters with <code>&amp;</code>:</p><pre><code class=\"language-html\">/embed/player.html?mute=1&amp;autoplay=1</code></pre><blockquote><p>Most modern browsers require video to be muted before autoplay is permitted.</p></blockquote>\n<p>Configure the player by adding <strong>query parameters</strong> to the embed URL.</p><p>Video players typically play with sound by default. Add <code>mute=1</code> after a <code>?</code> to mute the audio:</p><pre><code class=\"language-html\">/embed/player.html?mute=1</code></pre>",
+      "task": "<p>Add <code>autoplay=1</code> to the <code>src</code> URL while keeping <code>mute=1</code>.</p> <p>Add <code>?mute=1</code> to your <code>&lt;iframe&gt;</code> <code>src</code> URL to mute the video.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <iframe width=\"560\" height=\"315\" src=\"/embed/player.html?mute=1\">\n        </iframe>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "?",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "mute=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "&",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "autoplay=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "?",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "mute=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "loop_and_controls": {
+      "id": "loop_and_controls",
+      "sectionId": "video_player_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Playback Parameters: Loop, Controls & Polish",
+      "body": "<p>To loop a video continuously, add <code>loop=1</code> together with <code>playlist=main</code> (or your video ID):</p><pre><code class=\"language-html\">/embed/player.html?loop=1&amp;playlist=main</code></pre>\n<p>Hide the native player controls bar by adding <code>controls=0</code>:</p><pre><code class=\"language-html\">/embed/player.html?controls=0</code></pre>\n<p>Your embedded video player now supports mute, autoplay, loop, and hidden controls.</p>",
+      "task": "<p>Add <code>loop=1</code> and <code>playlist=</code> with a playlist name or video ID to the <code>src</code> URL, keeping existing parameters.</p> <p>Add <code>controls=0</code> to the <code>src</code> URL while keeping all existing parameters.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <iframe width=\"560\" height=\"315\" src=\"/embed/player.html?mute=1&autoplay=1&loop=1&playlist=main&controls=0\">\n        </iframe>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "?",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "mute=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "autoplay=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "loop=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "playlist=",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "&",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "?",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "mute=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "autoplay=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "loop=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "playlist=",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "controls=0",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "&",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

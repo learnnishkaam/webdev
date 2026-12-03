@@ -1,0 +1,2048 @@
+{
+  "id": "speedy_truck",
+  "title": "UI Drill: Speedy Truck Animation",
+  "description": "Build a \"Speedy Truck\" animation using HTML and CSS keyframes.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 5,
+      "lessonIds": [
+        "code_set_up",
+        "main_container",
+        "mountains_and_hills",
+        "trees",
+        "truck_wheels_and_speed_breaker"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 9,
+      "lessonIds": [
+        "universal_tag",
+        "html_tag",
+        "body_tag",
+        "main_container_wrapper_class",
+        "mountain_class",
+        "hill_class",
+        "tree_class",
+        "rock_class",
+        "truck_class"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 4,
+      "lessonIds": [
+        "pseudo_truck_class",
+        "wheels_class_and_animation",
+        "2nd_child_of_tree_class",
+        "3rd_child_of_tree_class"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 6,
+      "lessonIds": [
+        "mountain_animation",
+        "hills_animation",
+        "tree_animation",
+        "truck_animation",
+        "wind_animation",
+        "2nd_tree_animation"
+      ]
+    }
+  ],
+  "lessons": {
+    "code_set_up": {
+      "id": "code_set_up",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Code setup",
+      "body": "<p>Build a \"Speedy Truck\" animation using HTML and CSS.</p>\n<p>Set up the page title and stylesheet link.</p>",
+      "task": "<ol><li><p>Create a <code>&lt;title&gt;</code> tag with any text (for example, \"Speedy Truck Animation\").</p></li><li>Below the <code>&lt;title&gt;</code> tag, add this <code>&lt;link&gt;</code> element:</li></ol><pre><code class=\"language-html\">&lt;link rel=\"stylesheet\" href=\"styles.css\"&gt;</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "title",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//head/title",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "stylesheet",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "rel",
+            "by": "tag",
+            "byValue": "link",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//head/link",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "main_container": {
+      "id": "main_container",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Main container",
+      "body": "<p>Create the main container for the animation loop.</p>",
+      "task": "<p>Inside the HTML body:</p><ol><li>Create a <code>&lt;div&gt;</code> tag as the main container for the loop.</li><li>Give it the class name <code>loop-wrapper</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//body/div",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "loop-wrapper",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "byValue": "//body/div",
+            "type": "attr"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "mountains_and_hills": {
+      "id": "mountains_and_hills",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Mountains and hills",
+      "body": "<p>Add the mountains and hills elements.</p>",
+      "task": "<p>Inside the <code>loop-wrapper</code> container:</p><ol><li>Create a <code>&lt;div&gt;</code> tag with the class name <code>mountain</code>.</li><li>Below it, create another <code>&lt;div&gt;</code> tag with the class name <code>hill</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//body/div/div[1]",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "mountain",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "byValue": "//body/div/div[1]",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//body/div/div[2]",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hill",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "byValue": "//body/div/div[2]",
+            "type": "attr"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "trees": {
+      "id": "trees",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Trees",
+      "body": "<p>Add the tree elements.</p>",
+      "task": "<p>Below the <code>hill</code> <code>&lt;div&gt;</code>:</p><ol><li>Create three <code>&lt;div&gt;</code> tags with the class name <code>tree</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//body/div/div[3]",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "tree",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "byValue": "//body/div/div[3]",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//body/div/div[4]",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "tree",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "byValue": "//body/div/div[4]",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//body/div/div[5]",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "tree",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "byValue": "//body/div/div[5]",
+            "type": "attr"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "truck_wheels_and_speed_breaker": {
+      "id": "truck_wheels_and_speed_breaker",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Truck, wheels, and speed breaker",
+      "body": "<p>Add the truck, wheels, and rock elements.</p>",
+      "task": "<p>Below the <code>tree</code> <code>&lt;div&gt;</code> tags:</p><ol><li>Create three <code>&lt;div&gt;</code> tags with the class names <code>truck</code>, <code>wheels</code>, and <code>rock</code> in that order.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//body/div/div[6]",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "truck",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "byValue": "//body/div/div[6]",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//body/div/div[7]",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "wheels",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "byValue": "//body/div/div[7]",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//body/div/div[8]",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rock",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "byValue": "//body/div/div[8]",
+            "type": "attr"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "universal_tag": {
+      "id": "universal_tag",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Universal tag",
+      "body": "<p>Style the page with CSS.</p>",
+      "task": "<p>In the CSS file, target the universal selector (<code>*</code>):</p><ol><li>Set margin and padding to <code>0px</code>.</li><li>Set <code>box-sizing</code> to <code>inherit</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "*",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "byValue": "*",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "byValue": "*",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "content-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "byValue": "*",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "html_tag": {
+      "id": "html_tag",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "html tag",
+      "body": "",
+      "task": "<p>Target the <code>html</code> tag:</p><ol><li>Set margin and padding to <code>0px</code>.</li><li>Set height to <code>100%</code>.</li><li>Set <code>box-sizing</code> to <code>border-box</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "html",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "byValue": "html",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "byValue": "html",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "600px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "byValue": "html",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "byValue": "html",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "body_tag": {
+      "id": "body_tag",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "body tag",
+      "body": "",
+      "task": "<p>Target the <code>body</code> tag:</p><ol><li>Set the background color to <code>#009688</code>.</li><li>Set <code>overflow</code> to <code>hidden</code> to hide content outside the body.</li><li>Set the font family to <code>'Open Sans', sans-serif</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "body",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 150, 136) none repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "byValue": "body",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hidden",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "overflow",
+            "by": "selector",
+            "byValue": "body",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Open Sans\", sans-serif",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-family",
+            "by": "selector",
+            "byValue": "body",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "main_container_wrapper_class": {
+      "id": "main_container_wrapper_class",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Main container wrapper class",
+      "body": "",
+      "task": "<p>Target the <code>.loop-wrapper</code> class:</p><ol><li>Set margin to <code>0px auto</code> to center the element horizontally.</li><li>Set <code>position</code> to <code>relative</code>.</li><li>Set <code>display</code> to <code>block</code>.</li><li>Set width to <code>600px</code>.</li><li>Set height to <code>250px</code>.</li><li>Set <code>overflow</code> to <code>hidden</code>.</li><li>Add a <code>3px</code> white bottom border: <code>border-bottom: 3px solid #fff</code>.</li><li>Set the text color to white: <code>color: #fff</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".loop-wrapper",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px 100px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "byValue": ".loop-wrapper",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "selector",
+            "byValue": ".loop-wrapper",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "block",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "selector",
+            "byValue": ".loop-wrapper",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "600px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "byValue": ".loop-wrapper",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "250px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "byValue": ".loop-wrapper",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hidden",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "overflow",
+            "by": "selector",
+            "byValue": ".loop-wrapper",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3px solid rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-bottom",
+            "by": "selector",
+            "byValue": ".loop-wrapper",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "selector",
+            "byValue": ".loop-wrapper",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "mountain_class": {
+      "id": "mountain_class",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Mountain class",
+      "body": "",
+      "task": "<p>Target the <code>.mountain</code> class:</p><ol><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>right</code> to <code>-900px</code>.</li><li>Set <code>bottom</code> to <code>-20px</code>.</li><li>Set width and height to <code>2px</code>.</li><li><p>Add multiple <code>box-shadow</code> values:</p><pre><code class=\"language-html\">box-shadow:\r\n    0 0 0 50px #4DB6AC,\r\n    60px 50px 0 70px #4DB6AC,\r\n    90px 90px 0 50px #4DB6AC,\r\n    250px 250px 0 50px #4DB6AC,\r\n    290px 320px 0 50px #4DB6AC,\r\n    320px 400px 0 50px #4DB6AC;</code></pre></li><li>Set <code>transform</code> to <code>rotate(130deg)</code>.</li><li><p>Set <code>animation</code> to <code>mountain-animation</code> with a <code>20s</code> duration, <code>linear</code> timing, and <code>infinite</code> repetition:</p><pre><code class=\"language-html\">animation: mountain-animation 20s linear infinite;</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".mountain",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "selector",
+            "byValue": ".mountain",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-900px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "selector",
+            "byValue": ".mountain",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "bottom",
+            "by": "selector",
+            "byValue": ".mountain",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "byValue": ".mountain",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "byValue": ".mountain",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(77, 182, 172) 0px 0px 0px 50px, rgb(77, 182, 172) 60px 50px 0px 70px, rgb(77, 182, 172) 90px 90px 0px 50px, rgb(77, 182, 172) 250px 250px 0px 50px, rgb(77, 182, 172) 290px 320px 0px 50px, rgb(77, 182, 172) 320px 400px 0px 50px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "selector",
+            "byValue": ".mountain",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "matrix(-0.642788, 0.766044, -0.766044, -0.642788, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "selector",
+            "byValue": ".mountain",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20s linear 0s infinite normal none running mountain-animation",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "byValue": ".mountain",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "hill_class": {
+      "id": "hill_class",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Hill class",
+      "body": "",
+      "task": "<p>Target the <code>.hill</code> class:</p><ol><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>right</code> to <code>-900px</code>.</li><li>Set <code>bottom</code> to <code>-50px</code>.</li><li>Set width to <code>400px</code> and height to <code>20px</code>.</li><li>Set <code>border-radius</code> to <code>50%</code>.</li><li><p>Add multiple <code>box-shadow</code> values:</p><pre><code class=\"language-html\">box-shadow:\r\n    0 0 0 50px #4DB6AC,\r\n    -20px 0 0 20px #4DB6AC,\r\n    -90px 0 0 50px #4DB6AC,\r\n    250px 0 0 50px #4DB6AC,\r\n    290px 0 0 50px #4DB6AC,\r\n    620px 0 0 50px #4DB6AC;</code></pre></li><li><p>Set <code>animation</code> to <code>hills-animation</code> with a <code>4s</code> duration, <code>2s</code> delay, <code>linear</code> timing, and <code>infinite</code> repetition:</p><pre><code class=\"language-html\">animation: hills-animation 4s 2s linear infinite;</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".hill",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "selector",
+            "byValue": ".hill",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-900px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "selector",
+            "byValue": ".hill",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-50px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "bottom",
+            "by": "selector",
+            "byValue": ".hill",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "400px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "byValue": ".hill",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "selector",
+            "byValue": ".hill",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "byValue": ".hill",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(77, 182, 172) 0px 0px 0px 50px, rgb(77, 182, 172) -20px 0px 0px 20px, rgb(77, 182, 172) -90px 0px 0px 50px, rgb(77, 182, 172) 250px 0px 0px 50px, rgb(77, 182, 172) 290px 0px 0px 50px, rgb(77, 182, 172) 620px 0px 0px 50px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "selector",
+            "byValue": ".hill",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4s linear 2s infinite normal none running hills-animation",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "byValue": ".hill",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "tree_class": {
+      "id": "tree_class",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Tree class",
+      "body": "",
+      "task": "<p>Target the <code>.tree</code> class:</p><ol><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set height to <code>100px</code> and width to <code>35px</code>.</li><li>Set <code>bottom</code> to <code>0px</code>.</li><li><p>Set the <code>background</code> to the tree SVG:</p><pre><code class=\"language-html\">background: url(/assets/truck/tree.svg) no-repeat;</code></pre></li><li><p>Set <code>animation</code> to <code>tree-animation</code> with a <code>3s</code> duration, <code>0.000s</code> delay, <code>linear</code> timing, and <code>infinite</code> repetition:</p><pre><code class=\"language-html\">animation: tree-animation 3s 0.000s linear infinite;\r</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "35px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "bottom",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) url(\"/assets/truck/tree.svg\") no-repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3s linear 0s infinite normal none running tree-animation",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "rock_class": {
+      "id": "rock_class",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Rock class",
+      "body": "",
+      "task": "<p>Target the <code>.rock</code> class:</p><ol><li>Set <code>margin-top</code> to <code>-17%</code>.</li><li>Set height to <code>2%</code> and width to <code>2%</code>.</li><li>Set <code>bottom</code> to <code>-2px</code>.</li><li>Set <code>border-radius</code> to <code>20px</code>.</li><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set the <code>background</code> color to <code>#ddd</code>.</li><li><p>Set <code>animation</code> to <code>rock-animation</code> with a <code>3s</code> duration, <code>-0.530s</code> delay, <code>linear</code> timing, and <code>infinite</code> repetition:</p><pre><code class=\"language-html\">animation: rock-animation 3s -0.530s linear infinite;</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".rock",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-102px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-top",
+            "by": "selector",
+            "byValue": ".rock",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4.9375px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "byValue": ".rock",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "12px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "byValue": ".rock",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-2px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "bottom",
+            "by": "selector",
+            "byValue": ".rock",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "selector",
+            "byValue": ".rock",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "selector",
+            "byValue": ".rock",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(221, 221, 221) none repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "byValue": ".rock",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3s linear -0.53s infinite normal none running rock-animation",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "byValue": ".rock",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "truck_class": {
+      "id": "truck_class",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Truck class",
+      "body": "",
+      "task": "<p>Target the <code>.truck</code> class:</p><ol><li>Set <code>transition</code> to <code>all ease</code>.</li><li>Set width to <code>85px</code>.</li><li>Set <code>margin-right</code> to <code>90px</code>.</li><li>Set <code>bottom</code> to <code>0px</code>.</li><li>Set <code>right</code> to <code>50%</code>.</li><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set the <code>background</code> to <code>#eee</code>.</li><li><p>Set <code>animation</code> to <code>truck-animation</code> with a <code>3s</code> duration, <code>0.080s</code> delay, <code>ease</code> timing, and <code>infinite</code> repetition:</p><pre><code class=\"language-html\">animation: truck-animation 3s 0.080s ease infinite;</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "85px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "90px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-right",
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "bottom",
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "300px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(238, 238, 238) none repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "all",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3s ease 0.08s infinite normal none running truck-animation",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "pseudo_truck_class": {
+      "id": "pseudo_truck_class",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Pseudo truck class",
+      "body": "",
+      "task": "<p>Target the <code>.truck</code> class:</p><ol><li><p>Set the <code>background</code> to the truck SVG:</p><pre><code class=\"language-html\">background: url(/assets/truck/truck.svg) no-repeat;</code></pre></li><li>Set <code>background-size</code> to <code>contain</code>.</li><li>Set height to <code>60px</code>.</li></ol><hr><p>Target the <code>.truck:before</code> pseudo-element:</p><ol><li>Set <code>content</code> to <code>\" \"</code> to create a generated content box.</li><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set width to <code>25px</code>.</li><li><p>Add these <code>box-shadow</code> values:</p><pre><code class=\"language-html\">box-shadow:\r\n    -30px 28px 0 1.5px #fff,\r\n    -35px 18px 0 1.5px #fff;</code></pre></li><li><p>Set <code>animation</code> to <code>wind-animation</code> with a <code>1.5s</code> duration, <code>0.000s</code> delay, <code>ease</code> timing, and <code>infinite</code> repetition:</p><pre><code class=\"language-html\">animation: wind-animation 1.5s 0.000s ease infinite;</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) url(\"/assets/truck/truck.svg\") no-repeat scroll 0% 0% / contain padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "contain",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-size",
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "60px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "wheels_class_and_animation": {
+      "id": "wheels_class_and_animation",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Wheels class and animation",
+      "body": "",
+      "task": "<p>Target the <code>.wheels</code> class:</p><ol><li>Set <code>transition</code> to <code>all ease</code>.</li><li>Set width to <code>85px</code>.</li><li>Set <code>margin-right</code> to <code>90px</code>.</li><li>Set <code>bottom</code> to <code>0px</code>.</li><li>Set <code>right</code> to <code>50%</code>.</li><li>Set <code>position</code> to <code>absolute</code>.</li><li><p>Set the <code>background</code> to the wheels SVG:</p><pre><code class=\"language-html\">background: url(/assets/truck/wheels.svg) no-repeat;</code></pre></li><li>Set height to <code>15px</code>.</li><li>Set <code>margin-bottom</code> to <code>0px</code>.</li><li><p>Set <code>animation</code> to <code>truck-animation</code> with a <code>3s</code> duration, <code>0.001s</code> delay, <code>ease</code> timing, and <code>infinite</code> repetition:</p><pre><code class=\"language-html\">animation: truck-animation 3s 0.001s ease infinite;</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".wheels",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "85px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "byValue": ".wheels",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "15px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "byValue": ".wheels",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "90px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-right",
+            "by": "selector",
+            "byValue": ".wheels",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-bottom",
+            "by": "selector",
+            "byValue": ".wheels",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "bottom",
+            "by": "selector",
+            "byValue": ".wheels",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "300px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "selector",
+            "byValue": ".wheels",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) url(\"/assets/truck/wheels.svg\") no-repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "byValue": ".wheels",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "all",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "selector",
+            "byValue": ".wheels",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3s ease 0.001s infinite normal none running truck-animation",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "byValue": ".wheels",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "2nd_child_of_tree_class": {
+      "id": "2nd_child_of_tree_class",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "2nd child of tree class",
+      "body": "",
+      "task": "<p>Target the second <code>.tree</code> element with <code>:nth-child(2)</code>:</p><ol><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set height to <code>100px</code>.</li><li>Set width to <code>35px</code>.</li><li>Set <code>bottom</code> to <code>0px</code>.</li><li><p>Set the <code>background</code> to the tree SVG:</p><pre><code class=\"language-html\">background: url(/assets/truck/tree.svg) no-repeat;</code></pre></li><li><p>Set <code>animation</code> to <code>tree-animation</code> with a <code>3s</code> duration, <code>0.000s</code> delay, <code>linear</code> timing, and <code>infinite</code> repetition:</p><pre><code class=\"language-html\">animation: tree-animation 3s 0.000s linear infinite;</code></pre></li></ol><hr><p>Override the animation on <code>.tree:nth-child(2)</code>:</p><ol><li><p>Set <code>animation</code> to <code>tree2-animation</code> with a <code>2s</code> duration, <code>0.150s</code> delay, <code>linear</code> timing, and <code>infinite</code> repetition:</p><pre><code class=\"language-html\">animation: tree2-animation 2s 0.150s linear infinite;</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "35px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "bottom",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) url(\"/assets/truck/tree.svg\") no-repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3s linear 0s infinite normal none running tree-animation",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "3rd_child_of_tree_class": {
+      "id": "3rd_child_of_tree_class",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "3rd child of tree class",
+      "body": "",
+      "task": "<p>Target the third <code>.tree</code> element with <code>:nth-child(3)</code>:</p><ol><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set height to <code>100px</code>.</li><li>Set width to <code>35px</code>.</li><li>Set <code>bottom</code> to <code>0px</code>.</li><li><p>Set the <code>background</code> to the tree SVG:</p><pre><code class=\"language-html\">background: url(/assets/truck/tree.svg) no-repeat;</code></pre></li><li><p>Set <code>animation</code> to <code>tree-animation</code> with a <code>3s</code> duration, <code>0.000s</code> delay, <code>linear</code> timing, and <code>infinite</code> repetition:</p><pre><code class=\"language-html\">animation: tree-animation 3s 0.000s linear infinite;</code></pre></li></ol><hr><p>Override the animation on <code>.tree:nth-child(3)</code>:</p><ol><li><p>Set <code>animation</code> to <code>tree3-animation</code> with an <code>8s</code> duration, <code>0.050s</code> delay, <code>linear</code> timing, and <code>infinite</code> repetition:</p><pre><code class=\"language-html\">animation: tree3-animation 8s 0.050s linear infinite;</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "35px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "bottom",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) url(\"/assets/truck/tree.svg\") no-repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8s linear 0.05s infinite normal none running tree3-animation",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "mountain_animation": {
+      "id": "mountain_animation",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Mountain animation",
+      "body": "<p>The <code>@keyframes</code> rule defines animation steps by gradually changing CSS styles from one state to another.</p><h4>CSS syntax:</h4><pre><code class=\"language-html\">@keyframes animation-name {keyframes-selector {css-styles;}}</code></pre>",
+      "task": "<p>Create a <code>@keyframes</code> animation named <code>mountain-animation</code>:</p><ol><li>Define the <code>100%</code> keyframe.</li><li>Set <code>transform</code> to <code>translateX(-2000px)</code> and <code>rotate(130deg)</code>.</li></ol>",
+      "hints": [
+        "<p>Use this syntax for <code>@keyframes</code>:</p><pre><code class=\"language-html\">@keyframes animation-name {\n    keyframes-selector (Example : 100%) {\n      //rest css declarations;\n    }\n}</code></pre>",
+        "<p>Example:</p><pre><code class=\"language-html\">@keyframes mountain-animation {\r\n  100% {\r\n    transform: translateX(-2000px) rotate(130deg);\r\n  }\r\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".mountain",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "hills_animation": {
+      "id": "hills_animation",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Hills & Rock Animation",
+      "body": "\n",
+      "task": "<p>Create a <code>@keyframes</code> animation named <code>hills-animation</code>:</p><ol><li>At <code>100%</code>, set <code>transform</code> to <code>translateX(-2000px)</code>.</li></ol>\n<p>Create a <code>@keyframes</code> animation named <code>rock-animation</code>:</p><ul><li>At <code>0%</code>, set <code>right</code> to <code>-200px</code>.</li><li>At <code>100%</code>, set <code>right</code> to <code>2000px</code>.</li></ul>",
+      "hints": [
+        "<p>Use this <code>@keyframes</code> skeleton:</p><pre><code class=\"language-html\">@keyframes animation-name {\r\n  100% {\r\n    //rest css declarations;\r\n  }\r\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".hill",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".rock",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "tree_animation": {
+      "id": "tree_animation",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Tree animation",
+      "body": "",
+      "task": "<p>Create a <code>@keyframes</code> animation named <code>tree-animation</code>:</p><ul><li>At <code>0%</code>, set <code>transform</code> to <code>translate(1350px)</code>.</li><li>At <code>100%</code>, set <code>transform</code> to <code>translate(-50px)</code>.</li></ul>",
+      "hints": [
+        "<p>Use this <code>@keyframes</code> skeleton:</p><pre><code class=\"language-html\">@keyframes animation-name {\r\n  0% {\r\n    //rest css declarations;\r\n  }\r\n\r\n  100% {\r\n    //rest css declarations;\r\n  }\r\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "truck_animation": {
+      "id": "truck_animation",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Truck animation",
+      "body": "",
+      "task": "<p>Create a <code>@keyframes</code> animation named <code>truck-animation</code>:</p><ol><li>At <code>0%</code>, leave the transform empty.</li><li>At <code>6%</code>, set <code>transform</code> to <code>translateY(0px)</code>.</li><li>At <code>7%</code>, set <code>transform</code> to <code>translateY(-6px)</code>.</li><li>At <code>9%</code>, set <code>transform</code> to <code>translateY(0px)</code>.</li><li>At <code>10%</code>, set <code>transform</code> to <code>translateY(-1px)</code>.</li><li>At <code>11%</code>, set <code>transform</code> to <code>translateY(0px)</code>.</li><li>At <code>100%</code>, leave the transform empty.</li></ol>",
+      "hints": [
+        "<p>Use this <code>@keyframes</code> skeleton:</p><pre><code class=\"language-html\">@keyframes animation-name {\r\n  0% {}\r\n\r\n  6% {\r\n    //rest css declarations;\r\n  }\r\n\r\n  7% {\r\n    //rest css declarations;\r\n  }\r\n\r\n  9% {\r\n    //rest css declarations;\r\n  }\r\n\r\n  10% {\r\n    //rest css declarations;\r\n  }\r\n\r\n  11% {\r\n    //rest css declarations;\r\n  }\r\n\r\n  100% {}\r\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "wind_animation": {
+      "id": "wind_animation",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Wind animation",
+      "body": "",
+      "task": "<p>Create a <code>@keyframes</code> animation named <code>wind-animation</code>:</p><ol><li>At <code>50%</code>, set <code>transform</code> to <code>translateY(3px)</code>.</li></ol>",
+      "hints": [
+        "<p>Use this <code>@keyframes</code> skeleton:</p><pre><code class=\"language-html\">@keyframes wind-animation {\r\n\r\n  50% {\r\n    //rest css declarations;\r\n  }\r\n\r\r\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".truck",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "2nd_tree_animation": {
+      "id": "2nd_tree_animation",
+      "sectionId": "speedy_truck",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "2nd & 3rd Tree Animations",
+      "body": "\n",
+      "task": "<p>Create a <code>@keyframes</code> animation named <code>tree2-animation</code>:</p><ol><li>At <code>0%</code>, set <code>transform: translate(650px)</code>.</li><li>At <code>100%</code>, set <code>transform: translate(-50px)</code>.</li></ol>\n<p>Create a <code>@keyframes</code> animation named <code>tree3-animation</code>:</p><ol><li>At <code>0%</code>, set <code>transform: translate(2750px)</code>.</li><li>At <code>100%</code>, set <code>transform: translate(-50px)</code>.</li></ol>",
+      "hints": [
+        "<p>Use this <code>@keyframes</code> skeleton:</p><pre><code class=\"language-html\">@keyframes animation-name {\r\n  0% {\r\n    //rest css declarations;\r\n  }\r\n\r\n  100% {\r\n    //rest css declarations;\r\n  }\r\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".tree",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

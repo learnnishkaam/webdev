@@ -1,0 +1,2120 @@
+{
+  "id": "navbars",
+  "title": "Project: Page & Bottom Navigation Bars",
+  "description": "Build and style a navigation bar with HTML and CSS.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 9,
+      "lessonIds": [
+        "code_setup",
+        "main_navbar",
+        "navbarleft",
+        "app_logo_and_links",
+        "navbarright",
+        "searchcontainer",
+        "iconcontainer",
+        "add_icons",
+        "profile_image"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 7,
+      "lessonIds": [
+        "universal_tag",
+        "body_tag",
+        "main_navbar_1",
+        "class_navbarleft",
+        "app_logo",
+        "anchor_tag",
+        "anchor_links_hover_effect"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 9,
+      "lessonIds": [
+        "class_navbarright",
+        "class_iconcontainer",
+        "icon_styling",
+        "class_searchcontainer",
+        "class_searchinput",
+        "class_searchicon",
+        "search_icon_styling",
+        "badge_styling",
+        "profileicon_styling"
+      ]
+    }
+  ],
+  "lessons": {
+    "code_setup": {
+      "id": "code_setup",
+      "sectionId": "navbars",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Code Setup",
+      "body": "<p>Build a modern application navigation bar:</p><div class=\"my-3 flex justify-center\"><svg viewBox=\"0 0 600 40\" class=\"w-full max-w-xl\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"40\" fill=\"#1F2937\" rx=\"4\"/><circle cx=\"25\" cy=\"20\" r=\"10\" fill=\"#3B82F6\"/><text x=\"45\" y=\"24\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#F9FAFB\" font-weight=\"bold\">LearnNishkaam</text><text x=\"170\" y=\"24\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#9CA3AF\">Home</text><text x=\"215\" y=\"24\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#9CA3AF\">Explore</text><rect x=\"340\" y=\"8\" width=\"130\" height=\"24\" rx=\"4\" fill=\"#374151\"/><text x=\"352\" y=\"24\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#9CA3AF\">Search...</text><circle cx=\"500\" cy=\"20\" r=\"7\" fill=\"#4B5563\"/><circle cx=\"525\" cy=\"20\" r=\"7\" fill=\"#4B5563\"/><circle cx=\"550\" cy=\"20\" r=\"7\" fill=\"#4B5563\"/><circle cx=\"578\" cy=\"20\" r=\"9\" fill=\"#10B981\"/></svg></div><p>The build has three parts:</p><ol><li>HTML structure</li><li>Left navbar CSS</li><li>Right navbar CSS</li></ol><p>Start with the <code>&lt;head&gt;</code> tag.</p>",
+      "task": "<p>Inside the <code>head</code> tag:</p><ol><li>Create a <code>title</code> tag with text of your choice (for example, \"Page Navigation Bar\").</li><li>Add a <code>link</code> tag to connect <code>styles.css</code> to the HTML file.</li></ol>",
+      "hints": [
+        "<p>Include <code>rel=\"stylesheet\"</code> on the <code>link</code> tag.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//head/title",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//head/link",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "stylesheet",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "rel",
+            "byValue": "//head/link",
+            "by": "xpath",
+            "type": "attr"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "main_navbar": {
+      "id": "main_navbar",
+      "sectionId": "navbars",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Main Navbar",
+      "body": "<p>Create the main navbar container.</p>",
+      "task": "<p>Inside the <code>body</code> tag:</p><ol><li>Create a <code>nav</code> tag.</li><li>Give it the class <code>navbar</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "nav",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//body/nav",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "navbar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "byValue": "nav",
+            "by": "tag",
+            "type": "attr"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "navbarleft": {
+      "id": "navbarleft",
+      "sectionId": "navbars",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "navbar-left",
+      "body": "<p>Create the left section of the navbar.</p>",
+      "task": "<p>Inside the <code>nav</code> tag:</p><ol><li>Create a <code>div</code> tag.</li><li>Give it the class <code>navbar-left</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//nav/div",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "navbar-left",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "byValue": "//nav/div",
+            "by": "xpath",
+            "type": "attr"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "app_logo_and_links": {
+      "id": "app_logo_and_links",
+      "sectionId": "navbars",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "App logo & Links",
+      "body": "<p>Add the LearnNishkaam logo and navigation links.</p>",
+      "task": "<p>Inside the <code>navbar-left</code> div:</p><ol><li><p>Create an <code>img</code> tag with:</p><pre><code class=\"language-html\">src=\"/icons/logo.svg\"</code></pre><p>Give it the class <code>logo</code>, <code>alt=\"Logo\"</code>, and <code>title=\"LearnNishkaam\"</code>.</p></li><li><p>Below the image, create five <code>a</code> tags with <code>href=\"#\"</code> and these labels:</p><p>a. My Home</p><p>b. Explore</p><p>c. Categories</p><p>d. Journey</p><p>e. Daily Challenge</p></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//div/img",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "/icons/logo.svg",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "byValue": "//div/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Logo",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "alt",
+            "byValue": "//div/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "logo",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "byValue": "//div/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "LearnNishkaam",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "title",
+            "byValue": "//div/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "My Home",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//div/a[1]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Explore",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//div/a[2]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Categories",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//div/a[3]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Journey",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//div/a[4]",
+            "by": "xpath",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Daily Challenge",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//div/a[5]",
+            "by": "xpath",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "navbarright": {
+      "id": "navbarright",
+      "sectionId": "navbars",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "navbar-right",
+      "body": "<p>Create the right section of the navbar.</p>",
+      "task": "<p>Below the <code>navbar-left</code> div:</p><ol><li>Create a second <code>div</code> tag.</li><li>Give it the class <code>navbar-right</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//nav/div[2]",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "navbar-right",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "byValue": "//nav/div[2]",
+            "by": "xpath",
+            "type": "attr"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "searchcontainer": {
+      "id": "searchcontainer",
+      "sectionId": "navbars",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "search-container",
+      "body": "<p>Create the search container with two elements:</p><ol><li>Input field</li><li>Search icon image</li></ol>",
+      "task": "<p>Inside the <code>navbar-right</code> div, create a <code>div</code> with the class <code>search-container</code>.</p><ol><li><p>Inside <code>search-container</code>:</p><p>a. Create an <code>input</code> tag with the class <code>search-input</code>.</p><p>b. Set its <code>placeholder</code> attribute to <code>\"Search Courses...\"</code>.</p></li><li><p>Below the input:</p><p>a. Create an <code>img</code> tag with the class <code>search-icon</code>.</p><p>b. Set its <code>src</code> attribute:</p><pre><code class=\"language-html\">src=\"/icons/search.svg\"</code></pre><p>c. Set both <code>alt</code> and <code>title</code> to <code>\"Search\"</code>.</p></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//nav/div[2]/div",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "search-container",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "byValue": "//nav/div[2]/div",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//nav/div[2]/div/input",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "//nav/div[2]/div/img",
+            "by": "xpath",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "search-input",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "byValue": "//nav/div[2]/div/input",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Search Courses...",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "placeholder",
+            "byValue": "//nav/div[2]/div/input",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "/icons/search.svg",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "byValue": "//nav/div[2]/div/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "search-icon",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "byValue": "//nav/div[2]/div/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Search",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "alt",
+            "byValue": "//nav/div[2]/div/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Search",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "title",
+            "byValue": "//nav/div[2]/div/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "iconcontainer": {
+      "id": "iconcontainer",
+      "sectionId": "navbars",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "icon-container",
+      "body": "<p>Create containers for the action icons.</p>",
+      "task": "<p>Below the <code>search-container</code> div:</p><ol><li>Create four <code>div</code> tags, each with the class <code>icon-container</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "icon-container",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "byValue": "//nav/div[2]/div[2]",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "icon-container",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "byValue": "//nav/div[2]/div[3]",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "icon-container",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "byValue": "//nav/div[2]/div[4]",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "icon-container",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "byValue": "//nav/div[2]/div[5]",
+            "by": "xpath",
+            "type": "attr"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "add_icons": {
+      "id": "add_icons",
+      "sectionId": "navbars",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Add Icons",
+      "body": "<p>Add an icon inside each <code>icon-container</code>.</p>",
+      "task": "<ol><li><p>Inside the first <code>icon-container</code> (Store):</p><p>a. Create an <code>img</code> tag with:</p><pre><code class=\"language-html\">src=\"/icons/store.svg\"</code></pre><p>b. Set <code>alt</code> and <code>title</code> to <code>\"Store\"</code>.</p></li><li><p>Inside the second <code>icon-container</code> (Leaderboard):</p><p>a. Create an <code>img</code> tag with:</p><pre><code class=\"language-html\">src=\"/icons/leaderboard.svg\"</code></pre><p>b. Set <code>alt</code> and <code>title</code> to <code>\"Leaderboard\"</code>.</p></li><li><p>Inside the third <code>icon-container</code> (Notifications):</p><p>a. Create an <code>img</code> tag with:</p><pre><code class=\"language-html\">src=\"/icons/notification.svg\"</code></pre><p>b. Set <code>alt</code> and <code>title</code> to <code>\"Notifications\"</code>.</p></li><li><p>Inside the fourth <code>icon-container</code> (Menu):</p><p>a. Create an <code>img</code> tag with:</p><pre><code class=\"language-html\">src=\"/icons/menu.svg\"</code></pre><p>b. Set <code>alt</code> and <code>title</code> to <code>\"Menu\"</code>.</p></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "/icons/store.svg",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "byValue": "//nav/div[2]/div[2]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Store",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "alt",
+            "byValue": "//nav/div[2]/div[2]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Store",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "title",
+            "byValue": "//nav/div[2]/div[2]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "/icons/leaderboard.svg",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "byValue": "//nav/div[2]/div[3]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Leaderboard",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "alt",
+            "byValue": "//nav/div[2]/div[3]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Leaderboard",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "title",
+            "byValue": "//nav/div[2]/div[3]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "/icons/notification.svg",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "byValue": "//nav/div[2]/div[4]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Notifications",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "alt",
+            "byValue": "//nav/div[2]/div[4]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Notifications",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "title",
+            "byValue": "//nav/div[2]/div[4]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "badge",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "byValue": "//nav/div[2]/div[4]/span",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "/icons/menu.svg",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "byValue": "//nav/div[2]/div[5]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Menu",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "alt",
+            "byValue": "//nav/div[2]/div[5]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Menu",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "title",
+            "byValue": "//nav/div[2]/div[5]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "profile_image": {
+      "id": "profile_image",
+      "sectionId": "navbars",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Account Action Icon",
+      "body": "<p>Add the profile image.</p>",
+      "task": "<p>Below the last <code>icon-container</code> div:</p><ol><li>Create a <code>div</code> tag with the class <code>profile-icon</code>.</li><li><p>Inside <code>profile-icon</code>:</p><p>a. Create an <code>img</code> tag with:</p><pre><code class=\"language-html\">src=\"/icons/user.svg\"</code></pre><p>b. Set <code>alt</code> and <code>title</code> to <code>\"Profile\"</code>.</p></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "profile-icon",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "byValue": "//nav/div[2]/div[6]",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "/icons/user.svg",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "byValue": "//nav/div[2]/div[6]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Profile",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "alt",
+            "byValue": "//nav/div[2]/div[6]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Profile",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "title",
+            "byValue": "//nav/div[2]/div[6]/img",
+            "by": "xpath",
+            "type": "attr"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "universal_tag": {
+      "id": "universal_tag",
+      "sectionId": "navbars",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Universal Tag",
+      "body": "<p>With the HTML structure in place, style each part with CSS to align the navbar.</p>",
+      "task": "<p>Target the universal selector (<code>*</code>):</p><ol><li>Set <code>margin</code> and <code>padding</code> to <code>0px</code>.</li><li>Set <code>box-sizing</code> to <code>border-box</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "*",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "byValue": "*",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "byValue": "*",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "byValue": "*",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "body_tag": {
+      "id": "body_tag",
+      "sectionId": "navbars",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Body Tag",
+      "body": "",
+      "task": "<p>Target the <code>body</code> tag:</p><ol><li>Set <code>display</code> to <code>flex</code> and <code>flex-direction</code> to <code>column</code>.</li><li>Set <code>height</code> to <code>100vh</code>.</li><li>Set <code>background-color</code> to <code>#bef1ff</code> and <code>color</code> to <code>#333</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "body",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(190, 241, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "byValue": "body",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(51, 51, 51)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "byValue": "body",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "720px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "byValue": "body",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "byValue": "body",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "column",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-direction",
+            "byValue": "body",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "main_navbar_1": {
+      "id": "main_navbar_1",
+      "sectionId": "navbars",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Main Navbar",
+      "body": "",
+      "task": "<p>Target the <code>navbar</code> class:</p><ol><li>Set <code>display</code> to <code>flex</code>, <code>align-items</code> to <code>center</code>, and <code>justify-content</code> to <code>space-between</code>.</li><li>Set <code>width</code> to <code>max-content</code>.</li><li>Set <code>background-color</code> to <code>#ffffff</code>.</li><li>Set <code>padding</code> to <code>10px</code>.</li><li><p>Set <code>box-shadow</code>:</p><pre><code class=\"language-html\">box-shadow: 0 2px 4px rgba(0,0,0,0.1);</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": ".navbar",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "byValue": ".navbar",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "space-between",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "byValue": ".navbar",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "byValue": ".navbar",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "byValue": ".navbar",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "byValue": ".navbar",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0.1) 0px 2px 4px 0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "byValue": ".navbar",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_navbarleft": {
+      "id": "class_navbarleft",
+      "sectionId": "navbars",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Class navbar-left",
+      "body": "",
+      "task": "<p>Target the <code>navbar-left</code> class:</p><ol><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>align-items</code> to <code>center</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": ".navbar-left",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "byValue": ".navbar-left",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "byValue": ".navbar-left",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "app_logo": {
+      "id": "app_logo",
+      "sectionId": "navbars",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "App logo",
+      "body": "",
+      "task": "<p>Target the <code>logo</code> class:</p><ol><li>Set <code>height</code> to <code>40px</code>.</li><li>Set <code>margin-right</code> to <code>20px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": ".logo",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "40px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "byValue": ".logo",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-right",
+            "byValue": ".logo",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "anchor_tag": {
+      "id": "anchor_tag",
+      "sectionId": "navbars",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Anchor Tag",
+      "body": "",
+      "task": "<p>Target the <code>a</code> tag:</p><ol><li><p>Set <code>font-family</code>:</p><pre><code class=\"language-html\">font-family: Georgia, 'Times New Roman', Times, serif;</code></pre></li><li>Set <code>font-size</code> to <code>18px</code> and <code>font-weight</code> to <code>500</code>.</li><li>Set <code>text-decoration</code> to <code>none</code>.</li><li>Set <code>color</code> to <code>#333</code>.</li><li>Set <code>padding</code> to <code>0.5rem 1rem</code> and <code>position</code> to <code>relative</code>.</li><li><p>Add the color transition:</p><pre><code class=\"language-html\">transition: color 0.3s ease;</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "a",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(51, 51, 51)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-decoration",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Georgia, \"Times New Roman\", Times, serif",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-family",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "18px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "500",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8px 16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "color 0.3s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "anchor_links_hover_effect": {
+      "id": "anchor_links_hover_effect",
+      "sectionId": "navbars",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Anchor link hover effect",
+      "body": "<p>Use CSS pseudo-classes to animate an underline on each link when hovered:</p><ul><li><code>::before</code> is a pseudo-element that inserts content before an element's main content.</li><li><code>:hover</code> is a pseudo-class that applies styles when the pointer hovers over an element.</li></ul>",
+      "task": "<p>Target the <code>a</code> tag:</p><ol><li><p>Using <code>a::before</code>:</p><p>a. Set <code>content</code> to <code>''</code>.</p><p>b. Set <code>bottom</code> and <code>left</code> to <code>0px</code>.</p><p>c. Set <code>position</code> to <code>absolute</code>.</p><p>d. Set <code>width</code> to <code>100%</code> and <code>height</code> to <code>2px</code>.</p><p>e. Set <code>background-color</code> to <code>#2196F3</code>.</p><p>f. Add the scale transition:</p><pre><code class=\"language-html\">transform: scaleX(0);\r\ntransition: transform 0.3s ease;</code></pre></li><li><p>Add the active and hover rules below it:</p><pre><code class=\"language-html\">a.active::before,\r\na:hover::before {\r\n    transform: scaleX(1);\r\n}\r\n\r\na.active,\r\na:hover {\r\n    color: #2196F3;\r\n} </code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "bottom",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "normal",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "content",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "color 0.3s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition",
+            "byValue": "a",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_navbarright": {
+      "id": "class_navbarright",
+      "sectionId": "navbars",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Class navbar-right",
+      "body": "",
+      "task": "<p>Target the <code>navbar-right</code> class:</p><ol><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>align-items</code> to <code>center</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": ".navbar-right",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "byValue": ".navbar-right",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "byValue": ".navbar-right",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_iconcontainer": {
+      "id": "class_iconcontainer",
+      "sectionId": "navbars",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Class icon-container",
+      "body": "",
+      "task": "<p>Target the <code>icon-container</code> class:</p><ol><li>Set <code>position</code> to <code>relative</code>.</li><li>Set <code>margin-left</code> to <code>25px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": ".icon-container",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "byValue": ".icon-container",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-left",
+            "byValue": ".icon-container",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "icon_styling": {
+      "id": "icon_styling",
+      "sectionId": "navbars",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Icon Styling",
+      "body": "<p>Set the icon size and cursor behavior.</p>",
+      "task": "<p>Target the <code>img</code> tag inside each <code>icon-container</code>:</p><ol><li>Use the <code>.icon-container img</code> selector.</li><li>Set <code>height</code> to <code>25px</code>.</li><li>Set <code>width</code> to <code>25px</code>.</li><li>Add <code>cursor: pointer;</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": ".icon-container img",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "byValue": ".icon-container img",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_searchcontainer": {
+      "id": "class_searchcontainer",
+      "sectionId": "navbars",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Class search-container",
+      "body": "",
+      "task": "<p>Target the <code>search-container</code> class:</p><ol><li>Set <code>position</code> to <code>relative</code>.</li><li>Set <code>width</code> to <code>200px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": ".search-container",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "byValue": ".search-container",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "200px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "byValue": ".search-container",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_searchinput": {
+      "id": "class_searchinput",
+      "sectionId": "navbars",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Class search-input",
+      "body": "",
+      "task": "<p>Target the <code>search-input</code> class:</p><ol><li>Set <code>width</code> to <code>100%</code>.</li><li>Set <code>padding</code> to <code>10px</code> top, <code>40px</code> right, <code>10px</code> bottom, and <code>10px</code> left.</li><li>Add a <code>1.5px solid #000000</code> border.</li><li>Set <code>border-radius</code> to <code>20px</code>.</li><li>Set <code>font-size</code> to <code>12px</code>.</li></ol>",
+      "hints": [
+        "<p>The four-value <code>padding</code> shorthand follows this order:</p><pre><code class=\"language-html\">padding: top right bottom left;</code></pre>",
+        "<p>The <code>border</code> shorthand follows this order:</p><pre><code class=\"language-html\">border: thickness style color;</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": ".search-input",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "200px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "byValue": ".search-input",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px 40px 10px 10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "byValue": ".search-input",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px solid rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border",
+            "byValue": ".search-input",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "byValue": ".search-input",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "12px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "byValue": ".search-input",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_searchicon": {
+      "id": "class_searchicon",
+      "sectionId": "navbars",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Class search-icon",
+      "body": "",
+      "task": "<p>Target the <code>search-icon</code> class:</p><ol><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>right</code> to <code>5px</code> and <code>top</code> to <code>50%</code>.</li><li><p>Add this transform:</p><pre><code class=\"language-html\">transform: translateY(-50%);</code></pre></li><li>Set <code>width</code> and <code>height</code> to <code>25px</code>.</li><li>Add <code>cursor: pointer;</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": ".search-icon",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "byValue": ".search-icon",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "byValue": ".search-icon",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "matrix(1, 0, 0, 1, 0, -12.5)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "byValue": ".search-icon",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "byValue": ".search-icon",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "byValue": ".search-icon",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "byValue": ".search-icon",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "search_icon_styling": {
+      "id": "search_icon_styling",
+      "sectionId": "navbars",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Search Icon Styling",
+      "body": "",
+      "task": "<p>Target the <code>img</code> tag inside <code>search-icon</code>:</p><ol><li>Use the <code>.search-icon img</code> selector.</li><li>Set <code>height</code> to <code>25px</code>.</li><li>Set <code>width</code> to <code>25px</code>.</li><li>Add <code>cursor: pointer;</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "25px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "byValue": ".search-icon",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "byValue": ".search-icon",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "byValue": ".search-icon",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "badge_styling": {
+      "id": "badge_styling",
+      "sectionId": "navbars",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Badge Styling",
+      "body": "<p>Style the notification count badge.</p>",
+      "task": "<p>Target the <code>badge</code> class:</p><ol><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>right</code> to <code>-8px</code> and <code>top</code> to <code>-8px</code>.</li><li>Set <code>background-color</code> to <code>#FF5722</code> and <code>color</code> to <code>white</code>.</li><li>Set <code>border-radius</code> to <code>50%</code>.</li><li>Set <code>padding</code> to <code>2px</code> top and bottom, and <code>6px</code> left and right.</li><li>Set <code>font-size</code> to <code>12px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": ".badge",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-8px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "byValue": ".badge",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "byValue": ".badge",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-8px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "byValue": ".badge",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 87, 34)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "byValue": ".badge",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "byValue": ".badge",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "byValue": ".badge",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2px 6px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "byValue": ".badge",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "12px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "byValue": ".badge",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "profileicon_styling": {
+      "id": "profileicon_styling",
+      "sectionId": "navbars",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Profile Icon Styling",
+      "body": "<p>Style the profile image.</p>",
+      "task": "<p>Target the <code>img</code> tag inside <code>profile-icon</code>:</p><ol><li>Use the <code>.profile-icon img</code> selector.</li><li>Set <code>height</code> and <code>width</code> to <code>40px</code>.</li><li>Set <code>border-radius</code> to <code>50%</code>.</li><li>Set <code>margin-left</code> to <code>15px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": ".profile-icon img",
+            "by": "selector",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "byValue": ".profile-icon img",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "15px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-left",
+            "byValue": ".profile-icon img",
+            "by": "selector",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

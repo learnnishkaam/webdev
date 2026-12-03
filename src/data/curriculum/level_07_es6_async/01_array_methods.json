@@ -1,0 +1,503 @@
+{
+  "id": "array_methods",
+  "title": "Array Methods (map, filter, reduce)",
+  "description": "Use JavaScript arrays and their built-in methods.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 2,
+      "lessonIds": [
+        "introduction_to_array",
+        "array_challenge_1"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 4,
+      "lessonIds": [
+        "length",
+        "push_and_pop",
+        "includes",
+        "reverse_and_join"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 4",
+      "lessonCount": 7,
+      "lessonIds": [
+        "for_each",
+        "find",
+        "filter",
+        "map",
+        "sort",
+        "slice",
+        "splice"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 5",
+      "lessonCount": 2,
+      "lessonIds": [
+        "team_of_players",
+        "list_of_product_prices"
+      ]
+    }
+  ],
+  "lessons": {
+    "introduction_to_array": {
+      "id": "introduction_to_array",
+      "sectionId": "array_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Introduction to Arrays",
+      "body": "<p>JavaScript provides built-in array methods to add, remove, search, and transform elements without writing manual loops for every operation.</p><p>This module covers:</p><ul><li><code>Array length</code></li><li><code>Array pop()</code></li><li><code>Array push()</code></li><li><code>Array shift()</code></li><li><code>Array unshift()</code></li><li><code>Array includes()</code></li><li><code>Array reverse()</code></li><li><code>Array forEach()</code></li><li><code>Array find()</code></li><li><code>Array filter()</code></li><li><code>Array map()</code></li><li><code>Array sort()</code></li><li><code>Array splice()</code></li><li><code>Array slice()</code></li></ul>\n<p>An array is a data structure that stores an ordered collection of values under a single variable name.</p><p><strong>Why use arrays?</strong></p><p>You could store a few student names in separate variables:</p><pre><code class=\"language-javascript\">let student_1 = \"John\";\nlet student_2 = \"Smith\";\nlet student_3 = \"Jack\";</code></pre><p>That breaks down if you have 300 students or need to loop through them. An array holds all of them in one list.</p><h4>Creating an Array</h4><p>An array literal is the simplest way to create an array:</p><pre><code class=\"language-javascript\">const array_name = [item1, item2, item3, ...]; </code></pre><h4>Accessing Array Elements</h4><p>You access elements by their index number, starting at 0:</p><p>In this 6-element array, <code>'A'</code> is at index <code>[0]</code>, <code>'B'</code> is at index <code>[1]</code>, and so on.</p><pre><code class=\"language-javascript\">let element = array_name[index];</code></pre><p>For example:</p><pre><code class=\"language-javascript\">const charArray = ['A', 'B', 'C', 'D', 'E', 'F'];\nlet charElement = charArray[2];\nconsole.log(charElement);    // output: 'C'</code></pre><blockquote><p>Note: Array indexes start at 0, so <code>[0]</code> is the first element and <code>[1]</code> is the second.</p></blockquote><div class=\"my-3 flex justify-center\"><svg viewBox=\"0 0 300 70\" class=\"w-full max-w-sm\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"20\" width=\"60\" height=\"40\" fill=\"#DBEAFE\" stroke=\"#2563EB\"/><text x=\"40\" y=\"45\" font-family=\"monospace\" font-size=\"12\" fill=\"#1E3A8A\" text-anchor=\"middle\">\"Apple\"</text><text x=\"40\" y=\"14\" font-family=\"monospace\" font-size=\"11\" fill=\"#6B7280\" text-anchor=\"middle\">[0]</text><rect x=\"70\" y=\"20\" width=\"60\" height=\"40\" fill=\"#DBEAFE\" stroke=\"#2563EB\"/><text x=\"100\" y=\"45\" font-family=\"monospace\" font-size=\"12\" fill=\"#1E3A8A\" text-anchor=\"middle\">\"Banana\"</text><text x=\"100\" y=\"14\" font-family=\"monospace\" font-size=\"11\" fill=\"#6B7280\" text-anchor=\"middle\">[1]</text><rect x=\"130\" y=\"20\" width=\"60\" height=\"40\" fill=\"#DBEAFE\" stroke=\"#2563EB\"/><text x=\"160\" y=\"45\" font-family=\"monospace\" font-size=\"12\" fill=\"#1E3A8A\" text-anchor=\"middle\">\"Cherry\"</text><text x=\"160\" y=\"14\" font-family=\"monospace\" font-size=\"11\" fill=\"#6B7280\" text-anchor=\"middle\">[2]</text></svg></div>",
+      "task": "<p>Write a function named <code>arrayFunction</code> that takes an array of strings and returns its second element.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Write code here\n"
+      },
+      "solutionCodes": {
+        "js": "// Writing arrayFunction function to extract the second element.\nfunction arrayFunction(colors) {\n    let color_2 = colors[1];\n    return color_2;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "green",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "apple",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "b",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "array_challenge_1": {
+      "id": "array_challenge_1",
+      "sectionId": "array_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Array Creation and Access",
+      "body": "",
+      "task": "<p>Write a function named <code>numbersArray</code> that takes an array of numbers and returns its seventh element.</p> <p>Create an array named <code>candyBasket</code> containing five candies: <code>\"red\"</code>, <code>\"orange\"</code>, <code>\"yellow\"</code>, <code>\"green\"</code>, and <code>\"blue\"</code>.</p><p>Log the color of the candy in the middle of the basket using its index.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Write code here"
+      },
+      "solutionCodes": {
+        "js": "// five candy basket array\nconst rainbowCandies = [\"red\", \"orange\", \"yellow\", \"green\", \"blue\"];\n\n// Get the third candy (index 2) - color is yellow\nconst middleCandy = rainbowCandies[2];\n\n// Display the third candy color\nconsole.log(middleCandy);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "yellow",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "length": {
+      "id": "length",
+      "sectionId": "array_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Length",
+      "body": "<p><code>length</code> is a built-in array property (not a method) that holds the number of elements in the array. It is always a non-negative integer, one higher than the highest valid index.</p><p>You use <code>length</code> to check an array's size when writing loops or accessing elements by index:</p><pre><code class=\"language-javascript\">const fruits = [\"apple\", \"banana\", \"orange\"];\n\n// Accessing array length\nconst numberOfFruits = fruits.length;\n\nconsole.log(numberOfFruits); // Output: 3</code></pre><p>Because <code>fruits</code> has three items, <code>fruits.length</code> is <code>3</code>.</p>",
+      "task": "<p>Given an array of cupcakes, log the total number of cupcakes in it.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const cupcakes = [\"Vanilla\", \"Chocolate\", \"Red Velvet\", \"Lemon\"];\n\n// Write code here"
+      },
+      "solutionCodes": {
+        "js": "const cupcakes = [\"Vanilla\", \"Chocolate\", \"Red Velvet\", \"Lemon\"];\nconst numberOfCupcakes = cupcakes.length;\nconsole.log(numberOfCupcakes);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "4",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "push_and_pop": {
+      "id": "push_and_pop",
+      "sectionId": "array_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Mutating Ends: push, pop, shift, unshift",
+      "body": "<p><code>push()</code> adds one or more elements to the end of an array and returns the new length.</p><p><code>pop()</code> removes the last element from an array and returns that element (or <code>undefined</code> if the array is empty).</p><p>Both methods modify the original array:</p><pre><code class=\"language-javascript\">let shoppingList = [\"Milk\", \"Bread\", \"Eggs\"];\nlet newListLength = shoppingList.push(\"Cheese\", \"Apples\");\n\nconsole.log(shoppingList); // Output: [\"Milk\", \"Bread\", \"Eggs\", \"Cheese\", \"Apples\"]\nconsole.log(newListLength); // Output: 5 (New length of the array)\n\nlet removedItem = shoppingList.pop();\n\nconsole.log(shoppingList); // Output: [\"Milk\", \"Bread\", \"Eggs\", \"Cheese\"]\nconsole.log(removedItem); // Output: \"Apples\" (The removed last item)</code></pre>\n<p><code>shift()</code> removes the first element from an array, shifts all remaining elements one index to the left, and returns the removed element.</p><pre><code class=\"language-javascript\">const fruits = [\"apple\", \"banana\", \"orange\", \"mango\"];\nconst firstFruit = fruits.shift();\n\nconsole.log(fruits); // Output: [\"banana\", \"orange\", \"mango\"]\nconsole.log(firstFruit); // Output: \"apple\"</code></pre><hr><p><code>unshift()</code> adds one or more elements to the beginning of an array, shifts existing elements to the right, and returns the new length.</p><pre><code class=\"language-javascript\">const colors = [\"red\", \"green\", \"blue\"];\nconst newColors = colors.unshift(\"yellow\", \"purple\");\n\nconsole.log(colors); // Output: [\"yellow\", \"purple\", \"red\", \"green\", \"blue\"]\nconsole.log(newColors); // Output: 5 (the new length)</code></pre><p>Both methods modify the original array.</p>",
+      "task": "<p>The given <code>playlist</code> array contains three songs: <code>\"Uptown Funk\"</code>, <code>\"Happy\"</code>, and <code>\"Downtown\"</code>.</p><p>Remove the last song, add <code>\"Dynamite\"</code> to the end, and log the updated <code>playlist</code>.</p> <p>The given <code>tasks</code> array contains three tasks: <code>\"Read a book\"</code>, <code>\"Play sports\"</code>, and <code>\"Wash dishes\"</code>.</p><p>Remove the first task, add <code>\"Feed the cat\"</code> at the beginning, and log the updated array.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let playlist = ['Uptown Funk', 'Happy', 'Downtown'];\n\n// Write code here"
+      },
+      "solutionCodes": {
+        "js": "let tasks = ['Read a book', 'Play sports', 'Wash dishes'];\n\n// removing the first task (\"Read a book\")\ntasks.shift();\n\n// Adding \"Feed the cat\" on the place of removed task.\ntasks.unshift('Feed the cat');\n\nconsole.log(tasks);\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ \"Uptown Funk\", \"Happy\", \"Dynamite\" ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ \"Feed the cat\", \"Play sports\", \"Wash dishes\" ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "includes": {
+      "id": "includes",
+      "sectionId": "array_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Includes",
+      "body": "<p><code>includes()</code> checks whether an array contains a specific value, returning <code>true</code> or <code>false</code>. The check is case-sensitive, so <code>\"apple\"</code> does not match <code>\"Apple\"</code>.</p><pre><code class=\"language-javascript\">// Shopping cart items\r\nconst cartItems = [\"Milk\", \"Bread\", \"Eggs\"];\r\n\r\n// Check if \"Apples\" are already in the cart (not added yet)\r\nconst hasApples = cartItems.includes(\"Apples\");\r\n\r\nconsole.log(hasApples); // Output: false (Apples not found)\r\n\r\n// Customer adds \"Apples\"\r\ncartItems.push(\"Apples\");\r\n\r\n// Now check if \"Apples\" are in the cart\r\nconst hasApplesNow = cartItems.includes(\"Apples\");\r\n\r\nconsole.log(hasApplesNow); // Output: true (Apples added successfully)\r</code></pre>",
+      "task": "<p>Jack's quiz scores are stored in the <code>jackScores</code> array.</p><p>Check whether Jack scored <code>100</code> on any quiz and log the boolean result.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const jackScores = [85, 92, 78, 100, 89];\n\n// Write code here"
+      },
+      "solutionCodes": {
+        "js": "const jackScores = [85, 92, 78, 100, 89];\n\nconst hasPerfectScore = jackScores.includes(100);\n\nconsole.log(hasPerfectScore);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "reverse_and_join": {
+      "id": "reverse_and_join",
+      "sectionId": "array_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Reverse & Join",
+      "body": "<p><code>reverse()</code> reverses the elements of an array in place, modifying the original array.</p><pre><code class=\"language-javascript\">myArray.reverse();</code></pre><pre><code class=\"language-javascript\">let numbers = [1, 2, 3, 4, 5];\nlet strng = ['A', 'B', 'C', 'D'];\n\n// To reverse the items, use the reverse() method as shown below.\n\nnumbers.reverse();\nconsole.log(numbers);  // Output: [5, 4, 3, 2, 1]\n\nstrng.reverse();\nconsole.log(strng);   // Output: ['D', 'C', 'B', 'A']</code></pre><hr><p><code>join()</code> combines all elements of an array into a single string. You can pass an optional separator string; if omitted, <code>join()</code> uses a comma (<code>\",\"</code>).</p><pre><code class=\"language-javascript\">let strArray = ['Y', 'A', 'R', 'R', 'A'];\nstrArray.reverse();\n\nconsole.log(strArray.join()); // Output: 'A,R,R,A,Y'\n\nconsole.log(strArray.join(\"\")); // Output: 'ARRAY'\n\nconsole.log(strArray.join(\"-\")); // Output: 'A-R-R-A-Y'</code></pre>",
+      "task": "<p>Reverse the given <code>secretWord</code> array of characters and log the resulting word as a single string using <code>join()</code>.</p>",
+      "hints": [
+        "<p>Use an empty string separator:</p><pre><code class=\"language-javascript\">myArray.join(\"\");</code></pre>"
+      ],
+      "starterCodes": {
+        "js": "let secretWord = ['h', 'c', 'e', 't', 'y', 'd', 'd', 'o', 'c'];\n// Write code here"
+      },
+      "solutionCodes": {
+        "js": "let secretWord = ['h', 'c', 'e', 't', 'y', 'd', 'd', 'o', 'c'];\n\nsecretWord.reverse();\n\nconsole.log(secretWord.join(\"\"));\n\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "nishkaam",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "for_each": {
+      "id": "for_each",
+      "sectionId": "array_methods",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "For Each",
+      "body": "<p><code>forEach()</code> runs a callback function once for each element in an array, in order from index 0 to the end.</p><pre><code class=\"language-javascript\">const fruits = [\"apple\", \"banana\", \"orange\"];\nconst prices = [1.50, 0.75, 2.00];\n\nfruits.forEach((fruit, index) =&gt; {\n  console.log(`${fruit} - $${prices[index]}`);\n}); \n\n/* Output:  apple - $1.5\n            banana - $0.75\n            orange - $2  \n*/</code></pre><p>The callback receives three arguments:</p><ul><li><code>element</code>: The current element.</li><li><code>index</code>: The index of the current element (optional).</li><li><code>array</code>: The array <code>forEach()</code> was called on (optional).</li></ul>",
+      "task": "<p>The <code>chocolates</code> array holds the number of chocolates for four children: <code>3</code>, <code>4</code>, <code>7</code>, and <code>2</code>.</p><p>Double each child's chocolates and log the updated array.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let chocolates = [3, 4, 7, 2];\n\n// Write code here"
+      },
+      "solutionCodes": {
+        "js": "const chocolates = [3, 4, 7, 2];\n\n// Double the chocolate count at the current index\nchocolates.forEach((chocolateCount, index) => {\n  chocolates[index] *= 2; \n});\n\n// Log the modified chocolates array\nconsole.log(chocolates); \n\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 6, 8, 14, 4 ]",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "find": {
+      "id": "find",
+      "sectionId": "array_methods",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Find",
+      "body": "<p><code>find()</code> searches an array and returns the first element for which the callback returns a truthy value. It stops as soon as it finds a match, or returns <code>undefined</code> if none match.</p><pre><code class=\"language-javascript\">const numbers = [1, 3, 7, 2, 9];\n\nconst firstNumberGreaterThan5 = numbers.find((number) =&gt; number &gt; 5);\n\nconsole.log(firstNumberGreaterThan5); // Output: 7</code></pre><p>The callback receives three arguments:</p><ul><li><code>element</code>: The current element.</li><li><code>index</code>: The index of the current element (optional).</li><li><code>array</code>: The array <code>find()</code> was called on (optional).</li></ul>",
+      "task": "<p>The <code>scores</code> array lists John's scores. Find and log the first score greater than <code>90</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const scores = [75, 88, 62, 92, 55];\n\n// Write code here"
+      },
+      "solutionCodes": {
+        "js": "const scores = [75, 88, 62, 92, 55];\n\nconst scoreGreaterThan90 = scores.find((score) => score > 90);\n\nconsole.log(scoreGreaterThan90);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "92",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "filter": {
+      "id": "filter",
+      "sectionId": "array_methods",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Filter",
+      "body": "<p><code>filter()</code> creates a new array containing only the elements for which the callback returns <code>true</code>. It leaves the original array unchanged.</p><pre><code class=\"language-javascript\">const ratings = [3.5, 4.8, 2.9, 5.0, 4.2];\n\n// Callback function to check if rating is above 4\nconst goodMovies = ratings.filter(rating =&gt; rating &gt; 4);\n\nconsole.log(goodMovies); // Output: [4.8, 5.0]</code></pre><p>Here, <code>filter()</code> checks each number in <code>ratings</code> against <code>rating =&gt; rating &gt; 4</code> and keeps only the passing elements.</p>",
+      "task": "<p>The <code>friends</code> array contains friend objects with their status. Create a new array with only the friends who are online and log it.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const friends = [\n  { name: \"Alice\", online: true },\n  { name: \"Bob\", online: false },\n  { name: \"Charlie\", online: true },\n  { name: \"David\", online: false }\n];\n\n// Write code here"
+      },
+      "solutionCodes": {
+        "js": "const friends = [\n  { name: \"Alice\", online: true },\n  { name: \"Bob\", online: false },\n  { name: \"Charlie\", online: true },\n  { name: \"David\", online: false }\n];\n\n// Callback function to check if friend is online\nconst onlineFriends = friends.filter(friend => friend.online);\n\nconsole.log(onlineFriends); // Output: [{ name: \"Alice\", online: true }, { name: \"Charlie\", online: true }]\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ { name: \"Alice\", online: true }, { name: \"Charlie\", online: true } ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "map": {
+      "id": "map",
+      "sectionId": "array_methods",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Map",
+      "body": "<p><code>map()</code> calls a callback on every element in an array and returns a new array of the results, leaving the original array unchanged.</p><pre><code class=\"language-javascript\">const prices = [10, 15, 20, 25];\n\n// Callback function to apply a 10% discount\nconst discountedPrices = prices.map(price =&gt; price * 0.9);\n\nconsole.log(discountedPrices); // Output: [9, 13.5, 18, 22.5]</code></pre><p>Here, <code>map()</code> multiplies each price by <code>0.9</code> and stores the discounted values in <code>discountedPrices</code>.</p>",
+      "task": "<p>The <code>inventory</code> array holds item quantities in stock. Create a new array with each quantity doubled and log it.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const inventory = [5, 3, 2, 1];\n\n// Write code here"
+      },
+      "solutionCodes": {
+        "js": "const inventory = [5, 3, 2, 1];\n\n// Callback function to double the quantity\nconst doubledInventory = inventory.map(quantity => quantity * 2);\n\nconsole.log(doubledInventory);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 10, 6, 4, 2 ]",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "sort": {
+      "id": "sort",
+      "sectionId": "array_methods",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Sort",
+      "body": "<p><code>sort()</code> sorts an array in place. By default, it converts elements to strings and sorts them by their UTF-16 code units.</p><pre><code class=\"language-javascript\">const movieTitles = [\"The Shawshank Redemption\", \"The Godfather\", \"The Dark Knight\", \"Pulp Fiction\"];\n\nmovieTitles.sort(); // Sorts in place\n\nconsole.log(movieTitles); // Output: [\"The Dark Knight\", \"The Godfather\", \"Pulp Fiction\", \"The Shawshank Redemption\"]</code></pre><p>Because default sorting treats values as strings, pass a comparison callback when sorting numbers:</p><pre><code class=\"language-javascript\">const ratings = [4.5, 3.8, 5.0, 4.2];\n\nratings.sort((a, b) =&gt; b - a); // Custom comparison function for descending order\n\nconsole.log(ratings); // Output: [5.0, 4.5, 4.2, 3.8]</code></pre><p>If <code>(a, b) =&gt; b - a</code> returns a positive number, <code>b</code> comes before <code>a</code>, producing descending order.</p>",
+      "task": "<p>Sort the numbers in the <code>marketPrices</code> array from lowest to highest and log the updated array.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const marketPrices = [10, 5, 20, 12, 8];\n\n// Write code here"
+      },
+      "solutionCodes": {
+        "js": "const marketPrices = [10, 5, 20, 12, 8];\n\n// Sort prices in ascending order (least to most expensive)\nmarketPrices.sort((a, b) => a - b);\n\nconsole.log(marketPrices);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 5, 8, 10, 12, 20 ]",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "slice": {
+      "id": "slice",
+      "sectionId": "array_methods",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Slice",
+      "body": "<p><code>slice()</code> returns a shallow copy of a portion of an array as a new array, leaving the original array unchanged.</p><pre><code class=\"language-javascript\">array.slice(startIndex, endIndex);</code></pre><ul><li><code>startIndex</code> (optional, inclusive): Defaults to <code>0</code> if omitted.</li><li><code>endIndex</code> (optional, exclusive): Copies through the end of the array if omitted.</li><li>Negative indices count backward from the end of the array.</li></ul><pre><code class=\"language-javascript\">let numbers = [ 1, 2, 3, 4, 5, 6 ];\n\nlet newArray = numbers.slice(1, 4);\n\nconsole.log(newArray); // Output: [ 2, 3, 4 ]</code></pre><p>This example copies elements starting at index <code>1</code> and stopping before index <code>4</code>.</p>",
+      "task": "<p>The <code>students</code> array lists five enrolled students. Extract and log a new array containing the students in second and third place.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let students = [ 'Jack', 'Jinee', 'Hook', 'Zohie', 'John' ];\n\n// Write code here"
+      },
+      "solutionCodes": {
+        "js": "let students = [ 'Jack', 'Jinee', 'Hook', 'Zohie', 'John' ];\n\nlet extractedNames = students.slice(1, 3);\n\nconsole.log(extractedNames);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ \"Jinee\", \"Hook\" ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "splice": {
+      "id": "splice",
+      "sectionId": "array_methods",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Splice",
+      "body": "<p><code>splice()</code> modifies an array in place by removing, replacing, or adding elements.</p><ul><li><code>startIndex</code>: Index where changes begin (negative values count from the end).</li><li><code>deleteCount</code>: Number of elements to remove. Pass <code>0</code> to insert without removing.</li><li>Additional arguments: Elements to insert at <code>startIndex</code>.</li></ul><pre><code class=\"language-javascript\">const concerts = [\"Rock Band\", \"Pop Star\", \"Jazz Trio\"];\n\n// Remove \"Pop Star\" (startIndex = 1, deleteCount = 1) and insert \"Folk Singer\" at the same position\nconcerts.splice(1, 1, \"Folk Singer\");\n\nconsole.log(concerts); // Output: [\"Rock Band\", \"Folk Singer\", \"Jazz Trio\"] (original modified)</code></pre><p>Here, <code>\"Pop Star\"</code> is removed and <code>\"Folk Singer\"</code> is inserted at index <code>1</code>.</p>",
+      "task": "<p>Given the <code>numbers</code> array, remove the last three numbers, add the strings <code>\"a\"</code>, <code>\"b\"</code>, and <code>\"c\"</code> in their place, and log the updated array.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let numbers = [ 99, 32, 43, 54, 100];\n\n// Write code here"
+      },
+      "solutionCodes": {
+        "js": "let numbers = [ 99, 32, 43, 54, 100 ];\n\nnumbers.splice(2, 3, 'a', 'b', 'c');\n\nconsole.log(numbers);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 99, 32, \"a\", \"b\", \"c\" ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "team_of_players": {
+      "id": "team_of_players",
+      "sectionId": "array_methods",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Team of Players",
+      "body": "<p>Update a 5-player roster using array mutation methods.</p>",
+      "task": "<p>Create an array named <code>team</code> with 5 player names.</p><p>Remove the last player from the list.</p><p>Add two new players to the end of the list.</p><p>Remove the first player from the list using <code>shift()</code>.</p><p>Log the final length of <code>team</code>.</p>",
+      "hints": [
+        "<ol><li>Use <code>pop()</code> to remove the last player.</li><li>Use <code>push()</code> to add new players.</li><li>Use <code>shift()</code> to remove the first player.</li><li>Use the <code>length</code> property to get the array size.</li></ol>"
+      ],
+      "starterCodes": {
+        "js": "// Write code here"
+      },
+      "solutionCodes": {
+        "js": "let team = [\"Alice\", \"Bob\", \"Charlie\", \"David\", \"Eve\"];\n\n// Remove a player who's not performing well (using pop())\nlet removedPlayer = team.pop();\n\n// Add two new players (using push())\nteam.push(\"Frank\", \"Grace\");\n\n// Shift the first excellent player (using shift())\nlet excellentPlayer = team.shift();\n\n// Check the final team size (using length)\nlet finalTeamSize = team.length;\nconsole.log(finalTeamSize);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "5",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "list_of_product_prices": {
+      "id": "list_of_product_prices",
+      "sectionId": "array_methods",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "List of Product Prices",
+      "body": "<p>Process a list of product prices by sorting, rounding, filtering, and applying a discount.</p>",
+      "task": "<p>Sort the prices from lowest to highest.</p><p>Round each price to the nearest integer (for example, <code>123.456</code> to <code>123</code>).</p><p>Filter the list to keep only items priced under $200.</p><p>Apply a 10% discount to the filtered prices and log the final array.</p>",
+      "hints": [
+        "<ol><li>Use <code>sort()</code> with a numeric comparator to sort in ascending order.</li><li>Use <code>toFixed()</code> (for example, <code>toFixed(0)</code>) or <code>Math.round()</code> to round values.</li><li>Use <code>filter()</code> to keep prices under 200.</li><li>Use <code>map()</code> to apply the 10% discount.</li></ol>"
+      ],
+      "starterCodes": {
+        "js": "const prices = [199.99, 249.50, 79.99, 12.50, 8.99, 350.75];\n\n// Write code here"
+      },
+      "solutionCodes": {
+        "js": "const prices = [199.99, 249.50, 79.99, 12.50, 8.99, 350.75];\n\n// Step 1: Sort prices (lowest to highest) using sort()\nprices.sort((a, b) => a - b); // Ascending order by default\n\n// Step 2: Round prices using forEach()\nprices.forEach((price, index) => {\n  prices[index] = price.toFixed(); // Round each price and update the array\n});\n\n// Step 3: Filter prices below $200 using filter()\nconst filteredPrices = prices.filter(price => price < 200);\n\n// Step 4: Apply 10% discount and log using map()\nconst discountedPrices = filteredPrices.map(price => Number((price * 0.9).toFixed()));\n\nconsole.log(discountedPrices);\n\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 8, 12, 72 ]",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    }
+  }
+}

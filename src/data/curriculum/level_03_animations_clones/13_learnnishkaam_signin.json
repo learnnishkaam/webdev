@@ -1,0 +1,1489 @@
+{
+  "id": "learnnishkaam_signin",
+  "title": "Major Milestone: LearnNishkaam Sign-In Page",
+  "description": "Build a modern LearnNishkaam sign-in card with HTML and CSS.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 6,
+      "lessonIds": [
+        "title_and_wrapper_setup",
+        "form_input_i",
+        "form_input_ii",
+        "buttons",
+        "texts",
+        "finish_html"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 8,
+      "lessonIds": [
+        "universal_tag",
+        "nav",
+        "form_wrapper_class",
+        "wrapper_h2_and_form",
+        "form_control_class",
+        "input_",
+        "label",
+        "shift_effect_on_focus"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 4",
+      "lessonCount": 4,
+      "lessonIds": [
+        "buttons_",
+        "button_change",
+        "more_coloring",
+        "bottom_part"
+      ]
+    }
+  ],
+  "lessons": {
+    "title_and_wrapper_setup": {
+      "id": "title_and_wrapper_setup",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Title and wrapper setup",
+      "body": "<p>Build a modern sign-in page for LearnNishkaam.</p>\n<p>This project builds a modern LearnNishkaam sign-in layout. Follow the structure and styles below.</p><p>Logo URL:</p><pre><code class=\"language-html\">/media/brand/favicon.svg</code></pre>",
+      "task": "<ol><li>Add a <code>title</code> tag with your chosen text inside <code>head</code>.</li><li>Inside <code>body</code>, add a <code>nav</code> tag, and below it add a <code>div</code> with the class <code>form-wrapper</code>.</li><li>Inside <code>nav</code>, add an <code>img</code> tag with <code>src</code> set to the LearnNishkaam logo URL above and an <code>alt</code> attribute of your choice.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": "title",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": "nav",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "src",
+            "type": "attr",
+            "byValue": "//nav/img",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "alt",
+            "type": "attr",
+            "byValue": "//nav/img",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "form-wrapper",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "type": "attr",
+            "byValue": "//body/div",
+            "by": "xpath"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "form_input_i": {
+      "id": "form_input_i",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Form input I",
+      "body": "",
+      "task": "<ol><li>Inside <code>form-wrapper</code>, add an <code>h2</code> tag with the text <code>Sign In</code>.</li><li>Below the <code>h2</code> tag, add a <code>form</code> tag.</li><li>Inside <code>form</code>, add a <code>div</code> with the class <code>form-control</code>.</li><li><p>Inside <code>form-control</code>, add a required text <code>input</code>:</p><pre><code class=\"language-html\">&lt;input type=\"text\" required&gt;</code></pre></li><li>Below the text input, add a <code>label</code> tag with the text <code>Email or phone number</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Sign In",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": ".form-wrapper h2",
+            "by": "selector"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": ".form-wrapper form",
+            "by": "selector"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "type": "exist",
+            "byValue": ".form-wrapper form .form-control",
+            "by": "selector"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "text",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "attr",
+            "byValue": ".form-control input",
+            "by": "selector"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "required",
+            "type": "attr",
+            "byValue": ".form-control input",
+            "by": "selector"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Email or phone number",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "text",
+            "byValue": ".form-control label",
+            "by": "selector"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "form_input_ii": {
+      "id": "form_input_ii",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Form input II",
+      "body": "",
+      "task": "<ol><li>Below the first <code>form-control</code>, add another <code>div</code> with the class <code>form-control</code>.</li><li>Inside this second <code>form-control</code>, add an <code>input</code> with <code>type=\"password\"</code> and the <code>required</code> attribute.</li><li>Below this input, add a <code>label</code> tag with the text <code>Password</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": "//form/div[1]",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": "//form/div[2]",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "password",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "attr",
+            "byValue": "//form/div[2]/input",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "required",
+            "type": "attr",
+            "byValue": "//form/div[2]/input",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Password",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "text",
+            "byValue": "//form/div[2]/label",
+            "by": "xpath"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "buttons": {
+      "id": "buttons",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Buttons",
+      "body": "",
+      "task": "<ol><li>Below the second <code>form-control</code>, add a <code>button</code> with the text <code>Sign In</code>.</li><li>Below that button, add a <code>p</code> tag with the id <code>or</code> and the text <code>OR</code>.</li><li>Below the <code>p</code> tag, add another <code>button</code> with the id <code>code</code> and the text <code>Use a sign-in code</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "exist",
+            "byValue": "//form/button[1]",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Sign In",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "text",
+            "byValue": "//form/button[1]",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "OR",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "text",
+            "byValue": "//form/p",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "or",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "type": "attr",
+            "byValue": "//form/p",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "code",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "type": "attr",
+            "byValue": "//form/button[2]",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Use a sign-in code",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "text",
+            "byValue": "code",
+            "by": "id"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "texts": {
+      "id": "texts",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Form help and links",
+      "body": "",
+      "task": "<ol><li>Below the second button, add a <code>div</code> with the class <code>form-help</code>.</li><li>Inside <code>form-help</code>, add a <code>div</code> with the class <code>remember-me</code>. Inside <code>remember-me</code>, add a checkbox <code>input</code> and a <code>label</code> with the text <code>Remember me</code>.</li><li>Below <code>remember-me</code>, add an <code>a</code> tag with the text <code>Need help?</code> and <code>href=\"#\"</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "form-help",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "type": "attr",
+            "byValue": "//form/div[3]",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "remember-me",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "type": "attr",
+            "byValue": "//form/div[3]/div",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Remember me",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "text",
+            "byValue": "//form/div[3]/div/label",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "checkbox",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "attr",
+            "byValue": "//form/div[3]/div/input",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Need help?",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "text",
+            "byValue": "//form/div[3]/a",
+            "by": "xpath"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "finish_html": {
+      "id": "finish_html",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Finish HTML",
+      "body": "",
+      "task": "<ol><li><p>Below the <code>form</code> tag, add a <code>p</code> tag with the text <code>New to LearnNishkaam?</code> followed by an <code>a</code> tag inside the same <code>p</code> with the text <code>Sign up now</code>:</p><pre><code class=\"language-html\">&lt;p&gt;New to LearnNishkaam? &lt;a href=\"#\"&gt;Sign up now&lt;/a&gt;&lt;/p&gt;</code></pre></li><li><p>Below the <code>p</code> tag, add a <code>small</code> tag with this text:</p><pre><code class=\"language-html\">This page is protected to ensure account security.</code></pre></li><li>Inside the <code>small</code> tag, after that text, add an <code>a</code> tag with the text <code>Learn more</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Sign up now",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": "//div/p/a",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Learn more",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": "//div/small/a",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": "small",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "New to LearnNishkaam? Sign up now",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": "//div/p",
+            "by": "xpath"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "universal_tag": {
+      "id": "universal_tag",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Universal selector",
+      "body": "",
+      "task": "<p>Target the universal selector (<code>*</code>):</p><ol><li>Set <code>margin</code> and <code>padding</code> to <code>0</code>.</li><li>Set <code>box-sizing</code> to <code>border-box</code>.</li><li>Set <code>font-family</code> to <code>'Space Grotesk', sans-serif</code>.</li></ol><p>Add this import at the top of the CSS file:</p><pre><code class=\"language-html\">@import url(\"/fonts/fonts.css\");</code></pre><p>Target <code>body</code> and set its background color to <code>black</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "type": "css_prop",
+            "byValue": "*",
+            "by": "selector"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "type": "css_prop",
+            "byValue": "*",
+            "by": "selector"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "type": "css_prop",
+            "byValue": "*",
+            "by": "selector"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Roboto, sans-serif",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-family",
+            "type": "css_prop",
+            "byValue": "*",
+            "by": "selector"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "type": "css_prop",
+            "byValue": "body",
+            "by": "tag"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "nav": {
+      "id": "nav",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Nav",
+      "body": "",
+      "task": "<p>Target <code>nav</code>:</p><ol><li data-list-item-id=\"ee6abd29985181f41489c4b6b88e6b0af\">Set <code>position</code> to <code>fixed</code>.</li><li data-list-item-id=\"eb3dd18a8e4778a575e4e4eb1497edf93\">Set <code>padding</code> to <code>25px</code> top and bottom, and <code>30px</code> left and right.</li></ol><p>Target the image inside <code>nav</code>, set its <code>width</code> to <code>75px</code>, and add <code>display: block;</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "fixed",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "type": "css_prop",
+            "byValue": "nav",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25px 30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "type": "css_prop",
+            "byValue": "nav",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "75px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "type": "css_prop",
+            "byValue": "//nav/img",
+            "by": "xpath"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "form_wrapper_class": {
+      "id": "form_wrapper_class",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Form wrapper class",
+      "body": "",
+      "task": "<p>Target the <code>form-wrapper</code> class:</p><ol><li>Set <code>position</code> to <code>absolute</code>, <code>top</code> to <code>55%</code>, and <code>left</code> to <code>50%</code>.</li><li><p>Center it with <code>transform</code>:</p><p><code>transform: translate(-50%, -50%);</code></p></li><li>Set <code>width</code> to <code>450px</code>.</li><li>Set <code>padding</code> to <code>90px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "type": "css_prop",
+            "byValue": "form-wrapper",
+            "by": "class"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "top",
+            "type": "css_prop",
+            "byValue": "form-wrapper",
+            "by": "class"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "left",
+            "type": "css_prop",
+            "byValue": "form-wrapper",
+            "by": "class"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "450px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "type": "css_prop",
+            "byValue": "form-wrapper",
+            "by": "class"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "90px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "type": "css_prop",
+            "byValue": "form-wrapper",
+            "by": "class"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "wrapper_h2_and_form": {
+      "id": "wrapper_h2_and_form",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Wrapper h2 and form",
+      "body": "",
+      "task": "<p>Target <code>h2</code> inside <code>form-wrapper</code>:</p><ol><li>Set <code>color</code> to <code>white</code>.</li><li>Set <code>font-size</code> to <code>30px</code>.</li></ol><p>Target <code>form</code> and set <code>margin</code> to <code>20px</code> top and bottom, and <code>0</code> left and right.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "h2",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "type": "css_prop",
+            "byValue": "h2",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px 0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "type": "css_prop",
+            "byValue": "form",
+            "by": "tag"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "form_control_class": {
+      "id": "form_control_class",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Form control class",
+      "body": "",
+      "task": "<p>Target the <code>form-control</code> class:</p><ol><li>Set <code>height</code> to <code>40px</code>.</li><li>Set <code>position</code> to <code>relative</code>.</li><li>Set <code>margin-bottom</code> to <code>16px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "40px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "type": "css_prop",
+            "byValue": "form-control",
+            "by": "class"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "type": "css_prop",
+            "byValue": "form-control",
+            "by": "class"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-bottom",
+            "type": "css_prop",
+            "byValue": "form-control",
+            "by": "class"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "input_": {
+      "id": "input_",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Input",
+      "body": "",
+      "task": "<p>Target <code>input</code> inside <code>form-control</code>:</p><ol><li>Set <code>width</code> and <code>height</code> to <code>100%</code>.</li><li>Set background color to <code>#333333</code>.</li><li>Remove the border and set <code>border-radius</code> to <code>4px</code>.</li><li>Set <code>color</code> to <code>white</code> and <code>font-size</code> to <code>16px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(51, 51, 51)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "type": "css_prop",
+            "byValue": "input",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-style",
+            "type": "css_prop",
+            "byValue": "input",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "type": "css_prop",
+            "byValue": "input",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "input",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "type": "css_prop",
+            "byValue": "input",
+            "by": "tag"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "label": {
+      "id": "label",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Label",
+      "body": "",
+      "task": "<p>Target <code>label</code> inside <code>form-control</code>:</p><ol><li>Set <code>position</code> to <code>absolute</code>, <code>left</code> to <code>20px</code>, and <code>top</code> to <code>50%</code>.</li><li>Set <code>transform</code> to <code>translateY(-50%)</code>.</li><li>Set <code>font-size</code> to <code>16px</code>.</li><li>Set <code>pointer-events</code> to <code>none</code>.</li><li>Set <code>color</code> to <code>#8c8c8c</code>.</li><li>Add <code>transition: all 0.1s ease;</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "top",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transform",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "pointer-events",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(140, 140, 140)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.1s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "shift_effect_on_focus": {
+      "id": "shift_effect_on_focus",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Shift effect on focus",
+      "body": "<p>Clicking an input shifts its label text upward:</p><p>This CSS styles form controls based on state using the <code>:is()</code> pseudo-class:</p><ol><li><code>.form-control input:is(:focus,:valid)</code> targets <code>&lt;input&gt;</code> elements inside <code>.form-control</code> that are focused (<code>:focus</code>) or valid (<code>:valid</code>). It sets the background to <code>#444</code> and padding to <code>16px 20px 0</code>.</li><li><code>.form-control input:is(:focus,:valid)~label</code> targets sibling <code>&lt;label&gt;</code> elements under the same conditions. It shrinks the label font size to <code>0.75rem</code> and moves it up by <code>-130%</code> to float above the input.</li></ol>",
+      "task": "<p>Write the CSS yourself first, then check the hint if needed.</p>",
+      "hints": [
+        "<p>Solution:</p><pre><code class=\"language-html\">.form-control input:is(:focus, :valid) {\n    background: #444;\n    padding: 16px 20px 0;\n}\n\n\n.form-control input:is(:focus, :valid)~label {\n    font-size: 0.75rem;\n    transform: translateY(-130%);\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": "body",
+            "by": "tag"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "buttons_": {
+      "id": "buttons_",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Buttons",
+      "body": "",
+      "task": "<p>Target all <code>button</code> elements:</p><ol><li>Set <code>width</code> to <code>100%</code>.</li><li>Set <code>padding</code> to <code>12px</code> top and bottom, and <code>0</code> left and right.</li><li>Set <code>margin</code> to <code>10px</code> top and bottom, and <code>0</code> left and right.</li><li>Set <code>font-size</code> to <code>16px</code>.</li><li>Set background color to <code>#e50914</code> and <code>color</code> to <code>white</code>.</li><li>Set <code>border</code> to <code>none</code> and <code>border-radius</code> to <code>4px</code>.</li><li>Set <code>cursor</code> to <code>pointer</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "43px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "12px 0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px 0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(239, 239, 239, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2px outset rgb(118, 118, 118)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "button_change": {
+      "id": "button_change",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Button change",
+      "body": "<p>The second button has a different background color.</p>",
+      "task": "<ol><li>Target id <code>code</code> and set its background color to <code>#464646</code>.</li><li>Target <code>label</code>, <code>p</code>, <code>small</code>, and <code>a</code> tags and set their color to <code>#737373</code>.</li><li>Target id <code>or</code> and center its text.</li><li>Target <code>a</code> tags inside <code>form-wrapper</code> and set <code>text-decoration</code> to <code>none</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(229, 9, 20, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "type": "css_prop",
+            "byValue": "code",
+            "by": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "p",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 238, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "a",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "small",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "type": "css_prop",
+            "byValue": "or",
+            "by": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none solid rgb(0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "text-decoration",
+            "type": "css_prop",
+            "byValue": "or",
+            "by": "id"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "more_coloring": {
+      "id": "more_coloring",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "More coloring",
+      "body": "",
+      "task": "<ol><li>Target <code>a</code> inside a <code>p</code> inside <code>form-wrapper</code> and set <code>color</code> to <code>white</code>.</li><li>Target <code>small</code>:<ol><li>Set <code>display</code> to <code>block</code>.</li><li>Set <code>margin-top</code> to <code>15px</code>.</li></ol></li><li>Target <code>a</code> inside <code>small</code> inside <code>form-wrapper</code> and set <code>color</code> to <code>#0071eb</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(115, 115, 115)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "//div/p/a",
+            "by": "xpath"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "block",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "type": "css_prop",
+            "byValue": "small",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "15px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-top",
+            "type": "css_prop",
+            "byValue": "small",
+            "by": "tag"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 113, 235)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "//small/a",
+            "by": "xpath"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "bottom_part": {
+      "id": "bottom_part",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Bottom part",
+      "body": "",
+      "task": "<p>Target class <code>form-help</code>:</p><ol><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>justify-content</code> to <code>space-between</code>.</li></ol><p>Target class <code>remember-me</code>:</p><ol><li>Set <code>display</code> to <code>flex</code>.</li></ol><p>Target <code>input</code> inside <code>remember-me</code> and set <code>margin-right</code> to <code>5px</code>.</p><hr><p>Add these hover and font-size rules at the end:</p><pre><code class=\"language-html\">.form-wrapper a:hover {\n    text-decoration: underline;\n}\n\nform .form-help :where(label, a) {\n    font-size: 14px;\n}\n\nform button:hover, #code:hover {\n    opacity: 0.8;\n}</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "type": "css_prop",
+            "byValue": "form-help",
+            "by": "class"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "type": "css_prop",
+            "byValue": "remember-me",
+            "by": "class"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "space-between",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "type": "css_prop",
+            "byValue": "form-help",
+            "by": "class"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-right",
+            "type": "css_prop",
+            "byValue": "//form/div[3]/div/input",
+            "by": "xpath"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

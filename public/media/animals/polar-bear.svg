@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="nightSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="40%" stop-color="#0f172a"/>
+      <stop offset="70%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="auroraSweep" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#10b981" stop-opacity="0.6"/>
+      <stop offset="70%" stop-color="#a855f7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bearCoat" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Arctic Night Sky -->
+  <rect width="600" height="450" fill="url(#nightSky)"/>
+
+  <!-- Swirling Aurora Borealis Curtain -->
+  <path d="M0,120 Q150,40 300,100 T600,60 L600,220 Q450,160 300,210 T0,180 Z" fill="url(#auroraSweep)"/>
+
+  <!-- Stars -->
+  <circle cx="80" cy="50" r="1.5" fill="#ffffff" opacity="0.8"/>
+  <circle cx="220" cy="35" r="2" fill="#ffffff" opacity="0.9"/>
+  <circle cx="480" cy="45" r="1.5" fill="#ffffff" opacity="0.7"/>
+
+  <!-- Crystalline Ice Floes -->
+  <polygon points="40,360 220,310 420,330 580,310 540,450 0,450" fill="#f0f9ff"/>
+  <polygon points="40,360 220,310 420,330 580,310 580,330 420,350 220,330 40,380" fill="#38bdf8" opacity="0.6"/>
+
+  <!-- Majestic Polar Bear Walking Right -->
+  <g id="polar-bear" transform="translate(110, 160)">
+    <!-- Back Legs (in Shadow) -->
+    <path d="M80,140 Q90,200 95,220 L65,220 Q60,180 65,140 Z" fill="#94a3b8"/>
+    <path d="M230,140 Q240,200 245,220 L215,220 Q215,180 220,140 Z" fill="#94a3b8"/>
+
+    <!-- Powerful Bear Body & Torso -->
+    <path d="M50,110 C50,60 120,40 180,50 C240,60 280,80 300,100 C300,140 270,180 200,180 C130,180 70,160 50,110 Z" fill="url(#bearCoat)"/>
+
+    <!-- Front Legs (Lit) -->
+    <path d="M110,130 Q120,195 125,220 L90,220 Q85,170 95,130 Z" fill="url(#bearCoat)"/>
+    <path d="M255,120 Q265,195 270,220 L235,220 Q235,170 245,120 Z" fill="url(#bearCoat)"/>
+
+    <!-- Paws with Claws -->
+    <ellipse cx="108" cy="220" rx="18" ry="6" fill="#f1f5f9"/>
+    <ellipse cx="253" cy="220" rx="18" ry="6" fill="#f1f5f9"/>
+
+    <!-- Head and Strong Neck -->
+    <path d="M270,75 C310,80 345,100 355,115 C345,130 310,140 270,130 Z" fill="url(#bearCoat)"/>
+
+    <!-- Small Rounded Ear -->
+    <circle cx="285" cy="72" r="9" fill="#f8fafc"/>
+    <circle cx="285" cy="72" r="5" fill="#cbd5e1"/>
+
+    <!-- Dark Eye & Intelligent Expression -->
+    <circle cx="324" cy="98" r="4" fill="#09090b"/>
+    <circle cx="323" cy="97" r="1.5" fill="#ffffff"/>
+
+    <!-- Black Nose & Snout -->
+    <ellipse cx="352" cy="114" rx="7" ry="5.5" fill="#09090b"/>
+    <line x1="352" y1="118" x2="344" y2="124" stroke="#09090b" stroke-width="2"/>
+  </g>
+</svg>

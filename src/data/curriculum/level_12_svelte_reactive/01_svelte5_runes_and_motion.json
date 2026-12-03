@@ -1,0 +1,512 @@
+{
+  "id": "svelte5_reactive_ui",
+  "title": "Svelte 5: Modern Reactive UI Development",
+  "description": "Learn Svelte 5 step by step: $state, events, {#if}, $derived, $effect, {#each}, $props, $bindable, snippets, {#await}, and transitions.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Svelte 5 Fundamentals & Runes",
+      "lessonCount": 6,
+      "lessonIds": [
+        "state_rune_reactive_variables",
+        "svelte_events_and_bindings",
+        "svelte_conditional_blocks",
+        "derived_rune_computed_values",
+        "derived_by_multiline",
+        "effect_rune_side_effects"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Lists, Components & Motion",
+      "lessonCount": 8,
+      "lessonIds": [
+        "svelte_each_keyed_lists",
+        "svelte_class_and_style_directives",
+        "props_rune_component_composition",
+        "bindable_props_two_way",
+        "snippets_and_render_tags",
+        "svelte_await_blocks",
+        "svelte_transitions_and_animations",
+        "svelte_reactive_todo_capstone"
+      ]
+    }
+  ],
+  "lessons": {
+    "state_rune_reactive_variables": {
+      "id": "state_rune_reactive_variables",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 1,
+      "chapterTitle": "Svelte 5 Fundamentals & Runes",
+      "title": "Reactive State with $state()",
+      "body": "<h1>How Svelte updates the page</h1>\n<p>Most frameworks compare a virtual copy of the DOM in memory every time data changes. Svelte does that work when you build the app instead. The compiler looks at your template and writes direct DOM updates like <code>button.textContent = count</code>.</p>\n<p>In Svelte 5, you mark reactive variables with <code>$state()</code>. Whenever you reassign or mutate that variable, only the part of the page that reads it updates:</p>\n<pre><code class=\"language-svelte\">&lt;script&gt;\n  let count = $state(0);\n&lt;/script&gt;\n\n&lt;button onclick={() =&gt; count += 1}&gt;\n  Clicks: {count}\n&lt;/button&gt;</code></pre>",
+      "task": "Write `createState(initialValue)` that stores a value and returns `{ get value(), set value(newVal), subscribe(cb) }`. When `value` changes, call every subscriber with the new value.",
+      "hints": [
+        "Keep a local `let val = initialValue;` and a `Set` of subscriber callbacks.",
+        "Inside `set value(newVal)`, update `val` and loop through `subscribers`."
+      ],
+      "starterCodes": {
+        "js": "function createState(initialValue) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createState(initialValue) {\n  let val = initialValue;\n  const subscribers = new Set();\n  return {\n    get value() { return val; },\n    set value(newVal) {\n      val = newVal;\n      subscribers.forEach(cb => cb(val));\n    },\n    subscribe(cb) {\n      subscribers.add(cb);\n      cb(val);\n      return () => subscribers.delete(cb);\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Initializes with initialValue",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const s = createState(10); s.value === 10"
+          }
+        },
+        {
+          "description": "Notifies subscribers on update",
+          "expected": {
+            "type": "integer",
+            "value": 25
+          },
+          "properties": {
+            "code": "(() => { let seen = 0; const s = createState(5); s.subscribe(v => { seen = v; }); s.value = 25; return seen; })()"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "svelte_events_and_bindings": {
+      "id": "svelte_events_and_bindings",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 1,
+      "chapterTitle": "Svelte 5 Fundamentals & Runes",
+      "title": "Events (onclick) & Input Binding (bind:value)",
+      "body": "<h1>Handling clicks and typing</h1>\n<p>In Svelte 5, event listeners are plain HTML attributes like <code>onclick</code> or <code>oninput</code>. No special colon syntax needed.</p>\n<p>For form inputs, <code>bind:value</code> keeps a <code>$state</code> variable and the input box in sync automatically:</p>\n<pre><code class=\"language-svelte\">&lt;script&gt;\n  let name = $state('');\n&lt;/script&gt;\n\n&lt;input bind:value={name} placeholder=\"Your name\" /&gt;\n&lt;p&gt;Hello, {name || 'friend'}!&lt;/p&gt;</code></pre>",
+      "task": "Write `createInputBinding(initialText)` that returns `{ get value(), handleInput(event) }` where `handleInput(e)` updates the stored value from `e.target.value`.",
+      "hints": [
+        "Store `let text = initialText;` and update `text = event.target.value` inside `handleInput`."
+      ],
+      "starterCodes": {
+        "js": "function createInputBinding(initialText = \"\") {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createInputBinding(initialText = \"\") {\n  let text = initialText;\n  return {\n    get value() { return text; },\n    handleInput(event) {\n      text = event.target.value;\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Updates value from input event target",
+          "expected": {
+            "type": "string",
+            "value": "Ada"
+          },
+          "properties": {
+            "code": "(() => { const b = createInputBinding(\"\"); b.handleInput({ target: { value: \"Ada\" } }); return b.value; })()"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "svelte_conditional_blocks": {
+      "id": "svelte_conditional_blocks",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 1,
+      "chapterTitle": "Svelte 5 Fundamentals & Runes",
+      "title": "Conditional UI ({#if} / {:else})",
+      "body": "<h1>Showing and hiding markup</h1>\n<p>Svelte uses <code>{#if ...}</code>, <code>{:else if ...}</code>, and <code>{:else}</code> blocks right in your HTML. Only the matching branch is added to the page:</p>\n<pre><code class=\"language-svelte\">{#if isLoggedIn}\n  &lt;p&gt;Welcome back!&lt;/p&gt;\n{:else}\n  &lt;button onclick={login}&gt;Sign in&lt;/button&gt;\n{/if}</code></pre>",
+      "task": "Write `renderStatusLabel(isOnline, unreadCount)` that returns `\"Offline\"` if `!isOnline`, `\"All caught up\"` if `unreadCount === 0`, or `\"<unreadCount> unread\"` otherwise.",
+      "hints": [
+        "Check `!isOnline` first, then `unreadCount === 0`."
+      ],
+      "starterCodes": {
+        "js": "function renderStatusLabel(isOnline, unreadCount) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function renderStatusLabel(isOnline, unreadCount) {\n  if (!isOnline) return \"Offline\";\n  if (unreadCount === 0) return \"All caught up\";\n  return `${unreadCount} unread`;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Returns Offline when not online",
+          "expected": {
+            "type": "string",
+            "value": "Offline"
+          },
+          "properties": {
+            "code": "renderStatusLabel(false, 4)"
+          }
+        },
+        {
+          "description": "Returns unread count when online",
+          "expected": {
+            "type": "string",
+            "value": "3 unread"
+          },
+          "properties": {
+            "code": "renderStatusLabel(true, 3)"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "derived_rune_computed_values": {
+      "id": "derived_rune_computed_values",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 1,
+      "chapterTitle": "Svelte 5 Fundamentals & Runes",
+      "title": "Computed Values with $derived()",
+      "body": "<h1>Values that calculate themselves</h1>\n<p>When one value depends on another, wrap the expression in <code>$derived()</code> instead of updating a second variable by hand. Svelte tracks what it reads and updates it only when needed:</p>\n<pre><code class=\"language-svelte\">&lt;script&gt;\n  let quantity = $state(2);\n  let unitPrice = $state(50);\n  let totalPrice = $derived(quantity * unitPrice);\n&lt;/script&gt;\n\n&lt;p&gt;Total: ${totalPrice}&lt;/p&gt;</code></pre>",
+      "task": "Write `createDerived(getterFn)` that returns an object with a `get value()` getter calling `getterFn()`.",
+      "hints": [
+        "Return `{ get value() { return getterFn(); } }`."
+      ],
+      "starterCodes": {
+        "js": "function createDerived(getterFn) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createDerived(getterFn) {\n  return {\n    get value() { return getterFn(); }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Computes value dynamically from getter",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "let a = 5; const d = createDerived(() => a * 2); d.value === 10"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "derived_by_multiline": {
+      "id": "derived_by_multiline",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 1,
+      "chapterTitle": "Svelte 5 Fundamentals & Runes",
+      "title": "Multi-Step Computations with $derived.by()",
+      "body": "<h1>Beyond one-line expressions</h1>\n<p>When a computed value needs a loop, filtering, or multiple steps, pass a function to <code>$derived.by(() =&gt; { ... })</code>:</p>\n<pre><code class=\"language-svelte\">&lt;script&gt;\n  let items = $state([{ price: 10, qty: 2 }, { price: 5, qty: 3 }]);\n  let subtotal = $derived.by(() =&gt; {\n    let sum = 0;\n    for (const item of items) sum += item.price * item.qty;\n    return sum;\n  });\n&lt;/script&gt;</code></pre>",
+      "task": "Write `computeCartSummary(items)` that takes `{ price, qty }[]` and returns `{ totalItems, subtotal }`.",
+      "hints": [
+        "Loop over `items` and accumulate `totalItems += item.qty` and `subtotal += item.price * item.qty`."
+      ],
+      "starterCodes": {
+        "js": "function computeCartSummary(items) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function computeCartSummary(items) {\n  let totalItems = 0;\n  let subtotal = 0;\n  for (const item of items) {\n    totalItems += item.qty;\n    subtotal += item.price * item.qty;\n  }\n  return { totalItems, subtotal };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Computes cart subtotal accurately",
+          "expected": {
+            "type": "integer",
+            "value": 35
+          },
+          "properties": {
+            "code": "computeCartSummary([{ price: 10, qty: 2 }, { price: 5, qty: 3 }]).subtotal"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "effect_rune_side_effects": {
+      "id": "effect_rune_side_effects",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 1,
+      "chapterTitle": "Svelte 5 Fundamentals & Runes",
+      "title": "Side Effects & Cleanup with $effect()",
+      "body": "<h1>Running code when state changes</h1>\n<p>Most of the time <code>$derived</code> is all you need. Save <code>$effect()</code> for real side effects like talking to <code>localStorage</code>, timers, or a canvas.</p>\n<p>If your effect returns a cleanup function, Svelte runs it right before the effect re-runs or when the component leaves the page:</p>\n<pre><code class=\"language-svelte\">&lt;script&gt;\n  let delay = $state(1000);\n  $effect(() =&gt; {\n    const id = setInterval(() =&gt; console.log('tick'), delay);\n    return () =&gt; clearInterval(id);\n  });\n&lt;/script&gt;</code></pre>",
+      "task": "Write `executeEffect(effectFn)` that runs `effectFn()` and returns its cleanup function (or a no-op function if none was returned).",
+      "hints": [
+        "Check `typeof cleanup === 'function' ? cleanup : () => {}`."
+      ],
+      "starterCodes": {
+        "js": "function executeEffect(effectFn) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function executeEffect(effectFn) {\n  const cleanup = effectFn();\n  return typeof cleanup === \"function\" ? cleanup : () => {};\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Returns and executes cleanup callback",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "let cleaned = false; const c = executeEffect(() => () => cleaned = true); c(); cleaned === true"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "svelte_each_keyed_lists": {
+      "id": "svelte_each_keyed_lists",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 2,
+      "chapterTitle": "Lists, Components & Motion",
+      "title": "Rendering Lists with {#each} & Keys",
+      "body": "<h1>Looping over arrays safely</h1>\n<p>Use <code>{#each items as item (item.id)}</code> to render a list. That <code>(item.id)</code> key tells Svelte which DOM element belongs to which item, so reordering or deleting items does not scramble input focus or animations.</p>",
+      "task": "Write a Svelte template string in `template` that renders `items` using a keyed `{#each items as item (item.id)}` block with `<li>{item.name}</li>`.",
+      "hints": [
+        "Put `(item.id)` right after `as item`."
+      ],
+      "starterCodes": {
+        "js": "const template = ``;"
+      },
+      "solutionCodes": {
+        "js": "const template = `{#each items as item (item.id)}\n  <li>{item.name}</li>\n{/each}`;"
+      },
+      "tests": [
+        {
+          "description": "Uses keyed each block",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "/\\{#each\\s+items\\s+as\\s+item\\s*\\(item\\.id\\)\\}/.test(template)"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "svelte_class_and_style_directives": {
+      "id": "svelte_class_and_style_directives",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 2,
+      "chapterTitle": "Lists, Components & Motion",
+      "title": "Dynamic Classes & Styles (class:, style:)",
+      "body": "<h1>Clean conditional styling</h1>\n<p>Instead of building class strings with ternaries, Svelte lets you toggle a class directly with <code>class:active={isActive}</code> or set an inline property with <code>style:color={accent}</code>.</p>",
+      "task": "Write `buildButtonMarkup()` returning a string containing `class:active={isActive}` on a `<button>` element.",
+      "hints": [
+        "Return `<button class:active={isActive}>Toggle</button>`."
+      ],
+      "starterCodes": {
+        "js": "function buildButtonMarkup() {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function buildButtonMarkup() {\n  return `<button class:active={isActive}>Toggle</button>`;\n}"
+      },
+      "tests": [
+        {
+          "description": "Uses class: directive",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "buildButtonMarkup().includes(\"class:active={isActive}\")"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "props_rune_component_composition": {
+      "id": "props_rune_component_composition",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 2,
+      "chapterTitle": "Lists, Components & Motion",
+      "title": "Passing Data with $props()",
+      "body": "<h1>Component inputs</h1>\n<p>Components receive data from their parent by destructuring <code>$props()</code>. You can set default values right in the destructuring pattern:</p>\n<pre><code class=\"language-svelte\">&lt;script&gt;\n  let { title, badge = 'New' } = $props();\n&lt;/script&gt;\n\n&lt;h3&gt;{title} &lt;span&gt;{badge}&lt;/span&gt;&lt;/h3&gt;</code></pre>",
+      "task": "Write `extractComponentProps(inputProps, defaults)` that merges `defaults` with `inputProps`.",
+      "hints": [
+        "Return `{ ...defaults, ...inputProps }`."
+      ],
+      "starterCodes": {
+        "js": "function extractComponentProps(inputProps, defaults = {}) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function extractComponentProps(inputProps, defaults = {}) {\n  return { ...defaults, ...inputProps };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Applies default props when omitted",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "extractComponentProps({ title: \"Hi\" }, { badge: \"New\" }).badge === \"New\""
+          }
+        }
+      ],
+      "questions": []
+    },
+    "bindable_props_two_way": {
+      "id": "bindable_props_two_way",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 2,
+      "chapterTitle": "Lists, Components & Motion",
+      "title": "Two-Way Component Props with $bindable()",
+      "body": "<h1>Opt-in two-way binding</h1>\n<p>Props in Svelte 5 flow one way (parent to child) by default. When a child component like a custom input needs to update a parent variable via <code>bind:value</code>, mark that prop with <code>$bindable()</code>.</p>",
+      "task": "Write `propDeclaration` as a string showing `let { value = $bindable('') } = $props();`.",
+      "hints": [
+        "Declare `value = $bindable('')` inside `$props()`."
+      ],
+      "starterCodes": {
+        "js": "const propDeclaration = ``;"
+      },
+      "solutionCodes": {
+        "js": "const propDeclaration = `let { value = $bindable('') } = $props();`;"
+      },
+      "tests": [
+        {
+          "description": "Uses $bindable rune",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "propDeclaration.includes(\"$bindable(\")"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "snippets_and_render_tags": {
+      "id": "snippets_and_render_tags",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 2,
+      "chapterTitle": "Lists, Components & Motion",
+      "title": "Reusable Markup with {#snippet} & {@render}",
+      "body": "<h1>Small template helpers without extra files</h1>\n<p>Instead of creating a brand-new component file for a tiny repeated piece of HTML, define a <code>{#snippet name(arg)}</code> block and call it anywhere in the file with <code>{@render name(arg)}</code>.</p>",
+      "task": "Write `snippetExample` as a string defining `{#snippet badge(text)}` and rendering it with `{@render badge('New')}`.",
+      "hints": [
+        "Include both `{#snippet badge(text)}` and `{@render badge('New')}`."
+      ],
+      "starterCodes": {
+        "js": "const snippetExample = ``;"
+      },
+      "solutionCodes": {
+        "js": "const snippetExample = `{#snippet badge(text)}<span>{text}</span>{/snippet}\n{@render badge('New')}`;"
+      },
+      "tests": [
+        {
+          "description": "Uses @render tag",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "snippetExample.includes(\"{@render badge\")"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "svelte_await_blocks": {
+      "id": "svelte_await_blocks",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 2,
+      "chapterTitle": "Lists, Components & Motion",
+      "title": "Async Data in Templates with {#await}",
+      "body": "<h1>Loading, data, and error states in one place</h1>\n<p>Svelte templates can wait on a Promise directly with <code>{#await promise}</code>, showing a loading message while pending, the data when resolved, and an error fallback if rejected:</p>\n<pre><code class=\"language-svelte\">{#await fetchUser()}\n  &lt;p&gt;Loading...&lt;/p&gt;\n{:then user}\n  &lt;p&gt;{user.name}&lt;/p&gt;\n{:catch err}\n  &lt;p&gt;Error: {err.message}&lt;/p&gt;\n{/await}</code></pre>",
+      "task": "Write `resolveTemplateState(status, payload)` that returns `\"Loading...\"` for `\"pending\"`, `payload` for `\"fulfilled\"`, and `\"Error: \" + payload` for `\"rejected\"`.",
+      "hints": [
+        "Handle the three Promise states: pending, fulfilled, rejected."
+      ],
+      "starterCodes": {
+        "js": "function resolveTemplateState(status, payload) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function resolveTemplateState(status, payload) {\n  if (status === \"pending\") return \"Loading...\";\n  if (status === \"fulfilled\") return payload;\n  return `Error: ${payload}`;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Handles pending state",
+          "expected": {
+            "type": "string",
+            "value": "Loading..."
+          },
+          "properties": {
+            "code": "resolveTemplateState(\"pending\", null)"
+          }
+        },
+        {
+          "description": "Handles rejected state",
+          "expected": {
+            "type": "string",
+            "value": "Error: Network fail"
+          },
+          "properties": {
+            "code": "resolveTemplateState(\"rejected\", \"Network fail\")"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "svelte_transitions_and_animations": {
+      "id": "svelte_transitions_and_animations",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 2,
+      "chapterTitle": "Lists, Components & Motion",
+      "title": "Smooth UI Transitions (transition:fade, fly)",
+      "body": "<h1>Built-in enter and exit motion</h1>\n<p>Svelte ships lightweight CSS-driven transitions in <code>svelte/transition</code>. Add <code>transition:fade</code> or <code>transition:fly={{ y: 12 }}</code> to an element inside an <code>{#if}</code> block and it animates cleanly both when entering and when leaving:</p>\n<pre><code class=\"language-svelte\">&lt;script&gt;\n  import { fade } from 'svelte/transition';\n  let visible = $state(true);\n&lt;/script&gt;\n\n{#if visible}\n  &lt;div transition:fade={{ duration: 250 }}&gt;Hello!&lt;/div&gt;\n{/if}</code></pre>",
+      "task": "Write `getTransitionDuration(baseMs, prefersReducedMotion)` returning `0` when `prefersReducedMotion` is `true`, otherwise `baseMs`.",
+      "hints": [
+        "Return `prefersReducedMotion ? 0 : baseMs`."
+      ],
+      "starterCodes": {
+        "js": "function getTransitionDuration(baseMs, prefersReducedMotion) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function getTransitionDuration(baseMs, prefersReducedMotion) {\n  return prefersReducedMotion ? 0 : baseMs;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Respects reduced motion preference",
+          "expected": {
+            "type": "integer",
+            "value": 0
+          },
+          "properties": {
+            "code": "getTransitionDuration(300, true)"
+          }
+        },
+        {
+          "description": "Uses base duration when motion is enabled",
+          "expected": {
+            "type": "integer",
+            "value": 300
+          },
+          "properties": {
+            "code": "getTransitionDuration(300, false)"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "svelte_reactive_todo_capstone": {
+      "id": "svelte_reactive_todo_capstone",
+      "sectionId": "svelte5_reactive_ui",
+      "chapterIndex": 2,
+      "chapterTitle": "Lists, Components & Motion",
+      "title": "Milestone: Reactive Todo Store",
+      "body": "<h1>Putting Svelte 5 patterns together</h1>\n<p>In a real Svelte 5 app, you combine <code>$state</code> arrays with <code>$derived</code> counts and clean immutable/mutable helper methods.</p>",
+      "task": "Write `createTodoStore()` returning `{ add(title), toggle(id), get items(), get remainingCount() }` where `add` pushes `{ id, title, done: false }` (1-based `id`) and `remainingCount` returns the count of items with `done === false`.",
+      "hints": [
+        "Keep `const list = $state([]);` style array in a local `const list = [];` and increment an `id` counter."
+      ],
+      "starterCodes": {
+        "js": "function createTodoStore() {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createTodoStore() {\n  const list = [];\n  let nextId = 1;\n  return {\n    add(title) {\n      list.push({ id: nextId++, title, done: false });\n    },\n    toggle(id) {\n      const item = list.find(t => t.id === id);\n      if (item) item.done = !item.done;\n    },\n    get items() { return list; },\n    get remainingCount() {\n      return list.filter(t => !t.done).length;\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Tracks remaining count after add and toggle",
+          "expected": {
+            "type": "integer",
+            "value": 1
+          },
+          "properties": {
+            "code": "(() => { const s = createTodoStore(); s.add(\"Learn Runes\"); s.add(\"Build App\"); s.toggle(1); return s.remainingCount; })()"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

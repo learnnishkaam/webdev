@@ -1,0 +1,1785 @@
+{
+  "id": "intermediate_typescript",
+  "title": "Intermediate TypeScript",
+  "description": "Apply JavaScript skills to typed contracts, narrowing, functions, collections, and class modules. Build and test a validated order-processing tool in TypeScript.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 0,
+      "lessonIds": []
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 5,
+      "lessonIds": [
+        "annotations_and_inference",
+        "object_shapes_and_optionality",
+        "literal_unions",
+        "unknown_at_the_boundary",
+        "recap_safe_labels"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 5,
+      "lessonIds": [
+        "narrowing_with_typeof",
+        "nullish_values",
+        "discriminated_results",
+        "typed_loop_accumulators",
+        "recap_event_totals"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 5,
+      "lessonIds": [
+        "function_parameters",
+        "typed_callbacks",
+        "generics_preserve_types",
+        "keys_and_indexed_access",
+        "recap_transform_a_batch"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 5,
+      "lessonIds": [
+        "readonly_and_copies",
+        "tuples_and_destructuring",
+        "records_and_missing_keys",
+        "maps_and_sets",
+        "recap_inventory_report"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Chapter 6",
+      "lessonCount": 5,
+      "lessonIds": [
+        "errors_and_runtime_checks",
+        "type_and_value_modules",
+        "classes_and_private_state",
+        "interfaces_and_composition",
+        "recap_account_ledger"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Chapter 7",
+      "lessonCount": 4,
+      "lessonIds": [
+        "project_order_model",
+        "project_validate_orders",
+        "project_pricing_policy",
+        "project_summary_report"
+      ]
+    },
+    {
+      "index": 8,
+      "title": "Chapter 8",
+      "lessonCount": 2,
+      "lessonIds": [
+        "final_port_inventory",
+        "final_booking_service"
+      ]
+    }
+  ],
+  "lessons": {
+    "annotations_and_inference": {
+      "id": "annotations_and_inference",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Annotations and Inference",
+      "body": "<p>TypeScript adds a static type checker to JavaScript. Types are erased before execution, so strings, numbers, and template literals behave the same at runtime. The editor runs the TypeScript target. The JavaScript examples are comparison programs. Run the supplied two-file program unchanged. Later tasks deliberately contain unfinished functions. Input is a JSON value and the locked main prints one JSON result. The main casts trusted lesson fixtures to the function parameter type; this is not validation for untrusted production data.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">const name = &quot;Ada&quot;;\nconsole.log(`Hello, ${name}!`);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">const name: string = &quot;Ada&quot;;\nconsole.log(`Hello, ${name}!`);</code></pre><h3>Common mistake</h3><p>Annotations do not convert or validate values at runtime.</p>\n<p>Keep JavaScript arithmetic and add annotations at boundaries. A variable initialized to a number usually needs no annotation because inference already knows its type. A parameter needs a declared contract here. TypeScript number is still the JavaScript floating-point number, not a separate integer type. Multiply price by count; accept finite numbers, including zero and negative values, without rounding.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">const price = 2.5;\nconst count = 4;\nconsole.log(price * count);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">const price: number = 2.5;\nconst count = 4;\nconsole.log(price * count);</code></pre><h3>Common mistake</h3><p>Writing a type does not change floating-point arithmetic or turn a numeric string into a number.</p>",
+      "task": "<p>Keep JavaScript arithmetic and add annotations at boundaries. A variable initialized to a number usually needs no annotation because inference already knows its type. A parameter needs a declared contract here. TypeScript number is still the JavaScript floating-point number, not a separate integer type. Multiply price by count; accept finite numbers, including zero and negative values, without rounding.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Writing a type does not change floating-point arithmetic or turn a numeric string into a number.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "21\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-6\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "object_shapes_and_optionality": {
+      "id": "object_shapes_and_optionality",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Object Shapes and Optionality",
+      "body": "<p>An object type describes required properties structurally. An optional alias can be absent; use nullish coalescing to fall back to name only when alias is nullish. Preserve an empty alias. JavaScript already supports this operator; TypeScript documents the possible absence. The deployed runner does not enable strictNullChecks. Enabling strict locally gives stronger missing-value diagnostics, but the runtime fallback is needed either way.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">const user = { name: &quot;Ada&quot;, alias: &quot;&quot; };\nconsole.log(JSON.stringify(user.alias ?? user.name));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">const user: { name: string; alias?: string } = { name: &quot;Ada&quot;, alias: &quot;&quot; };\nconsole.log(JSON.stringify(user.alias ?? user.name));</code></pre><h3>Common mistake</h3><p>Using logical OR would replace a valid empty string.</p>",
+      "task": "<p>An object type describes required properties structurally. An optional alias can be absent; use nullish coalescing to fall back to name only when alias is nullish. Preserve an empty alias. JavaScript already supports this operator; TypeScript documents the possible absence. The deployed runner does not enable strictNullChecks. Enabling strict locally gives stronger missing-value diagnostics, but the runtime fallback is needed either way.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Using logical OR would replace a valid empty string.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"A\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Ada\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "literal_unions": {
+      "id": "literal_unions",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Literal Unions",
+      "body": "<p>Literal unions restrict a string contract to a finite vocabulary. JavaScript can use the same strings, but an annotation catches misspelled call sites before execution. Return edit for draft, pack for paid and track for sent. Inputs are exactly these three states. A union does not install a runtime validator for external JSON.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">const state = &quot;paid&quot;;\nconsole.log({ draft: &quot;edit&quot;, paid: &quot;pack&quot;, sent: &quot;track&quot; }[state]);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">const state: &quot;draft&quot; | &quot;paid&quot; | &quot;sent&quot; = &quot;paid&quot;;\nconsole.log({ draft: &quot;edit&quot;, paid: &quot;pack&quot;, sent: &quot;track&quot; }[state]);</code></pre><h3>Common mistake</h3><p>A plain string is broader than a union of known states; validate external values before treating them as a state.</p>",
+      "task": "<p>Literal unions restrict a string contract to a finite vocabulary. JavaScript can use the same strings, but an annotation catches misspelled call sites before execution. Return edit for draft, pack for paid and track for sent. Inputs are exactly these three states. A union does not install a runtime validator for external JSON.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>A plain string is broader than a union of known states; validate external values before treating them as a state.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"edit\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"pack\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"track\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "unknown_at_the_boundary": {
+      "id": "unknown_at_the_boundary",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Unknown at the Boundary",
+      "body": "<p>Unknown accepts any incoming value but requires evidence before operations such as trim. JavaScript code often calls methods directly and discovers bad input through exceptions. Use a typeof guard to accept only strings, trim them, and return invalid for every other JSON value. An assertion would silence checking without proving the value is a string.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">function clean(value) { return typeof value === &quot;string&quot; ? value.trim() : &quot;invalid&quot;; }\nconsole.log(clean(null));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">function clean(value: unknown): string { return typeof value === &quot;string&quot; ? value.trim() : &quot;invalid&quot;; }\nconsole.log(clean(null));</code></pre><h3>Common mistake</h3><p>Unknown is not any: you cannot call arbitrary methods before narrowing.</p>",
+      "task": "<p>Unknown accepts any incoming value but requires evidence before operations such as trim. JavaScript code often calls methods directly and discovers bad input through exceptions. Use a typeof guard to accept only strings, trim them, and return invalid for every other JSON value. An assertion would silence checking without proving the value is a string.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Unknown is not any: you cannot call arbitrary methods before narrowing.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"ready\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap_safe_labels": {
+      "id": "recap_safe_labels",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Review: Safe Labels",
+      "body": "",
+      "task": "<p>Accept arbitrary JSON. Return invalid unless it is a non-null object with a string name. Use alias only if it is a string, including the empty string; otherwise use name.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Ada\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Lin\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "narrowing_with_typeof": {
+      "id": "narrowing_with_typeof",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Narrowing with typeof",
+      "body": "<p>TypeScript follows branches and narrows a union inside each branch. The guard itself is ordinary JavaScript. Double numeric inputs; for strings return length. For this exercise strings contain ASCII characters, so string length also equals the character count. Return a number on both paths instead of mixing display strings with results.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">function measure(value) { return typeof value === &quot;number&quot; ? value * 2 : value.length; }\nconsole.log(measure(&quot;abc&quot;));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">function measure(value: number | string): number { return typeof value === &quot;number&quot; ? value * 2 : value.length; }\nconsole.log(measure(&quot;abc&quot;));</code></pre><h3>Common mistake</h3><p>Truthiness does not distinguish numbers from strings: zero and an empty string are both falsy.</p>",
+      "task": "<p>TypeScript follows branches and narrows a union inside each branch. The guard itself is ordinary JavaScript. Double numeric inputs; for strings return length. For this exercise strings contain ASCII characters, so string length also equals the character count. Return a number on both paths instead of mixing display strings with results.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Truthiness does not distinguish numbers from strings: zero and an empty string are both falsy.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "8\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-6\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "nullish_values": {
+      "id": "nullish_values",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Nullish Values",
+      "body": "<p>Nullish coalescing selects the fallback only for null or undefined. It differs from logical OR, which also replaces zero, false and empty strings. Return count when present, otherwise fallback. The fixture includes null explicitly because JSON cannot represent undefined. Runtime tests check this behavior even though the deployed compiler does not enforce strict null checking.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">console.log(0 ?? 8);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">const count: number | null = 0;\nconsole.log(count ?? 8);</code></pre><h3>Common mistake</h3><p>Nullish behavior belongs to JavaScript runtime semantics, not to an annotation.</p>",
+      "task": "<p>Nullish coalescing selects the fallback only for null or undefined. It differs from logical OR, which also replaces zero, false and empty strings. Return count when present, otherwise fallback. The fixture includes null explicitly because JSON cannot represent undefined. Runtime tests check this behavior even though the deployed compiler does not enforce strict null checking.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Nullish behavior belongs to JavaScript runtime semantics, not to an annotation.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-2\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "discriminated_results": {
+      "id": "discriminated_results",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Discriminated Results",
+      "body": "<p>A shared literal tag lets the checker connect a branch to its payload. This is stronger than one object with every property optional: an ok result always carries value, and an error always carries message. Switch on kind and return value: followed by the number or error: followed by the message. Known variants are exhaustive here.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">const result = { kind: &quot;ok&quot;, value: 3 };\nconsole.log(result.kind === &quot;ok&quot; ? `value:${result.value}` : `error:${result.message}`);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">type Result = { kind: &quot;ok&quot;; value: number } | { kind: &quot;error&quot;; message: string };\nconst result: Result = { kind: &quot;ok&quot;, value: 3 };\nconsole.log(`value:${result.value}`);</code></pre><h3>Common mistake</h3><p>Accessing message before checking the tag is invalid because the ok variant has no message.</p>",
+      "task": "<p>A shared literal tag lets the checker connect a branch to its payload. This is stronger than one object with every property optional: an ok result always carries value, and an error always carries message. Switch on kind and return value: followed by the number or error: followed by the message. Known variants are exhaustive here.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Accessing message before checking the tag is invalid because the ok variant has no message.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"value:3\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"error:bad\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"value:0\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"error:\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "typed_loop_accumulators": {
+      "id": "typed_loop_accumulators",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Typed Loop Accumulators",
+      "body": "<p>JavaScript for-of still yields values, and for-in still yields property keys. TypeScript infers each value from the array element type and the accumulator from zero. Sum positive values until the first negative value, skipping zeros. If there are no eligible values return zero. Break ends the loop; continue skips only the current iteration.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">let total = 0;\nfor (const value of [2, 0, 3, -1, 9]) { if (value &lt; 0) break; total += value; }\nconsole.log(total);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">let total: number = 0;\nfor (const value of [2, 0, 3, -1, 9]) { if (value &lt; 0) break; total += value; }\nconsole.log(total);</code></pre><h3>Common mistake</h3><p>For-in supplies string keys, not numeric array values.</p>",
+      "task": "<p>JavaScript for-of still yields values, and for-in still yields property keys. TypeScript infers each value from the array element type and the accumulator from zero. Sum positive values until the first negative value, skipping zeros. If there are no eligible values return zero. Break ends the loop; continue skips only the current iteration.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>For-in supplies string keys, not numeric array values.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "5\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "9\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap_event_totals": {
+      "id": "recap_event_totals",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Review: Event Totals",
+      "body": "",
+      "task": "<p>Sum only positive add-event values until the first stop event. Stop has no value property. Empty input returns zero. Preserve event order.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "function_parameters": {
+      "id": "function_parameters",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Function Parameters",
+      "body": "<p>Annotate parameter and return boundaries while preserving JavaScript defaults and rest arguments. A default is used for undefined or an omitted argument, not for zero or null. Sum all values and multiply by factor, defaulting to two when factor is absent. Rest parameters collect arguments into a typed array; spread passes array elements as separate arguments.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">function total(factor = 2, ...values) { return values.reduce((s, n) =&gt; s + n, 0) * factor; }\nconsole.log(total(undefined, 2, 3));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">function total(factor: number = 2, ...values: number[]): number { return values.reduce((s, n) =&gt; s + n, 0) * factor; }\nconsole.log(total(undefined, 2, 3));</code></pre><h3>Common mistake</h3><p>Optional and defaulted parameters are not the same as accepting arbitrary extra arguments.</p>",
+      "task": "<p>Annotate parameter and return boundaries while preserving JavaScript defaults and rest arguments. A default is used for undefined or an omitted argument, not for zero or null. Sum all values and multiply by factor, defaulting to two when factor is absent. Rest parameters collect arguments into a typed array; spread passes array elements as separate arguments.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Optional and defaulted parameters are not the same as accepting arbitrary extra arguments.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "10\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "9\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "typed_callbacks": {
+      "id": "typed_callbacks",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Typed Callbacks",
+      "body": "<p>A function type describes the arguments and result of a callback without running it. Arrow functions capture the surrounding offset just as in JavaScript. Return a new array with offset added to each value, preserving input order and leaving the original untouched. Map infers a numeric result array from the callback return.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">const offset = 3;\nconsole.log(JSON.stringify([1, 2].map(value =&gt; value + offset)));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">const offset = 3;\nconst shift: (value: number) =&gt; number = value =&gt; value + offset;\nconsole.log(JSON.stringify([1, 2].map(shift)));</code></pre><h3>Common mistake</h3><p>A callback with a block body needs an explicit return; braces are not an implicit object or value return.</p>",
+      "task": "<p>A function type describes the arguments and result of a callback without running it. Arrow functions capture the surrounding offset just as in JavaScript. Return a new array with offset added to each value, preserving input order and leaving the original untouched. Map infers a numeric result array from the callback return.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>A callback with a block body needs an explicit return; braces are not an implicit object or value return.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[4,5]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[-3,-2]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[4]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "generics_preserve_types": {
+      "id": "generics_preserve_types",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Generics Preserve Types",
+      "body": "<p>A generic type parameter connects input and output types. Unlike any, it preserves the fact that a string array gives a string result and a number array gives a number result. Implement firstOr with one type parameter. Return the first word or none, and the first number or zero as a tuple. Check array length rather than the first value truthiness.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">function firstOr(values, fallback) { return values.length ? values[0] : fallback; }\nconsole.log(JSON.stringify([firstOr([&quot;&quot;], &quot;none&quot;), firstOr([0], 9)]));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">function firstOr&lt;T&gt;(values: T[], fallback: T): T { return values.length ? values[0] : fallback; }\nconsole.log(JSON.stringify([firstOr([&quot;&quot;], &quot;none&quot;), firstOr([0], 9)]));</code></pre><h3>Common mistake</h3><p>Returning any removes the relationship that makes a generic useful.</p>",
+      "task": "<p>A generic type parameter connects input and output types. Unlike any, it preserves the fact that a string array gives a string result and a number array gives a number result. Implement firstOr with one type parameter. Return the first word or none, and the first number or zero as a tuple. Check array length rather than the first value truthiness.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Returning any removes the relationship that makes a generic useful.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\"a\",7]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\"none\",0]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\"\",-2]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\"none\",0]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "keys_and_indexed_access": {
+      "id": "keys_and_indexed_access",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Keys and Indexed Access",
+      "body": "<p>Keyof produces the known property-name union of a type. A constrained key parameter prevents asking for a nonexistent field, while indexed access T[K] preserves its value type. Implement the generic get helper and return the requested name or city. This is a compile-time guarantee for trusted objects, not proof that parsed JSON has those keys.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">function get(object, key) { return object[key]; }\nconsole.log(get({ name: &quot;Ada&quot;, city: &quot;Rome&quot; }, &quot;city&quot;));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">function get&lt;T, K extends keyof T&gt;(object: T, key: K): T[K] { return object[key]; }\nconsole.log(get({ name: &quot;Ada&quot;, city: &quot;Rome&quot; }, &quot;city&quot;));</code></pre><h3>Common mistake</h3><p>Using string for every key loses the relationship with the object and allows misspelled keys.</p>",
+      "task": "<p>Keyof produces the known property-name union of a type. A constrained key parameter prevents asking for a nonexistent field, while indexed access T[K] preserves its value type. Implement the generic get helper and return the requested name or city. This is a compile-time guarantee for trusted objects, not proof that parsed JSON has those keys.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Using string for every key loses the relationship with the object and allows misspelled keys.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Ada\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Rome\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap_transform_a_batch": {
+      "id": "recap_transform_a_batch",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Review: Transform a Batch",
+      "body": "",
+      "task": "<p>Write a typed transform helper accepting a numeric callback. Multiply each value by factor, default two if absent. Then retain transformed values greater than or equal to minimum. Keep order and do not change the source array.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[4,6]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[0]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[6]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "readonly_and_copies": {
+      "id": "readonly_and_copies",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Readonly and Copies",
+      "body": "<p>Readonly prevents mutation through a typed reference; it does not freeze the JavaScript object. Sorting mutates an array, so copy before sorting. Return ascending numeric values without changing input. JavaScript default sort compares string forms; use a numeric comparator. The locked driver also checks that the input remains unchanged.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">const values = [10, 2, 1];\nconsole.log(JSON.stringify([...values].sort((a, b) =&gt; a - b)));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">const values: readonly number[] = [10, 2, 1];\nconsole.log(JSON.stringify([...values].sort((a, b) =&gt; a - b)));</code></pre><h3>Common mistake</h3><p>Readonly is shallow and static. It does not deeply freeze nested objects.</p>",
+      "task": "<p>Readonly prevents mutation through a typed reference; it does not freeze the JavaScript object. Sorting mutates an array, so copy before sorting. Return ascending numeric values without changing input. JavaScript default sort compares string forms; use a numeric comparator. The locked driver also checks that the input remains unchanged.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Readonly is shallow and static. It does not deeply freeze nested objects.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[1,2,10]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[-1,2,2]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[0]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "tuples_and_destructuring": {
+      "id": "tuples_and_destructuring",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Tuples and Destructuring",
+      "body": "<p>A tuple states a position-specific contract: a string followed by a number. It is still an array at runtime. Destructure each pair and return name:count strings in input order. A tuple annotation catches swapped fields in typed code, but does not validate an external array automatically.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">const rows = [[&quot;tea&quot;, 2]];\nconsole.log(JSON.stringify(rows.map(([name, count]) =&gt; `${name}:${count}`)));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">const rows: [string, number][] = [[&quot;tea&quot;, 2]];\nconsole.log(JSON.stringify(rows.map(([name, count]) =&gt; `${name}:${count}`)));</code></pre><h3>Common mistake</h3><p>An array of string-or-number allows arbitrary order; it is not the same contract as a two-slot tuple.</p>",
+      "task": "<p>A tuple states a position-specific contract: a string followed by a number. It is still an array at runtime. Destructure each pair and return name:count strings in input order. A tuple annotation catches swapped fields in typed code, but does not validate an external array automatically.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>An array of string-or-number allows arbitrary order; it is not the same contract as a two-slot tuple.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\"tea:2\",\"cake:1\"]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\":0\"]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\"x:-2\"]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "records_and_missing_keys": {
+      "id": "records_and_missing_keys",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Records and Missing Keys",
+      "body": "<p>Record describes property values but does not create keys. A missing JavaScript object property can still be undefined even if a broad dictionary annotation looks total under some compiler settings. Return the requested own stock property, or zero if absent. Use an own-property check so inherited names such as toString are not treated as stock. JSON fixtures have finite numeric own values.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">const stock = {};\nconst key = &quot;toString&quot;;\nconsole.log(Object.prototype.hasOwnProperty.call(stock, key) ? stock[key] : 0);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">const stock: Record&lt;string, number&gt; = {};\nconst key = &quot;toString&quot;;\nconsole.log(Object.prototype.hasOwnProperty.call(stock, key) ? stock[key] : 0);</code></pre><h3>Common mistake</h3><p>The in operator includes inherited properties. Dictionary contracts do not remove object prototypes.</p>",
+      "task": "<p>Record describes property values but does not create keys. A missing JavaScript object property can still be undefined even if a broad dictionary annotation looks total under some compiler settings. Return the requested own stock property, or zero if absent. Use an own-property check so inherited names such as toString are not treated as stock. JSON fixtures have finite numeric own values.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>The in operator includes inherited properties. Dictionary contracts do not remove object prototypes.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "7\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "maps_and_sets": {
+      "id": "maps_and_sets",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Maps and Sets",
+      "body": "<p>Map stores keys without object-prototype collisions and Set stores unique values. Generic arguments describe their key and value contracts. Count every string and return alphabetically sorted [word,count] tuples. Inputs use ASCII strings. Map.get can be missing; use nullish fallback while counting. The final assertion is justified because every name came from the same input used to fill the map.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">const counts = new Map();\nfor (const word of [&quot;b&quot;, &quot;a&quot;, &quot;b&quot;]) counts.set(word, (counts.get(word) ?? 0) + 1);\nconsole.log(counts.get(&quot;b&quot;));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">const counts = new Map&lt;string, number&gt;();\nfor (const word of [&quot;b&quot;, &quot;a&quot;, &quot;b&quot;]) counts.set(word, (counts.get(word) ?? 0) + 1);\nconsole.log(counts.get(&quot;b&quot;));</code></pre><h3>Common mistake</h3><p>A non-null assertion removes a compiler concern, not a runtime missing value.</p>",
+      "task": "<p>Map stores keys without object-prototype collisions and Set stores unique values. Generic arguments describe their key and value contracts. Count every string and return alphabetically sorted [word,count] tuples. Inputs use ASCII strings. Map.get can be missing; use nullish fallback while counting. The final assertion is justified because every name came from the same input used to fill the map.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>A non-null assertion removes a compiler concern, not a runtime missing value.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"a\",1],[\"b\",2]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"\",2]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"__proto__\",2],[\"x\",1]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap_inventory_report": {
+      "id": "recap_inventory_report",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Review: Inventory Report",
+      "body": "",
+      "task": "<p>Aggregate numeric quantities by ASCII item name, allowing negative adjustments. Remove totals at or below zero, then return [name,total] pairs in ascending name order. Do not change input rows.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"a\",3],[\"b\",1]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"__proto__\",4]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "errors_and_runtime_checks": {
+      "id": "errors_and_runtime_checks",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Errors and Runtime Checks",
+      "body": "<p>JSON.parse performs parsing, not schema validation. Assign its result to unknown and check the runtime category before doing arithmetic. Here input is a string containing another JSON document: parse it and double finite numbers; return invalid for malformed JSON or other values. Catch variables can be explicitly unknown even without strict mode. Narrow with instanceof before relying on error-specific behavior.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">try { const value = JSON.parse(&quot;{&quot;); console.log(value); } catch (error) { console.log(error instanceof SyntaxError ? &quot;invalid&quot; : &quot;unexpected&quot;); }</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">try { const value: unknown = JSON.parse(&quot;{&quot;); console.log(value); } catch (error: unknown) { console.log(error instanceof SyntaxError ? &quot;invalid&quot; : &quot;unexpected&quot;); }</code></pre><h3>Common mistake</h3><p>Casting parsed data to number does not reject a JSON string or null.</p>",
+      "task": "<p>JSON.parse performs parsing, not schema validation. Assign its result to unknown and check the runtime category before doing arithmetic. Here input is a string containing another JSON document: parse it and double finite numbers; return invalid for malformed JSON or other values. Catch variables can be explicitly unknown even without strict mode. Narrow with instanceof before relying on error-specific behavior.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Casting parsed data to number does not reject a JSON string or null.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "6\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "type_and_value_modules": {
+      "id": "type_and_value_modules",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Type and Value Modules",
+      "body": "<p>Named exports and imports keep the JavaScript module model. Type-only imports communicate that a declaration is erased and need not exist as a runtime value. Put Line in models.ts and lineTotal in pricing.ts; solve imports the function and returns unit times quantity. Extensionless relative imports match this runner configuration, which compiles Node16 modules before execution. This is not a browser script with global declarations.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">function lineTotal(line) { return line.unit * line.quantity; }\nconsole.log(lineTotal({ unit: 3, quantity: 4 }));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">type Line = { unit: number; quantity: number };\nfunction lineTotal(line: Line): number { return line.unit * line.quantity; }\nconsole.log(lineTotal({ unit: 3, quantity: 4 }));</code></pre><h3>Common mistake</h3><p>An interface is not a constructor and cannot be instantiated at runtime.</p>",
+      "task": "<p>Named exports and imports keep the JavaScript module model. Type-only imports communicate that a declaration is erased and need not exist as a runtime value. Put Line in models.ts and lineTotal in pricing.ts; solve imports the function and returns unit times quantity. Extensionless relative imports match this runner configuration, which compiles Node16 modules before execution. This is not a browser script with global declarations.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p><p>The locked main also checks the exported module API directly, including independent instances or policy delegation where applicable. Implement the named classes and helpers as well as the solve function.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>An interface is not a constructor and cannot be instantiated at runtime.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "12\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "classes_and_private_state": {
+      "id": "classes_and_private_state",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Classes and Private State",
+      "body": "<p>JavaScript classes remain runtime constructors. TypeScript adds field and method contracts. Use a Counter in its own module, with private numeric state, an add method and a getter. Initialize to max(0, initial); after every change clamp the balance to zero. TypeScript private restricts typed access but is not the same as JavaScript #private runtime privacy. State is per instance, not static.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">class Counter { constructor(initial) { this.count = Math.max(0, initial); } add(n) { this.count = Math.max(0, this.count + n); } get value() { return this.count; } }\nconst c = new Counter(1); c.add(-5); c.add(2); console.log(c.value);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">class Counter { private count: number; constructor(initial: number) { this.count = Math.max(0, initial); } add(n: number): void { this.count = Math.max(0, this.count + n); } get value(): number { return this.count; } }\nconst c = new Counter(1); c.add(-5); c.add(2); console.log(c.value);</code></pre><h3>Common mistake</h3><p>Clamping only the final sum changes the behavior when an intermediate update drops below zero.</p>",
+      "task": "<p>JavaScript classes remain runtime constructors. TypeScript adds field and method contracts. Use a Counter in its own module, with private numeric state, an add method and a getter. Initialize to max(0, initial); after every change clamp the balance to zero. TypeScript private restricts typed access but is not the same as JavaScript #private runtime privacy. State is per instance, not static.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p><p>The locked main also checks the exported module API directly, including independent instances or policy delegation where applicable. Implement the named classes and helpers as well as the solve function.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Clamping only the final sum changes the behavior when an intermediate update drops below zero.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "interfaces_and_composition": {
+      "id": "interfaces_and_composition",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Interfaces and Composition",
+      "body": "<p>An interface is a structural contract, not a runtime base class. Implements checks a class shape; composition passes an object with that shape to another object. Checkout accepts a PricePolicy. StandardPolicy returns price, VipPolicy returns 90 percent, and Checkout delegates to its policy. Inputs are nonnegative multiples of ten, keeping results integral. Put each class in its own module. A matching plain object would also satisfy the interface without inheritance.</p><h3>JavaScript reference</h3><pre><code class=\"language-javascript\">class Checkout { constructor(policy) { this.policy = policy; } total(price) { return this.policy.apply(price); } }\nconsole.log(new Checkout({ apply: price =&gt; price * 0.9 }).total(100));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-typescript\">interface PricePolicy { apply(price: number): number; }\nclass Checkout { constructor(private policy: PricePolicy) {} total(price: number): number { return this.policy.apply(price); } }\nconsole.log(new Checkout({ apply: price =&gt; price * 0.9 }).total(100));</code></pre><h3>Common mistake</h3><p>Implements does not inherit method bodies. A class must provide the required implementation.</p>",
+      "task": "<p>An interface is a structural contract, not a runtime base class. Implements checks a class shape; composition passes an object with that shape to another object. Checkout accepts a PricePolicy. StandardPolicy returns price, VipPolicy returns 90 percent, and Checkout delegates to its policy. Inputs are nonnegative multiples of ten, keeping results integral. Put each class in its own module. A matching plain object would also satisfy the interface without inheritance.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p><p>The locked main also checks the exported module API directly, including independent instances or policy delegation where applicable. Implement the named classes and helpers as well as the solve function.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Implements does not inherit method bodies. A class must provide the required implementation.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "90\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "27\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap_account_ledger": {
+      "id": "recap_account_ledger",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Review: Account Ledger",
+      "body": "",
+      "task": "<p>Complete Account in account.ts. Clamp opening balance to zero; ignore deposits at or below zero. Expose balance through a getter. Solve creates one account, applies deposits in order and returns the balance. Keep state private and per instance.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p><p>The locked main also checks the exported module API directly, including independent instances or policy delegation where applicable. Implement the named classes and helpers as well as the solve function.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "12\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "project_order_model": {
+      "id": "project_order_model",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Project: Order Model",
+      "body": "<p>Build a typed order-processing program in four stages. The file layout and locked main remain stable. First model valid orders, then validate external rows, add a pricing policy, and finish the report. Each continuation starts from the prior complete program.</p>",
+      "task": "<p>Build the order pipeline. Input has lines (valid Line objects in this step) and a vip boolean. Implement Order.count and assemble an Order from parseLine results. Return accepted equal to the line count, rejected zero, total zero and items an empty array. Keep the complete six-file layout for every project step. Names are ASCII and numeric totals stay within the safe integer range.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":0,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":3,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "project_validate_orders": {
+      "id": "project_validate_orders",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Project: Validate Orders",
+      "body": "",
+      "task": "<p>Continue the previous program. Replace the parser assertion with validation of unknown input. Accept only non-null objects whose name is a nonblank string, quantity is a positive integer, and unit is a nonnegative integer. Trim accepted names; reject bad rows individually without throwing. Count rejected rows. Keep total zero and items empty in this step. Extra fields are ignored.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":0,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":3,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":5,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "project_pricing_policy": {
+      "id": "project_pricing_policy",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Project: Pricing Policy",
+      "body": "",
+      "task": "<p>Continue the validated pipeline. Compute sum(quantity * unit) over accepted lines in integer cents. Pricing applies a 10 percent discount for vip orders, rounding the discounted whole-order total down once with Math.floor. Non-vip totals are unchanged. Keep items empty, and preserve rejection counts.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":0,\"total\":20,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":0,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":3,\"rejected\":0,\"total\":45,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":5,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "project_summary_report": {
+      "id": "project_summary_report",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Project: Summary Report",
+      "body": "",
+      "task": "<p>Finish the same program. Aggregate accepted quantities by trimmed name and return [name,quantity] tuples sorted in ascending ASCII name order. Keep accepted as the count of accepted rows, not distinct names. Preserve validation, rejection counts and whole-order pricing. Do not change input.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":0,\"total\":20,\"items\":[[\"tea\",2]]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":0,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":3,\"rejected\":0,\"total\":45,\"items\":[[\"cake\",1],[\"tea\",4]]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":5,\"total\":0,\"items\":[[\"tea\",1]]}\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "final_port_inventory": {
+      "id": "final_port_inventory",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Final: Port Inventory",
+      "body": "",
+      "task": "<p>Port the complete JavaScript reference in this assignment to a typed module. Input is [name,quantity] pairs with ASCII names and integer quantities. Trim and lowercase names, skip blank names, sum quantities by normalized name, remove totals at or below zero, and sort pairs by name. Preserve input rows. Implement the contract without any.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p><h3>JavaScript reference program</h3><pre><code class=\"language-javascript\">function inventory(rows) {\n  const totals = new Map();\n  for (const [name, quantity] of rows) {\n    const key = name.trim().toLowerCase();\n    if (key !== &quot;&quot;) totals.set(key, (totals.get(key) ?? 0) + quantity);\n  }\n  return [...totals].filter(([, n]) =&gt; n &gt; 0)\n    .sort(([a], [b]) =&gt; a &lt; b ? -1 : a &gt; b ? 1 : 0);\n}\nconsole.log(JSON.stringify(inventory([[&quot; Tea &quot;, 2], [&quot;tea&quot;, 3], [&quot;cake&quot;, -1]])));</code></pre>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"tea\",5]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"__proto__\",2],[\"b\",1]]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "final_booking_service": {
+      "id": "final_booking_service",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Final: Booking Service",
+      "body": "",
+      "task": "<p>Implement Room in its own module. Capacity is a nonnegative integer. Reserve succeeds only for a positive integer request no larger than remaining capacity. A failed reservation must not change state. Return one success boolean per request and the remaining capacity. Use private per-instance state and a getter; the locked main prints the JSON result.</p><p>Edit the unlocked TypeScript files. Keep the exported signatures and implement the contract. The visible locked <code>main.ts</code> reads one JSON value from stdin, calls <code>solve</code>, checks input was not mutated, and prints the result as JSON with a newline. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p><p>The locked main also checks the exported module API directly, including independent instances or policy delegation where applicable. Implement the named classes and helpers as well as the solve function.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": ""
+      },
+      "solutionCodes": {
+        "ts": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":[true,false,true],\"remaining\":0}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":[false,false],\"remaining\":0}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":[false,false,true],\"remaining\":2}\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":[],\"remaining\":4}\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    }
+  }
+}

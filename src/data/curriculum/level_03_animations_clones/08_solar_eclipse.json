@@ -1,0 +1,637 @@
+{
+  "id": "solar_eclipse",
+  "title": "UI Drill: Solar Eclipse Animation",
+  "description": "Build a \"Solar Eclipse\" animation using HTML and CSS.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "code_setup",
+        "the_moon_container"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 7,
+      "lessonIds": [
+        "universal_tag",
+        "html_tag",
+        "body_tag",
+        "moon_class",
+        "moon_class_pseudoelement",
+        "eclipse_animation",
+        "responsiveness"
+      ]
+    }
+  ],
+  "lessons": {
+    "code_setup": {
+      "id": "code_setup",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Code setup",
+      "body": "<p>Build a \"Solar Eclipse\" animation using HTML and CSS.</p>\n<p>Set up the page title and stylesheet link.</p>",
+      "task": "<p>In the HTML file:</p><ol><li>Create a <code>title</code> tag with any text (for example, \"Solar Eclipse Animation\").</li><li><p>Below the <code>title</code> tag, add this <code>link</code> tag:</p><pre><code class=\"language-html\">&lt;link rel=\"stylesheet\" href=\"styles.css\"&gt;</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "title"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "link"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "stylesheet",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "rel",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "link"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "the_moon_container": {
+      "id": "the_moon_container",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "The moon container",
+      "body": "",
+      "task": "<p>Inside the HTML body:</p><ol><li>Create a <code>div</code> tag for the moon.</li><li>Give it the class name <code>moon</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "moon",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "universal_tag": {
+      "id": "universal_tag",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Universal tag",
+      "body": "<p>Style the moon with CSS.</p>",
+      "task": "<p>In the CSS file, target the universal selector (<code>*</code>):</p><ol><li>Set margin and padding to <code>0px</code>.</li><li>Set <code>box-sizing</code> to <code>inherit</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "content-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "html_tag": {
+      "id": "html_tag",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "html tag",
+      "body": "",
+      "task": "<p>In the CSS file, target the <code>html</code> tag:</p><ol><li>Set margin and padding to <code>0px</code>.</li><li>Set height to <code>100%</code>.</li><li>Set <code>box-sizing</code> to <code>border-box</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "html"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "720px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "body_tag": {
+      "id": "body_tag",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "body tag",
+      "body": "",
+      "task": "<p>In the CSS file, target the <code>body</code> tag:</p><ol><li>Set <code>display</code> to <code>flex</code>, and set <code>align-items</code> and <code>justify-content</code> to <code>center</code>.</li><li>Set height to <code>600px</code>.</li><li>Set <code>background-image</code> to <code>linear-gradient(30deg, #182C51, #09101e)</code>.</li><li>Set <code>overflow</code> to <code>hidden</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "600px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "linear-gradient(30deg, rgb(24, 44, 81), rgb(9, 16, 30))",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-image",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hidden",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "overflow",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "moon_class": {
+      "id": "moon_class",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "moon class",
+      "body": "",
+      "task": "<p>In the CSS file, target the <code>moon</code> class:</p><ol><li>Set width and height to <code>220px</code>.</li><li>Set <code>border-radius</code> to <code>50%</code>.</li><li>Set <code>position</code> to <code>relative</code>.</li><li>Set <code>background-image</code> to <code>linear-gradient(30deg, #13223f, #0e1a30)</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".moon"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "220px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "220px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "linear-gradient(30deg, rgb(19, 34, 63), rgb(14, 26, 48))",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-image",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "moon_class_pseudoelement": {
+      "id": "moon_class_pseudoelement",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "moon class pseudo-element",
+      "body": "",
+      "task": "<p>In the CSS file, target the <code>.moon::before</code> pseudo-element:</p><ol><li>Set <code>content</code> to <code>\"\"</code>.</li><li>Set <code>background-color</code> to <code>rgba(0, 0, 0, 0)</code>.</li><li>Set <code>border-radius</code> to <code>50%</code>.</li><li>Set <code>z-index</code> to <code>-1</code>.</li><li>Set width and height to <code>100%</code>.</li><li>Set <code>position</code> to <code>absolute</code> and <code>display</code> to <code>block</code>.</li><li>Add an animation named <code>eclipse-animation</code> with a <code>3.2s</code> duration, <code>linear</code> timing, <code>infinite</code> repetition, and <code>alternate</code> direction.</li></ol>",
+      "hints": [
+        "<p>Target the <code>::before</code> pseudo-element on <code>.moon</code>:</p><pre><code class=\"language-html\">.moon::before {\n    //rest css declarations;\n}</code></pre>",
+        "<p>Add the animation:</p><pre><code class=\"language-html\">animation: 3.2s eclipse-animation linear infinite alternate;</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".moon"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "normal",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "content",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "auto",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "z-index",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none 0s ease 0s 1 normal none running",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "eclipse_animation": {
+      "id": "eclipse_animation",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Eclipse animation",
+      "body": "",
+      "task": "<p>In the CSS file, create a <code>@keyframes</code> animation:</p><ol><li>Name the animation <code>eclipse-animation</code>.</li><li>Add three keyframe selectors: <code>0%</code>, <code>50%</code>, and <code>100%</code>.</li><li><p>At <code>0%</code>:</p><p>1. Set <code>box-shadow</code> to <code>none</code>.</p><p>2. Set <code>transform</code> to <code>translate(-30px, 30px) scale(0.9)</code>.</p></li><li><p>At <code>50%</code>:</p><p>1. Set <code>transform</code> to <code>translate(0px, 0px) scale(1.02)</code>.</p><p>2. Set <code>box-shadow</code> to <code>0 0 10px #f9f3f2, 0 0 80px 8px #C7938B</code>.</p><p>3. Set <code>background-color</code> to <code>#efdbd8</code>.</p></li><li><p>At <code>100%</code>:</p><p>1. Set <code>transform</code> to <code>translate(30px, -30px) scale(0.9)</code>.</p><p>2. Set <code>box-shadow</code> to <code>none</code>.</p></li></ol>",
+      "hints": [
+        "<p>Use this <code>@keyframes</code> skeleton:</p><pre><code class=\"language-html\">@keyframes eclipse-animation {\n    0%{\n      //rest css declarations;\n    }\n    50% {\n      //rest css declarations;\n    }\n    100% {\n      //rest css declarations;\n    }\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".moon"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "responsiveness": {
+      "id": "responsiveness",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Responsiveness",
+      "body": "",
+      "task": "<ol><li>Write a media query for <code>max-width: 768px</code>.</li><li><p>Inside the <code>@media</code> query:</p><p>1. Target the <code>moon</code> class.</p><p>2. Set width and height to <code>160px</code>.</p></li></ol><p>Resizing the screen now scales the moon.</p>",
+      "hints": [
+        "<p>Use this <code>@media</code> syntax:</p><pre><code class=\"language-html\">@media ( //width condition ){\n    // css selector{\n       //rest css declarations;\n    }\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".moon"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

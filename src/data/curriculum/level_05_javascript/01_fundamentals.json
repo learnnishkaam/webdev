@@ -1,0 +1,3196 @@
+{
+  "id": "js_fundamentals",
+  "title": "JavaScript Fundamentals",
+  "description": "Learn core JavaScript concepts and basic programming skills.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "hello_world",
+        "comments"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 5,
+      "lessonIds": [
+        "primitive_types",
+        "naming_conventions",
+        "empty_variables",
+        "recap__initialize_variables",
+        "constants"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 6,
+      "lessonIds": [
+        "arithmetic_operators",
+        "modulo_operator",
+        "arithmetic_shortcuts",
+        "comparison_operators",
+        "strict_vs_loose_equality",
+        "recap__simple_math"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 5,
+      "lessonIds": [
+        "logical_operators_part_1",
+        "logical_operators_part_2",
+        "recap__simple_logic",
+        "logical_operators_part_3",
+        "type_coercion"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 5,
+      "lessonIds": [
+        "if_statement",
+        "if__else",
+        "recap__simple_calculator",
+        "nested_if__else",
+        "switch_statement"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Chapter 6",
+      "lessonCount": 6,
+      "lessonIds": [
+        "output",
+        "output_with_variables",
+        "type_conversion__part_1",
+        "type_conversion__part_2",
+        "recap__till_120",
+        "recap__true_or_false"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Chapter 7",
+      "lessonCount": 3,
+      "lessonIds": [
+        "calculating_the_tip_and_total",
+        "splitting_the_bill",
+        "formatted_output"
+      ]
+    },
+    {
+      "index": 8,
+      "title": "Chapter 8",
+      "lessonCount": 7,
+      "lessonIds": [
+        "for_loop",
+        "while_loop",
+        "break",
+        "continue",
+        "recap__factorial",
+        "do_while_loop",
+        "nested_loop"
+      ]
+    },
+    {
+      "index": 9,
+      "title": "Chapter 9",
+      "lessonCount": 7,
+      "lessonIds": [
+        "declare_a_function",
+        "arguments",
+        "return",
+        "recap__sigma_function",
+        "function_expression",
+        "arrow_functions",
+        "recap__validation_function"
+      ]
+    },
+    {
+      "index": 10,
+      "title": "Chapter 10",
+      "lessonCount": 4,
+      "lessonIds": [
+        "game_overview",
+        "the_fizzbuzz_function",
+        "looping_the_numbers",
+        "adding_the_twist"
+      ]
+    },
+    {
+      "index": 11,
+      "title": "Chapter 11",
+      "lessonCount": 6,
+      "lessonIds": [
+        "declaring_an_array",
+        "accessing_array_elements",
+        "modifying_arrays",
+        "array_methods_part_1",
+        "array_methods_part_2",
+        "recap__array_processor"
+      ]
+    },
+    {
+      "index": 12,
+      "title": "Chapter 12",
+      "lessonCount": 8,
+      "lessonIds": [
+        "iterating_over_arrays",
+        "the_foreach_method",
+        "forof_loop",
+        "recap__p_counter",
+        "array_slicing",
+        "array_methods_part_3",
+        "array_methods_part_4",
+        "membership_testing"
+      ]
+    },
+    {
+      "index": 13,
+      "title": "Chapter 13",
+      "lessonCount": 3,
+      "lessonIds": [
+        "add_item",
+        "remove_item",
+        "view_list"
+      ]
+    },
+    {
+      "index": 14,
+      "title": "Chapter 14",
+      "lessonCount": 3,
+      "lessonIds": [
+        "number_pyramid",
+        "double_the_odds",
+        "what_to_buy"
+      ]
+    }
+  ],
+  "lessons": {
+    "hello_world": {
+      "id": "hello_world",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Hello World!",
+      "body": "<p><strong>JavaScript</strong> is a popular programming language used mainly for web development.</p>\n<p><strong>\"Hello World!\"</strong> is a simple program that prints <code>Hello World!</code> to the console.</p><p>In JavaScript, <code>console.log()</code> prints text inside quotation marks to the console.</p><p>Here is the \"Hello World!\" program in JavaScript:</p><pre><code class=\"language-javascript\">console.log(\"Hello World!\")</code></pre>",
+      "task": "<p>Write a program that outputs <code>Hello World!</code>.</p>",
+      "hints": [
+        "The console.log line is already written for you. Type the message inside the empty quotation marks \"\".",
+        "Match the capital letters exactly: Hello World!"
+      ],
+      "starterCodes": {
+        "js": "console.log(\"\");  // put the message between the quotes\n"
+      },
+      "solutionCodes": {
+        "js": "console.log(\"Hello World!\")"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "comments": {
+      "id": "comments",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Comments",
+      "body": "<p><strong>Comments</strong> are notes you write inside your code. JavaScript ignores them, because they exist only to help humans read the code.</p><p>To write a single-line comment, use <code>//</code>. JavaScript ignores everything after <code>//</code> until the end of the line:</p><pre><code class=\"language-javascript\">// This is a comment\nconsole.log(\"Hello!\")</code></pre><p>You can also place a comment at the end of a line, after the code:</p><pre><code class=\"language-javascript\">console.log(\"Hello!\") // This prints Hello!</code></pre><p>For comments that span multiple lines, start with <code>/*</code> and end with <code>*/</code>:</p><pre><code class=\"language-javascript\">/* This is a multi-line comment.\n   JavaScript ignores all of it. */\nconsole.log(\"Welcome!\")</code></pre><p>Comments can also temporarily <strong>disable</strong> a line of code without deleting it:</p><pre><code class=\"language-javascript\">// console.log(\"This line will NOT run\")\nconsole.log(\"This line will run\")</code></pre><p><strong>Note:</strong> Every multi-line comment that starts with <code>/*</code> must end with <code>*/</code>. Otherwise, JavaScript throws a syntax error and none of the code runs.</p>",
+      "task": "<p>Fix the code so that only <code>Hello, JavaScript!</code> is printed. The line that prints <code>Hello, JavaScript!</code> is already below the editor and runs on its own, so do not add it again.</p><ul><li>Replace the <code>?</code> with the symbols that turn a line into a comment</li><li>The line printing <code>Goodbye!</code> should become a comment so it does NOT run</li><li>Only change the line that starts with <code>?</code></li></ul>",
+      "hints": [
+        "Replace the ? with //.",
+        "A line starting with // is a comment and will not run.",
+        "The line that prints \"Hello, JavaScript!\" already runs below the editor, so do not add it again."
+      ],
+      "starterCodes": {
+        "js": "// Type your code below\n? console.log(\"Goodbye!\")\n"
+      },
+      "solutionCodes": {
+        "js": "// Type your code below\n// console.log(\"Goodbye!\")\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Hello, JavaScript!\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "naming_conventions": {
+      "id": "naming_conventions",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Naming Conventions",
+      "body": "<p>JavaScript follows these rules and conventions for naming variables:</p><ul><li>Variable names are <strong>case-sensitive</strong>, so <code>myVariable</code> and <code>myvariable</code> are different.</li><li>Variable names can only contain letters (<code>a-z</code>, <code>A-Z</code>), numbers (<code>0-9</code>), underscores (<code>_</code>), and dollar signs (<code>$</code>).</li><li>Variable names must start with a letter, underscore, or dollar sign, never a number.</li><li>Reserved JavaScript keywords cannot be variable names, such as <code>let</code>, <code>const</code>, <code>function</code>, <code>if</code>, and <code>else</code>.</li><li>Use <strong>camelCase</strong> for multi-word names, where each word after the first starts with a capital letter (e.g., <code>myVariableName</code>).</li></ul><p>Valid and invalid variable names:</p><p>Valid:</p><pre><code class=\"language-javascript\">let myVariable = 10;\nlet _name = \"John\";\nlet $count = 5;</code></pre><p>Invalid:</p><pre><code class=\"language-javascript\">let 1stPlace = \"Invalid\"; // Cannot start with a number\nlet my-variable = 3; // Cannot contain hyphens\nlet if = true; // Cannot use reserved words</code></pre><p>Following these rules keeps your code readable and prevents syntax errors.</p>",
+      "task": "<p>Create two variables:</p><ol><li><code>firstName</code> and assign it the value \"John\"</li><li><code>lastName</code> and assign it the value \"Doe\"</li></ol><p>Follow the JavaScript naming conventions.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Type your code below\n"
+      },
+      "solutionCodes": {
+        "js": "// Type your code below\nlet firstName = \"John\"\nlet lastName = \"Doe\"\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "firstName = John, lastName = Doe\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "empty_variables": {
+      "id": "empty_variables",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Empty Variables",
+      "body": "<p>You can declare a variable without assigning a value right away when you plan to set it later.</p><p>Use the <code>let</code> keyword followed by the variable name:</p><pre><code class=\"language-javascript\">let myVariable;</code></pre><p>This creates <code>myVariable</code> without a value. The variable is <strong>uninitialized</strong>.</p><p>Reading an uninitialized variable returns <code>undefined</code>:</p><pre><code class=\"language-javascript\">console.log(myVariable); // Output: undefined</code></pre><p>Assign a value to it later with <code>=</code>:</p><pre><code class=\"language-javascript\">myVariable = 10;\nconsole.log(myVariable); // Output: 10</code></pre>",
+      "task": "<p>Declare two empty variables named <code>a</code> and <code>b</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Type your code below\n"
+      },
+      "solutionCodes": {
+        "js": "// Type your code below\nlet a;\nlet b;\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "a = undefined, b = undefined\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap__initialize_variables": {
+      "id": "recap__initialize_variables",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Practice - Initialize Variables",
+      "body": "",
+      "task": "<p>Write code that initializes the following variables:</p><ul><li><code>k</code> with the value <code>88</code></li><li><code>PI</code> with the value <code>3.14</code></li><li><code>name</code> with the value <code>\"bob\"</code></li></ul><blockquote><p>Make sure you use the <strong>exact</strong> variables names and values. Remember, JavaScript is case sensitive!</p></blockquote>",
+      "hints": [
+        "<p>Here is a skeleton for the variables:</p><pre><code class=\"language-python\">let k = ...\nlet PI = ...\nlet name = ...</code></pre><p>Assign the required values to them.</p>"
+      ],
+      "starterCodes": {
+        "js": "// Type your code below\n"
+      },
+      "solutionCodes": {
+        "js": "// Type your code below\nlet k = 88\nlet PI = 3.14\nlet name = \"bob\"\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "ayA9IDg4ClBJID0gMy4xNApuYW1lID0gYm9iCg==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "constants": {
+      "id": "constants",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Constants",
+      "body": "<p>Use <code>const</code> to create constants whose values stay fixed after assignment.</p><p>Write <code>const</code> just like <code>let</code>, but once you set its value, you <strong>cannot reassign it</strong>:</p><pre><code class=\"language-javascript\">const pi = 3.14;\nconsole.log(pi); // Output: 3.14\n\n// Trying to change pi will cause an error:\npi = 3.14159; // Error: Assignment to constant variable.</code></pre><p>Use <code>const</code> for values that should never change, such as:</p><ul><li>Mathematical constants (<code>pi = 3.14</code>)</li><li>Fixed settings (<code>maxUsers = 100</code>)</li></ul><p>Using <code>const</code> prevents accidental reassignments.</p>",
+      "task": "<p>Initialize a <strong>constant</strong> variable named <code>minSize</code> with the value of <code>50</code></p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Type your code below\n\n\n// Don't change the line below\nconsole.log(`minSize = ${minSize}`)"
+      },
+      "solutionCodes": {
+        "js": "const minSize = 50;\n\n// Don't change the line below\nconsole.log(`minSize = ${minSize}`)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "minSize = 50\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "arithmetic_operators": {
+      "id": "arithmetic_operators",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Arithmetic Operators",
+      "body": "<p><strong>Operators</strong> perform operations on values.</p><p>The basic <strong>arithmetic operators</strong> work like standard math:</p><figure class=\"table\"><table><thead><tr><th>Operator</th><th>Operation</th><th>Example</th></tr></thead><tbody><tr><td>+</td><td>Addition</td><td>3 + 2 = 5</td></tr><tr><td>-</td><td>Subtraction</td><td>3 - 2 = 1</td></tr><tr><td>*</td><td>Multiplication</td><td>3 * 2 = 6</td></tr><tr><td>/</td><td>Division</td><td>4 / 2 = 2</td></tr></tbody></table></figure><p>Example:</p><pre><code class=\"language-javascript\">let a = 3\nlet b = 5\nlet c = a + b // c holds 8</code></pre>",
+      "task": "<p>Initialize two variables, <code>a</code> and <code>b</code>, with <code>5.2</code> and <code>2.6</code>.</p><p>Then initialize another variable <code>c</code> that holds <code>a / b</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Type your code below\n"
+      },
+      "solutionCodes": {
+        "js": "// Type your code below\nlet a = 5.2\nlet b = 2.6\nlet c = a / b\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "a = 5.2, b = 2.6, c = 2\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "modulo_operator": {
+      "id": "modulo_operator",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Modulo Operator",
+      "body": "<p>The modulo operator <code>%</code> returns the remainder after dividing one number by another.</p><pre><code class=\"language-javascript\">result = dividend % divisor</code></pre><ul><li><strong>dividend:</strong> The number being divided.</li><li><strong>divisor:</strong> The number that divides the dividend.</li><li><strong>result:</strong> The remainder of the division.</li></ul><p>For example:</p><pre><code class=\"language-javascript\">result = 10 % 3</code></pre><p>3 goes into 10 three times with a remainder of 1, so <code>result</code> is 1.</p><p>If the dividend is smaller than the divisor, the divisor fits zero times, so the remainder is the dividend itself: <code>2 % 5</code> is 2.</p><p>Modulo is commonly used to check whether a number is even or odd:</p><ul><li>If a number is even, dividing it by 2 leaves a remainder of 0.</li><li>If a number is odd, dividing it by 2 leaves a remainder of 1, or -1 when the number is negative.</li></ul>",
+      "task": "<p>Initialize three variables: <code>a</code>, <code>b</code>, and <code>c</code> with the values <code>9</code>, <code>2.6</code>, and <code>11</code>.</p><p>Then initialize:</p><ul><li><code>d</code> holding <code>a</code> modulo <code>2</code></li><li><code>e</code> holding <code>a</code> modulo <code>3</code></li><li><code>f</code> holding <code>c</code> modulo <code>10</code></li></ul><p>Check the results to see how different dividends and divisors behave.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Type your code below\n\n\n// Don't change the line below\nconsole.log(`a = ${a}`)\nconsole.log(`b = ${b}`)\nconsole.log(`c = ${c}`)\nconsole.log(`d = ${d}`)\nconsole.log(`e = ${e}`)\nconsole.log(`f = ${f}`)"
+      },
+      "solutionCodes": {
+        "js": "// Type your code below\nlet a = 9\nlet b = 2.6\nlet c = 11\nlet d = a % 2\nlet e = a % 3\nlet f = c % 10\n\n// Don't change the line below\nconsole.log(`a = ${a}`)\nconsole.log(`b = ${b}`)\nconsole.log(`c = ${c}`)\nconsole.log(`d = ${d}`)\nconsole.log(`e = ${e}`)\nconsole.log(`f = ${f}`)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "YSA9IDkKYiA9IDIuNgpjID0gMTEKZCA9IDEKZSA9IDAKZiA9IDEK",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "arithmetic_shortcuts": {
+      "id": "arithmetic_shortcuts",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Arithmetic Shortcuts",
+      "body": "<p>JavaScript provides compound assignment shortcuts for updating a variable in place.</p><p>Instead of writing:</p><pre><code class=\"language-javascript\">let a = 5\na = a + 3 // a holds 8</code></pre><p>Write <code>+=</code>:</p><pre><code class=\"language-javascript\">let a = 5\na += 3 // a holds 8</code></pre><p><code>+=</code> adds <code>3</code> directly to <code>a</code>.</p><p>This shortcut works for all arithmetic operators:</p><figure class=\"table\"><table><thead><tr><th>Operator</th><th>Shortcut</th></tr></thead><tbody><tr><td>+</td><td>+=</td></tr><tr><td>-</td><td>-=</td></tr><tr><td>*</td><td>*=</td></tr><tr><td>/</td><td>/=</td></tr><tr><td>%</td><td>%=</td></tr></tbody></table></figure>",
+      "task": "<p><code>count</code> starts at <code>0</code>, and the line below your code prints it.</p><p>Your task is to add the following operations, <strong>in this order</strong>:</p><ol><li>Add <code>4</code> to <code>count</code></li><li>Multiply <code>count</code> by <code>2</code></li><li>Subtract <code>1</code> from <code>count</code></li></ol><p>Use the arithmetic shortcuts to do so!</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Type your code below\n"
+      },
+      "solutionCodes": {
+        "js": "count += 4\ncount *= 2\ncount -= 1\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "count = 7\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "comparison_operators": {
+      "id": "comparison_operators",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Comparison Operators",
+      "body": "<p><strong>Comparison operators</strong> compare two operands.</p><p>Use these operators to check how two values compare:</p><figure class=\"table\"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>==</td><td>Equal</td><td>1 == 2 returns false</td></tr><tr><td>!=</td><td>Not Equal</td><td>1 != 2 returns true</td></tr><tr><td>&gt;</td><td>Greater Than</td><td>1 &gt; 2 returns false</td></tr><tr><td>&lt;</td><td>Lower Than</td><td>1 &lt; 2 returns true</td></tr><tr><td>&gt;=</td><td>Greater or Equal</td><td>1 &gt;= 2 returns false</td></tr><tr><td>&lt;=</td><td>Lower or Equal</td><td>1 &lt;= 2 returns true</td></tr></tbody></table></figure><p><br>A comparison returns <code>true</code> if it holds, or <code>false</code> otherwise.</p><p>For example:</p><pre><code class=\"language-javascript\">let var1 = 13\nlet var2 = 12\nlet var3 = var1 != var2</code></pre><p><code>var3</code> holds <code>true</code> because <code>var1</code> and <code>var2</code> are not equal.</p><blockquote><p><code>var3</code> is a <code>boolean</code>.</p></blockquote>",
+      "task": "<p>Initialize two variables, <code>n1</code> and <code>n2</code>, with <code>8</code> and <code>9</code>.</p><p>Then initialize another variable <code>n3</code> that holds whether <code>n1</code> is bigger than <code>n2</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Type your code below\n\n\n// Don't change the line below\nconsole.log(`n1 = ${n1}, n2 = ${n2}, n3 = ${n3}`)"
+      },
+      "solutionCodes": {
+        "js": "// Type your code below\nlet n1 = 8\nlet n2 = 9\nlet n3 = n1 > n2\n\n// Don't change the line below\nconsole.log(`n1 = ${n1}, n2 = ${n2}, n3 = ${n3}`)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "n1 = 8, n2 = 9, n3 = false\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "strict_vs_loose_equality": {
+      "id": "strict_vs_loose_equality",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Strict vs Loose Equality",
+      "body": "<p>JavaScript has two types of equality operators: <strong>loose equality</strong> (<code>==</code>) and <strong>strict equality</strong> (<code>===</code>).</p><p>Loose equality (<code>==</code>) compares two values <strong>after</strong> converting them to a common type (type coercion).</p><p>For example:</p><pre><code class=\"language-javascript\">let b = 5 == \"5\";   // Holds true, because the string \"5\" is converted to the number 5 before comparison</code></pre><pre><code class=\"language-javascript\">let b = 0 == false; // Holds true, because the boolean false is converted to the number 0 before comparison</code></pre><pre><code class=\"language-javascript\">let c = \"\" == false; // Holds true, because the empty string is converted to the number 0 before comparison</code></pre><p>Strict equality (<code>===</code>) compares two values <strong>without</strong> type conversion. Values of different types are never equal.</p><p>For example:</p><pre><code class=\"language-javascript\">let b = 5 === \"5\";   // Holds false, because no type conversion is performed, and a number is not equal to a string</code></pre><pre><code class=\"language-javascript\">let b = 0 === false; // Holds false, because no type conversion is performed, and the number 0 is not equal to the boolean false</code></pre><p>Use strict equality (<code>===</code>) in most cases to avoid unexpected type coercion.</p><p><strong>Loose inequality</strong> (<code>!=</code>) and <strong>strict inequality</strong> (<code>!==</code>) work the same way for inequality.</p><p><code>!=</code> converts types before checking inequality, while <code>!==</code> compares values without converting types.</p>",
+      "task": "<p>You are given three variables: <code>a</code>, <code>b</code>, and <code>c</code>.</p><p>Perform these comparisons and print the results:</p><ol><li>Check if <code>a</code> is loosely equal to <code>b</code> and store the result in <code>d</code>.</li><li>Check if <code>a</code> is strictly equal to <code>c</code> and store the result in <code>e</code>.</li><li>Check if <code>b</code> is loosely not equal to <code>c</code> and store the result in <code>f</code>.</li><li>Check if <code>a</code> is strictly not equal to <code>b</code> and store the result in <code>g</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Given variables\nlet a = 10\nlet b = \"10\"\nlet c = true\n\n// Type your code below\n\n\n// Don't change the line below\nconsole.log(`d = ${d}`)\nconsole.log(`e = ${e}`)\nconsole.log(`f = ${f}`)\nconsole.log(`g = ${g}`)"
+      },
+      "solutionCodes": {
+        "js": "// Given variables\nlet a = 10\nlet b = \"10\"\nlet c = true\n\n// Type your code below\nlet d = a == b\nlet e = a === c\nlet f = b != c\nlet g = a !== b\n\n// Don't change the line below\nconsole.log(`d = ${d}`)\nconsole.log(`e = ${e}`)\nconsole.log(`f = ${f}`)\nconsole.log(`g = ${g}`)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "ZCA9IHRydWUKZSA9IGZhbHNlCmYgPSB0cnVlCmcgPSB0cnVlCg==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap__simple_math": {
+      "id": "recap__simple_math",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Practice - Simple Math",
+      "body": "",
+      "task": "<p>Initialize the variables <code>a</code> and <code>b</code> in the given code so that <code>c</code> holds <code>24</code>.</p>",
+      "hints": [
+        "Think about what operation connects <code>a</code>, <code>b</code>, and <code>c</code>. Look at the line <code>let c = b * a</code>: what does <code>*</code> mean?",
+        "You need two numbers that when <b>multiplied together</b> give <code>24</code>. There are many valid pairs, for example, <code>2 × 12</code>, <code>3 × 8</code>, <code>4 × 6</code>, and more!",
+        "Initialize <code>a</code> and <code>b</code> with any two numbers whose product is <code>24</code>:<br><code>let a = ?</code><br><code>let b = ?</code><br>As long as <code>a * b</code> equals <code>24</code>, your answer is correct!"
+      ],
+      "starterCodes": {
+        "js": "// Type your code below\n\n// Don't change the line below\nlet c = b * a\nconsole.log(`c = ${c}`)"
+      },
+      "solutionCodes": {
+        "js": "// Type your code below\nlet a = 4\nlet b = 6\n\n// Don't change the line below\nlet c = b * a\nconsole.log(`c = ${c}`)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "c = 24\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "logical_operators_part_1": {
+      "id": "logical_operators_part_1",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Logical Operators Part 1",
+      "body": "<p><strong>Logical operators</strong> combine comparisons that return <code>true</code> or <code>false</code>.</p><p>For example, this statement checks two conditions:</p><p>Is 5 greater than 3 <strong>and</strong> less than 6?</p><figure class=\"table\"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><code>&amp;&amp;</code></td><td>And: <code>true</code> if <strong>all</strong> operands are <code>true</code></td><td><code>a &amp;&amp; b</code></td></tr><tr><td><code>||</code></td><td>Or: <code>true</code> if <strong>any</strong> operand is <code>true</code></td><td><code>a || b</code></td></tr><tr><td><code>!</code></td><td>Not: <code>true</code> if the operand is <code>false</code></td><td><code>!a</code></td></tr></tbody></table></figure><p>Examples:</p><p>5 is greater than 3, and 1 equals 1:</p><pre><code class=\"language-javascript\">let b1 = (5 &gt; 3) &amp;&amp; (1 == 1); // holds true</code></pre><p><strong>Explanation</strong>: Both operands are <code>true</code>, so <code>b1</code> is <code>true</code> (<code>&amp;&amp;</code> requires both operands to be <code>true</code>).</p><p>5 is not equal to 4, or 5 equals 2:</p><pre><code class=\"language-javascript\">let b2 = !(5 == 4) || (5 == 2); // holds true</code></pre><p><strong>Explanation</strong>: The first operand (<code>5 != 4</code>) is <code>true</code>, so <code>b2</code> is <code>true</code> (<code>||</code> is <code>true</code> if either operand is <code>true</code>).</p><p>1 is not equal to 1 or false:</p><pre><code class=\"language-javascript\">let b3 = !(1 == 1) || false; // holds false</code></pre><p><strong>Explanation</strong>: Both operands are <code>false</code>, so <code>b3</code> is <code>false</code>.</p><p>not (3 greater than 4):</p><pre><code class=\"language-javascript\">let b4 = !(3 &gt; 4); // holds true</code></pre><p><strong>Explanation</strong>: The operand is <code>false</code>, so <code>!</code> flips it to <code>true</code>.</p><p>not (5 greater than 10 or 5 greater than 1):</p><pre><code class=\"language-javascript\">let b5 = !(5 &gt; 10 || 5 &gt; 1); // holds false</code></pre><p><strong>Explanation</strong>: <code>5 &gt; 10 || 5 &gt; 1</code> is <code>true</code>, so <code>!</code> flips <code>b5</code> to <code>false</code>.</p>",
+      "task": "<p>You are <strong>given</strong> a code. Change the values of <code>b1</code> and <code>b2</code> so that <code>b3</code> holds <code>true</code>.</p><blockquote><p>There are many right solutions.</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Type your code below\nlet b1 = false\nlet b2 = false\nlet b3 = b1 || b2\n\n// Don't change the line below\nconsole.log(`b3 = ${b3}`)"
+      },
+      "solutionCodes": {
+        "js": "// Type your code below\nlet b1 = true\nlet b2 = false\nlet b3 = b1 || b2\n\n// Don't change the line below\nconsole.log(`b3 = ${b3}`)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "b3 = true\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "logical_operators_part_2": {
+      "id": "logical_operators_part_2",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Logical Operators Part 2",
+      "body": "<p>A truth table shows what a logical operator returns for every input combination.</p><p>Truth table for <code>&amp;&amp;</code>:</p><figure class=\"table\"><table><thead><tr><th>a</th><th>b</th><th>a &amp;&amp; b</th></tr></thead><tbody><tr><td>false</td><td>false</td><td>false</td></tr><tr><td>false</td><td>true</td><td>false</td></tr><tr><td>true</td><td>false</td><td>false</td></tr><tr><td>true</td><td>true</td><td>true</td></tr></tbody></table></figure><p><code>&amp;&amp;</code> returns <code>true</code> only when both <code>a</code> and <code>b</code> are <code>true</code>.</p><p>Truth table for <code>||</code>:</p><figure class=\"table\"><table><thead><tr><th>a</th><th>b</th><th>a || b</th></tr></thead><tbody><tr><td>false</td><td>false</td><td>false</td></tr><tr><td>false</td><td>true</td><td>true</td></tr><tr><td>true</td><td>false</td><td>true</td></tr><tr><td>true</td><td>true</td><td>true</td></tr></tbody></table></figure><p><code>||</code> returns <code>true</code> when either <code>a</code> or <code>b</code> is <code>true</code>.</p><p>Truth table for <code>!</code>:</p><figure class=\"table\"><table><thead><tr><th>a</th><th>!a</th></tr></thead><tbody><tr><td>false</td><td>true</td></tr><tr><td>true</td><td>false</td></tr></tbody></table></figure><p><code>!</code> reverses <code>a</code>. If <code>a</code> is <code>false</code>, <code>!a</code> is <code>true</code>.</p>",
+      "task": "<p>You are <strong>given</strong> a code, replace the question marks of the variables <code>b1</code> and <code>b2</code> so that <code>b3</code> evaluates to <code>true</code>.</p><blockquote><p>Note that <code>b1</code> and <code>b2</code> <strong>should hold numbers</strong>. (e.g. 3, 5, 11, …)</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Type your code below\nlet b1 = ?\nlet b2 = ?\nlet b3 = !((b1 + b2) > (b1 * b2))\n\n// Don't change the line below\nconsole.log(`b3 = ${b3}`)"
+      },
+      "solutionCodes": {
+        "js": "// Type your code below\nlet b1 = 2\nlet b2 = 5\nlet b3 = !((b1 + b2) > (b1 * b2))\n\n// Don't change the line below\nconsole.log(`b3 = ${b3}`)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "b3 = true\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap__simple_logic": {
+      "id": "recap__simple_logic",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Practice - Simple Logic",
+      "body": "",
+      "task": "<p>Change the values of <code>b1</code>, <code>b2</code>, and <code>b3</code> in the given code so that <code>b4</code> holds <code>true</code>.</p>",
+      "hints": [
+        "<p><code>b3</code> should hold <code>false</code>. What should <code>b1</code> and <code>b2</code> hold?</p>",
+        "<p>For <code>&amp;&amp;</code>, all operands must be <code>true</code> to return <code>true</code>.</p>",
+        "<p><code>b1</code> and <code>b2</code> hold the <strong>same value</strong>: <code>true</code> or <code>false</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "// Change the three values below so the combined condition holds\nlet b1 = false\nlet b2 = false\nlet b3 = true\n"
+      },
+      "solutionCodes": {
+        "js": "let b1 = true\nlet b2 = true\nlet b3 = false\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "b4 = true\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "logical_operators_part_3": {
+      "id": "logical_operators_part_3",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Logical Operators Part 3",
+      "body": "<p>Sometimes you need to simplify or rearrange logical expressions.</p><p>When <code>!</code> (not) sits in front of two conditions joined by <code>&amp;&amp;</code> (and), you can split it into two parts. The <code>&amp;&amp;</code> becomes <code>||</code> (or), and each part gets its own <code>!</code>:</p><p><code>!(A &amp;&amp; B)</code> is the same as <code>(!A) || (!B)</code></p><p>For example:</p><pre><code class=\"language-javascript\">// Let's check if a number is NOT (between 1 and 10)\nlet number = 15\n\n// These two expressions are equivalent:\nlet result1 = !(number &gt;= 1 &amp;&amp; number &lt;= 10)\nlet result2 = !(number &gt;= 1) || !(number &lt;= 10)\n\nconsole.log(result1)  // True\nconsole.log(result2)  // True</code></pre><p>The reverse also holds: <code>!(A || B)</code> is the same as <code>(!A) &amp;&amp; (!B)</code></p><p>For example:</p><pre><code class=\"language-javascript\">// Checking if a person is NOT (a student or employed)\nlet is_student = false\nlet is_employed = false\n// These two expressions are equivalent:\nlet result1 = !(is_student || is_employed)\nlet result2 = !is_student &amp;&amp; !is_employed\n\nconsole.log(result1)  // True\nconsole.log(result2)  // True</code></pre>",
+      "task": "<p>You are building a pet shop check to decide whether a customer can buy a pet.</p><p>Initialize these variables:</p><ul><li><code>hasLicense</code> with <code>true</code></li><li><code>hasSpace</code> with <code>false</code></li><li><code>hasExperience</code> with <code>true</code></li></ul><p>Write logical expressions for:</p><ul><li><code>canSellRegularPet</code>: Customer needs EITHER a license OR experience, AND must have space</li><li><code>canSellExoticPet</code>: Customer needs BOTH a license AND experience, AND must have space</li><li><code>cannotSellAnyPet</code>: Customer has NO license AND NO experience, OR has NO space</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Initialize variables\n// Declare the three variables listed in the task here\n\n// Calculate conditions\n// Replace each placeholder below with the logical expression the task describes\nlet canSellRegularPet = false\nlet canSellExoticPet = false\nlet cannotSellAnyPet = false\n\n// Don't delete the lines below\nconsole.log(\"Can sell regular pet:\", canSellRegularPet)\nconsole.log(\"Can sell exotic pet:\", canSellExoticPet)\nconsole.log(\"Cannot sell any pet:\", cannotSellAnyPet)"
+      },
+      "solutionCodes": {
+        "js": "// Initialize variables\nlet hasLicense = true\nlet hasSpace = false\nlet hasExperience = true\n\n// Calculate conditions\nlet canSellRegularPet = (hasLicense || hasExperience) && hasSpace\nlet canSellExoticPet = hasLicense && hasExperience && hasSpace\nlet cannotSellAnyPet = (!hasLicense && !hasExperience) || !hasSpace\n\n// Print results\nconsole.log(\"Can sell regular pet:\", canSellRegularPet)\nconsole.log(\"Can sell exotic pet:\", canSellExoticPet)\nconsole.log(\"Cannot sell any pet:\", cannotSellAnyPet)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Q2FuIHNlbGwgcmVndWxhciBwZXQ6IGZhbHNlCkNhbiBzZWxsIGV4b3RpYyBwZXQ6IGZhbHNlCkNhbm5vdCBzZWxsIGFueSBwZXQ6IHRydWUK",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "type_coercion": {
+      "id": "type_coercion",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Type Coercion",
+      "body": "<p>Type coercion in JavaScript is the conversion of a value from one data type to another. It happens implicitly in certain operations or explicitly when you call <code>String()</code>, <code>Number()</code>, or <code>Boolean()</code>.</p><p>Implicit coercion happens with loose equality (<code>==</code>) or when mixing types, such as adding a number to a string.</p><p>For example:</p><pre><code class=\"language-javascript\">let result = 5 + \"5\";\n// Holds \"55\", because the number 5 is implicitly converted to the string \"5\" and then concatenated</code></pre><pre><code class=\"language-javascript\">let result = true == 1;\n// Holds true, because the boolean true is implicitly converted to the number 1</code></pre><p>Convert values yourself using explicit type coercion:</p><ul><li data-list-item-id=\"ed16b15b2a5b616d256d2fcbec6271e27\"><code>String(value)</code></li><li data-list-item-id=\"ecbf4c37c6bf73c3b1850982cad280830\"><code>Number(value)</code></li><li data-list-item-id=\"ed05a8b4dae2ab79739910c135d5bfc84\"><code>Boolean(value)</code></li></ul><pre><code class=\"language-javascript\">Number(\"123\") + 7; // 130\nNumber(true);      // 1 </code></pre><h4>Important: Truthiness and <code>Boolean()</code></h4><p><code>Boolean()</code> does <strong>not</strong> read text like <code>\"true\"</code> or <code>\"false\"</code>.<br>It follows JavaScript's <strong>truthy/falsy</strong> rules:</p><ul><li data-list-item-id=\"e152c570301d29385a669f2f474771398\">Empty string (<code>\"\"</code>): false</li><li data-list-item-id=\"e38bb179e636fa61a25f0f6fcb3111eda\">Any non-empty string: true</li></ul><p>So:</p><pre><code class=\"language-javascript\">Boolean(\"false\"); // true  &lt;- non-empty string\nBoolean(\"\");      // false </code></pre><p>This surprises many beginners.</p>",
+      "task": "<p>You are given a code with several variables of different types.</p><p>Your task is to perform type coercion and print the results:</p><ol><li data-list-item-id=\"e2b0b9b1d939bde9f427a1cd93d6698e4\">Convert the number <code>num</code> to a string and store it in a variable named <code>a</code>.</li><li data-list-item-id=\"e9528405a0f16e70df7f8bab998b8aeb5\">Convert the boolean <code>bool</code> to a number and store it in a variable named <code>b</code>.</li><li data-list-item-id=\"e2ccaf8acb4eb471cf35c9def54c917e7\">Convert the string <code>str</code> to a number and store it in a variable named <code>c</code>.</li><li data-list-item-id=\"ef62e7fcb6df960710985837eb418d36d\">Perform an implicit type coercion by concatenating <code>num</code> with <code>str</code> and store the result in a variable named <code>d</code>.</li></ol><p>Use explicit type coercion functions (<code>String()</code>, <code>Number()</code>) for the first three tasks and observe implicit coercion in the last task.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Given variables\nlet num = 42\nlet bool = false\nlet str = \"7\"\n\n// Type your code below\n\n\n// Don't change the line below\nconsole.log(`a = ${a}`)\nconsole.log(`b = ${b}`)\nconsole.log(`c = ${c}`)\nconsole.log(`d = ${d}`)"
+      },
+      "solutionCodes": {
+        "js": "// Given variables\nlet num = 42\nlet bool = false\nlet str = \"7\"\n\n// Type your code below\nlet a = String(num)\nlet b = Number(bool)\nlet c = Number(str)\nlet d = num + str\n\n// Don't change the line below\nconsole.log(`a = ${a}`)\nconsole.log(`b = ${b}`)\nconsole.log(`c = ${c}`)\nconsole.log(`d = ${d}`)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "YSA9IDQyCmIgPSAwCmMgPSA3CmQgPSA0MjcK",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "if_statement": {
+      "id": "if_statement",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "If Statement",
+      "body": "<p><code>if</code> statements run code only when a condition is true.</p><p>For example:</p><pre><code class=\"language-javascript\">let age = 20;\nlet status = \"Child\";\nif (age &gt; 18) {\n\tstatus = \"Adult\";\n}\nage += 1;</code></pre><p>This code checks whether <code>age</code> is greater than <code>18</code>. If it is, it sets <code>status</code> to <code>\"Adult\"</code>.</p><p>Afterward, it increments <code>age</code> by <code>1</code> either way.</p><p>Put the condition in parentheses <code>()</code> and the code to run inside curly braces <code>{}</code>:</p><pre><code class=\"language-javascript\">if (condition) {\n    code;\n    code;\n    code;\n}</code></pre><p>When the condition is true, JavaScript runs the code inside the curly braces.</p>",
+      "task": "<p>You are given a code.</p><p>The variables <code>a</code> and <code>b</code> have missing values, fill them so that the code inside the <code>if</code> statement will be executed!</p><p><strong>Bonus</strong>: try to find more than one solution!</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Replace the placeholder values so the condition below is true\nlet a = 0;\nlet b = 5;\n\n// Don't change below this line\nlet c = 0;\nif (a >= b && !(b < 10)) {\n    c = 2;\n}\n\nc += 1;\nconsole.log(`c = ${c}`);"
+      },
+      "solutionCodes": {
+        "js": "let a = 15\nlet b = 12\n\n// Don't change below this line\nlet c = 0;\nif (a >= b && !(b < 10)) {\n    c = 2;\n}\n\nc += 1;\nconsole.log(`c = ${c}`);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "c = 3\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "if__else": {
+      "id": "if__else",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "If - Else",
+      "body": "<p><code>if</code> runs code when a condition is true. To run different code when the condition is false, add <code>else</code>:</p><pre><code class=\"language-javascript\">let age = 15;\nlet status = \"None\";\nif (age &gt;= 18) {\n\tstatus = \"Adult\";\n} else {\n\tstatus = \"Young\";\n}</code></pre><p>Here, <code>age</code> is less than <code>18</code>, so the <code>else</code> block runs and sets <code>status</code> to <code>\"Young\"</code>.</p><p>Chain additional conditions with <code>else if</code>:</p><pre><code class=\"language-javascript\">let age = 68;\nlet status = \"None\";\nif (age &lt; 18) {\n\tstatus = \"Young\";\n} else if (age &gt;= 18 &amp;&amp; age &lt;= 65) {\n\tstatus = \"Adult\";\n} else {\n\tstatus = \"Old\";\n}</code></pre><p>First it checks if <code>age</code> is under 18. If not, it checks if <code>age</code> is between 18 and 65. Otherwise, it sets <code>status</code> to <code>\"Old\"</code>.</p><p>You can add as many <code>else if</code> blocks as needed:</p><pre><code class=\"language-javascript\">if (condition1) {\n\tcode;\n} else if (condition2) {\n\tcode;\n} else if (condition3) {\n\tcode;\n\t...</code></pre>",
+      "task": "<p>The starter code reads a wind speed number into a variable named <code>wind</code>.</p><p><strong>Note</strong>: The test runner handles input behind the scenes.</p><p>Set the variable <code>condition</code> based on these rules:</p><ul><li><code>\"Calm\"</code> if <code>wind</code> is smaller than <code>8</code></li><li><code>\"Breeze\"</code> if <code>wind</code> is between <code>8</code> and <code>31</code> (inclusive)</li><li><code>\"Gale\"</code> if <code>wind</code> is between <code>32</code> and <code>63</code> (inclusive)</li><li><code>\"Storm\"</code> otherwise</li></ul><blockquote><p><i>Check the test cases to see all inputs and expected outputs.</i></p></blockquote>",
+      "hints": [
+        "In JavaScript, you cannot chain comparisons like <code>8 &lt;= wind &lt;= 31</code> the way you might in math. JavaScript evaluates this left-to-right in an unexpected way, giving incorrect results.",
+        "When JavaScript evaluates <code>8 &lt;= wind &lt;= 31</code>, it first computes <code>8 &lt;= wind</code> (which gives <code>true</code> or <code>false</code>), then compares <i>that boolean</i> against <code>31</code>, not the original value of <code>wind</code>. This is why some test cases pass and others don't.",
+        "To check if a value falls within a range in JavaScript, you must use two separate comparisons joined with the <code>&&</code> operator. For example, to check if <code>wind</code> is between 8 and 31 inclusive, write: <code>wind &gt;= 8 &amp;&amp; wind &lt;= 31</code>."
+      ],
+      "starterCodes": {
+        "js": "let wind = parseInt(inp); // Don't change this line\nlet condition = \"unset\";\n// Type your code below\n\n\n// Don't change the line below\nconsole.log(`condition = ${condition}`);"
+      },
+      "solutionCodes": {
+        "js": "let wind = parseInt(inp); // Don't change this line\nlet condition = \"unset\";\n\nif (wind < 8) {\n    condition = \"Calm\";\n} else if (wind >= 8 && wind <= 31) {\n    condition = \"Breeze\";\n} else if (wind >= 32 && wind <= 63) {\n    condition = \"Gale\";\n} else {\n    condition = \"Storm\";\n}\n\n// Don't change the line below\nconsole.log(`condition = ${condition}`);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "condition = Calm\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "condition = Gale\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "condition = Breeze\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "condition = Gale\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "condition = Storm\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap__simple_calculator": {
+      "id": "recap__simple_calculator",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Practice - Simple Calculator",
+      "body": "",
+      "task": "<p>You are given a code that gets as input two numbers <code>n1</code> and <code>n2</code> and a character <code>op</code> (<strong>given</strong>).</p><p>The possible values for <code>op</code> are <code>'+'</code>, <code>'-'</code>, <code>'/'</code> and <code>'*'</code></p><p>Your task is to set the variable <code>result</code> based on the conditions:</p><ul><li>if <code>op</code> is <code>'+'</code>, set <code>result</code> with <code>n1 + n2</code>.</li><li>if <code>op</code> is <code>'-'</code>, set <code>result</code> with <code>n1 - n2</code>.</li><li>if <code>op</code> is <code>'/'</code>, set <code>result</code> with <code>n1 / n2</code>.</li><li>if <code>op</code> is <code>'*'</code>, set <code>result</code> with <code>n1 * n2</code>.</li></ul>",
+      "hints": [
+        "<p>Complete the missing code,</p><pre><code class=\"language-javascript\">if (op === '+') {\n\tresult = n1 + n2\n}\nelse if (op === '-') {\n\t...\n}\nelse if (op === '*') {\n\t...\n}\nelse if (op === ?) {\n\t...\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "js": "let n1 = parseInt(inp[0]) // Don't change this line\nlet n2 = parseInt(inp[1]) // Don't change this line\nlet op = inp[2] // Don't change this line\nlet result = 0\n\n\n\n// Don't change the line below\nconsole.log(`result = ${result}`)"
+      },
+      "solutionCodes": {
+        "js": "let n1 = parseInt(inp[0]) // Don't change this line\nlet n2 = parseInt(inp[1]) // Don't change this line\nlet op = inp[2] // Don't change this line\nlet result = 0\n\nif (op === '+') {\n\tresult = n1 + n2\n}\nelse if (op === '-') {\n\tresult = n1 - n2\n}\nelse if (op === '*') {\n\tresult = n1 * n2\n}\nelse if (op === '/') {\n\tresult = n1 / n2\n}\n\n// Don't change the line below\nconsole.log(`result = ${result}`)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "result = 7\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "result = 10\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "result = 12\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "result = 6\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "result = 10\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "result = 16\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "result = 4\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "nested_if__else": {
+      "id": "nested_if__else",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Nested If - Else",
+      "body": "<p>We can place <strong>if / else if / else</strong> statements <i>inside</i> other if statements. This is called <strong>nesting</strong>, and it lets us check conditions in steps.</p><p>Example:</p><pre><code class=\"language-javascript\">let result;\r\n\r\nif (age &gt; 18) {\r\n    if (has_license) {\r\n        result = \"You can drive\";\r\n    } else {\r\n        result = \"Get a license first\";\r\n    }\r\n} else {\r\n    result = \"Too young to drive\";\r\n}</code></pre><p>The inner <code>if</code> only runs when the outer <code>if</code> is true.</p><p>Nested structures can go as deep as needed:</p><pre><code class=\"language-javascript\">if (condition1) {\r\n    if (condition2) {\r\n        if (condition3) {\r\n            // All three conditions are true\r\n        }\r\n    }\r\n}</code></pre><p>Use nesting when a decision depends on another decision being true.</p>",
+      "task": "<p>Create a program that checks if someone can enter a swimming pool.</p><p>Rules:</p><ul><li data-list-item-id=\"efec4c8f95acf28c21f8e4e8a8796cc70\">Must be at least <strong>10 years old</strong></li><li data-list-item-id=\"e44ddf6518f47867462763a5c7dde9a7c\">If they are <strong>under 13</strong>, they must have an <strong>adult with them</strong></li></ul><p>Print <strong>exactly</strong> these messages:</p><ul><li data-list-item-id=\"ec35257654e48fdc5690f1f8521e2252a\">If too young:<br><code>Sorry, you are too young</code></li><li data-list-item-id=\"e497787e938aec2609e7641cb9a4b7d05\">If under 13 and no adult:<br><code>Sorry, you need an adult with you</code></li><li data-list-item-id=\"e0db3b94a7a49e1e3408ff622fb9f7d14\">If under 13 with adult:<br><code>You can enter with adult supervision!</code></li><li data-list-item-id=\"e71deb5983d4b2d152dad2f04d8364258\">If 13 or older:<br><code>You can enter by yourself!</code></li></ul>",
+      "hints": [
+        "<p>Here is a possible code skeleton, now just fill with the correct outputs!</p><pre><code class=\"language-javascript\">if (age &gt;= 10) {\r\n    if (age &lt; 13) {\r\n        if (hasAdult) {\r\n            // Output here\r\n        } else {\r\n            // Output here\r\n        }\r\n    } else {\r\n        // Output here\r\n    }\r\n} else {\r\n    // Output here\r\n}\r\n</code></pre>"
+      ],
+      "starterCodes": {
+        "js": "let age = parseInt(inp[0]); // Don't change this line\nlet hasAdult = inp[1] === \"true\"; // Don't change this line\n\n// Write your code below"
+      },
+      "solutionCodes": {
+        "js": "let age = parseInt(inp[0]); // Don't change this line\nlet hasAdult = inp[1] === \"true\"; // Don't change this line\n\n// Write your code below\nif (age >= 10) {\n    if (age < 13) {\n        if (hasAdult) {\n            console.log(\"You can enter with adult supervision!\");\n        } else {\n            console.log(\"Sorry, you need an adult with you\");\n        }\n    } else {\n        console.log(\"You can enter by yourself!\");\n    }\n} else {\n    console.log(\"Sorry, you are too young\");\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "You can enter by yourself!\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "You can enter with adult supervision!\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "You can enter by yourself!\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Sorry, you need an adult with you\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "You can enter by yourself!\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Sorry, you are too young\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Sorry, you are too young\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "switch_statement": {
+      "id": "switch_statement",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Switch Statement",
+      "body": "<p>A <code>switch</code> statement picks a code block to run based on a value. It works like <code>if / else if / else</code>, and is often cleaner when checking many exact matches.</p><p>Syntax:</p><pre><code class=\"language-javascript\">switch (expression) {\n    case value1:\n        // Code to execute if expression matches value1\n        break;\n    case value2:\n        // Code to execute if expression matches value2\n        break;\n    // ... more cases ...\n    default:\n        // Code to execute if no case matches\n}</code></pre><ul><li><code>expression</code> is evaluated once.</li><li>Its value is compared against each <code>case</code>.</li><li>If a match is found, that block runs.</li><li><code>break</code> exits the <code>switch</code>. Without it, execution falls through to the next case.</li><li><code>default</code> is optional and runs when no case matches.</li></ul><p>Example:</p><pre><code class=\"language-javascript\">let day = 3;\nlet dayName;\nswitch (day) {\n    case 1:\n        dayName = \"Sunday\";\n        break;\n    case 2:\n        dayName = \"Monday\";\n        break;\n    case 3:\n        dayName = \"Tuesday\";\n        break;\n    // ... cases for other days ...\n    default:\n        dayName = \"Invalid day\";\n}\nconsole.log(dayName); // Output: Tuesday</code></pre><p>Since <code>day</code> is 3, case <code>3</code> runs and sets <code>dayName</code> to \"Tuesday\".</p>",
+      "task": "<p>You receive a command from the user.<br>Use a <strong>switch statement</strong> to set <code>message</code> based on the command:</p><ul><li data-list-item-id=\"ebc86c882f43010da35b2fdf8b27e58ec\"><code>\"System starting\"</code> when the command is <code>\"start\"</code></li><li data-list-item-id=\"e25c11ee2a2283c5a50403546bd88f9ab\"><code>\"System stopping\"</code> when the command is <code>\"stop\"</code></li><li data-list-item-id=\"ed363940602650aeec31dcb1fee75a44b\"><code>\"System paused\"</code> when the command is <code>\"pause\"</code></li><li data-list-item-id=\"e980280c8ade89b6294ff8329476f0336\"><code>\"System resuming\"</code> when the command is <code>\"resume\"</code></li></ul><p>If the command does not match any known option, set:</p><ul><li data-list-item-id=\"e627d7a5a45782ebd03570f0261a1dc38\"><code>\"Unknown command\"</code></li></ul><p>The program prints <code>message</code> at the end.<br><strong>Set <code>message</code> using a switch statement.</strong></p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Get the command from the user\nlet command = inp;\n\n// Create a variable to store the message\nlet message;\n\nswitch (command) {\n    // Write your code here\n}\n\n// Print the message\nconsole.log(message);"
+      },
+      "solutionCodes": {
+        "js": "// Get the command from the user\nlet command = inp;\n\n// Create a variable to store the message\nlet message;\n\nswitch (command) {\n    case \"start\":\n        message = \"System starting\";\n        break;\n    case \"stop\":\n        message = \"System stopping\";\n        break;\n    case \"pause\":\n        message = \"System paused\";\n        break;\n    case \"resume\":\n        message = \"System resuming\";\n        break;\n    default:\n        message = \"Unknown command\";\n}\n\n// Print the message\nconsole.log(message);\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "System starting\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "System stopping\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "System paused\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "System resuming\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Unknown command\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "output": {
+      "id": "output",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Output",
+      "body": "<p>Showing information to the user is called <strong>output</strong>. In JavaScript, use <code>console.log()</code> to print output.</p><p>Example:</p><pre><code class=\"language-javascript\">console.log(\"This is some text.\");</code></pre><p>This prints <code>This is some text.</code> to the console. You can also print numbers and booleans:</p><pre><code class=\"language-javascript\">console.log(123); // Output: 123</code></pre><pre><code class=\"language-javascript\">console.log(true); // Output: true</code></pre><p>Separate multiple values with commas to print them on one line with spaces between them:</p><pre><code class=\"language-javascript\">console.log(\"Hello\", \"World\", \"!\"); // Output: Hello World !</code></pre><p><code>console.log()</code> is mainly used for testing and debugging.</p>",
+      "task": "<p>Write a program that outputs the following lines:</p><pre><code class=\"language-javascript\">Welcome to LearnNishkaam!\nJavaScript is fun.</code></pre>",
+      "hints": [
+        "<p>Use <code>console.log()</code> for each line.</p>"
+      ],
+      "starterCodes": {
+        "js": "// Type your code below"
+      },
+      "solutionCodes": {
+        "js": "console.log(\"Welcome to LearnNishkaam!\");\nconsole.log(\"JavaScript is fun.\");"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBMZWFybk5pc2hrYWFtIQpKYXZhU2NyaXB0IGlzIGZ1bi4K",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "output_with_variables": {
+      "id": "output_with_variables",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Output with Variables",
+      "body": "<p>To insert variable values into a string, avoid writing the variable name inside plain quotes:</p><pre><code class=\"language-javascript\">let age = 10;\nconsole.log(\"His age is: age\");</code></pre><p>That prints <code>\"His age is: age\"</code> instead of <code>\"His age is: 10\"</code>.</p><p>Use template literals instead:</p><pre><code class=\"language-javascript\">let age = 10;\nconsole.log(`His age is: ${age}`);</code></pre><p>This prints <code>\"His age is: 10\"</code>.</p><p>Wrap the string in backticks <code>``</code> and place expressions inside <code>${}</code> to insert their values.</p>",
+      "task": "<p>You are given a code that stores a random string as input to a variable named <code>rnd</code>.</p><p>Print to the console <code>\"The input is: \"</code> and the random string that is inside the variable <code>rnd</code>.</p><blockquote><p>Check the test cases for examples!</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let rnd = inp; // Don't change this line\n"
+      },
+      "solutionCodes": {
+        "js": "let rnd = inp; // Don't change this line\nconsole.log(`The input is: ${rnd}`);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "The input is: 5\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "The input is: 3293\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "The input is: Some-thing...\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "The input is: 77.77\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "type_conversion__part_1": {
+      "id": "type_conversion__part_1",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Type Conversion - Part 1",
+      "body": "<p>Use <strong>type conversion</strong> to convert values from one data type to another.</p><p>JavaScript supports both implicit and explicit conversion. Here are two common explicit conversion functions:</p><h3>parseInt and parseFloat</h3><pre><code class=\"language-javascript\">// String to Number conversion using parseInt and parseFloat\nlet str = \"42\";\nlet num1 = parseInt(str);    // Converts to integer\nlet num2 = parseFloat(\"42.5\");  // Converts to floating-point\n\nconsole.log(num1);  // Outputs: 42\nconsole.log(num2);  // Outputs: 42.5</code></pre><p>Both functions read from the start of the string and stop at the first non-numeric character. If the string does not start with a number, they return <code>NaN</code> (Not a Number):</p><pre><code class=\"language-javascript\">console.log(parseInt(\"5ab\"));      // Outputs: 5 (parses until invalid character)\nconsole.log(parseFloat(\"5.2xyz\")); // Outputs: 5.2 (parses until invalid character)\nconsole.log(parseFloat(\"abc123\")); // Outputs: NaN (no number at the start)</code></pre><p>User input (such as <code>inp[0]</code>) arrives as a string. Convert it with <code>parseInt</code> or <code>parseFloat</code> before doing math, otherwise <code>+</code> concatenates text instead of adding numbers.</p><blockquote><p>Using the right type matters because it changes the result:</p><p>Concatenating two strings: <code>\"5\" + \"5\" == \"55\"</code></p><p>Adding two numbers: <code>5 + 5 == 10</code></p></blockquote>",
+      "task": "<p>Given two strings <code>var1</code> and <code>var2</code>.</p><p>Cast them to a <strong>float</strong> and print the <strong>multiplication</strong> of the two.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let var1 = inp[0] // Don't change this line\nlet var2 = inp[1] // Don't change this line\n\n// Write code below"
+      },
+      "solutionCodes": {
+        "js": "let var1 = inp[0] // Don't change this line\nlet var2 = inp[1] // Don't change this line\n\nvar1 = parseFloat(var1)\nvar2 = parseFloat(var2)\nconsole.log(var1*var2)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "16",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "12.75",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "6",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "type_conversion__part_2": {
+      "id": "type_conversion__part_2",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Type Conversion - Part 2",
+      "body": "<h3>Boolean Conversion</h3><pre><code class=\"language-javascript\">// Converting to Boolean\nconsole.log(Boolean(1));      // Outputs: true\nconsole.log(Boolean(0));      // Outputs: false\nconsole.log(Boolean(\"\"));     // Outputs: false\nconsole.log(Boolean(\"hello\")); // Outputs: true</code></pre><h3>String Conversion</h3><pre><code class=\"language-javascript\">// Converting to String\nlet num = 42;\nlet bool = true;\nlet str1 = String(num);   // Converts number to string\nlet str2 = String(bool);  // Converts boolean to string\n\nconsole.log(str1);  // Outputs: \"42\"\nconsole.log(str2);  // Outputs: \"true\"</code></pre>",
+      "task": "<p>Practice Boolean and String conversions in JavaScript.</p><p>Replace each <code>null</code> placeholder in the starter code with the right conversion call:</p><ol><li>Convert the string <code>'42'</code> to a boolean using <code>Boolean()</code></li><li>Convert the number <code>0</code> to a boolean using <code>Boolean()</code></li><li>Convert the number <code>7</code> to a boolean using <code>Boolean()</code></li><li>Convert the empty string <code>''</code> to a boolean using <code>Boolean()</code></li><li>Convert the boolean <code>true</code> to a string using <code>String()</code></li><li>Convert the number <code>123</code> to a string using <code>String()</code></li></ol><p>For example, to convert <code>stringValue</code> to a boolean, replace <code>null</code> with <code>Boolean(stringValue)</code>:<br><code>console.log(\"Boolean('42'): \", Boolean(stringValue));</code></p><p>Each <code>null</code> is a placeholder. Replace every <code>null</code> with the matching conversion call using the variables provided.</p>",
+      "hints": [
+        "In JavaScript, some values are considered <b>falsy</b> (they convert to <code>false</code>) and all others are <b>truthy</b> (they convert to <code>true</code>). The main falsy values are: <code>0</code>, <code>''</code> (empty string), <code>null</code>, <code>undefined</code>, and <code>NaN</code>.",
+        "Use the <code>Boolean()</code> function to convert a value to a boolean. For example: <code>Boolean('hello')</code> returns <code>true</code> because it is a non-empty string.",
+        "Use the <code>String()</code> function to convert a value to a string. For example: <code>String(42)</code> returns <code>'42'</code> and <code>String(false)</code> returns <code>'false'</code>.",
+        "Each <code>console.log()</code> line has a placeholder comment like <code>// your code here</code>: replace that placeholder with the correct conversion call, such as <code>Boolean(stringValue)</code> or <code>String(boolValue)</code>, using the variable names already declared at the top."
+      ],
+      "starterCodes": {
+        "js": "// TODO: Replace null with the correct Boolean() conversion of stringValue\nconsole.log(\"Boolean('42'): \", null);\n\n// TODO: Replace null with the correct Boolean() conversion of zeroNumber\nconsole.log(\"Boolean(0): \", null);\n\n// TODO: Replace null with the correct Boolean() conversion of positiveNumber\nconsole.log(\"Boolean(7): \", null);\n\n// TODO: Replace null with the correct Boolean() conversion of emptyString\nconsole.log(\"Boolean(''): \", null);\n\n// TODO: Replace null with the correct String() conversion of boolValue\nconsole.log(\"String(true): \", null);\n\n// TODO: Replace null with the correct String() conversion of numValue\nconsole.log(\"String(123): \", null);\n"
+      },
+      "solutionCodes": {
+        "js": "// Convert stringValue to a boolean and log the result\nconsole.log(\"Boolean('42'): \", Boolean(stringValue));\n\n// Convert zeroNumber to a boolean and log the result\nconsole.log(\"Boolean(0): \", Boolean(zeroNumber));\n\n// Convert positiveNumber to a boolean and log the result\nconsole.log(\"Boolean(7): \", Boolean(positiveNumber));\n\n// Convert emptyString to a boolean and log the result\nconsole.log(\"Boolean(''): \", Boolean(emptyString));\n\n// Convert boolValue to a string and log the result\nconsole.log(\"String(true): \", String(boolValue));\n\n// Convert numValue to a string and log the result\nconsole.log(\"String(123): \", String(numValue));\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Boolean('42'):  true\nBoolean(0):  false\nBoolean(7):  true\nBoolean(''):  false\nString(true):  true\nString(123):  123\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap__till_120": {
+      "id": "recap__till_120",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Practice - Till 120",
+      "body": "",
+      "task": "<p>Write a program that gets the user's age as input (<strong>given</strong>).</p><p>The program will output (print) the number of missing <strong>years till 120</strong> (in a specific format, shown below).</p><p>For example, for input <code>25</code>, the expected output is <code>\"95 years till 120\"</code>.</p><blockquote><p>Make sure to not print anything else!</p></blockquote>",
+      "hints": [
+        "Think about what math operation you'd use to find the <b>difference</b> between two numbers.",
+        "If someone is 25 years old and the target is 120, how many years are <b>missing</b>? Try working it out with those numbers first.",
+        "You need to <b>subtract</b> the age from 120. In JavaScript, you can store the result like this: <code>let result = 120 - age;</code>",
+        "Once you have the result stored in a variable, use <code>console.log()</code> to print it in the format: <code>\"95 years till 120\"</code>: a template literal like <code>`${result} years till 120`</code> can help!"
+      ],
+      "starterCodes": {
+        "js": "let age = parseInt(inp); // Don't change this line\n// Type your code below"
+      },
+      "solutionCodes": {
+        "js": "let age = parseInt(inp); // Don't change this line\n// Type your code below\n\nlet till120 = 120 - age;\nconsole.log(`${till120} years till 120`)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "95 years till 120\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "102 years till 120\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "54 years till 120\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "70 years till 120\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "118 years till 120\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "45 years till 120\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap__true_or_false": {
+      "id": "recap__true_or_false",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Practice - True or False",
+      "body": "",
+      "task": "<p>Write a program that gets an input from the user, a number, <code>1</code> or <code>0</code>. (<strong>given</strong>)</p><p>The program will output <code>\"T\"</code> if the input is 1 and <code>\"F\"</code> otherwise.</p>",
+      "hints": [
+        "<p>Use if else statement to output conditionally.</p>"
+      ],
+      "starterCodes": {
+        "js": "let num = parseInt(inp); // Don't change this line\n// Type your code below\n"
+      },
+      "solutionCodes": {
+        "js": "let num = parseInt(inp); // Don't change this line\n// Type your code below\n\nif (num === 1) {\n    console.log('T')\n} else {\n    console.log('F')\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "T\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "F\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "calculating_the_tip_and_total": {
+      "id": "calculating_the_tip_and_total",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Calculating The Tip And Total",
+      "body": "<p><strong>Project: Tip Calculator</strong> — Build a program that calculates how much each person pays on a bill, including the tip.</p>\n",
+      "task": "Calculate the total bill amount, including the tip, and output the result using <code>billAmount</code>, <code>tipPercentage</code>, and <code>numPeople</code>. Output only the total bill amount (with tip) on its own line after the <code>Bill Split Calculator</code> title; you will split the bill in the next step. Print the total as JavaScript outputs it, with no rounding and no currency symbol.<blockquote>Check the hint for help!</blockquote>",
+      "hints": [
+        "<p>The tip is <code>billAmount * tipPercentage / 100</code>; the total is the bill plus the tip.</p>",
+        "<p>Print the title <code>Bill Split Calculator</code> first, then the total on its own line with <code>console.log(totalAmount)</code>. Do not divide by <code>numPeople</code> yet.</p>"
+      ],
+      "starterCodes": {
+        "js": "let billAmount = parseFloat(inp[0]); // Don't change this line\nlet tipPercentage = parseFloat(inp[1]); // Don't change this line\nlet numPeople = parseInt(inp[2]); // Don't change this line\n\n// Type your code below\n// Print the title, then calculate the total amount including the tip and print it.\n// numPeople is not needed yet: the split comes in the next lesson."
+      },
+      "solutionCodes": {
+        "js": "let billAmount = parseFloat(inp[0]); // Don't change this line\nlet tipPercentage = parseFloat(inp[1]); // Don't change this line\nlet numPeople = parseInt(inp[2]); // Don't change this line\n\nconsole.log(\"Bill Split Calculator\");\n\nlet tipAmount = (tipPercentage / 100) * billAmount;\nlet totalAmount = billAmount + tipAmount;\n\nconsole.log(totalAmount);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QmlsbCBTcGxpdCBDYWxjdWxhdG9yCjQ5LjE0Cg==",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QmlsbCBTcGxpdCBDYWxjdWxhdG9yCjExMi40ODg3NQo=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QmlsbCBTcGxpdCBDYWxjdWxhdG9yCjExNTAK",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "splitting_the_bill": {
+      "id": "splitting_the_bill",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Splitting The Bill",
+      "body": "",
+      "task": "<p>Add a <strong>splitting feature</strong> to your bill calculator:</p><ol><li data-list-item-id=\"ecc463a81b2ecb1e36190a89415a24bb8\">Take an integer input for the number of people splitting the bill (the third input).</li><li data-list-item-id=\"e1ae6dbbf7cfb3935df7e95f1247fdc9d\">Divide the total amount by the number of people.</li><li data-list-item-id=\"e05296baa35c1215afeccddc56ce7faad\">Print the amount per person at the end.</li></ol><p>Print both amounts as JavaScript outputs them, with no rounding.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let billAmount = parseFloat(inp[0]); // Don't change this line\nlet tipPercentage = parseFloat(inp[1]); // Don't change this line\nlet numPeople = parseInt(inp[2]); // Don't change this line\n\n// Type your code below"
+      },
+      "solutionCodes": {
+        "js": "let billAmount = parseFloat(inp[0]); // Don't change this line\nlet tipPercentage = parseFloat(inp[1]); // Don't change this line\nlet numPeople = parseInt(inp[2]); // Don't change this line\n\nconsole.log(\"Bill Split Calculator\");\n\nlet tipAmount = (tipPercentage / 100) * billAmount;\nlet totalAmount = billAmount + tipAmount;\nlet amountPerPerson = totalAmount / numPeople;\n\nconsole.log(totalAmount);\nconsole.log(amountPerPerson);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QmlsbCBTcGxpdCBDYWxjdWxhdG9yCjQ5LjE0CjI0LjU3Cg==",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QmlsbCBTcGxpdCBDYWxjdWxhdG9yCjExMi40ODg3NQoyMi40OTc3NQo=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QmlsbCBTcGxpdCBDYWxjdWxhdG9yCjExNTAKMTY0LjI4NTcxNDI4NTcxNDI4Cg==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "formatted_output": {
+      "id": "formatted_output",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Formatted Output",
+      "body": "",
+      "task": "<p>The last step of this project is to format the output!</p><p>For example, for the following input:</p><pre><code class=\"language-python\">100\n5\n2</code></pre><p>Output in the following format:</p><pre><code class=\"language-python\">Bill Split Calculator\nTotal (including tip): $105\nEach person pays: $52.5</code></pre><blockquote><p>Note: the output should be <strong>exactly the same</strong>, so note all the uppercase letters and symbols added!</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let billAmount = parseFloat(inp[0]); // Don't change this line\nlet tipPercentage = parseFloat(inp[1]); // Don't change this line\nlet numPeople = parseInt(inp[2]); // Don't change this line\n\n// Type your code below"
+      },
+      "solutionCodes": {
+        "js": "let billAmount = parseFloat(inp[0]); // Don't change this line\nlet tipPercentage = parseFloat(inp[1]); // Don't change this line\nlet numPeople = parseInt(inp[2]); // Don't change this line\n\nconsole.log(\"Bill Split Calculator\");\n\nlet tipAmount = (tipPercentage / 100) * billAmount;\nlet totalAmount = billAmount + tipAmount;\nlet amountPerPerson = totalAmount / numPeople;\n\nconsole.log(`Total (including tip): $${totalAmount}`);\nconsole.log(`Each person pays: $${amountPerPerson}`);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QmlsbCBTcGxpdCBDYWxjdWxhdG9yClRvdGFsIChpbmNsdWRpbmcgdGlwKTogJDcwLjk1CkVhY2ggcGVyc29uIHBheXM6ICQzNS40NzUK",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QmlsbCBTcGxpdCBDYWxjdWxhdG9yClRvdGFsIChpbmNsdWRpbmcgdGlwKTogJDEwNQpFYWNoIHBlcnNvbiBwYXlzOiAkNTIuNQo=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QmlsbCBTcGxpdCBDYWxjdWxhdG9yClRvdGFsIChpbmNsdWRpbmcgdGlwKTogJDExMi40ODg3NQpFYWNoIHBlcnNvbiBwYXlzOiAkMjIuNDk3NzUK",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QmlsbCBTcGxpdCBDYWxjdWxhdG9yClRvdGFsIChpbmNsdWRpbmcgdGlwKTogJDExNTAKRWFjaCBwZXJzb24gcGF5czogJDE2NC4yODU3MTQyODU3MTQyOAo=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "for_loop": {
+      "id": "for_loop",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "For Loop",
+      "body": "<p>Loops let you repeat an operation without writing the same code multiple times.</p><p>A <code>for</code> loop uses this syntax:</p><pre><code class=\"language-javascript\">for (let i = start; i &lt; end; i++) {\n    code;\n}</code></pre><p><code>let i = start</code> sets the initial value of <code>i</code>, <code>i &lt; end</code> controls when the loop continues, and <code>i++</code> increments <code>i</code> after each iteration. <code>i</code> takes each value from <code>start</code> up to (but not including) <code>end</code>. For example:</p><pre><code class=\"language-javascript\">for (let i = 0; i &lt; 5; i++) {\n    console.log(i);\n}</code></pre><p>This runs the print statement 5 times:</p><pre><code class=\"language-javascript\">0\n1\n2\n3\n4</code></pre><p>For example, to sum all numbers from 1 to 100:</p><pre><code class=\"language-javascript\">let sum_numbers = 0;\nfor (let i = 1; i &lt;= 100; i++) {\n    sum_numbers += i;\n}\nconsole.log(sum_numbers);</code></pre><p>This loops from 1 to 100 (inclusive), adds each number to <code>sum_numbers</code>, and prints the total.</p>",
+      "task": "<p>Read an integer <code>n</code> (the starter code already does this). Use a <strong>for loop</strong> to print <code>\"Hello World: \"</code> and the <code>i</code> value for every number from <code>3</code> to <code>n</code>, both included.</p><p>For example, if <code>n</code> is <code>6</code>, the output is:</p><pre><code class=\"language-javascript\">Hello World: 3\nHello World: 4\nHello World: 5\nHello World: 6</code></pre><p>If <code>n</code> is <code>27</code>, the loop prints 25 lines, from <code>Hello World: 3</code> to <code>Hello World: 27</code>.</p>",
+      "hints": [
+        "<p>Start the counter at <code>3</code> and keep looping while <code>i &lt;= n</code>. Use <code>n</code> in the condition instead of a fixed number.</p>"
+      ],
+      "starterCodes": {
+        "js": "let n = parseInt(inp); // Don't change this line\n\n// Write your code below\n"
+      },
+      "solutionCodes": {
+        "js": "let n = parseInt(inp); // Don't change this line\n\n// Write your code below\nfor (let i = 3; i <= n; i++) {\n    console.log(`Hello World: ${i}`);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Hello World: 3\nHello World: 4\nHello World: 5\nHello World: 6\nHello World: 7\nHello World: 8\nHello World: 9\nHello World: 10\nHello World: 11\nHello World: 12\nHello World: 13\nHello World: 14\nHello World: 15\nHello World: 16\nHello World: 17\nHello World: 18\nHello World: 19\nHello World: 20\nHello World: 21\nHello World: 22\nHello World: 23\nHello World: 24\nHello World: 25\nHello World: 26\nHello World: 27\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Hello World: 3\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Hello World: 3\nHello World: 4\nHello World: 5\nHello World: 6\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Hello World: 3\nHello World: 4\nHello World: 5\nHello World: 6\nHello World: 7\nHello World: 8\nHello World: 9\nHello World: 10\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Hello World: 3\nHello World: 4\nHello World: 5\nHello World: 6\nHello World: 7\nHello World: 8\nHello World: 9\nHello World: 10\nHello World: 11\nHello World: 12\nHello World: 13\nHello World: 14\nHello World: 15\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "while_loop": {
+      "id": "while_loop",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "While Loop",
+      "body": "<p>Unlike a <code>for</code> loop, which iterates over a fixed range, a <code>while</code> loop runs as long as a <strong>condition</strong> remains true.</p><p>Syntax:</p><pre><code class=\"language-javascript\">while (condition) {\n\tcode;\n}</code></pre><p>The loop body runs only while <code>condition</code> is <code>true</code>.</p><p>Use a <code>while</code> loop when you do not know the number of iterations in advance.</p><p>For example, to find the smallest power of 2 greater than a given number, multiply by 2 until the value exceeds the target:</p><pre><code class=\"language-javascript\">let number = 27;\nlet power_of_two = 1;\n\nwhile (power_of_two &lt;= number) {\n    power_of_two *= 2;\n}\n\nconsole.log(power_of_two);</code></pre>",
+      "task": "<p>Write a program that gets one input, <strong>float</strong> number.</p><p>Use a while loop to divide the input by 2 as long as the number is <strong>bigger</strong> or <strong>equal</strong> to <code>3.5</code>.</p><p>Print the first number that is smaller than <code>3.5</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let number = parseFloat(inp); // Don't change this line\n"
+      },
+      "solutionCodes": {
+        "js": "let number = parseFloat(inp); // Don't change this line\n\nwhile (number >= 3.5) {\n    number /= 2;\n}\n\nconsole.log(number);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "3\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2.1875\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3.46875\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "break": {
+      "id": "break",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Break",
+      "body": "<p>The <code>break</code> statement stops the loop instantly when it's encountered.</p><p>For example,</p><pre><code class=\"language-javascript\">for (let i = 0; i &lt; 10; i++) {\n    if (i == 6) {\n        break;\n    }\n    console.log(i);\n}</code></pre><p>In the following example, the loop iterates regularly until it reaches number 6. Then the program enters the <code>if</code> statement and executes the <code>break</code> statement. This <strong>exits</strong> the loop immediately. The output is:</p><pre><code class=\"language-javascript\">0\n1\n2\n3\n4\n5</code></pre>",
+      "task": "<p>You are given a code that prints the numbers from 1 to 20 (including).</p><p>Your task is to add <code>if</code> and <code>break</code> statements so that only the numbers from 1 to 8 will be printed, the loop will exit before printing the numbers from 9 to 20.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "for (let i = 1; i <= 20; i++) {\n    console.log(i);\n}"
+      },
+      "solutionCodes": {
+        "js": "for (let i = 1; i <= 20; i++) {\n    if (i == 9) {\n        break;\n    }\n    console.log(i);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "MQoyCjMKNAo1CjYKNwo4Cg==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "continue": {
+      "id": "continue",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Continue",
+      "body": "<p>The <code>continue</code> statement stops the current iteration and continues to the next iteration. For example:</p><pre><code class=\"language-javascript\">for (let i = 3; i &lt; 9; i++) {\n\tif (i == 5) {\n\t\tcontinue;\n\t}\n\tconsole.log(i);\n}</code></pre><p>The loop will iterate through all of the numbers. When it reaches <code>i=5</code> it will skip that iteration and continue to the next one. The output is:</p><pre><code class=\"language-javascript\">3\n4\n6\n7\n8</code></pre><p>Notice, number 5 is not in the output.</p>",
+      "task": "<p>You are given a code that prints the numbers from 1 to 20 (including).</p><p>Your task is to add <code>if</code> and <code>continue</code> statements so that <strong>only the even numbers</strong> will be printed (2, 4, 6...).&nbsp;</p>",
+      "hints": [
+        "<p>Use the modulo operator to find the even numbers, if <code>i % 2 == 0</code>, <code>i</code> is even!</p>"
+      ],
+      "starterCodes": {
+        "js": "for (let i = 1; i <= 20; i++) {\n    console.log(i);\n}"
+      },
+      "solutionCodes": {
+        "js": "for (let i = 1; i <= 20; i++) {\n    if (i % 2 === 1) {\n        continue;\n    }\n    console.log(i);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Mgo0CjYKOAoxMAoxMgoxNAoxNgoxOAoyMAo=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap__factorial": {
+      "id": "recap__factorial",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Practice - Factorial",
+      "body": "",
+      "task": "<p><strong>Factorial </strong>is a mathematical operation. Factorial of <code>n</code> is the product of all positive integers less than or equal to <code>n</code>. For example:</p><ul><li data-list-item-id=\"e562930f7c127af214aa9bafff905c8f6\">Factorial of 3 is 6, which can be calculated as 1 * 2 * 3</li><li data-list-item-id=\"ec2217f498d338a668dc687858dbb8e2d\">Factorial of 6 is 720, which can be calculated as 1 * 2 * 3 * 4 * 5 * 6</li><li data-list-item-id=\"e516333bb06a4a1e2988253bc5cade931\">Factorial of 2 is 2, which can be calculated as 1 * 2</li></ul><p>Write a program that receives one input (<strong>given</strong>), an integer, calculates the<strong> factorial</strong> of the input and prints it.</p><p>For example, for input <code>5</code>, the output should be <code>120</code> because <code>1 * 2 * 3 * 4 &nbsp;* 5 = 120</code>.</p>",
+      "hints": [
+        "<ol><li>Initialize a variable named <code>res</code> (any other name will also work) with the value of <code>1</code>.</li><li>Assuming the input is stored in a variable named <code>n</code>, loop through the numbers from <code>1</code> to <code>n</code> (including), using <code>for</code> or <code>while</code> loop.<ol><li>Each iteration multiply <code>res</code> with the current loop index (number).</li></ol></li><li>In the end, output <code>res</code>.</li></ol>",
+        "<p>The needed loop (assuming <code>n</code> is the input and <code>res</code> initialized to <code>1</code>):</p><pre><code class=\"language-javascript\">for (let i = 1; i &lt;= n; i++) {\n\tres *= i\n}</code></pre><p>Complete the missing and add the print in the end!</p>"
+      ],
+      "starterCodes": {
+        "js": "let n = parseInt(inp); // Don't change this line\n"
+      },
+      "solutionCodes": {
+        "js": "let n = parseInt(inp); // Don't change this line\n\nlet res = 1\nfor (let i = 1; i <= n; i++) {\n\tres *= i\n}\nconsole.log(res)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "40320\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "120\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "87178291200\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "362880\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "do_while_loop": {
+      "id": "do_while_loop",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Do While Loop",
+      "body": "<p>A <code>do...while</code> loop works like a <code>while</code> loop, except the code block runs <strong>at least once</strong> before checking the condition.</p><p>Syntax:</p><pre><code class=\"language-javascript\">do {\n    code;\n} while (condition);</code></pre><p>Notice the semicolon after <code>while (condition)</code>. A <code>do...while</code> loop usually includes it, though JavaScript inserts it if omitted.</p><p>The <code>do</code> block runs first, then JavaScript checks <code>condition</code>. If true, the loop repeats; if false, it stops.</p><p>Example:</p><pre><code class=\"language-javascript\">let count = 0;\ndo {\n    console.log(count);\n    count++;\n} while (count &lt; 5);</code></pre><p>Output:</p><pre><code class=\"language-javascript\">0\n1\n2\n3\n4</code></pre><p>Even if <code>count</code> starts at 5 or higher, the <code>do</code> block still runs once:</p><pre><code class=\"language-javascript\">let count = 6;\ndo {\n    console.log(count);\n    count++;\n} while (count &lt; 5);</code></pre><p>Output:</p><pre><code class=\"language-javascript\">6</code></pre><p><code>do...while</code> loops are less common than <code>for</code> or <code>while</code> loops, but they guarantee the block runs at least once.</p>",
+      "task": "<p>Write a <code>do...while</code> loop that starts with a variable <code>count</code> set to 5. The loop should:</p><ol><li>Print the current value of <code>count</code>.</li><li>Decrease <code>count</code> by 1 after each iteration.</li><li>As long as <code>count</code> is bigger than 0</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": "let count = 5;\n\ndo {\n    console.log(count);\n    count--;\n} while (count >= 1);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "NQo0CjMKMgoxCg==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "nested_loop": {
+      "id": "nested_loop",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Nested Loop",
+      "body": "<p>A nested loop is simply a loop inside another loop. The inner loop will complete all its iterations for each single iteration of the outer loop.</p><p>A good analogy for this is a clock: for each hour (outer loop), the minute hand (inner loop) must complete its full 60-minute cycle.</p><p>Example of a nested loop:</p><pre><code class=\"language-javascript\">let rows = 2;\nlet cols = 2;\nfor (let x = 0; x &lt; rows; x++) {\n\tfor (let y = 0; y &lt; cols; y++) {\n\t\tconsole.log(x, y);\n\t}\n}\n\n// This will output:\n// 0 0\n// 0 1\n// 1 0\n// 1 1</code></pre><p>The outer loop (<code>x</code>) runs <code>rows</code> times, and for each of those times, the inner loop (<code>y</code>) runs <code>cols</code> times. Each loop has its own counter: <code>y</code> starts again from <code>0</code> every time the outer loop runs, while <code>rows</code> and <code>cols</code> stay the same and only tell the loops when to stop.</p>",
+      "task": "<p>Write a program that prints a rectangle of asterisks (<code>*</code>) with a given width and height.</p><p>Input: Two integers: <code>width</code> and <code>height</code> (the starter code already reads them).</p><p>For example:</p><p>If <code>width = 5</code> and <code>height = 3</code>, the output should be:</p><pre><code class=\"language-javascript\">*****\n*****\n*****</code></pre><p>If <code>width = 4</code> and <code>height = 6</code>, the output should be:</p><pre><code class=\"language-javascript\">****\n****\n****\n****\n****\n****</code></pre><p>Use a new counter for each loop (for example <code>i</code> for the rows and <code>j</code> for the stars in a row) and compare it with <code>height</code> or <code>width</code>. Don't change <code>height</code> and <code>width</code> themselves: every row needs <code>width</code> again.</p>",
+      "hints": [
+        "<p>Write the outer loop for the rows: <code>for (let i = 0; i &lt; height; i++)</code>. Inside it, write the inner loop with its own counter: <code>for (let j = 0; j &lt; width; j++)</code>.</p>",
+        "<p>At the start of each row, create an empty string: <code>let line = \"\";</code>. The inner loop adds one star each time: <code>line += \"*\";</code>.</p>",
+        "<p>After the inner loop ends, and still inside the outer loop, print the row with <code>console.log(line)</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "let width = parseInt(inp[0]); // Don't change this line\nlet height = parseInt(inp[1]); // Don't change this line\n\n// Write your code below\n"
+      },
+      "solutionCodes": {
+        "js": "let width = parseInt(inp[0]); // Don't change this line\nlet height = parseInt(inp[1]); // Don't change this line\n\n// Write your code below\nfor (let i = 0; i < height; i++) {\n    let line = \"\";\n    for (let j = 0; j < width; j++) {\n        line += \"*\";\n    }\n    console.log(line);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "******\n******\n******\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "****\n****\n****\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "**\n**\n**\n**\n**\n**\n**\n**\n**\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "**********\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "*\n*\n*\n*\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "declare_a_function": {
+      "id": "declare_a_function",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Declare a Function",
+      "body": "<p>A function is a named block of code that you can reuse.</p><p>Consider this code:</p><pre><code class=\"language-javascript\">console.log(\"Welcome to LearnNishkaam\");\nconsole.log(\"New session...\");\nconsole.log(\"Welcome to LearnNishkaam\");\nconsole.log(\"Another session...\");\nconsole.log(\"Welcome to LearnNishkaam\");</code></pre><p>It repeats <code>console.log(\"Welcome to LearnNishkaam\")</code> three times. If you want to change the message to <code>\"Welcome aboard\"</code>, you have to edit three lines. Functions solve this.</p><p>Declare a function with this syntax:</p><pre><code class=\"language-javascript\">function functionName() {\n    code;\n}</code></pre><p>Here is a function named <code>greet</code>:</p><pre><code class=\"language-javascript\">function greet() {\n    console.log(\"Welcome to LearnNishkaam\");\n}</code></pre><p>Call the function by writing <code>greet()</code>:</p><pre><code class=\"language-javascript\">greet();\nconsole.log(\"New session...\");\ngreet();\nconsole.log(\"Another session...\");\ngreet();</code></pre><p>This produces the same output as before.</p><blockquote><p><strong>Note:</strong> In JavaScript, function declarations are hoisted, so you can call them before they appear in the file. Still, defining functions before calling them keeps code easier to read.</p></blockquote>",
+      "task": "<p>Write a program that gets one input, a number (<strong>given</strong>). The input number indicates <strong>how many times</strong> to execute the below function.&nbsp;</p><p>Create a function that calculates the sum of all of the numbers between <code>1</code> and <code>10000</code> (<strong>including</strong>) and prints it, name the function however you like.</p><blockquote><p>Note! In your code, write the function before its call/execution statements.</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Write the function below\n\n\nlet n = parseInt(inp); // Don't change this line\n\n// Execute your function n times with a loop"
+      },
+      "solutionCodes": {
+        "js": "function sumNumbers() {\n    let res = 0;\n    for (let i = 1; i <= 10000; i++) {\n        res += i;\n    }\n    console.log(res);\n}\n\nlet n = parseInt(inp); // Don't change this line\n\nfor (let i = 0; i < n; i++) {\n    sumNumbers();\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "NTAwMDUwMDAKNTAwMDUwMDAKNTAwMDUwMDAKNTAwMDUwMDAKNTAwMDUwMDAK",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "NTAwMDUwMDAK",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "NTAwMDUwMDAKNTAwMDUwMDAKNTAwMDUwMDAKNTAwMDUwMDAKNTAwMDUwMDAKNTAwMDUwMDAKNTAwMDUwMDAKNTAwMDUwMDAKNTAwMDUwMDAKNTAwMDUwMDAKNTAwMDUwMDAKNTAwMDUwMDAK",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "arguments": {
+      "id": "arguments",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Arguments",
+      "body": "<p>An <strong>argument</strong> is a value you pass into a function when you call it.<br>A <strong>parameter</strong> is the variable inside the function that receives that value.</p><p>To define a function with parameters, we write them inside parentheses:</p><pre><code class=\"language-javascript\">function functionName(param1, param2) {\n    code\n}</code></pre><p>We can name the parameters as we want, and we can write as many arguments as we need.</p><p>To call a function and pass arguments to it, we write:</p><pre><code class=\"language-javascript\">functionName(value1, value2, value3, ...)</code></pre><p>Example of usage:</p><pre><code class=\"language-javascript\">function isEven(number) { // \"number\" is a parameter\r\n    if (number % 2 === 0) {\r\n        console.log(`${number} is even`);\r\n    } else {\r\n        console.log(`${number} is odd`);\r\n    }\r\n}\r\n\r\nfor (let i = 15; i &lt; 34; i++) {\r\n    isEven(i); // i is the argument\r\n}\r\nfor (let i = 153; i &lt; 219; i++) {\r\n    isEven(i); // argument again\r\n}</code></pre><p>Here, <strong>number</strong> is the <i>parameter</i> (placeholder), and each value we pass (like <code>15</code> or <code>153</code>) is an <i>argument</i>.</p>",
+      "task": "<p>Write a program that gets two inputs, numbers. The input numbers are the parameters of the below function.&nbsp;</p><p>Create a function that gets two parameters, multiplies them (calculates the product) and prints the result, name the function however you like.</p><p>Call the function with the input numbers.</p><blockquote><p><i>Note! In your code, write the function before its call/execution statements.</i></p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let a = parseInt(inp[0]); // Don't change this line\nlet b = parseInt(inp[1]); // Don't change this line\n// Type your code below\n"
+      },
+      "solutionCodes": {
+        "js": "let a = parseInt(inp[0]); // Don't change this line\nlet b = parseInt(inp[1]); // Don't change this line\n// Type your code below\n\nfunction mult(n1, n2) {\n    console.log(n1 * n2);\n}\n\nmult(a, b);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "6\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "200\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "81\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2890\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "return": {
+      "id": "return",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Return",
+      "body": "<p>The <code>return</code> statement in a function is used to specify the value or values that the function should produce as its output.</p><p>For example, the following function will output <code>100</code>:</p><pre><code class=\"language-javascript\">function functionName() {\n\treturn 100;\n}</code></pre><p>To pass the value to a variable, write:</p><pre><code class=\"language-javascript\">let number = functionName();</code></pre><p>Now the <code>number</code> variable will hold <code>100</code> because this is what the function returned.</p>",
+      "task": "<p>Create a function called <code>square</code> that takes a single parameter <code>n</code> and returns its square. Then, call the function with the<strong> input value</strong> (<strong>given</strong>) and store the result in a variable called <code>result</code>. Finally, print the value of <code>result</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let num = parseInt(inp); // Don't change this line\n// Type your code below\n"
+      },
+      "solutionCodes": {
+        "js": "let num = parseInt(inp); // Don't change this line\n// Type your code below\n\nfunction square(n) {\n    return n * n;\n}\n\nlet result = square(num);\nconsole.log(result);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "25\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "144\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1089\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "9\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "85266756\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap__sigma_function": {
+      "id": "recap__sigma_function",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Practice - Sigma Function",
+      "body": "",
+      "task": "<p>Write a function named <code>sigma</code> with one parameter <code>n</code>.</p><p>Return the sum of all numbers from <code>1</code> to <code>n</code> (inclusive).</p><p>For example, <code>sigma(5)</code> returns <code>15</code> (1 + 2 + 3 + 4 + 5).</p><p><strong>Note: Do not call the function yourself; the test runner calls it behind the scenes.</strong></p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function sigma(n) {\n    // Write code here\n}"
+      },
+      "solutionCodes": {
+        "js": "function sigma(n) {\n    let res = 0;\n    for (let i = 1; i <= n; i++) {\n        res += i;\n    }\n    return res;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "function_expression": {
+      "id": "function_expression",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Function Expression",
+      "body": "<p>A function expression defines a function inside an expression. Unlike function declarations, function expressions are not hoisted, so you cannot call them before they are defined.</p><p>Syntax:</p><pre><code class=\"language-javascript\">let functionName = function(parameters) {\n\t// Code to be executed\n\t// ...\n\treturn value; // Optional return statement\n};</code></pre><p>If you include a name after <code>function</code>, it is a named function expression; otherwise, it is anonymous.</p><p>Named function expression:</p><pre><code class=\"language-javascript\">let add = function sum(a, b) {\n\treturn a + b;\n};\n\nconsole.log(add(3, 5)); // Output: 8</code></pre><p>Here, <code>add</code> holds the function and <code>sum</code> is its internal name. You cannot call <code>sum</code> directly from outside; call <code>add</code> instead.</p><p>Anonymous function expression:</p><pre><code class=\"language-javascript\">let multiply = function(a, b) {\n\treturn a * b;\n};\n\nconsole.log(multiply(4, 2)); // Output: 8</code></pre><p>Here, the function has no name and is assigned directly to <code>multiply</code>.</p><p>Function expressions are useful when passing a function as an argument to another function.</p>",
+      "task": "<p>Create a function expression named <code>calculateArea</code> that takes two arguments, <code>width</code> and <code>height</code>, and returns the area of a rectangle. The function should be assigned to a variable named <code>calculateArea</code>.</p><p>For example:</p><pre><code class=\"language-javascript\">console.log(calculateArea(5, 10)); // Output: 50\nconsole.log(calculateArea(3, 7));  // Output: 21</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Type your code below\n\n\n// Don't change the lines below\nconsole.log(calculateArea(5, 10));\nconsole.log(calculateArea(3, 7));"
+      },
+      "solutionCodes": {
+        "js": "// Type your code below\nlet calculateArea = function(width, height) {\n    return width * height;\n};\n\n// Don't change the lines below\nconsole.log(calculateArea(5, 10));\nconsole.log(calculateArea(3, 7));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "NTAKMjEK",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "arrow_functions": {
+      "id": "arrow_functions",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Arrow Functions",
+      "body": "<p>Default parameters let you set fallback values for parameters when no argument is passed.</p><p>Assign a default value with <code>=</code> in the function definition:</p><pre><code class=\"language-javascript\">function functionName(param1, param2 = defaultValue2, param3 = defaultValue3) {\n\t// Function body\n\t// ...\n}</code></pre><p>If you omit <code>param2</code> or <code>param3</code> when calling the function, they take their default values.</p><p>Example:</p><pre><code class=\"language-javascript\">function greet(name, greeting = \"Hello\") {\n\tconsole.log(`${greeting}, ${name}!`);\n}\n\ngreet(\"Alice\"); // Output: Hello, Alice!\ngreet(\"Bob\", \"Hi\"); // Output: Hi, Bob!</code></pre><p>When called with one argument, <code>greeting</code> defaults to <code>\"Hello\"</code>. When called with two arguments, the second argument overrides the default.</p><p>A default parameter can be any valid expression: a number, string, boolean, array, object, or function call.</p>\n<p>Arrow functions offer a shorter syntax for writing functions. Unlike regular functions, they do not have their own <code>this</code>, <code>arguments</code>, <code>super</code>, or <code>new.target</code> bindings, and they are always anonymous.</p><p>Syntax:</p><pre><code class=\"language-javascript\">(param1, param2) =&gt; {\n\t// Function body\n\t// ...\n\treturn value; // Optional return statement\n}</code></pre><p>If the function has one parameter, you can omit the parentheses. If the body is a single expression, you can omit the curly braces and <code>return</code>, and the expression is returned implicitly.</p><p>Traditional function expression:</p><pre><code class=\"language-javascript\">let add = function(a, b) {\n\treturn a + b;\n};</code></pre><p>Same function as an arrow function:</p><pre><code class=\"language-javascript\">let add = (a, b) =&gt; a + b;</code></pre><p>Parentheses are required for two parameters, while the braces and <code>return</code> are omitted because the body is one expression.</p><p>With no parameters, use empty parentheses:</p><pre><code class=\"language-javascript\">let greet = () =&gt; console.log(\"Hello!\");\ngreet(); // Output: Hello!</code></pre><p>Arrow functions are commonly passed as short callbacks to other functions.</p>",
+      "task": "<p>Create an arrow function named <code>calculateBMI</code> that takes two parameters, <code>weight</code> (in kilograms) and <code>height</code> (in meters), and returns the Body Mass Index (BMI). The formula for BMI is: <code>weight / (height * height)</code>.</p><p>For example:</p><pre><code class=\"language-javascript\">console.log(calculateBMI(70, 1.75)); // Output: 22.857142857142858\nconsole.log(calculateBMI(80, 1.8));  // Output: 24.691358024691358</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Type your code below\n\n\n// Don't change the lines below\nconsole.log(calculateBMI(70, 1.75));\nconsole.log(calculateBMI(80, 1.8));"
+      },
+      "solutionCodes": {
+        "js": "// Type your code below\nlet calculateBMI = (weight, height) => weight / (height * height);\n\n// Don't change the lines below\nconsole.log(calculateBMI(70, 1.75));\nconsole.log(calculateBMI(80, 1.8));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "MjIuODU3MTQyODU3MTQyODU4CjI0LjY5MTM1ODAyNDY5MTM1OAo=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap__validation_function": {
+      "id": "recap__validation_function",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Practice - Validation Function",
+      "body": "",
+      "task": "<p>Write a function named <code>isValid</code> that gets two string arguments, <code>username</code> and <code>password</code>.</p><p>The function will return <code>true</code> if the <code>username</code> and <code>password</code> are valid in the system, otherwise <code>false</code>.</p><p>Our system contains only two valid usernames - <code>\"admin\"</code> and <code>\"user\"</code>.</p><p>The valid password for username <code>\"user\"</code> is <code>\"qweasd\"</code>.</p><p>For username <code>\"admin\"</code> any password is valid!</p><blockquote><p>Bonus: Make the function an arrow function!</p></blockquote>",
+      "hints": [],
+      "starterCodes": {},
+      "solutionCodes": {
+        "js": "function isValid(username, password) {\n    if (username === 'admin' || (username === 'user' && password === 'qweasd')) {\n        return true\n    } else {\n        return false\n    }\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "game_overview": {
+      "id": "game_overview",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "Game Overview",
+      "body": "",
+      "task": "<p>FizzBuzz is a classic programming exercise for practicing logic and control flow. You loop from 1 up to a given limit and for each number:</p><ul><li data-list-item-id=\"e6b345c63e303f341d7419c2b2c76c2a3\">If divisible by 3, output \"Fizz.\"</li><li data-list-item-id=\"ec1b8bae1a799f2d78018bca3e0f73bb3\">If divisible by 7, output \"Buzz.\"</li><li data-list-item-id=\"e752aa2dab8750c3123fcb533dedd9834\">If divisible by both 3 and 7, output \"FizzBuzz.\"</li><li data-list-item-id=\"e6f1990bf6348957a5364a3bce664ca88\">Otherwise, output the number.</li></ul><p>You are given the input <code>num</code>.</p><p>Start by printing the welcome message:</p><pre><code class=\"language-python\">Welcome to FizzBuzz!</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let num = parseInt(inp); // Don't change this line\n\n// Type your code below"
+      },
+      "solutionCodes": {
+        "js": "let num = parseInt(inp); // Don't change this line\n\nconsole.log(\"Welcome to FizzBuzz!\");"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Welcome to FizzBuzz!\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "the_fizzbuzz_function": {
+      "id": "the_fizzbuzz_function",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "The FizzBuzz Function",
+      "body": "",
+      "task": "<p>Add a function named <code>fizzbuzz</code> that gets one number (<code>int</code>) as an argument, and:</p><ul><li>If the number is divisible by 3, return <code>\"Fizz\"</code>.</li><li>If the number is divisible by 7, return <code>\"Buzz\"</code>.</li><li>If the number is divisible by both 3 and 7, return <code>\"FizzBuzz\"</code>.</li><li>If none of the above conditions are met, return the number itself <strong>in a string format</strong>.</li></ul><p>Finally print the output of <code>fizzbuzz(num)</code> where <code>num</code> is the given input.</p><p>Keep everything from the previous step: the program must still print <code>Welcome to FizzBuzz!</code> on the first line, before the result.</p>",
+      "hints": [
+        "<p>Use String() function to convert number to string:</p><pre><code class=\"language-javascript\">stringNum = String(num)</code></pre>"
+      ],
+      "starterCodes": {
+        "js": "let num = parseInt(inp); // Don't change this line\n\nconsole.log(\"Welcome to FizzBuzz!\");\n\n// Type your code below"
+      },
+      "solutionCodes": {
+        "js": "let num = parseInt(inp); // Don't change this line\n\nconsole.log(\"Welcome to FizzBuzz!\");\n\nfunction fizzbuzz(number) {\n    let result = \"\"\n    if (number % 3 == 0) {\n        result += \"Fizz\"\n    }\n    if (number % 7 == 0) {\n        result += \"Buzz\"\n    }\n    if (result == \"\") {\n        result = String(number)\n    }\n    return result\n}\n\nconsole.log(fizzbuzz(num))"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKRml6ego=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKQnV6ego=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKNQo=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKRml6ekJ1enoK",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKQnV6ego=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMTYK",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKRml6ego=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "looping_the_numbers": {
+      "id": "looping_the_numbers",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "Looping The Numbers",
+      "body": "",
+      "task": "<p>Loop over the numbers from 1 to <code>num</code> (the given input), and each time use the function you created to calculate the FizzBuzz result and output it.</p><p>For example, for input of 7 output:</p><pre><code class=\"language-javascript\">Welcome to FizzBuzz!\n1\n2\nFizz\n4\n5\nFizz\nBuzz</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let num = parseInt(inp); // Don't change this line\n\n// Type your code below"
+      },
+      "solutionCodes": {
+        "js": "let num = parseInt(inp); // Don't change this line\n\nconsole.log(\"Welcome to FizzBuzz!\");\n\nfunction fizzbuzz(number) {\n    let result = \"\"\n    if (number % 3 == 0) {\n        result += \"Fizz\"\n    }\n    if (number % 7 == 0) {\n        result += \"Buzz\"\n    }\n    if (result == \"\") {\n        result = String(number)\n    }\n    return result\n}\n\nfor (let i = 1; i <= num; i++) {\n    console.log(fizzbuzz(i))\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoK",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoKNAo1CkZpenoKQnV6ego=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoKNAo1Cg==",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoKNAo1CkZpenoKQnV6ego4CkZpenoKMTAKMTEKRml6egoxMwpCdXp6CkZpenoKMTYKMTcKRml6egoxOQoyMApGaXp6QnV6ego=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoKNAo1CkZpenoKQnV6ego4CkZpenoKMTAKMTEKRml6egoxMwpCdXp6Cg==",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoKNAo1CkZpenoKQnV6ego4CkZpenoKMTAKMTEKRml6egoxMwpCdXp6CkZpenoKMTYK",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoKNAo1CkZpenoKQnV6ego4CkZpenoKMTAKMTEKRml6egoxMwpCdXp6CkZpenoKMTYKMTcKRml6egoxOQoyMApGaXp6QnV6egoyMgoyMwpGaXp6CjI1CjI2CkZpenoKQnV6egoyOQpGaXp6CjMxCjMyCkZpenoK",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "adding_the_twist": {
+      "id": "adding_the_twist",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "Adding The Twist",
+      "body": "",
+      "task": "<p>Add a small twist to the game:</p><p>Numbers that contain the digit \"3\" but aren't divisible by 3 or 7 will output <strong><code>Almost Fizz</code></strong></p><blockquote><p>To check if a string contains a char, use <strong><code>includes()</code></strong>. For instance, <code>word.includes('a')</code> returns <code>true</code> if it includes the character and <code>false</code> if it does not.</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let num = parseInt(inp); // Don't change this line\n\n// Type your code below"
+      },
+      "solutionCodes": {
+        "js": "let num = parseInt(inp); // Don't change this line\n\nconsole.log(\"Welcome to FizzBuzz!\");\n\nfunction fizzbuzz(number) {\n    let result = \"\"\n    if (number % 3 == 0) {\n        result += \"Fizz\"\n    }\n    if (number % 7 == 0) {\n        result += \"Buzz\"\n    }\n    if (result == \"\") {\n        result = String(number)\n        if (result.includes(\"3\")) {\n            result = \"Almost Fizz\"\n        }\n    }\n    return result\n}\n\nfor (let i = 1; i <= num; i++) {\n    console.log(fizzbuzz(i))\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoK",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoKNAo1CkZpenoKQnV6ego=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoKNAo1Cg==",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoKNAo1CkZpenoKQnV6ego4CkZpenoKMTAKMTEKRml6egpBbG1vc3QgRml6egpCdXp6CkZpenoKMTYKMTcKRml6egoxOQoyMApGaXp6QnV6ego=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoKNAo1CkZpenoKQnV6ego4CkZpenoKMTAKMTEKRml6egpBbG1vc3QgRml6egpCdXp6Cg==",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoKNAo1CkZpenoKQnV6ego4CkZpenoKMTAKMTEKRml6egpBbG1vc3QgRml6egpCdXp6CkZpenoKMTYK",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "V2VsY29tZSB0byBGaXp6QnV6eiEKMQoyCkZpenoKNAo1CkZpenoKQnV6ego4CkZpenoKMTAKMTEKRml6egpBbG1vc3QgRml6egpCdXp6CkZpenoKMTYKMTcKRml6egoxOQoyMApGaXp6QnV6egoyMgpBbG1vc3QgRml6egpGaXp6CjI1CjI2CkZpenoKQnV6egoyOQpGaXp6CkFsbW9zdCBGaXp6CkFsbW9zdCBGaXp6CkZpenoK",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "declaring_an_array": {
+      "id": "declaring_an_array",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Declaring an Array",
+      "body": "<p>An array is a collection of items, and it can contain values of different types, such as numbers, strings, or even other arrays. Arrays are created using square brackets <code>[]</code>, and the items inside the array are separated with commas.</p><p>Here is an example of how to create an array:</p><pre><code class=\"language-javascript\">let myArray = [1, 2, \"three\", true];</code></pre><p>To check the length of the array, we can use the <code>length</code> property:</p><pre><code class=\"language-javascript\">let length = myArray.length;</code></pre><p>The variable <code>length</code> will hold 4 because there are 4 elements in the array.</p>",
+      "task": "<p>Create an array called <code>shoppingList</code> that contains the following items: <code>bread</code>, <code>eggs</code>, <code>milk</code>, and <code>butter</code>.</p><p>Output the array in the end.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": "let shoppingList = [\"bread\", \"eggs\", \"milk\", \"butter\"];\n\nconsole.log(shoppingList)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ \"bread\", \"eggs\", \"milk\", \"butter\" ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "accessing_array_elements": {
+      "id": "accessing_array_elements",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Accessing Array Elements",
+      "body": "<p>In JavaScript, we use arrays to store multiple values in a single variable. Each value in an array is called an element, and each element has an index. The indices start from <code>0</code> to the length of the array minus one. For example, take a look at the next array:&nbsp;</p><pre><code class=\"language-javascript\">let myArray = ['a', 'b', 'c', 'd', 'e', 'f', 'g']</code></pre><ul><li>Element <code>a</code> is at index 0</li><li>Element <code>b</code> is at index 1</li><li>...</li><li>Element <code>g</code> is at index 6</li></ul><p>To access an element of an array, we can use its index within square brackets. For example, to access the first element of an array named <code>myArray</code>, we would use <code>myArray[0]</code>.</p><p>Here's an example:</p><pre><code class=\"language-javascript\">let myArray = [10, 20, 30, 40, 50]\nlet element = myArray[2]</code></pre><p>The variable <code>element</code> will hold the value <code>30</code> because it accesses the third element (which has an index of 2).</p>",
+      "task": "<p>Create a function named <code>values</code> that receives an array as an argument and prints all of the items in the array one after the other.</p><p>To iterate over an array use the <code>.length</code> property inside the <code>for</code> statement:</p><pre><code class=\"language-javascript\">let myArray = [10, 20, 30, 40, 50]\nfor (let i = 0; i &lt; myArray.length; i++) {\n    console.log(myArray[i]);\n}</code></pre><p>This way <code>i</code> will iterate from 0 to <code>myArray.length</code> (not including) which is exactly all of the array indices.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function values(arr) {\n    // Write code here\n}"
+      },
+      "solutionCodes": {
+        "js": "function values(arr) {\n    for (let i = 0; i < arr.length; i++) {\n        console.log(arr[i]);\n    }\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "MQoyCjMKCg==",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "dGVzdAozLjIKOTkKCg==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "modifying_arrays": {
+      "id": "modifying_arrays",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Modifying Arrays",
+      "body": "<p>In addition to accessing the elements of an array, you can also modify them. To modify a specific element in an array, you can assign a new value to it using its index.</p><p>Here's an example:</p><pre><code class=\"language-javascript\">let myArray = [\"apple\", \"banana\", \"cherry\"]\nmyArray[1] = \"orange\";\nconsole.log(myArray);</code></pre><p>Output:</p><pre><code class=\"language-javascript\">[\"apple\", \"orange\", \"cherry\"]</code></pre><p><code>banana</code> was changed to an <code>orange</code></p>",
+      "task": "<p>Create a function named <code>changeElement</code> that receives 3 arguments:</p><ul><li>First argument is an array</li><li>Second argument is an index</li><li>Third argument is a new element</li></ul><p>The function will <strong>return</strong> the modified array by changing the element in an index that is stored in the second argument with the value in the third argument.</p><p>For example, with the following arguments: <code>changeElement([1, 2, 3], 0, 9)</code> the function will return <code>[9, 2, 3]</code></p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function changeElement(arr, index, newElement) {\n    // Write code here\n}"
+      },
+      "solutionCodes": {
+        "js": "function changeElement(arr, index, newElement) {\n    arr[index] = newElement;\n    return arr;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "array_methods_part_1": {
+      "id": "array_methods_part_1",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Array Methods Part 1",
+      "body": "<p>Arrays have built-in methods for common operations. Call a method like this:</p><pre><code class=\"language-javascript\">someArray.method()</code></pre><p>Basic methods:</p><ul><li><code>push(element)</code>: adds an element to the end of the array</li><li><code>pop()</code>: removes and returns the last element</li><li><code>shift()</code>: removes and returns the first element</li><li><code>unshift(element)</code>: adds an element to the beginning of the array</li></ul><p>Example of <code>push</code>:</p><pre><code class=\"language-javascript\">let myArray = [\"orange\", \"banana\", \"apple\"];\nmyArray.push(\"strawberry\");\nconsole.log(myArray);</code></pre><p>This outputs <code>[\"orange\", \"banana\", \"apple\", \"strawberry\"]</code>.</p><p>Example of <code>pop</code>:</p><pre><code class=\"language-javascript\">let myArray = [1, 2, 3, 4, 5];\nlet lastElement = myArray.pop();\nconsole.log(myArray);\nconsole.log(lastElement);</code></pre><p>This outputs <code>[1, 2, 3, 4]</code> and <code>5</code>.</p><p>Example of <code>shift</code>:</p><pre><code class=\"language-javascript\">let myArray = [1, 2, 3, 4, 5];\nlet firstElement = myArray.shift();\nconsole.log(myArray);\nconsole.log(firstElement);</code></pre><p>This outputs <code>[2, 3, 4, 5]</code> and <code>1</code>.</p><p>Example of <code>unshift</code>:</p><pre><code class=\"language-javascript\">let myArray = [1, 2, 3, 4, 5];\nmyArray.unshift(0);\nconsole.log(myArray);</code></pre><p>This outputs <code>[0, 1, 2, 3, 4, 5]</code>.</p>",
+      "task": "<p>Create a function named <code>swapEnds</code> that receives one argument:</p><ul><li>An array</li></ul><p>The function swaps the first and the last elements of the array and returns the modified array.</p><p>For example with the following arguments: <code>swapEnds([1, 2, 3, 4])</code> the function will return <code>[4, 2, 3, 1]</code></p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function swapEnds(arr) {\n    // Write code here\n}"
+      },
+      "solutionCodes": {
+        "js": "function swapEnds(arr) {\n    if (arr.length < 2) {\n        return arr;\n    }\n    let first = arr.shift();\n    let last = arr.pop();\n    arr.unshift(last);\n    arr.push(first);\n    return arr;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "array_methods_part_2": {
+      "id": "array_methods_part_2",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Array Methods Part 2",
+      "body": "<p>More built-in array methods:</p><ul><li><code>sort()</code>: sorts the elements of an array.</li><li><code>reverse()</code>: reverses the order of elements in an array.</li><li><code>indexOf(element)</code>: returns the index of the first occurrence of an element, or -1 if not found.</li><li><code>lastIndexOf(element)</code>: returns the index of the last occurrence of an element, or -1 if not found.</li><li><code>includes(element)</code>: returns <code>true</code> if the array contains the element, otherwise <code>false</code>.</li></ul><p>Example of <code>sort</code>:</p><pre><code class=\"language-javascript\">let myArray = [\"orange\", \"banana\", \"apple\"];\nmyArray.sort();\nconsole.log(myArray);</code></pre><p>This outputs <code>[\"apple\", \"banana\", \"orange\"]</code>.</p><p>Example of <code>reverse</code>:</p><pre><code class=\"language-javascript\">let myArray = [1, 2, 3, 4, 5];\nmyArray.reverse();\nconsole.log(myArray);</code></pre><p>This outputs <code>[5, 4, 3, 2, 1]</code>.</p><p>Example of <code>indexOf</code>:</p><pre><code class=\"language-javascript\">let myArray = [10, 20, 30, 40, 50, 30];\nlet index = myArray.indexOf(30);\nconsole.log(index);</code></pre><p>This outputs <code>2</code>.</p><p>Example of <code>lastIndexOf</code>:</p><pre><code class=\"language-javascript\">let myArray = [10, 20, 30, 40, 50, 30];\nlet index = myArray.lastIndexOf(30);\nconsole.log(index);</code></pre><p>This outputs <code>5</code>.</p><p>Example of <code>includes</code>:</p><pre><code class=\"language-javascript\">let myArray = [\"apple\", \"banana\", \"orange\"];\nlet hasBanana = myArray.includes(\"banana\");\nconsole.log(hasBanana);</code></pre><p>This outputs <code>true</code>.</p>",
+      "task": "<p>Create a function named <code>findElement</code> that receives two arguments:</p><ul><li>An array of numbers</li><li>A number to search for</li></ul><p>The function should do the following:</p><ol><li>Check if the array includes the number using the <code>includes</code> method.</li><li>If the number is found, return the index of its first occurrence using the <code>indexOf</code> method.</li><li>If the number is not found, return -1.</li></ol><p>For example:</p><ul><li><code>findElement([1, 2, 3, 4, 5], 3)</code> should return 2</li><li><code>findElement([1, 2, 3, 4, 5], 6)</code> should return -1</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function findElement(arr, num) {\n    // Write code here\n}"
+      },
+      "solutionCodes": {
+        "js": "function findElement(arr, num) {\n    if (arr.includes(num)) {\n        return arr.indexOf(num);\n    } else {\n        return -1;\n    }\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap__array_processor": {
+      "id": "recap__array_processor",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Practice - Array Processor",
+      "body": "",
+      "task": "<p>Write a function named <code>processArray</code> that takes an array of numbers as an argument. The function should do the following:</p><ol><li data-list-item-id=\"eda5c8676a1f76b68b8888dcf40ef3a3b\">Remove the last element from the array.</li><li data-list-item-id=\"e8e30a9dd86bc41911fb0bbf07c0438ba\">Add the number 10 to the end of the array.</li><li data-list-item-id=\"edb9fba0bf88627ead82f1465d023133c\">Check if the array includes the number 5. If it does, replace it with the number 50.</li><li data-list-item-id=\"e20b2d62d913a7e3b5e457f9b9dc189c3\">Reverse the order of the elements in the array.</li><li data-list-item-id=\"e5b9a480506376c6a59fcc1e654b043c8\">Return the modified array.</li></ol><p>For example:</p><ul><li data-list-item-id=\"ec84ba9794029fe4143ddfa53c3f5c7d0\"><code>processArray([1, 2, 3, 4, 5, 6])</code> should return <code>[10, 50, 4, 3, 2, 1]</code></li><li data-list-item-id=\"ea229f160febe689cff1e3ad089594643\"><code>processArray([9, 6, 3, 12])</code> should return <code>[10, 3, 6, 9]</code></li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function processArray(arr) {\n  // Write code here\n}"
+      },
+      "solutionCodes": {
+        "js": "function processArray(arr) {\n  arr.pop();\n  arr.push(10);\n  if (arr.includes(5)) {\n    arr[arr.indexOf(5)] = 50;\n  }\n  arr.reverse();\n  return arr;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "iterating_over_arrays": {
+      "id": "iterating_over_arrays",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "Iterating Over Arrays",
+      "body": "<p>Iteration means stepping through elements in sequence one by one.</p><p>The most common way to iterate over an array is a <code>for</code> loop with <code>.length</code>:</p><pre><code class=\"language-javascript\">let fruits = [\"apple\", \"banana\", \"orange\"];\nfor (let i = 0; i &lt; fruits.length; i++) {\n    console.log(fruits[i]);\n}</code></pre><p>Output:</p><pre><code class=\"language-javascript\">apple\nbanana\norange</code></pre>",
+      "task": "<p>Create a program that receives an array of strings as input (<strong>given</strong>), and prints a new array containing only the words <strong>longer than</strong> 5 characters</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let arr = inp.split(\", \"); // Don't change this line\n// Write your code below"
+      },
+      "solutionCodes": {
+        "js": "let arr = inp.split(\", \"); // Don't change this line\n\nlet newArr = [];\nfor (let i = 0; i < arr.length; i++) {\n    if (arr[i].length > 5) {\n        newArr.push(arr[i]);\n    }\n}\nconsole.log(newArr);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ \"Alexander\", \"Rachel\" ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ \"Elephant\", \"Not an Animal\" ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "the_foreach_method": {
+      "id": "the_foreach_method",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "The forEach Method",
+      "body": "<p>The <code>forEach</code> method loops through an array and passes each item and its index to a callback.</p><p>With a regular <code>for</code> loop:</p><pre><code class=\"language-javascript\">let fruits = [\"apple\", \"banana\", \"orange\"];\nfor (let i = 0; i &lt; fruits.length; i++) {\n    console.log(`Index ${i}: ${fruits[i]}`);\n}</code></pre><p><code>forEach</code> gives you both the value and index directly:</p><pre><code class=\"language-javascript\">let fruits = [\"apple\", \"banana\", \"orange\"];\nfruits.forEach((fruit, index) =&gt; {\n    console.log(`Index ${index}: ${fruit}`);\n});</code></pre><p>Both examples output:</p><pre><code class=\"language-javascript\">Index 0: apple\nIndex 1: banana\nIndex 2: orange</code></pre>",
+      "task": "<p>Write a program that receives an array of numbers as input (<strong>given</strong>), and prints an array of the numbers that are either below 50 or are divisible by 5. Use the <code>forEach</code> method.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let arr = inp.split(\",\").map(Number); // Don't change this line\n\n// Write your code below"
+      },
+      "solutionCodes": {
+        "js": "let arr = inp.split(\", \").map(Number); // Don't change this line\n\nlet newArr = [];\narr.forEach((num, index) => {\n    if (num < 50 || num % 5 === 0) {\n        newArr.push(num);\n    }\n});\nconsole.log(newArr);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[\n  1, 2, 3, 4,  5,\n  6, 7, 8, 9, 10\n]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 23, 5555 ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 500, 600, 700 ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "forof_loop": {
+      "id": "forof_loop",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "for...of Loop",
+      "body": "<p>The <code>for...of</code> loop iterates over the values of iterable objects like arrays, strings, maps, and sets. Unlike <code>forEach</code>, it supports <code>break</code> and <code>continue</code>.</p><p>Syntax:</p><pre><code class=\"language-javascript\">for (const element of iterable) {\n    // Code to be executed for each element\n}</code></pre><ul><li><code>element</code>: receives the next value on each iteration.</li><li><code>iterable</code>: the object being iterated over (such as an array or string).</li></ul><p>Example with an array:</p><pre><code class=\"language-javascript\">const fruits = [\"apple\", \"banana\", \"orange\"];\n\nfor (const fruit of fruits) {\n    console.log(fruit);\n}</code></pre><p>Output:</p><pre><code class=\"language-javascript\">apple\nbanana\norange</code></pre><p>Example with a string:</p><pre><code class=\"language-javascript\">const text = \"hello\";\n\nfor (const char of text) {\n    console.log(char);\n}</code></pre><p>Output:</p><pre><code class=\"language-javascript\">h\ne\nl\nl\no</code></pre><p>Use <code>for...of</code> when you want a short loop and do not need each element's index.</p>",
+      "task": "<p>Write a function named <code>countVowels</code> that takes a string as an argument and returns the number of vowels (a, e, i, o, u) in the string. Use a <code>for...of</code> loop to iterate over the characters of the string.</p><p>For example:</p><ul><li><code>countVowels(\"hello\")</code> should return 2</li><li><code>countVowels(\"javascript\")</code> should return 3</li></ul><blockquote><p>Count also upper letters!</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function countVowels(str) {\n    // Write code here\n}"
+      },
+      "solutionCodes": {
+        "js": "function countVowels(str) {\n    let count = 0;\n    let vowels = [\"a\", \"e\", \"i\", \"o\", \"u\", \"A\", \"E\", \"I\", \"O\", \"U\"];\n    for (let char of str) {\n        if (vowels.includes(char)) {\n            count++;\n        }\n    }\n    return count;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap__p_counter": {
+      "id": "recap__p_counter",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "Practice - P Counter",
+      "body": "",
+      "task": "<p>Create a program that receives a string as input (<strong>given</strong>), and it prints how many times the character <code>p</code> is in the string.</p><p>Some chars might be upper cased, use <code>char.toLowerCase()</code> to convert it to lower cased.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let text = inp;\n// Write your code below"
+      },
+      "solutionCodes": {
+        "js": "let text = inp;\nlet count = 0;\nfor (const char of text) {\n    if (char.toLowerCase() === 'p') {\n        count++;\n    }\n}\nconsole.log(count);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "3\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "9\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "array_slicing": {
+      "id": "array_slicing",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "Array Slicing",
+      "body": "<p>Slicing allows us to extract portions of an array using the following syntax: <code>arr.slice(start, stop)</code>. For example, consider this array:</p><pre><code class=\"language-javascript\">let numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];</code></pre><p>Getting a portion of the array:</p><pre><code class=\"language-javascript\">console.log(numbers.slice(2, 6));\n// Output: [2, 3, 4, 5]</code></pre><p>This gets elements from index 2 (inclusive) to index 6 (exclusive)</p><p>Omitting stop parameter:</p><pre><code class=\"language-javascript\">console.log(numbers.slice(5));\n// Output: [5, 6, 7, 8, 9]</code></pre><p>When stop is omitted, slice goes until the end</p>",
+      "task": "<p>Create a program that receives an array as input (<strong>given</strong>) and prints the following sliced arrays:</p><ul><li>For odd-length arrays: take the middle item and one item on each side (3 items total)</li><li>For even-length arrays: take the two middle items</li></ul><p>For this challenge, use <code>Math.floor()</code> because array slicing only works with whole numbers.</p><blockquote><p>Example, <code>Math.floor(5.5)</code> will return 5 as it find the floor of a float number</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let arr = inp.split(\", \").map(Number);\n// Write your code below"
+      },
+      "solutionCodes": {
+        "js": "let arr = inp.split(\", \").map(Number);\nif (arr.length % 2 === 0) {\n    let arrMid = arr.slice(Math.floor(arr.length/2-1), Math.floor(arr.length/2+1));\n    console.log(arrMid);\n} else {\n    let arrMid = arr.slice(Math.floor(arr.length/2-1), Math.floor(arr.length/2+2));\n    console.log(arrMid);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 2, 3, 4 ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 30, 40 ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 200, 300 ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 7, 6, 5 ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "array_methods_part_3": {
+      "id": "array_methods_part_3",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "Array Methods Part 3",
+      "body": "<p>Here are a few more useful array methods:</p><p>1. <code>concat()</code>: Combines two or more arrays and returns a new array, without modifying the original arrays.</p><pre><code class=\"language-javascript\">let arr1 = [1, 2];\nlet arr2 = [3, 4];\nlet combined = arr1.concat(arr2);\nconsole.log(combined); // Output: [1, 2, 3, 4]</code></pre><p>2. <code>join(separator)</code>: Joins all elements of an array into a string, separated by the specified separator (optional).</p><pre><code class=\"language-javascript\">let fruits = [\"apple\", \"banana\", \"orange\"];\nlet joined = fruits.join(\", \");\nconsole.log(joined); // Output: \"apple, banana, orange\"</code></pre><p>3. <code>slice(start, end)</code>: Extracts a section of an array and returns a new array. The <code>start</code> index is inclusive, and the <code>end</code> index is exclusive.</p><pre><code class=\"language-javascript\">let numbers = [1, 2, 3, 4, 5];\nlet sliced = numbers.slice(1, 4);\nconsole.log(sliced); // Output: [2, 3, 4]</code></pre><p>4. <code>splice(start, deleteCount, item1, item2, ...)</code>: Changes the contents of an array by removing, replacing, or adding elements. It modifies the original array and returns an array containing the deleted elements (if any).</p><pre><code class=\"language-javascript\">let numbers = [1, 2, 3, 4, 5];\nlet removed = numbers.splice(2, 2, 6, 7);\nconsole.log(numbers); // Output: [1, 2, 6, 7, 5]\nconsole.log(removed); // Output: [3, 4]</code></pre><p>5. <code>split(separator, limit)</code>: Splits a string into an array of substrings based on the specified separator. The original string is <strong>not</strong> modified. The optional <code>limit</code> parameter sets the maximum number of elements in the returned array, and the rest of the string is left out.</p><pre><code class=\"language-javascript\">let text = \"apple,banana,orange\";\r\nlet result = text.split(\",\");\r\nconsole.log(result); \r\n// Output: [\"apple\", \"banana\", \"orange\"]\r\n\r\nlet limited = text.split(\",\", 2);\r\nconsole.log(limited);\r\n// Output: [\"apple\", \"banana\"]</code></pre>",
+      "task": "<p>You are given an array <code>numbers = [1, 2, 3, 4, 5]</code>. Perform the following steps and print the results directly:</p><ol><li>Use <code>concat()</code> to add <code>[6, 7, 8]</code> to the end of the array and print the result.</li><li>Use <code>join()</code> to convert the result of <code>concat()</code> into a string separated by commas and print it.</li><li>Use <code>slice()</code> to extract the first three elements from the original <code>numbers</code> array and print them.</li><li>Use <code>splice()</code> to replace the second element of <code>numbers</code> with <code>99</code> and print the modified <code>numbers</code> array.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let numbers = [1, 2, 3, 4, 5];"
+      },
+      "solutionCodes": {
+        "js": "let numbers = [1, 2, 3, 4, 5];\n\n// Step 1: Use concat() to add [6, 7, 8] and print the result\nconsole.log(numbers.concat([6, 7, 8]));\n\n// Step 2: Use join() to convert the result into a string separated by commas and print it\nconsole.log(numbers.concat([6, 7, 8]).join(\",\"));\n\n// Step 3: Use slice() to extract the first three elements from the original array and print them\nconsole.log(numbers.slice(0, 3));\n\n// Step 4: Use splice() to replace the second element with 99 and print the modified array\nnumbers.splice(1, 1, 99);\nconsole.log(numbers);\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "WwogIDEsIDIsIDMsIDQsCiAgNSwgNiwgNywgOApdCjEsMiwzLDQsNSw2LDcsOApbIDEsIDIsIDMgXQpbIDEsIDk5LCAzLCA0LCA1IF0K",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "array_methods_part_4": {
+      "id": "array_methods_part_4",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "Array Methods Part 4",
+      "body": "<p>Here are three more array methods:</p><p>1. <code>map(callback)</code>: Creates a new array with the results of calling a function on every element.</p><pre><code class=\"language-javascript\">let numbers = [1, 2, 3];\nlet doubled = numbers.map(num =&gt; num * 2);\nconsole.log(doubled); // Output: [2, 4, 6]</code></pre><p>2. <code>filter(callback)</code>: Creates a new array with all elements that pass the test function.</p><pre><code class=\"language-javascript\">let numbers = [1, 2, 3, 4, 5];\nlet evenNumbers = numbers.filter(num =&gt; num % 2 === 0);\nconsole.log(evenNumbers); // Output: [2, 4]</code></pre><p>3. <code>reduce(callback, initialValue)</code>: Runs a reducer function on each element to produce a single value.</p><pre><code class=\"language-javascript\">let numbers = [1, 2, 3, 4];\nlet sum = numbers.reduce((acc, num) =&gt; acc + num, 0);\nconsole.log(sum); // Output: 10</code></pre>",
+      "task": "<p>You are given an array <code>numbers = [1, 2, 3, 4, 5]</code>. Perform the following steps and print the results directly:</p><ol><li>Use <code>map()</code> to create a new array where each number is multiplied by 3, and print the result.</li><li>Use <code>filter()</code> to create a new array that only includes numbers greater than 3, and print the result.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let numbers = [1, 2, 3, 4, 5];"
+      },
+      "solutionCodes": {
+        "js": "let numbers = [1, 2, 3, 4, 5];\n\n// Step 1: Use map() to multiply each number by 3 and print the result\nconsole.log(numbers.map(num => num * 3));\n\n// Step 2: Use filter() to include only numbers greater than 3 and print the result\nconsole.log(numbers.filter(num => num > 3));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "WyAzLCA2LCA5LCAxMiwgMTUgXQpbIDQsIDUgXQo=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "membership_testing": {
+      "id": "membership_testing",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "Membership Testing",
+      "body": "<p>You can check whether an element is in an array or not using the <code>indexOf()</code> method:</p><pre><code class=\"language-javascript\">const arr = [\"a\", \"b\", \"c\"];\nconsole.log(arr.indexOf(\"b\")); // Output: 1\nconsole.log(arr.indexOf(\"d\")); // Output: -1</code></pre><p>If the element is not found, <code>indexOf()</code> returns -1.</p><blockquote><p>You can also use the <code>includes()</code> method that was learned before!</p></blockquote>",
+      "task": "<p>Create a program that receives two arrays of numbers as input (<strong>given</strong>) and prints a new array of all elements that are in the first array but NOT in the second array.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let arr1 = inp[0].split(\", \").map(Number);\nlet arr2 = inp[1].split(\", \").map(Number);\n// Write your code below"
+      },
+      "solutionCodes": {
+        "js": "let arr1 = inp[0].split(\", \").map(Number);\nlet arr2 = inp[1].split(\", \").map(Number);\nlet result = [];\nfor (let i = 0; i < arr1.length; i++) {\n    if (!arr2.includes(arr1[i])) {\n        result.push(arr1[i]);\n    }\n}\nconsole.log(result);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 1, 2, 5 ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 10, 30, 40 ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 5, 10, 20 ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "[ 100, 200 ]\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "add_item": {
+      "id": "add_item",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 13,
+      "chapterTitle": "Chapter 13",
+      "title": "Project: Grocery List Tracker - Add Item",
+      "body": "<p>In this project, you will build a <strong>Grocery List Tracker</strong> that lets users add items, remove items, and view their shopping list.</p>\n",
+      "task": "<p>Now, add a function named <code>addItem</code> that gets a string (the item) and pushes it into the ingredients list.</p><p>In the end, the function will output:</p><pre><code class=\"language-javascript\">Milk added to the grocery list.</code></pre><p>For the input <code>\"Milk\"</code>.</p><p>&nbsp;</p><p>Add the following code at the end of your code to test it:</p><pre><code class=\"language-javascript\">addItem(\"Milk\");\naddItem(\"Bread\");\naddItem(\"Eggs\");</code></pre>",
+      "hints": [],
+      "starterCodes": {},
+      "solutionCodes": {
+        "js": "// Grocery list array\nlet groceryList = [];\n\n// Function to add an item to the grocery list\nfunction addItem(item) {\n\tgroceryList.push(item);\n\tconsole.log(`${item} added to the grocery list.`);\n}\n\naddItem(\"Milk\");\naddItem(\"Bread\");\naddItem(\"Eggs\");"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "TWlsayBhZGRlZCB0byB0aGUgZ3JvY2VyeSBsaXN0LgpCcmVhZCBhZGRlZCB0byB0aGUgZ3JvY2VyeSBsaXN0LgpFZ2dzIGFkZGVkIHRvIHRoZSBncm9jZXJ5IGxpc3QuCg==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "remove_item": {
+      "id": "remove_item",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 13,
+      "chapterTitle": "Chapter 13",
+      "title": "Project: Grocery List Tracker - Remove Item",
+      "body": "",
+      "task": "<p>Now, add a function named <code>removeItem</code> that gets a string (the item) and removes it from the list.</p><p>In the end, the function will output:</p><pre><code class=\"language-javascript\">Milk removed from the grocery list.</code></pre><p>For the input <code>\"Milk\"</code>.</p><p>And if the item does not exist in the list:</p><pre><code class=\"language-javascript\">Milk is not in the grocery list.</code></pre><p>&nbsp;</p><p>&nbsp;</p><p>Add the following code at the end of your code to test it (instead of the previous testing code):</p><pre><code class=\"language-javascript\">addItem(\"Milk\");\naddItem(\"Bread\");\naddItem(\"Eggs\");\nremoveItem(\"Bread\");\nremoveItem(\"Cheese\");</code></pre>",
+      "hints": [],
+      "starterCodes": {},
+      "solutionCodes": {
+        "js": "// Grocery list array\nlet groceryList = [];\n\n// Function to add an item to the grocery list\nfunction addItem(item) {\n\tgroceryList.push(item);\n\tconsole.log(`${item} added to the grocery list.`);\n}\n\n// Function to remove an item from the grocery list\nfunction removeItem(item) {\n\tconst index = groceryList.indexOf(item);\n\tif (index !== -1) {\n\t\tgroceryList.splice(index, 1);\n\t\tconsole.log(`${item} removed from the grocery list.`);\n\t} else {\n\t\tconsole.log(`${item} is not in the grocery list.`);\n\t}\n}\n\naddItem(\"Milk\");\naddItem(\"Bread\");\naddItem(\"Eggs\");\nremoveItem(\"Bread\");\nremoveItem(\"Cheese\");"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "TWlsayBhZGRlZCB0byB0aGUgZ3JvY2VyeSBsaXN0LgpCcmVhZCBhZGRlZCB0byB0aGUgZ3JvY2VyeSBsaXN0LgpFZ2dzIGFkZGVkIHRvIHRoZSBncm9jZXJ5IGxpc3QuCkJyZWFkIHJlbW92ZWQgZnJvbSB0aGUgZ3JvY2VyeSBsaXN0LgpDaGVlc2UgaXMgbm90IGluIHRoZSBncm9jZXJ5IGxpc3QuCg==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "view_list": {
+      "id": "view_list",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 13,
+      "chapterTitle": "Chapter 13",
+      "title": "Project: Grocery List Tracker - View List",
+      "body": "",
+      "task": "<p>Now, add a function named <code>viewList</code> that gets no arguments and prints the grocery list.</p><p>The function will output:</p><pre><code class=\"language-javascript\">Grocery List:\n1. Milk\n2. Eggs\n3. Butter</code></pre><p>For a list with the following items <code>[\"Milk\", \"Eggs\", \"Butter\"]</code>.</p><p>If the list is empty output:</p><pre><code class=\"language-javascript\">The grocery list is empty.</code></pre><p>&nbsp;</p><p>&nbsp;</p><p>Add the following code at the end of your code to test it (instead of the previous testing code):</p><pre><code class=\"language-javascript\">viewList();\naddItem(\"Milk\");\naddItem(\"Bread\");\naddItem(\"Eggs\");\nviewList();\nremoveItem(\"Bread\");\nviewList();\nremoveItem(\"Cheese\");</code></pre>",
+      "hints": [],
+      "starterCodes": {},
+      "solutionCodes": {
+        "js": "// Grocery list array\nlet groceryList = [];\n\n// Function to add an item to the grocery list\nfunction addItem(item) {\n\tgroceryList.push(item);\n\tconsole.log(`${item} added to the grocery list.`);\n}\n\n// Function to remove an item from the grocery list\nfunction removeItem(item) {\n\tconst index = groceryList.indexOf(item);\n\tif (index !== -1) {\n\t\tgroceryList.splice(index, 1);\n\t\tconsole.log(`${item} removed from the grocery list.`);\n\t} else {\n\t\tconsole.log(`${item} is not in the grocery list.`);\n\t}\n}\n\n// Function to view the current grocery list\nfunction viewList() {\n\tif (groceryList.length === 0) {\n\t\tconsole.log(\"The grocery list is empty.\");\n\t} else {\n\t\tconsole.log(\"Grocery List:\");\n\t\tgroceryList.forEach((item, index) => console.log(`${index + 1}. ${item}`));\n\t}\n}\n\nviewList();\naddItem(\"Milk\");\naddItem(\"Bread\");\naddItem(\"Eggs\");\nviewList();\nremoveItem(\"Bread\");\nviewList();\nremoveItem(\"Cheese\");"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "VGhlIGdyb2NlcnkgbGlzdCBpcyBlbXB0eS4KTWlsayBhZGRlZCB0byB0aGUgZ3JvY2VyeSBsaXN0LgpCcmVhZCBhZGRlZCB0byB0aGUgZ3JvY2VyeSBsaXN0LgpFZ2dzIGFkZGVkIHRvIHRoZSBncm9jZXJ5IGxpc3QuCkdyb2NlcnkgTGlzdDoKMS4gTWlsawoyLiBCcmVhZAozLiBFZ2dzCkJyZWFkIHJlbW92ZWQgZnJvbSB0aGUgZ3JvY2VyeSBsaXN0LgpHcm9jZXJ5IExpc3Q6CjEuIE1pbGsKMi4gRWdncwpDaGVlc2UgaXMgbm90IGluIHRoZSBncm9jZXJ5IGxpc3QuCg==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "number_pyramid": {
+      "id": "number_pyramid",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 14,
+      "chapterTitle": "Chapter 14",
+      "title": "Number Pyramid",
+      "body": "<p>Arithmetic operations can also be done on strings. For example:</p><pre><code class=\"language-javascript\">let str1 = \"aaa\" + \"b\";</code></pre><p><code>str1</code> will hold <code>\"aaab\"</code></p><p>This is the same as:</p><pre><code class=\"language-javascript\">let str1 = \"aaa\";\nstr1 += \"b\";</code></pre><p>Also, we can even use multiplications with <code>repeat()</code>:</p><pre><code class=\"language-javascript\">let str1 = \"a\".repeat(10);</code></pre><p><code>str1</code> will hold <code>\"aaaaaaaaaa\"</code></p>",
+      "task": "<p>Each test case provides one <strong>odd</strong> whole number as input.<br>Print an <strong>n-pyramid</strong> using <code>*</code>:</p><h4>1-pyramid</h4><pre><code class=\"language-javascript\">*</code></pre><h4>5-pyramid</h4><pre><code class=\"language-javascript\">*\n***\n*****</code></pre><h4>7-pyramid</h4><pre><code class=\"language-javascript\">*\n***\n*****\n*******</code></pre><h4>Input</h4><ul><li><strong>odd</strong> integer <code>n</code> from user</li><li>1 &lt;= <code>n</code> &lt; 1000</li></ul><h4>Tips</h4><ul><li>Start from small triangles</li><li>Check the hint if you get stuck</li></ul><blockquote><p><code>n</code> is the number of <code>*</code> in the bottom row.</p></blockquote>",
+      "hints": [
+        "<p>Note that for a pyramid of size <code>n</code> you have <code>(n / 2) + 1</code> rows, so:</p><pre><code class=\"language-python\">let n = ... // Given input\nlet rows = parseInt(n / 2) + 1\nfor (let i = 0; i &lt; rows; i++) {\n\t...</code></pre><p>Each iteration of the loop prints part of the pyramid from top to bottom, use <code>i</code> and <code>n</code></p><p>You can also use <code>Math.floor()</code>:</p><pre><code class=\"language-javascript\">let rows = Math.floor(n / 2) + 1</code></pre>"
+      ],
+      "starterCodes": {
+        "js": "let n = parseInt(inp); // Don't change this line"
+      },
+      "solutionCodes": {
+        "js": "let n = parseInt(inp); // Don't change this line\n\nlet rows = parseInt(n / 2) + 1;\nfor (let i = 0; i < rows; i++) {\n    let stars = \"\";\n    stars += \"*\".repeat(2 * (i + 1) - 1);\n    console.log(stars);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "KgoqKioK",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "KgoqKioKKioqKioK",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "KgoqKioKKioqKioKKioqKioqKgo=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "KgoqKioKKioqKioKKioqKioqKgoqKioqKioqKioKKioqKioqKioqKioKKioqKioqKioqKioqKgo=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Kgo=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "KgoqKioKKioqKioKKioqKioqKgoqKioqKioqKioKKioqKioqKioqKioKKioqKioqKioqKioqKgoqKioqKioqKioqKioqKioKKioqKioqKioqKioqKioqKioKKioqKioqKioqKioqKioqKioqKgoqKioqKioqKioqKioqKioqKioqKioK",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "double_the_odds": {
+      "id": "double_the_odds",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 14,
+      "chapterTitle": "Chapter 14",
+      "title": "Double The Odds",
+      "body": "",
+      "task": "<p>Write a function named <code>doubleOdds</code> that takes one input:</p><ol><li><code>numbers</code> - an array of numbers.</li></ol><p>The function should:</p><ol><li>Double only the odd numbers in the array.</li><li>Return the resulting array.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function doubleOdds(numbers) {\n    // Write code here\n}"
+      },
+      "solutionCodes": {
+        "js": "function doubleOdds(numbers) {\n\tconst result = [];\n\tfor (let i = 0; i < numbers.length; i++) {\n\t\tif (numbers[i] % 2 !== 0) {\n\t\t\tresult.push(numbers[i] * 2);\n\t\t} else {\n\t\t\tresult.push(numbers[i]);\n\t\t}\n\t}\n\treturn result;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "what_to_buy": {
+      "id": "what_to_buy",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 14,
+      "chapterTitle": "Chapter 14",
+      "title": "What To Buy",
+      "body": "",
+      "task": "<p>Write a function named <code>analyzeBudget</code> that:</p><ol><li>Takes three arguments: a list of prices, a list of item names, and a budget per item.</li><li>Prints the following information exactly as shown below:<ul><li><code>Affordable items: [items]</code></li><li><code>Total budget needed: [total]</code></li><li><code>Items out of budget: [count]</code></li></ul></li></ol><p><b>Note:</b> Each item name includes its own quote marks, and every name after the first starts with a space (for example <code>' \"Pen\"'</code>). Print the affordable items exactly as they are, without trimming, separated by a comma with no added space: the space you see after each comma is the item's own leading space. An item keeps that space even when it is the first affordable one, so <code>Affordable items:</code> can be followed by two spaces.</p><p><b>Example:</b><br>For <code>prices = [10, 20, 5, 15]</code>, <code>items = ['\"Notebook\"', ' \"Pen\"', ' \"Eraser\"', ' \"Bag\"']</code>, and <code>budget = 10</code>, the output should be:</p><pre><code class=\"language-javascript\">Affordable items: \"Notebook\", \"Eraser\"\nTotal budget needed: 15\nItems out of budget: 2</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function analyzeBudget(prices, items, budget) {\n    // Write code here\n}"
+      },
+      "solutionCodes": {
+        "js": "function analyzeBudget(prices, items, budget) {\n\t// Initialize the results\n\tlet affordableItems = [];\n\tlet totalAffordableCost = 0;\n\tlet unaffordableCount = 0;\n\n\t// Iterate over the items\n\tfor (let i = 0; i < items.length; i++) {\n\t\tif (prices[i] <= budget) {\n\t\t\taffordableItems.push(items[i]);\n\t\t\ttotalAffordableCost += prices[i];\n\t\t} else {\n\t\t\tunaffordableCount++;\n\t\t}\n\t}\n\n\t// Print the results\n\tconsole.log(`Affordable items: ${affordableItems}`);\n\tconsole.log(`Total budget needed: ${totalAffordableCost}`);\n\tconsole.log(`Items out of budget: ${unaffordableCount}`);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QWZmb3JkYWJsZSBpdGVtczogIk5vdGVib29rIiwgIkVyYXNlciIKVG90YWwgYnVkZ2V0IG5lZWRlZDogMTUKSXRlbXMgb3V0IG9mIGJ1ZGdldDogMgoK",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QWZmb3JkYWJsZSBpdGVtczogICJTb2NrcyIsICJHbG92ZXMiClRvdGFsIGJ1ZGdldCBuZWVkZWQ6IDQwCkl0ZW1zIG91dCBvZiBidWRnZXQ6IDMKCg==",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QWZmb3JkYWJsZSBpdGVtczogIlRWIiwgIkJvb2siLCAiTGFtcCIsICJGYW4iClRvdGFsIGJ1ZGdldCBuZWVkZWQ6IDMyMApJdGVtcyBvdXQgb2YgYnVkZ2V0OiAxCgo=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QWZmb3JkYWJsZSBpdGVtczogIkEiClRvdGFsIGJ1ZGdldCBuZWVkZWQ6IDEwCkl0ZW1zIG91dCBvZiBidWRnZXQ6IDQKCg==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "primitive_types": {
+      "id": "primitive_types",
+      "sectionId": "js_fundamentals",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Primitive Types: Number, String, Boolean",
+      "body": "<p>JavaScript code runs <strong>from top to bottom</strong>, line by line.</p><p>Each line of code is a <strong>command</strong> (also called a statement) that tells the computer what to do.</p><pre><code class=\"language-javascript\">console.log(\"Hello!\") // First command\nconsole.log(\"How are you?\") // Second command</code></pre><p>You can end each command with a <strong>semicolon (;)</strong>, though it is optional. JavaScript runs your code with or without it.</p><p>Both examples below work the same:</p><pre><code class=\"language-javascript\">console.log(\"Semicolon is here!\"); // With ;\nconsole.log(\"No semicolon here!\")  // Without ;\n</code></pre><p>Adding semicolons is a good habit to avoid mistakes.</p>\n<p><strong>Variables</strong> are containers that hold data values. You use them to store, update, and display information in a program.</p><p>A variable works like a named memory slot you can access by typing its name.</p><p>Each variable has a unique <strong>name</strong> and a <strong>value</strong>. JavaScript detects the variable type automatically.</p><p>To initialize a variable, use this <strong>format</strong>:</p><pre><code class=\"language-javascript\">let variable_name = value</code></pre><p>JavaScript has a <code>number</code> type for both integers and floating-point numbers.</p><p>A <code>number</code> can be a whole number, such as <code>1</code> or <code>-2</code>, or a decimal number, such as <code>1.32</code> or <code>0.98</code>.</p><p>For example, to initialize a variable named <code>a</code> with the value <code>3</code>:</p><pre><code class=\"language-javascript\">let a = 3</code></pre><p>To initialize a variable named <code>b</code> with the value <code>13.2</code>:</p><pre><code class=\"language-javascript\">let b = 13.2</code></pre>\n<p>A <strong>char</strong> is a conceptual term for a single character (for example: 1, 6, %, b, p, T). JavaScript does not have a dedicated <code>char</code> type; the term is used here to help explain strings.</p><p>A <strong>string</strong> holds zero or more characters: it can be empty (<code>\"\"</code>), a single character, or many characters.</p><p>To store a string in a variable, wrap it in single or double quotation marks:</p><pre><code class=\"language-javascript\">let s1 = 'This is a string'\nlet s2 = \"This is also a string\"</code></pre><p>This example initializes two string variables, <code>s1</code> and <code>s2</code>.</p>\n<p>A <strong>Boolean</strong> (or <strong>bool</strong>) is a data type with only <strong>two possible values</strong>:</p><ul><li data-list-item-id=\"ef6777a04855c56ef68b3f3376ab97441\"><code>true</code></li><li data-list-item-id=\"e022755eaea0dd3be48b3299954187792\"><code>false</code></li></ul><p>These values represent logical states like \"yes or no,\" \"on or off,\" or \"allowed or not allowed.\"</p><p>Store a Boolean value in a variable like this:</p><pre><code class=\"language-javascript\">let isRaining = true;\nlet hasAccess = false;</code></pre><p>Here, <code>isRaining</code> is <code>true</code>, and <code>hasAccess</code> is <code>false</code>.</p><blockquote><p>Booleans form the basis of program logic, which we cover in the logic and conditions chapter.</p></blockquote>",
+      "task": "<p>Write code that initializes a variable named <code>c</code> with the value <code>5</code>.</p> <p>Store the string <code>I am learning to code with LearnNishkaam!</code> in a variable named <code>platform</code>.</p><blockquote><p>Be sure to store the <strong>exact </strong>string value with correct casing.</p></blockquote> <p>Declare a variable named <code>boolean</code> and assign it the value <code>true</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// Type your code below\n// Replace the 0 with the value the task asks for\nlet c = 0\n"
+      },
+      "solutionCodes": {
+        "js": "let c = 5;\nlet platform = \"I am learning to code with LearnNishkaam!\";\nlet boolean = true;\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "c = 5\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "platform = \"I am learning to code with LearnNishkaam!\"\n",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "boolean = true\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    }
+  }
+}

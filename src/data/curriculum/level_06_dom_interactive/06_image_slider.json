@@ -1,0 +1,1676 @@
+{
+  "id": "slider_project",
+  "title": "Project: Interactive Image & Content Slider",
+  "description": "Build a responsive image and text slider.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 8,
+      "lessonIds": [
+        "title_and_external_css",
+        "wrapper_and_icons",
+        "left_and_right_icons",
+        "card__i",
+        "card__ii",
+        "card__iii",
+        "card__iv",
+        "more_cards"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 5,
+      "lessonIds": [
+        "universal_tag",
+        "body",
+        "wrapper_class",
+        "icons__i",
+        "icons__ii"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 4",
+      "lessonCount": 7,
+      "lessonIds": [
+        "carousel_class",
+        "in_carousel_class",
+        "card_class",
+        "the_image",
+        "heading",
+        "span",
+        "responsiveness"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 5",
+      "lessonCount": 2,
+      "lessonIds": [
+        "right_click",
+        "left_click"
+      ]
+    }
+  ],
+  "lessons": {
+    "title_and_external_css": {
+      "id": "title_and_external_css",
+      "sectionId": "slider_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Title and External CSS",
+      "body": "<p>Build the slider component shown below:</p>",
+      "task": "<p>1. Set any page title you want.</p><p>Add the external stylesheet for left and right navigation icons:</p><p>2. Add a <code>&lt;link&gt;</code> tag with <code>rel=\"stylesheet\"</code> and URL: <a href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css\"><code>https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css</code></a></p><blockquote><p>Place this <code>&lt;link&gt;</code> tag <strong>before</strong> the existing <code>&lt;link&gt;</code> tag.</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "title",
+            "by": "tag",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "href",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "link"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "stylesheet",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "rel",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "link"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "wrapper_and_icons": {
+      "id": "wrapper_and_icons",
+      "sectionId": "slider_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Wrapper and Icons",
+      "body": "",
+      "task": "<p>1. Create a <code>div</code> with the class <code>wrapper</code>.</p><p>2. Inside <code>.wrapper</code>, add two <code>&lt;i&gt;</code> tags with IDs <code>left</code> and <code>right</code>, in that order.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "wrapper",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "div"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".wrapper i"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".wrapper #left"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".wrapper #right"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "left_and_right_icons": {
+      "id": "left_and_right_icons",
+      "sectionId": "slider_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Left and Right Icons",
+      "body": "",
+      "task": "<p>Add Font Awesome icon classes to both <code>&lt;i&gt;</code> tags:</p><p>1. Add classes <code>fa-solid fa-angle-left</code> to <code>#left</code>.</p><p>2. Add classes <code>fa-solid fa-angle-right</code> to <code>#right</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "fa-solid fa-angle-left",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "id",
+            "type": "attr",
+            "byValue": "left"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "fa-solid fa-angle-right",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "id",
+            "type": "attr",
+            "byValue": "right"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "card__i": {
+      "id": "card__i",
+      "sectionId": "slider_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Card I",
+      "body": "",
+      "task": "<p>Between <code>#left</code> and <code>#right</code>:</p><p>1. Create an unordered list (<code>&lt;ul&gt;</code>).</p><p>2. Give it the class <code>carousel</code>.</p><p>3. Add one <code>&lt;li&gt;</code> tag inside it.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "carousel",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//div/ul"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/ul/li"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "card__ii": {
+      "id": "card__ii",
+      "sectionId": "slider_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Card II",
+      "body": "",
+      "task": "<p>1. Give the <code>&lt;li&gt;</code> tag the class <code>card</code>.</p><p>2. Inside the <code>&lt;li&gt;</code>, create a <code>div</code> with the class <code>img</code>.</p><p>3. Inside that <code>div</code>, add one <code>&lt;img&gt;</code> tag.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "card",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//div/ul/li"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/ul/li/div"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/ul/li/div/img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "img",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//div/ul/li/div"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "card__iii": {
+      "id": "card__iii",
+      "sectionId": "slider_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Card III",
+      "body": "",
+      "task": "<p>Configure the <code>&lt;img&gt;</code> tag:</p><p>1. Set <code>src</code> to an image URL of your choice, or use <a href=\"/media/nature/sunrise.svg\"><code>/media/nature/sunrise.svg</code></a>.</p><p>2. Set <code>alt</code> to <code>img</code>.</p><p>3. Set <code>draggable</code> to <code>false</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "img",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "alt",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "false",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "draggable",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "img"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "card__iv": {
+      "id": "card__iv",
+      "sectionId": "slider_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Card IV",
+      "body": "",
+      "task": "<p>1. Below the <code>.img</code> div, add an <code>&lt;h2&gt;</code> tag with a name.</p><p>2. Below the <code>&lt;h2&gt;</code>, add a <code>&lt;span&gt;</code> tag with a role for that person.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": ".img ~ h2",
+            "by": "selector",
+            "type": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": ".img ~ span",
+            "by": "selector",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "more_cards": {
+      "id": "more_cards",
+      "sectionId": "slider_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "More Cards",
+      "body": "",
+      "task": "<p>1. Create five more <code>.card</code> list items with different names and roles.</p><p>2. Keep or change the image URL.</p><p>3. Give each image a distinct <code>alt</code> attribute.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": true
+          },
+          "properties": {
+            "attr": "alt",
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//ul/li[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": true
+          },
+          "properties": {
+            "attr": "alt",
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//ul/li[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": true
+          },
+          "properties": {
+            "attr": "alt",
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//ul/li[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": true
+          },
+          "properties": {
+            "attr": "alt",
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//ul/li[4]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": true
+          },
+          "properties": {
+            "attr": "alt",
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//ul/li[5]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": true
+          },
+          "properties": {
+            "attr": "alt",
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//ul/li[6]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "universal_tag": {
+      "id": "universal_tag",
+      "sectionId": "slider_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Universal Selector",
+      "body": "<p>Add CSS styles starting with the universal selector.</p>",
+      "task": "<p>Target <code>*</code>:</p><p>1. Set <code>margin</code> and <code>padding</code> to <code>0</code>.</p><p>2. Set <code>box-sizing</code> to <code>border-box</code>.</p><p>3. Set a font family of your choice (you can use 'Space Grotesk', 'Nunito', or a system font stack).</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Times New Roman\"",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-family",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "body": {
+      "id": "body",
+      "sectionId": "slider_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Body",
+      "body": "",
+      "task": "<p>Target <code>body</code>:</p><p>1. Set <code>display</code> to <code>flex</code>, and center children with <code>align-items</code> and <code>justify-content</code>.</p><p>2. Set vertical padding to <code>0</code> and horizontal padding to <code>35px</code>.</p><p>3. Set <code>min-height</code> to <code>100vh</code>.</p><p>4. Set a background of your choice. For a gradient, use:</p><p><code>background: linear-gradient(to left top, rgb(255, 192, 211), rgb(255, 20, 98));</code></p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px 35px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "720px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "min-height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "wrapper_class": {
+      "id": "wrapper_class",
+      "sectionId": "slider_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Wrapper Class",
+      "body": "",
+      "task": "<p>Target <code>.wrapper</code>:</p><p>1. Set <code>max-width</code> to <code>1100px</code>.</p><p>2. Set <code>width</code> to <code>100%</code>.</p><p>3. Set <code>position</code> to <code>relative</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "1100px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "max-width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "wrapper"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "200px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "wrapper"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "wrapper"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "icons__i": {
+      "id": "icons__i",
+      "sectionId": "slider_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Icons I",
+      "body": "",
+      "task": "<p>Target <code>.wrapper i</code>:</p><p>1. Set <code>position</code> to <code>absolute</code>.</p><p>2. Set <code>top</code> to <code>50%</code>.</p><p>3. Set <code>height</code> and <code>width</code> to <code>50px</code>.</p><p>4. Set a background color of your choice.</p><p>5. Set <code>border-radius</code> to <code>50%</code>.</p><p>6. Set a <code>box-shadow</code> of your choice.</p><p>7. Set <code>transform</code> to <code>translateY(-50%)</code>.</p><p>8. Set <code>cursor</code> to <code>pointer</code>.</p><p>9. Set a <code>font-size</code> of your choice for the icon.</p><p>10. Set <code>text-align</code> to <code>center</code> to center horizontally.</p><p>11. Set <code>line-height</code> to <code>50px</code> to center vertically.</p><p>12. Set <code>transition</code> to <code>transform 0.1s linear</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".wrapper i"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "top",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".wrapper i"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".wrapper i"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".wrapper i"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".wrapper i"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".wrapper i"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".wrapper i"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "matrix(1, 0, 0, 1, 0, -25)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".wrapper i"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".wrapper i"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".wrapper i"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "line-height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".wrapper i"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "transform 0.1s linear",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".wrapper i"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "icons__ii": {
+      "id": "icons__ii",
+      "sectionId": "slider_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Icons II",
+      "body": "",
+      "task": "<p>Target <code>#left</code>:</p><p>1. Set <code>left</code> to <code>-22px</code>.</p><p>Target <code>#right</code>:</p><p>1. Set <code>right</code> to <code>-22px</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "-22px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "left"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-22px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "right"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "carousel_class": {
+      "id": "carousel_class",
+      "sectionId": "slider_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Carousel Class",
+      "body": "",
+      "task": "<p>Target <code>.wrapper .carousel</code>:</p><p>1. Set <code>display</code> to <code>grid</code>.</p><p>2. Set <code>grid-auto-flow</code> to <code>column</code>.</p><p>3. Set <code>grid-auto-columns</code> to <code>calc((100% / 3) - 12px)</code>.</p><p>4. Set <code>overflow-x</code> to <code>auto</code>.</p><p>5. Set <code>scroll-snap-type</code> to <code>x mandatory</code>.</p><p>6. Set <code>gap</code> to <code>16px</code>.</p><p>7. Set a <code>border-radius</code> of your choice.</p><p>8. Set <code>scroll-behavior</code> to <code>smooth</code>.</p><p>9. Set <code>scrollbar-width</code> to <code>none</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "carousel"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "column",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-auto-flow",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "carousel"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "calc(33.3333% - 12px)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-auto-columns",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "carousel"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "auto",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "overflow-x",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "carousel"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "carousel"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "carousel"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "smooth",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "scroll-behavior",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "carousel"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "in_carousel_class": {
+      "id": "in_carousel_class",
+      "sectionId": "slider_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "In Carousel Class",
+      "body": "",
+      "task": "<p>Inside <code>.carousel</code>, target both <code>.card</code> and <code>.img</code>:</p><p>1. Set <code>display</code> to <code>flex</code>.</p><p>2. Set <code>align-items</code> to <code>center</code>.</p><p>3. Set <code>justify-content</code> to <code>center</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "img"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "card_class": {
+      "id": "card_class",
+      "sectionId": "slider_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Card Class",
+      "body": "",
+      "task": "<p>Target <code>.card</code>:</p><p>1. Set <code>scroll-snap-align</code> to <code>start</code>.</p><p>2. Set a <code>height</code> of your choice (above <code>300px</code> recommended).</p><p>3. Set <code>list-style</code> to <code>none</code>.</p><p>4. Set a background color of your choice.</p><p>5. Set <code>cursor</code> to <code>pointer</code>.</p><p>6. Set <code>padding-bottom</code> to <code>15px</code>.</p><p>7. Set <code>flex-direction</code> to <code>column</code>.</p><p>8. Set a <code>border-radius</code> of your choice.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "start",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "scroll-snap-align",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "outside none none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "list-style",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "15px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding-bottom",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "column",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-direction",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "the_image": {
+      "id": "the_image",
+      "sectionId": "slider_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "The Image",
+      "body": "",
+      "task": "<p>Target class <code>.img</code>:</p><p>1. Set a background color of your choice.</p><p>2. Set <code>height</code> and <code>width</code> (<code>100px</code> recommended).</p><p>3. Set <code>border-radius</code> to <code>50%</code>.</p><p>Target the <code>img</code> tag inside <code>.img</code>:</p><p>1. Set <code>width</code> and <code>height</code> at least <code>10px</code> smaller than <code>.img</code>.</p><p>2. Set <code>border-radius</code> to <code>50%</code>.</p><p>3. Set <code>object-fit</code> to <code>cover</code>.</p><p>4. Set a border of your choice.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "cover",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "object-fit",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "img"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px none rgb(0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "img"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "heading": {
+      "id": "heading",
+      "sectionId": "slider_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Heading",
+      "body": "",
+      "task": "<p>Target <code>h2</code> inside <code>.card</code>:</p><p>1. Set <code>font-weight</code> to <code>500</code>.</p><p>2. Set a <code>font-size</code> of your choice.</p><p>3. Set <code>margin</code> to <code>30px</code> top, <code>0</code> left and right, and <code>5px</code> bottom.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "500",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h2"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h2"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-top",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h2"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-left",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h2"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-right",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h2"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-bottom",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h2"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "span": {
+      "id": "span",
+      "sectionId": "slider_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Span",
+      "body": "",
+      "task": "<p>Target <code>span</code>:</p><p>1. Set a non-default text color.</p><p>2. Set <code>font-size</code> smaller than the <code>h2</code> heading.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "span"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "responsiveness": {
+      "id": "responsiveness",
+      "sectionId": "slider_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Responsiveness",
+      "body": "",
+      "task": "<p>1. On <code>.wrapper i:active</code>, set <code>transform: translateY(-50%) scale(0.85);</code>.</p><p>2. Make the slider responsive using media queries at <code>900px</code> and <code>600px</code> (check the hint if needed).</p>",
+      "hints": [
+        "<p>CSS solution:</p><pre><code class=\"language-html\">.wrapper i:active{\r\n  transform: translateY(-50%) scale(0.85);\r\n}\n\n@media screen and (max-width: 900px) {\n  .wrapper .carousel {\n    grid-auto-columns: calc((100% / 2) - 9px);\n  }\n}\n\n\n@media screen and (max-width: 600px) {\n  .wrapper .carousel {\n    grid-auto-columns: 100%;\n  }\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "html",
+            "by": "tag",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "right_click": {
+      "id": "right_click",
+      "sectionId": "slider_project",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Right click",
+      "body": "",
+      "task": "<p>1. Add an event listener for <code>'DOMContentLoaded'</code>.</p><p>2. Add a click listener on <code>#right</code> that calls <code>scrollBy</code> on the carousel with <code>left: 250</code> and <code>behavior: 'smooth'</code>.</p>",
+      "hints": [
+        "<p>Event listener after document load:</p><pre><code class=\"language-javascript\">document.addEventListener('DOMContentLoaded', function () {\n    // Write code here\n});</code></pre>",
+        "<p>Full handler:</p><pre><code class=\"language-javascript\">document.addEventListener('DOMContentLoaded', function () {\n    const rightArrow = document.getElementById('right');\n    const carousel = document.querySelector('.carousel');\n\n    // Function to handle clicking on the right arrow\n    rightArrow.addEventListener('click', function () {\n        carousel.scrollBy({\n            left: 250,\n            behavior: 'smooth'\n        });\n    });\n});</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "auto",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "carousel"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "id",
+            "action": "click",
+            "type": "action",
+            "byValue": "right"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "left",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "carousel"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "left_click": {
+      "id": "left_click",
+      "sectionId": "slider_project",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Left click",
+      "body": "",
+      "task": "<p>Add a click listener on <code>#left</code> that calls <code>scrollBy</code> on the carousel with <code>left: -250</code> and <code>behavior: 'smooth'</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "auto",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "carousel"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "by": "id",
+            "action": "click",
+            "type": "action",
+            "byValue": "right"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "actionValue": null,
+            "by": "class",
+            "action": "delay",
+            "type": "action",
+            "byValue": "carousel"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "by": "id",
+            "action": "click",
+            "type": "action",
+            "byValue": "left"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "actionValue": null,
+            "by": "id",
+            "action": "delay",
+            "type": "action",
+            "byValue": "left"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "auto",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "carousel"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

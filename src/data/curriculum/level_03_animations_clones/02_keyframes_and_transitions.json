@@ -1,0 +1,619 @@
+{
+  "id": "css_animations",
+  "title": "CSS Keyframes & Transitions",
+  "description": "Learn basic and advanced CSS animation techniques.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "transition_properties",
+        "prefers_reduced_motion"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 2,
+      "lessonIds": [
+        "appealing_hover_effects",
+        "timing_and_delays"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 3,
+      "lessonIds": [
+        "button_hover",
+        "image_bump",
+        "zoom_transition"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 1,
+      "lessonIds": [
+        "keyframe_animations"
+      ]
+    }
+  ],
+  "lessons": {
+    "transition_properties": {
+      "id": "transition_properties",
+      "sectionId": "css_animations",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Transition properties",
+      "body": "<p>CSS styles and animates webpages across all major browsers.</p><h3>Disclaimer</h3><p>To learn from this course, <strong>complete the challenges yourself</strong>. If you get stuck, check the hints and the solution.</p>\n<p>CSS transitions use the <code><strong>transition</strong></code> property to animate changes to properties such as:</p><ul><li>width</li><li>height</li><li>opacity</li><li>color</li></ul><p>You can control the pace with timing functions such as:</p><ul><li>linear</li><li>ease</li><li>ease-in</li><li>ease-out</li><li>ease-in-out</li></ul><p>You can also set durations and delays.</p><blockquote><p>Whenever a property listed in <code>transition</code> changes, the browser animates the change.</p></blockquote><p>Here is a basic transition:</p><pre><code class=\"language-css\">.element {\n\theight: 100px;\n\twidth: 400px;\n\ttransition: width 2s linear\n}</code></pre><p>When <code>width</code> changes, it animates over 2 seconds at a linear speed.</p><p>You can trigger that change with <code>:hover</code>:</p><pre><code class=\"language-css\">.element:hover {\n\twidth: 450px;\n}</code></pre><p>Hovering over the element animates its width to 450px.</p><p>To transition multiple properties, separate them with a comma:</p><pre><code class=\"language-css\">.element {\n\theight: 100px;\n\twidth: 400px;\n\ttransition: width 2s linear, height 3s ease-in\n}</code></pre><blockquote><p>If every property uses the same timing, use the <code>all</code> keyword:</p></blockquote><pre><code class=\"language-css\">.element {\n\theight: 100px;\n\twidth: 400px;\n\ttransition: all 2s linear\n}</code></pre>",
+      "task": "<p>On hover, move the small box from the upper-left corner of the big box to the bottom-right corner with a 3-second <code>ease-in-out</code> animation.</p><blockquote><p>When the box moves out from under the cursor, the hover ends and the animation stops. Move the cursor with the box to keep it going.</p></blockquote>",
+      "hints": [
+        "<p>Add a transition to the blue box:</p><pre><code class=\"language-css\">#blue-box {\n\t...\n\ttransition: ...;\n}</code></pre>",
+        "<p>Add a hover rule to the blue box:</p><pre><code class=\"language-css\">#blue-box:hover {\n\t...\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "id",
+            "byValue": "red-box"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "id",
+            "byValue": "blue-box"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition",
+            "by": "id",
+            "byValue": "blue-box"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "appealing_hover_effects": {
+      "id": "appealing_hover_effects",
+      "sectionId": "css_animations",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Appealing hover effects",
+      "body": "<p>Hover effects give users clear feedback when they point at interactive elements like buttons. A common pattern changes attributes such as <code>background-color</code>.</p><p>To make the button feel responsive, animate <strong>all</strong> changed attributes and shift it slightly with <code>padding</code> and <code>margin</code>.</p>",
+      "task": "<p>You start with basic HTML and CSS for a button.</p><p>Animate these properties using <code>transition</code> and <code>:hover</code>:</p><ul><li>background-color</li><li>color</li><li>box-shadow</li><li>margin</li><li>padding</li></ul><p>Each animation must use a <code>0.2s</code> duration and a <code>linear</code> timing function.</p><blockquote><p>Keep strong contrast between the text color and <code>background-color</code>.</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "class",
+            "byValue": "button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-property",
+            "by": "class",
+            "byValue": "button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-duration",
+            "by": "class",
+            "byValue": "button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-timing-function",
+            "by": "class",
+            "byValue": "button"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "timing_and_delays": {
+      "id": "timing_and_delays",
+      "sectionId": "css_animations",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Timing & Delays",
+      "body": "<p>Transitions define what to animate, how long it takes, and its timing curve. The <code>transform</code> property changes an element's shape or position without affecting layout:</p><ul><li>Rotation</li><li>Position along the x, y, or z axis</li><li>Uniform or per-axis scaling</li><li>Skewing</li><li>Perspective</li><li>3D transformations</li></ul><p>Apply a transformation with the <code>transform</code> property:</p><pre><code class=\"language-css\">.obj {\n\ttransform: ...\n}</code></pre><p>Common transformation functions:</p><pre><code class=\"language-css\">transform: rotate(2.3turn);\ntransform: rotateX(27deg);\r\ntransform: rotateY(29deg);\r\ntransform: rotateZ(3rad); // radians\n\ntransform: translate(12px, 50%); // X, Y\ntransform: translateX(9in); // inches\r\ntransform: translateY(12px); \r\ntransform: translateZ(2px);\n\r\ntransform: scale(1.3, 0.2); // X, Y\ntransform: scaleX(5.3);\r\ntransform: scaleY(7);\r\ntransform: scaleZ(2);\n\r\ntransform: skew(25deg, 2rad);\r\ntransform: skewX(67deg);\r\ntransform: skewY(13deg);</code></pre>\n<p>A transition has four parts: <em>what</em> to animate, <em>how long</em> it lasts, <em>how</em> the speed changes, and <em>when</em> it starts. The last two control pacing and delay.</p><h3>transition-timing-function</h3><p>The timing function sets the speed curve across the duration. Total time stays the same; only the pace changes.</p><ul><li><code>ease</code> (default): starts slow, speeds up, then slows down at the end.</li><li><code>linear</code>: constant speed from start to finish.</li><li><code>ease-in</code>: starts slow and ends fast. Works well for elements leaving the screen.</li><li><code>ease-out</code>: starts fast and ends slow. Works well for elements entering the screen.</li><li><code>ease-in-out</code>: slow at both ends, fast in the middle.</li><li><code>cubic-bezier(x1, y1, x2, y2)</code>: custom curve, such as a slight bounce.</li></ul><h3>transition-delay</h3><p>The delay sets how long the browser waits before starting the transition. Use it to stagger elements or prevent menus from opening on an accidental mouse pass.</p><pre><code class=\"language-css\">.card {\n    transition-property: transform;\n    transition-duration: 0.4s;\n    transition-timing-function: ease-out;\n    transition-delay: 0.1s;\n}</code></pre><p>The shorthand combines all four values on one line. The first time value is always the duration, and the second is the delay:</p><pre><code class=\"language-css\">.card {\n    transition: transform 0.4s ease-out 0.1s;\n}</code></pre><p>The delay also applies when hover ends, so the element waits before returning.</p>",
+      "task": "<p>The page has a <code>.box</code> inside a <code>.track</code>. In <code>styles.css</code>:</p><ol><li>Give <code>.box</code> a transition on <code>transform</code> that lasts <code>0.6s</code>, uses <code>ease-in-out</code>, and waits <code>0.2s</code> before starting.</li><li>Add a <code>.track:hover .box</code> rule that moves the box right with <code>transform: translateX(260px)</code>.</li></ol><p>Hover over the track in the preview. The box should pause briefly, then glide to the other end.</p>",
+      "hints": [
+        "<p>The shorthand order is property, duration, timing function, delay: <code>transition: transform 0.6s ease-in-out 0.2s;</code></p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "class",
+            "byValue": "box"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "transform",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-property",
+            "by": "class",
+            "byValue": "box"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.6s",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-duration",
+            "by": "class",
+            "byValue": "box"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "ease-in-out",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-timing-function",
+            "by": "class",
+            "byValue": "box"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.2s",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-delay",
+            "by": "class",
+            "byValue": "box"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "button_hover": {
+      "id": "button_hover",
+      "sectionId": "css_animations",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Button hover",
+      "body": "<p>Buttons drive user interaction. To show that a button is interactive on hover, change its <code>background-color</code> and set <code>cursor</code> to <code>pointer</code>.</p><p>You can also pair color changes with other animations to make the state clear.</p>",
+      "task": "<p>Create a button that reacts on hover:</p><ol><li>In <code>index.html</code>, add a <code>button</code> with class <code>btn</code> and text <code>Hover me</code>.</li><li>In <code>styles.css</code>, target <code>.btn</code>, set <code>cursor</code> to <code>pointer</code>, and set <code>transition</code> to <code>background-color 0.3s ease</code>.</li><li>Add a <code>.btn:hover</code> rule that changes <code>background-color</code> to any color you choose.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "class",
+            "byValue": "btn"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "cursor",
+            "by": "class",
+            "byValue": "btn"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "background-color",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-property",
+            "by": "class",
+            "byValue": "btn"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.3s",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-duration",
+            "by": "class",
+            "byValue": "btn"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "image_bump": {
+      "id": "image_bump",
+      "sectionId": "css_animations",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Image bump",
+      "body": "<p>A \"bump\" is a slight lift on hover that signals an image is clickable. The image moves up and grows slightly.</p><p>Combine two transform functions to build it:</p><ul><li><code>translateY(-8px)</code> moves the element 8 pixels up (negative Y moves upward).</li><li><code>scale(1.05)</code> enlarges it by 5%.</li></ul><p>Put multiple transform functions in <strong>one</strong> <code>transform</code> declaration, separated by spaces:</p><pre><code class=\"language-css\">.thumb:hover {\n    transform: translateY(-5px) scale(1.1);\n}</code></pre><p>Do not write two separate <code>transform</code> lines. The second line overwrites the first, so only one effect runs.</p><p>Keep the motion short and subtle: about 0.2s to 0.3s with <code>ease-out</code>. Put the transition on the base selector (<code>.thumb</code>), not on <code>:hover</code>, so it animates smoothly when the cursor leaves.</p>",
+      "task": "<p>The page has an image with class <code>photo</code>. In <code>styles.css</code>:</p><ol><li>Give <code>.photo</code> a transition on <code>transform</code> that lasts <code>0.3s</code> and uses <code>ease-out</code>.</li><li>Set <code>cursor</code> to <code>pointer</code> on <code>.photo</code>.</li><li>Add a <code>.photo:hover</code> rule that moves the image up by <code>8px</code> and scales it to <code>1.05</code> in a single <code>transform</code> declaration.</li></ol>",
+      "hints": [
+        "<p>Combine both functions on one line: <code>transform: translateY(-8px) scale(1.05);</code></p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "class",
+            "byValue": "photo"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "transform",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-property",
+            "by": "class",
+            "byValue": "photo"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.3s",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-duration",
+            "by": "class",
+            "byValue": "photo"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "ease-out",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-timing-function",
+            "by": "class",
+            "byValue": "photo"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "cursor",
+            "by": "class",
+            "byValue": "photo"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "zoom_transition": {
+      "id": "zoom_transition",
+      "sectionId": "css_animations",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Zoom transition",
+      "body": "<p>Photo galleries and product cards often zoom an image on hover while keeping it clipped to its container. This uses two elements: a <strong>frame</strong> and an <strong>image</strong> inside it.</p><ol><li>The frame has a fixed size and <code>overflow: hidden</code> to clip anything outside its bounds.</li><li>The image fills the frame and has a transition on <code>transform</code>.</li><li>When the frame is hovered, the image gets <code>transform: scale(...)</code>.</li></ol><pre><code class=\"language-css\">.box {\n    width: 200px;\n    height: 150px;\n    overflow: hidden;\n}\n\n.box img {\n    width: 100%;\n    transition: transform 0.4s ease;\n}\n\n.box:hover img {\n    transform: scale(1.3);\n}</code></pre><p>With <code>.box:hover img</code>, the hover triggers on the parent while the transform applies to the child. The zoom starts as soon as the cursor enters the frame.</p><p>Without <code>overflow: hidden</code>, the scaled image spills out over nearby content.</p>",
+      "task": "<p>The page has a <code>.frame</code> containing an image <code>.zoom</code>. In <code>styles.css</code>:</p><ol><li>Set <code>overflow</code> to <code>hidden</code> on <code>.frame</code>.</li><li>Give <code>.zoom</code> a transition on <code>transform</code> that lasts <code>0.5s</code> and uses <code>ease-in-out</code>.</li><li>Add a <code>.frame:hover .zoom</code> rule that scales the image to <code>1.2</code>.</li></ol>",
+      "hints": [
+        "<p>Trigger hover on the parent and transform the child: <code>.frame:hover .zoom { transform: scale(1.2); }</code></p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "class",
+            "byValue": "frame"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hidden",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "overflow",
+            "by": "class",
+            "byValue": "frame"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "transform",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-property",
+            "by": "class",
+            "byValue": "zoom"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.5s",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-duration",
+            "by": "class",
+            "byValue": "zoom"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "ease-in-out",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "transition-timing-function",
+            "by": "class",
+            "byValue": "zoom"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "keyframe_animations": {
+      "id": "keyframe_animations",
+      "sectionId": "css_animations",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Keyframe animations",
+      "body": "<p>Transitions animate between two states and require a trigger such as <code>:hover</code>. <strong>Keyframe animations</strong> run automatically, support multiple steps, and can loop indefinitely.</p><h3>1. Define steps with @keyframes</h3><p>Name the animation and specify styles at percentage points along its timeline. <code>from</code> equals <code>0%</code> and <code>to</code> equals <code>100%</code>.</p><pre><code class=\"language-css\">@keyframes slide {\n    0%   { transform: translateX(0); }\n    50%  { transform: translateX(100px); }\n    100% { transform: translateX(0); }\n}</code></pre><h3>2. Attach the animation</h3><ul><li><code>animation-name</code>: name defined in <code>@keyframes</code>.</li><li><code>animation-duration</code>: length of one cycle, such as <code>2s</code>.</li><li><code>animation-timing-function</code>: timing curve (<code>ease</code>, <code>linear</code>, etc.).</li><li><code>animation-delay</code>: wait time before the first cycle.</li><li><code>animation-iteration-count</code>: cycle count, as a number or <code>infinite</code>.</li><li><code>animation-direction</code>: <code>normal</code>, <code>reverse</code>, or <code>alternate</code> (forward, then backward).</li></ul><p>The shorthand combines these properties. As with transitions, the first time value is the duration:</p><pre><code class=\"language-css\">.banner {\n    animation: slide 2s linear infinite;\n}</code></pre><p><code>alternate</code> works well for pulsing effects because the browser reverses the animation on every other cycle.</p>",
+      "task": "<p>Make the red \"Live\" dot pulse. In <code>styles.css</code>:</p><ol><li>Write a <code>@keyframes</code> rule named <code>pulse</code> going from <code>transform: scale(1)</code> and <code>opacity: 1</code> to <code>transform: scale(1.4)</code> and <code>opacity: 0.5</code>.</li><li>Apply it to <code>.dot</code> with a <code>1s</code> duration, <code>ease-in-out</code> timing function, <code>infinite</code> iteration count, and <code>alternate</code> direction.</li></ol>",
+      "hints": [
+        "<p>Structure the rule as <code>@keyframes pulse { from { ... } to { ... } }</code>.</p>",
+        "<p>Attach it in one line: <code>animation: pulse 1s ease-in-out infinite alternate;</code></p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "class",
+            "byValue": "dot"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pulse",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "animation-name",
+            "by": "class",
+            "byValue": "dot"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1s",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "animation-duration",
+            "by": "class",
+            "byValue": "dot"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "ease-in-out",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "animation-timing-function",
+            "by": "class",
+            "byValue": "dot"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "infinite",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "animation-iteration-count",
+            "by": "class",
+            "byValue": "dot"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "alternate",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "attr": "animation-direction",
+            "by": "class",
+            "byValue": "dot"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "prefers_reduced_motion": {
+      "id": "prefers_reduced_motion",
+      "sectionId": "keyframes_and_transitions",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Respecting prefers-reduced-motion",
+      "body": "<p>Some users experience motion sickness from animations. Use the <code>prefers-reduced-motion: reduce</code> media query to disable or shorten transitions and animations.</p>",
+      "task": "Add a @media (prefers-reduced-motion: reduce) block that sets animation: none and transition: none on .card.",
+      "hints": [
+        "Wrap .card inside @media (prefers-reduced-motion: reduce)"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"card\">Card</div>",
+        "css": ".card { transition: transform 0.3s ease; }"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"card\">Card</div>",
+        "css": ".card { transition: transform 0.3s ease; }\n@media (prefers-reduced-motion: reduce) {\n  .card {\n    animation: none;\n    transition: none;\n  }\n}"
+      },
+      "tests": [
+        {
+          "description": "Includes prefers-reduced-motion media query",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "by": "css",
+            "type": "regex",
+            "regex": "prefers-reduced-motion"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

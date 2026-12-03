@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>WebDev</title>
+  <rect x="16" y="16" width="224" height="224" rx="40" fill="#0F172A"/>
+  <path fill="#FFFFFF" d="M54 74 L84 186 H112 L128 130 L144 186 H172 L202 74 H172 L156 142 L140 84 H116 L100 142 L84 74 Z"/>
+  <circle cx="204" cy="52" r="14" fill="#FACC15"/>
+</svg>

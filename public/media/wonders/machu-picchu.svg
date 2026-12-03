@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450">
+  <defs>
+    <linearGradient id="andesSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="40%" stop-color="#38bdf8"/>
+      <stop offset="75%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#f0f9ff"/>
+    </linearGradient>
+    <linearGradient id="huaynaPeak" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#166534"/>
+      <stop offset="60%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#0f3d24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="700" height="450" fill="url(#andesSky)"/>
+
+  <!-- Huayna Picchu Iconic Peak in Background -->
+  <polygon points="180,320 330,80 460,320" fill="url(#huaynaPeak)"/>
+  <polygon points="330,80 460,320 330,320" fill="#064e3b" opacity="0.4"/>
+  <!-- Sister Peak -->
+  <polygon points="410,320 500,160 590,320" fill="#15803d"/>
+
+  <!-- Andean Mountain Clouds -->
+  <path d="M120,200 Q200,170 300,190 Q400,170 500,200 Q400,230 300,210 Q200,230 120,200 Z" fill="#ffffff" opacity="0.6"/>
+
+  <!-- Terraces of Machu Picchu (Layered Green Steps) -->
+  <g id="terraces">
+    <polygon points="60,450 60,360 640,360 640,450" fill="#22c55e"/>
+    <polygon points="80,360 80,330 620,330 620,360" fill="#16a34a"/>
+    <polygon points="110,330 110,305 590,305 590,330" fill="#15803d"/>
+    <polygon points="140,305 140,285 560,285 560,305" fill="#166534"/>
+
+    <!-- Stone Terrace Retaining Walls -->
+    <line x1="60" y1="360" x2="640" y2="360" stroke="#78716c" stroke-width="4"/>
+    <line x1="80" y1="330" x2="620" y2="330" stroke="#78716c" stroke-width="4"/>
+    <line x1="110" y1="305" x2="590" y2="305" stroke="#78716c" stroke-width="4"/>
+    <line x1="140" y1="285" x2="560" y2="285" stroke="#78716c" stroke-width="4"/>
+  </g>
+
+  <!-- Incan Stone Houses with Triangular Gables -->
+  <g id="ruins" fill="#d6d3d1" stroke="#57534e" stroke-width="2">
+    <!-- House 1 -->
+    <rect x="200" y="255" width="45" height="30"/>
+    <polygon points="200,255 245,255 222,235"/>
+    <rect x="215" y="270" width="12" height="15" fill="#1c1917"/>
+
+    <!-- House 2 -->
+    <rect x="270" y="250" width="50" height="35"/>
+    <polygon points="270,250 320,250 295,230"/>
+    <rect x="288" y="265" width="14" height="20" fill="#1c1917"/>
+
+    <!-- House 3 -->
+    <rect x="380" y="255" width="45" height="30"/>
+    <polygon points="380,255 425,255 402,235"/>
+    <rect x="395" y="270" width="12" height="15" fill="#1c1917"/>
+  </g>
+
+  <!-- Title -->
+  <text x="350" y="420" font-family="-apple-system, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" letter-spacing="3" text-anchor="middle">MACHU PICCHU • PERU</text>
+</svg>

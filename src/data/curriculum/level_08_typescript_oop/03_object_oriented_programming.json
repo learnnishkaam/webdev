@@ -1,0 +1,1731 @@
+{
+  "id": "oop_js",
+  "title": "Object-Oriented Programming (OOP) in TS/JS",
+  "description": "Organize JavaScript code with classes, objects, and reusable structures.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 6,
+      "lessonIds": [
+        "quick_review_objects",
+        "adding_methods_to_objects",
+        "understanding_the_this_keyword",
+        "constructor_functions",
+        "the_new_keyword",
+        "recap_challenge"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "what_are_modules",
+        "exporting_with_export",
+        "importing_with_import",
+        "default_vs_named_exports"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 4,
+      "lessonIds": [
+        "what_is_a_class",
+        "creating_instances",
+        "properties_and_methods",
+        "recap_challenge_1"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 2,
+      "lessonIds": [
+        "methods_that_modify_state",
+        "method_chaining_pattern"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 4,
+      "lessonIds": [
+        "encapsulation",
+        "public_and_private_class_fields",
+        "private_methods",
+        "recap_challenge_2"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Chapter 6",
+      "lessonCount": 3,
+      "lessonIds": [
+        "bankaccount_class",
+        "deposits_and_withdrawals",
+        "balance_as_private_field"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Chapter 7",
+      "lessonCount": 6,
+      "lessonIds": [
+        "inheritance",
+        "the_isa_relationship",
+        "the_extends_keyword",
+        "the_super_method",
+        "inheriting_propertiesandmethods",
+        "recap_challenge_3"
+      ]
+    },
+    {
+      "index": 8,
+      "title": "Chapter 8",
+      "lessonCount": 1,
+      "lessonIds": [
+        "organize_classes_into_modules"
+      ]
+    },
+    {
+      "index": 9,
+      "title": "Chapter 9",
+      "lessonCount": 4,
+      "lessonIds": [
+        "classlevel_vs_instancelevel",
+        "static_properties",
+        "static_utility_methods",
+        "recap_challenge_4"
+      ]
+    },
+    {
+      "index": 10,
+      "title": "Chapter 10",
+      "lessonCount": 4,
+      "lessonIds": [
+        "what_is_polymorphism",
+        "overriding_inherited_methods",
+        "using_super",
+        "recap_challenge_5"
+      ]
+    },
+    {
+      "index": 11,
+      "title": "Chapter 11",
+      "lessonCount": 4,
+      "lessonIds": [
+        "setup_shape_class_and_export",
+        "circle_class_inheritance",
+        "overriding_and_area_method",
+        "static_shape_counter"
+      ]
+    },
+    {
+      "index": 12,
+      "title": "Chapter 12",
+      "lessonCount": 4,
+      "lessonIds": [
+        "the_get_and_set_keywords",
+        "computed_properties",
+        "validation_and_side_effects",
+        "recap_challenge_6"
+      ]
+    },
+    {
+      "index": 13,
+      "title": "Chapter 13",
+      "lessonCount": 3,
+      "lessonIds": [
+        "the_hasa_vs_isa",
+        "the_limits_of_deep_inheritance",
+        "building_objects"
+      ]
+    },
+    {
+      "index": 14,
+      "title": "Chapter 14",
+      "lessonCount": 3,
+      "lessonIds": [
+        "designing_the_library",
+        "book_class_with_composition",
+        "book_author_validation"
+      ]
+    },
+    {
+      "index": 15,
+      "title": "Chapter 15",
+      "lessonCount": 4,
+      "lessonIds": [
+        "game_character_builder",
+        "ecommerce_product_system",
+        "university_management_system",
+        "smart_home_device_system"
+      ]
+    }
+  ],
+  "lessons": {
+    "quick_review_objects": {
+      "id": "quick_review_objects",
+      "sectionId": "oop_js",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Quick review: objects",
+      "body": "<p><strong>From data objects to objects with behavior</strong></p><p>Objects store related data as key-value pairs. Next, you will add methods so objects can act on and manage their own state.</p><pre><code class=\"language-javascript\">// Object as a simple data container\nconst player = {\n   name: \"Alex\",\n   health: 100,\n   level: 2,\n   inventory: [\"sword\", \"potion\"]\n};\n\n// Accessing data\nconsole.log(player.name);          // \"Alex\" \nconsole.log(player.health);        // 100 \nconsole.log(player.inventory[0]);  // \"sword\" - access array element\n\n// Updating data\nplayer.health = 85;</code></pre>",
+      "task": "<p>Print the player's level to the console.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "2",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "adding_methods_to_objects": {
+      "id": "adding_methods_to_objects",
+      "sectionId": "oop_js",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Adding methods to objects",
+      "body": "<p>JavaScript objects can hold both data properties and methods (functions attached to the object).</p><p>Start with an object that has a property:</p><pre><code class=\"language-javascript\">const person = {\n  name: \"John\"\n};</code></pre><p>Add a method to it:</p><pre><code class=\"language-javascript\">const person = {\n  name: \"John\",\n  greet: function() {\n    return \"Hello!\";\n  }\n};</code></pre><p>Call the method:</p><pre><code class=\"language-javascript\">person.greet(); // Returns \"Hello!\"</code></pre><p>ES6 also supports shorthand method syntax:</p><pre><code class=\"language-javascript\">const person = {\n  name: \"John\",\n  greet() {\n    return \"Hello!\";\n  }\n};</code></pre>",
+      "task": "<p>Add an <code>add</code> method to the <code>calculator</code> object that takes two numbers and returns their sum.</p><p>Example:</p><p><code>calculator.add(5, 3); // returns 8</code></p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "let a = parseInt(inp[0]); // Don't change this line\nlet b = parseInt(inp[1]); // Don't change this line\n\n// The calculator object already exists \nconst calculator = {\n  // TODO: Add the 'add' method here that takes two numbers and returns their sum\n\n};\n\nconsole.log(calculator.add(a, b));"
+      },
+      "solutionCodes": {
+        "js": "let a = parseInt(inp[0]); // Don't change this line\nlet b = parseInt(inp[1]); // Don't change this line\n\n// The calculator object already exists \nconst calculator = {\n  // TODO: Add the 'add' method here that takes two numbers and returns their sum\n  add(a, b) {\n    return a + b;\n  },\n};\n\nconsole.log(calculator.add(a, b));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "5",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "54",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "18",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "666",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "understanding_the_this_keyword": {
+      "id": "understanding_the_this_keyword",
+      "sectionId": "oop_js",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Understanding the this keyword",
+      "body": "<p>Inside an object method, <code>this</code> refers to the object the method was called on, letting you read and update its properties.</p><pre><code class=\"language-javascript\">let person = {\n  name: \"John\",\n  age: 30,\n  greet: function() {\n    console.log(\"Hello, my name is \" + this.name);\n  }\n};</code></pre><p>Call <code>greet</code>:</p><pre><code class=\"language-javascript\">person.greet();</code></pre><p>Output:</p><pre><code class=\"language-javascript\">Hello, my name is John</code></pre><p>Here, <code>this.name</code> reads the <code>name</code> property of <code>person</code>.</p>",
+      "task": "<p>Add a <code>getStatus</code> method to the <code>player</code> object that returns a string with the player's name and health using <code>this</code>.</p><p>Expected output format:<br><code>\"Knight has 70 health\"</code></p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const player = {\n    name: \"Knight\",\n    health: 100,\n    \n    takeDamage: function(damage) {\n        this.health -= damage;\n    },\n    \n    // TODO: Add getStatus method here that returns a string with the player's name and health\n\n};\n\n\n// Test\nplayer.takeDamage(30);\nconsole.log(player.getStatus()); // Should output: \"Knight has 70 health\""
+      },
+      "solutionCodes": {
+        "js": "const player = {\n    name: \"Knight\",\n    health: 100,\n    \n    takeDamage: function(damage) {\n        this.health -= damage;\n    },\n    \n    // TODO: Add getStatus method here that returns a string with the player's name and health\n    getStatus: function() {\n        return this.name + \" has \" + this.health + \" health\";\n    }\n};\n\n\n// Test\nplayer.takeDamage(30);\nconsole.log(player.getStatus()); // Should output: \"Knight has 70 health\""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Knight has 70 health",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "constructor_functions": {
+      "id": "constructor_functions",
+      "sectionId": "oop_js",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Constructor functions",
+      "body": "<p>Constructor functions act as templates for creating multiple objects with the same properties and methods.</p><p>Define a <code>Person</code> constructor:</p><pre><code class=\"language-javascript\">function Person(name, age) {\n  this.name = name;\n  this.age = age;\n  this.greet = function() {\n    return \"Hello, my name is \" + this.name;\n  };\n}</code></pre><p>Create instances with <code>new</code>:</p><pre><code class=\"language-javascript\">const john = new Person(\"John\", 30);\nconst tyler = new Person(\"Tyler\", 35);</code></pre><p>Calling a constructor with <code>new</code> creates an empty object, runs the function with <code>this</code> bound to that object, and returns it. Constructor names start with a capital letter (<code>Person</code>, <code>Car</code>) by convention.</p><p>Without <code>new</code>, <code>Person(\"John\", 30)</code> runs as a plain function call: no object is created, <code>this</code> points to the global object (or <code>undefined</code> in strict mode), and the call returns <code>undefined</code>.</p><p>After creating <code>john</code>, it holds these properties:</p><pre><code class=\"language-javascript\">// john object contains:\n{\n  name: \"John\",\n  age: 30,\n  greet: function() { return \"Hello, my name is John\"; }\n}</code></pre><p>Read properties and call methods on the instance:</p><pre><code class=\"language-javascript\">console.log(john.name); // Outputs: John\nconsole.log(john.greet()); // Outputs: Hello, my name is John</code></pre>",
+      "task": "<ol><li data-list-item-id=\"e24959adc15761af088dfb45f0704a42c\">Create a constructor function named <code>Book</code> that takes three arguments:</li></ol><ul><li data-list-item-id=\"e2d219500ec4255c29cb67330b5463988\"><code>title</code> (String)</li><li data-list-item-id=\"ecc76e46d2691844ce623c321baee5ae2\"><code>author</code> (String)</li><li data-list-item-id=\"ed5c36227dae3a745a946aa545814605e\"><code>pages</code> (Number)</li></ul><p>Set these as properties on the created object.</p><p>2. Add a method called <code>getSummary</code> that returns: <code>this.title + \" was written by \" + this.author + \" and has \" + this.pages + \" pages\";</code></p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// TODO: Create a constructor function named Book that takes three arguments (title, author, pages)\n\n\n// TODO: Set these as properties on the object created\n\n\n// TODO: Add a method called getSummary that returns a string with some information about the book.\n// For example: Harry Potter was written by Rowling and has 500 pages\n\n\n// Don't modify the code below\nconst inputTitle = inp[0];          // First line: book title\nconst inputAuthor = inp[1];         // Second line: author  \nconst inputPages = parseInt(inp[2]);// Third line: number of pages\n\nconst book = new Book(inputTitle, inputAuthor, inputPages);\nconsole.log(book.getSummary());"
+      },
+      "solutionCodes": {
+        "js": "// Create a constructor function named Book that takes three arguments (title, author, pages)\n\nfunction Book(title, author, pages) {\n  // Set these as properties on the object created\n  this.title = title;\n  this.author = author;\n  this.pages = pages;\n  // Add a method called getSummary that returns a string with some information about the book.\n  // For example: Harry Potter was written by Rowling and has 500 pages\n  this.getSummary = function() {\n    return this.title + \" was written by \" + this.author + \" and has \" + this.pages + \" pages\";\n  };\n}\n\n// Don't modify the code below\nconst inputTitle = inp[0];          // First line: book title\nconst inputAuthor = inp[1];         // Second line: author  \nconst inputPages = parseInt(inp[2]);// Third line: number of pages\n\nconst book = new Book(inputTitle, inputAuthor, inputPages);\nconsole.log(book.getSummary());\n\n\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SGFycnkgUG90dGVyIHdhcyB3cml0dGVuIGJ5IFJvd2xpbmcgYW5kIGhhcyA1MDAgcGFnZXM=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "the_new_keyword": {
+      "id": "the_new_keyword",
+      "sectionId": "oop_js",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "The new keyword",
+      "body": "<p>The <code>new</code> keyword creates an instance from a constructor function.</p><pre><code class=\"language-javascript\">function Person(name, age) {\n  this.name = name;\n  this.age = age;\n  this.greet = function() {\n    return \"Hello, my name is \" + this.name;\n  };\n}</code></pre><p>Create an instance with <code>new</code>:</p><pre><code class=\"language-javascript\">const john = new Person(\"John\", 30);</code></pre><p>Now <code>john</code> has:</p><ul><li data-list-item-id=\"e61b813c88782d8e186a44923008d7670\"><code>john.name</code> set to \"John\"</li><li data-list-item-id=\"eebd7e7fa5afa8e00012f90c474a081a4\"><code>john.age</code> set to 30</li><li data-list-item-id=\"ecd561690bfe17f06acdaa39506251efc\"><code>john.greet()</code> returning \"Hello, my name is John\"</li></ul><p>Without <code>new</code>, <code>this</code> refers to the global object (or <code>undefined</code> in strict mode) instead of a new instance.</p>",
+      "task": "<p><strong>Create a Car object and print its description</strong></p><p>Using the provided car constructor:</p><ol><li data-list-item-id=\"e8e557fbd59f1a74da704634258206a25\">Create a new car object using <code>new</code> with <strong>\"Honda\"</strong> as the name and <strong>2018</strong> as the year.</li><li data-list-item-id=\"e6cd54dce2e196cfa42f84409ed11c3af\">Call <code>getDescription</code> on your car object.</li><li data-list-item-id=\"ecbc27dd75236cff1f9ba093fdd1f527e\">Print the result to the console.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function Car(name, year) {\n    this.name = name;\n    this.year = year;\n    \n    this.getDescription = function() {\n        return \"This is a \" + this.name + \" from \" + this.year;\n    };\n}\n\n// TODO: Create a new car object using the new keyword, pass \"Honda\" as the name and 2018 as the year\n\n// TODO: Call the getDescription method on your car object and print the result to the console\n\n\n\n"
+      },
+      "solutionCodes": {
+        "js": "function Car(name, year) {\n    this.name = name;\n    this.year = year;\n    \n    this.getDescription = function() {\n        return \"This is a \" + this.name + \" from \" + this.year;\n    };\n}\n\n// Create a new car object using the new keyword, pass \"Honda\" as the name and 2018 as the year\nconst myCar = new Car(\"Honda\", 2018);\n// Call the getDescription method on your car object and print the result to the console\nconsole.log(myCar.getDescription());\n\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "VGhpcyBpcyBhIEhvbmRhIGZyb20gMjAxOA==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge": {
+      "id": "recap_challenge",
+      "sectionId": "oop_js",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Practice Challenge",
+      "body": "",
+      "task": "<p><strong>Build a smart thermostat</strong></p><ol><li data-list-item-id=\"e2f17bdfab487fad9a0de667e82fef4f0\">Create a constructor function named <code>Thermostat</code> that takes a <code>room</code> parameter.</li><li data-list-item-id=\"e85c28a8bbdad6479e92dc4380c23a840\">Inside the constructor, set these properties using <code>this</code>:<ul><li data-list-item-id=\"e9968e527bf16b8c2503968742aaee40e\"><code>room</code> (from the parameter)</li><li data-list-item-id=\"e84a17b9b163bdc0777b72a72acec244a\"><code>temperature</code> (set to 22)</li><li data-list-item-id=\"e34bee84f557887192c5afc86d34df872\"><code>isOn</code> (set to true)</li></ul></li><li data-list-item-id=\"e1cfe5fb4cd25aca468f3247964b4ee73\">Add these methods inside the constructor using <code>this</code>:<ul><li data-list-item-id=\"e803ce3a6ef42fb5333ca9aae77260da0\"><code>increaseTemp()</code>: increases temperature by 1 degree</li><li data-list-item-id=\"ec0548e114fb71a4b9d58f09739b5ad83\"><code>decreaseTemp()</code>: decreases temperature by 1 degree</li><li data-list-item-id=\"e6540b328359e18f4846bc6cad8a4e0f2\"><code>getStatus()</code>: returns <code>[room] thermostat: [temperature]°C</code> (keep the word thermostat)</li></ul></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// TODO: Create a constructor function called Thermostat that takes a room parameter\n\n// TODO: Inside the constructor, set these properties:\n// - room (from the parameter)\n// - temperature (set to 22)\n// - isOn (set to true)\n\n// TODO: Add a method called increaseTemp() that increases temperature by 1 degree\n\n// TODO: Add a method called decreaseTemp() that decreases temperature by 1 degree\n\n// TODO: Add a method called getStatus() that returns: \"[room] thermostat: [temperature]°C\"\n\n\n// Test your code - don't modify this part\nconst livingRoom = new Thermostat(\"Living Room\");\nlivingRoom.increaseTemp();\nlivingRoom.increaseTemp();\nconsole.log(livingRoom.getStatus()); // Should print: \"Living Room thermostat: 24°C\"\n\nconst bedroom = new Thermostat(\"Bedroom\");\nbedroom.decreaseTemp();\nbedroom.decreaseTemp();\nconsole.log(bedroom.getStatus()); // Should print: \"Bedroom thermostat: 20°C\"\n"
+      },
+      "solutionCodes": {
+        "js": "// Create a constructor function called Thermostat that takes a room parameter\n\nfunction Thermostat(room) {\n    // Inside the constructor, set these properties:\n    // - room (from the parameter)\n    // - temperature (set to 22)\n    // - isOn (set to true)\n    this.room = room;\n    this.temperature = 22;\n    this.isOn = true;\n    \n    // Add a method called increaseTemp() that increases temperature by 1 degree\n    this.increaseTemp = function() {\n        this.temperature += 1;\n    };\n    \n    // Add a method called decreaseTemp() that decreases temperature by 1 degree\n    this.decreaseTemp = function() {\n        this.temperature -= 1;\n    };\n    \n    // Add a method called getStatus() that returns: \"[room] thermostat: [temperature]°C\"\n    this.getStatus = function() {\n        return this.room + \" thermostat: \" + this.temperature + \"°C\";\n    };\n}\n\n// Test your code - don't modify this part\nconst livingRoom = new Thermostat(\"Living Room\");\nlivingRoom.increaseTemp();\nlivingRoom.increaseTemp();\nconsole.log(livingRoom.getStatus()); // Should print: \"Living Room thermostat: 24°C\"\n\nconst bedroom = new Thermostat(\"Bedroom\");\nbedroom.decreaseTemp();\nbedroom.decreaseTemp();\nconsole.log(bedroom.getStatus()); // Should print: \"Bedroom thermostat: 20°C\"\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "TGl2aW5nIFJvb20gdGhlcm1vc3RhdDogMjTCsEMKQmVkcm9vbSB0aGVybW9zdGF0OiAyMMKwQw==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "what_are_modules": {
+      "id": "what_are_modules",
+      "sectionId": "oop_js",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "What are modules?",
+      "body": "<p>As a JavaScript codebase grows, keeping everything in one file becomes hard to manage. <strong>Modules</strong> split code into separate files.</p><p>A module is a <code>.js</code> file that handles one part of the program and can <strong>export</strong> variables, functions, or classes so other files can <strong>import</strong> them.</p><p>One large file:</p><pre><code class=\"language-javascript\">// file: messy-app.js\nlet user = \"John\";\nlet score = 0;\n\nfunction login() {\n  console.log(\"Welcome \" + user);\n}\n\nfunction addPoints(points) {\n  score += points;\n}</code></pre><p>Split into two modules:</p><pre><code class=\"language-javascript\">// file: user-module.js\nlet user = \"John\";\nfunction login() {\n  console.log(\"Welcome \" + user);\n}\n// file: game-module.js  \nlet score = 0;\nfunction addPoints(points) {\n  score += points;\n}</code></pre><p><code>user-module.js</code> handles user authentication and user data. <code>game-module.js</code> tracks the score and point calculations.</p>",
+      "task": "<p>Two modules are already connected: <code>user-module.js</code> and <code>game-module.js</code>.</p><p>Call <code>addPoints</code> with <code>10</code> in <code>user-module.js</code>.</p><p>Expected output:</p><p><code>Score increased! Current score: 10</code></p>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Score increased! Current score: 10\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "exporting_with_export": {
+      "id": "exporting_with_export",
+      "sectionId": "oop_js",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Exporting with export",
+      "body": "<p>The <code>export</code> keyword exposes functions, variables, and classes from a module so other files can import them.</p><p>Export functions at the bottom of a file:</p><pre><code class=\"language-javascript\">File: math-utils.js\n// A function that adds two numbers\nfunction add(a, b) {\n    return a + b;\n}\n// A function that multiplies two numbers  \nfunction multiply(a, b) {\n    return a * b;\n}\n// Export the functions so other files can use them\nexport { add, multiply };</code></pre><p>Or export them inline at the declaration:</p><pre><code class=\"language-javascript\">File: math-utils.js\n// Export functions directly\nexport function add(a, b) {\n    return a + b;\n}\nexport function multiply(a, b) {   \nreturn a * b;\n}</code></pre>",
+      "task": "<p>You have two files: <code>main.js</code> and <code>weather-utils.js</code>.</p><ol><li data-list-item-id=\"e3c119808fcdc98f96656c7c0d282092e\">In <code>weather-utils.js</code>, add <code>export</code> to make <code>getWeatherMessage</code> available to other files.</li><li data-list-item-id=\"e584140b756b83a7b586bd8ce9239c00a\">In <code>main.js</code>, call the imported <code>getWeatherMessage</code> function with temperature <code>15</code> and print the result with <code>console.log</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Nice and cool!️",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "importing_with_import": {
+      "id": "importing_with_import",
+      "sectionId": "oop_js",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Importing with import",
+      "body": "<p>Use <code>import</code> to bring exported values from another module into the current file.</p><p>Import a named export:</p><pre><code class=\"language-javascript\">// Importing a specific function from a module\nimport { greet } from './greeting.js';\n\n// Now we can use the greet function\ngreet('John'); // Outputs: Hello, John!</code></pre><p>Import multiple named exports at once:</p><pre><code class=\"language-javascript\">// Importing multiple exports\nimport { greet, farewell } from './greeting.js';\n\ngreet('John');      // Outputs: Hello, John!\nfarewell('John');   // Outputs: Goodbye, John!</code></pre><p>Import a default export:</p><pre><code class=\"language-javascript\">// Importing a default export (no curly braces needed)\n// Use this when the other file has: export default functionName\nimport Person from './person.js';\n\n// Create a new Person\nconst john = new Person('John');</code></pre>",
+      "task": "<p><code>validation-utils.js</code> exports an email validation function.</p><ol><li data-list-item-id=\"ee8ff3e33246e94146a4da26c57dcbba3\">Import the named export <code>validateEmail</code> in <code>main.js</code>.</li><li data-list-item-id=\"e94cbf16548790af50dd26f1c851b0b1f\">Call it with <code>user@example.com</code>.</li><li data-list-item-id=\"ea8eac2ad8a833fb8f7a9aee7aecc9460\">Print the result with <code>console.log</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "true\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "default_vs_named_exports": {
+      "id": "default_vs_named_exports",
+      "sectionId": "oop_js",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Default vs. named exports",
+      "body": "<p>JavaScript modules support two export styles: named exports and default exports.</p><p><strong>Named exports</strong> expose multiple values from one module:</p><pre><code class=\"language-javascript\">// math.js\nexport function add(a, b) {\n    return a + b;\n}\nexport function subtract(a, b) {\n    return a - b;\n}</code></pre><p>Import named exports using their exact names inside curly braces:</p><pre><code class=\"language-javascript\">// app.js\nimport { add, subtract } from './math.js';\n\nconsole.log(add(5, 3));      // 8\nconsole.log(subtract(10, 4)); // 6</code></pre><p>Rename a named import with <code>as</code>:</p><pre><code class=\"language-javascript\">// app.js\nimport { add as sum, subtract as minus } from './math.js';\n\nconsole.log(sum(5, 3));   // 8\nconsole.log(minus(10, 4)); // 6</code></pre><p><strong>Default exports</strong> expose one primary value from a module:</p><pre><code class=\"language-javascript\">// user.js\nconst user = {\n  name: 'John',\n  age: 30\n};\n\nexport default user;</code></pre><p>Import a default export without curly braces using any local name:</p><pre><code class=\"language-javascript\">// app.js\nimport person from './user.js';\n\nconsole.log(person.name); // 'John'</code></pre><p>Use named exports when a module provides several utilities, and use a default export when a module has one main value such as a class or config object.</p><p>You can combine both in one module:</p><pre><code class=\"language-javascript\">// vehicle.js\nexport const wheels = 4;\nexport const doors = 4;\n\nconst car = {\n  brand: 'Toyota',\n  model: 'Corolla'\n};\n\nexport default car;</code></pre><p>Import them together:</p><pre><code class=\"language-javascript\">// app.js\nimport myCar, { wheels, doors } from './vehicle.js';\n\nconsole.log(myCar.brand);  // 'Toyota'\nconsole.log(wheels);       // 4</code></pre>",
+      "task": "<p>Set up exports in <code>calculator.js</code> and imports in <code>main.js</code>:</p><ol><li data-list-item-id=\"e0a4ccc7ec60874f074fd09c49aafb4fa\">In <code>calculator.js</code>, export <code>calculate</code> as the <strong>default</strong> export and <code>square</code> as a <strong>named</strong> export.</li><li data-list-item-id=\"e5c363a64b281211d2106f7528cfb76f2\">In <code>main.js</code>, import both functions.</li></ol><p><strong>Tests check:</strong></p><ul><li data-list-item-id=\"ef4a8dc91532a64b8831964a040fe86cf\">Default export used for <code>calculate</code></li><li data-list-item-id=\"e56ad869bda59df44dba1057fe8a5d82f\">Named export used for <code>square</code></li><li data-list-item-id=\"eeb819f171c24be62280ae64a66862892\">Both imports work</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "MTUKMTY=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "what_is_a_class": {
+      "id": "what_is_a_class",
+      "sectionId": "oop_js",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "What is a class?",
+      "body": "<p>A class is a template for creating objects with shared properties and methods. ES6 added class syntax as a cleaner way to write constructor functions and inheritance.</p><pre><code class=\"language-javascript\">class Person {\n  constructor(name, age) {\n    this.name = name;\n    this.age = age;\n  }\n}</code></pre><p>The <code>constructor</code> method runs automatically when you create an instance with <code>new</code>.</p><pre><code class=\"language-javascript\">const john = new Person(\"John\", 25);</code></pre><p>Read properties on the new instance:</p><pre><code class=\"language-javascript\">console.log(john.name); // Output: \"John\"\nconsole.log(john.age);  // Output: 25</code></pre>",
+      "task": "<p>Create a class named <code>Car</code> with a constructor that takes <code>make</code> and <code>model</code> and stores them as properties on the instance.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "// TODO: Create a class named Car \n\n// TODO: Add a constructor that takes two parameters: make and model\n\n// TODO: Set these values (make and model) as properties of the object\n\n// Don't modify the code below\nconst make = inp[0];\nconst model = inp[1];\nconst car = new Car(make, model);\nconsole.log(car.make)\nconsole.log(car.model)"
+      },
+      "solutionCodes": {
+        "js": "// Create a class named Car \nclass Car {\n    // Add a constructor that takes two parameters: make and model\n    constructor(make, model) {\n    // Set these values (make and model) as properties of the object\n    this.make = make;\n    this.model = model;\n  }\n}\n\n// Don't modify the code below\nconst make = inp[0];\nconst model = inp[1];\nconst car = new Car(make, model);\nconsole.log(car.make)\nconsole.log(car.model)"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SG9uZGEKQ2l2aWM=",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "VG95b3RhCkNhbXJ5",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Rm9yZApNdXN0YW5n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "creating_instances": {
+      "id": "creating_instances",
+      "sectionId": "oop_js",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Creating instances",
+      "body": "<p>Use the <code>new</code> keyword to create objects (instances) from a class.</p><pre><code class=\"language-javascript\">class Person {\n  constructor(name, age) {\n    this.name = name;\n    this.age = age;\n  }\n  \n  greet() {\n    return `Hello, my name is ${this.name}`;\n  }\n}</code></pre><p>Create an instance:</p><pre><code class=\"language-javascript\">const john = new Person(\"John\", 30);</code></pre><p><code>john</code> is an instance of <code>Person</code> with:</p><ul><li data-list-item-id=\"e3a4641ca409b401e780981524a953e5a\"><code>name</code> set to \"John\"</li><li data-list-item-id=\"e91a7df3264ccbe714bd7e0ed87bcc3f8\"><code>age</code> set to 30</li></ul><p>Access its properties and methods:</p><pre><code class=\"language-javascript\">console.log(john.name); // Outputs: John\nconsole.log(john.greet()); // Outputs: Hello, my name is John</code></pre><p>You can create multiple instances from the same class:</p><pre><code class=\"language-javascript\">const sarah = new Person(\"Sarah\", 25);\nconsole.log(sarah.name); // Outputs: Sarah</code></pre>",
+      "task": "<p>Using the provided <code>Student</code> class, create two instances in <code>driver.js</code>:</p><ol><li data-list-item-id=\"eea0545c9f786ba61d7efe5b90ea6fda3\"><code>student1</code> with name \"Sarah\" and grade 85</li><li data-list-item-id=\"e69bff8012c1f396fee31f712c371c942\"><code>student2</code> with name \"Mike\" and grade 92</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "U2FyYWgKOTI=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "properties_and_methods": {
+      "id": "properties_and_methods",
+      "sectionId": "oop_js",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Properties and methods",
+      "body": "<p>Classes define properties for each instance and methods shared by all instances.</p><pre><code class=\"language-javascript\">class Car {\n  constructor(make, model) {\n    this.make = make;\n    this.model = model;\n  }\n}</code></pre><p>When you create an instance, the constructor sets its properties:</p><pre><code class=\"language-javascript\">const myCar = new Car('Toyota', 'Corolla');\nconsole.log(myCar.make);  // Output: 'Toyota'\nconsole.log(myCar.model); // Output: 'Corolla'</code></pre><p>Add a method to the class:</p><pre><code class=\"language-javascript\">class Car {\n  constructor(make, model) {\n    this.make = make;\n    this.model = model;\n  }\n  \n  getDescription() {\n    return `This car is a ${this.make} ${this.model}.`;\n  }\n}</code></pre><p>Call the method on any instance:</p><pre><code class=\"language-javascript\">const myCar = new Car('Toyota', 'Corolla');\nconsole.log(myCar.getDescription()); // Output: 'This car is a Toyota Corolla.'</code></pre>",
+      "task": "<p>Create a class named <code>Book</code> in <code>book.js</code>:</p><ol><li data-list-item-id=\"e76d4423c8e6a877378754235d12189de\">Add a constructor that takes <code>title</code>, <code>author</code>, and <code>pages</code> and stores them as properties.</li><li data-list-item-id=\"ea30982aa0fb79be57494103229d8a4cd\">Add a <code>getInfo</code> method that returns <code>\"Title: [title], Author: [author], Pages: [pages]\"</code>.</li><li data-list-item-id=\"e41944ab457385ce8cf25dab5e0063ee7\">Export the class with <code>export class Book</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "VGl0bGU6IEphdmFTY3JpcHQgQmFzaWNzLCBBdXRob3I6IEpvaG4gRG9lLCBQYWdlczogMjAw",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge_1": {
+      "id": "recap_challenge_1",
+      "sectionId": "oop_js",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Practice Challenge",
+      "body": "",
+      "task": "<p>Create a <code>VendingMachine</code> class with:</p><p><strong>Properties:</strong></p><ul><li data-list-item-id=\"eafe29692234d306cd300609b43aef039\"><code>location</code> (string): where the machine is located</li><li data-list-item-id=\"edf87b26224894c68ed2f352a351ae129\"><code>drinks</code> (number): how many drinks are left</li></ul><p><strong>Methods:</strong></p><ul><li data-list-item-id=\"e34a96e015e5dd68f46333fd4960bd6ee\"><code>getStatus()</code>: returns a string like \"Cafe machine: 15 drinks left\"</li></ul>",
+      "hints": [
+        "<p>Use <code>`${this.location} machine: ${this.drinks} drinks left`</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Q2FmZSBtYWNoaW5lOiAyMCBkcmlua3MgbGVmdA==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "methods_that_modify_state": {
+      "id": "methods_that_modify_state",
+      "sectionId": "oop_js",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Methods that modify state",
+      "body": "<p>Class methods can update an object's properties (its state).</p><pre><code class=\"language-javascript\">class BankAccount {\n  constructor(owner, balance = 0) {\n    this.owner = owner;\n    this.balance = balance;\n  }\n  \n  deposit(amount) {\n    this.balance += amount;\n  }\n}</code></pre><p>Create an instance and update its state:</p><pre><code class=\"language-javascript\">const johnsAccount = new BankAccount(\"John\", 100);\nconsole.log(johnsAccount.balance); // Outputs: 100\n\njohnsAccount.deposit(50);\nconsole.log(johnsAccount.balance); // Outputs: 150</code></pre><p><code>deposit()</code> updates the <code>balance</code> property on that <code>BankAccount</code> instance. You can add more methods that read or change <code>balance</code>:</p><pre><code class=\"language-javascript\">class BankAccount {\n  constructor(owner, balance = 0) {\n    this.owner = owner;\n    this.balance = balance;\n  }\n  \n  deposit(amount) {\n    this.balance += amount;\n  }\n  \n  withdraw(amount) {\n    if (amount &lt;= this.balance) {\n      this.balance -= amount;\n    }\n  }\n  \n  transfer(amount, toAccount) {\n    if (amount &lt;= this.balance) {\n      this.balance -= amount;\n      toAccount.balance += amount;\n    }\n  }\n}</code></pre>",
+      "task": "<p>Add two methods to the provided <code>Thermostat</code> class:</p><ol><li data-list-item-id=\"e7385487156264c05af81571245f0dca8\"><code>increaseTemp()</code>: increases temperature by 1 degree</li><li data-list-item-id=\"e5157e67ceae8a7c751fd615a550c6e41\"><code>decreaseTemp()</code>: decreases temperature by 1 degree</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "MjIKMjE=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "method_chaining_pattern": {
+      "id": "method_chaining_pattern",
+      "sectionId": "oop_js",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Method chaining pattern",
+      "body": "<p>Method chaining lets you call several methods on the same object in one expression. Each chainable method returns <code>this</code> so the next method can run on the same instance.</p><pre><code class=\"language-javascript\">const counter = {\n  count: 0,\n  \n  increment() {\n    this.count++;\n    return this;\n  },\n  \n  decrement() {\n    this.count--;\n    return this;\n  },\n  \n  getValue() {\n    return this.count;\n  }\n};</code></pre><p>Chain calls together:</p><pre><code class=\"language-javascript\">// Chain multiple operations\ncounter.increment().increment().decrement();\n\n// The count is now 1\nconsole.log(counter.getValue()); // Output: 1</code></pre>",
+      "task": "<p>Add <code>multiply</code> and <code>divide</code> methods to the provided <code>calculator</code> object so they return <code>this</code> for chaining.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "MjAKNA==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "encapsulation": {
+      "id": "encapsulation",
+      "sectionId": "oop_js",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Encapsulation",
+      "body": "<p><strong>Encapsulation</strong> keeps an object's internal data together with the methods that operate on it, restricting direct outside access so callers cannot corrupt the state.</p><p>With plain object properties, any code can overwrite values directly:</p><pre><code class=\"language-javascript\">const user = {\n  name: \"John\",\n  email: \"john@example.com\"\n};</code></pre><pre><code class=\"language-javascript\">user.name = \"Jane\"; // Easy to modify from outside\nconsole.log(user.email); // Easy to access from outside</code></pre><p>A closure hides the variables inside a function scope and exposes only controlled methods:</p><pre><code class=\"language-javascript\">function createUser(name, email) {\n  // These variables are private (encapsulated)\n  let userName = name;\n  let userEmail = email;\n  \n  // Return an object with methods to interact with the private data\n  return {\n    getName: function() {\n      return userName;\n    },\n    getEmail: function() {\n      return userEmail;\n    },\n    setName: function(newName) {\n      userName = newName;\n    }\n  };\n}\nconst encapsulatedUser = createUser(\"John\", \"john@example.com\");</code></pre><p>Callers must use the methods:</p><pre><code class=\"language-javascript\">console.log(encapsulatedUser.getName()); // \"John\"\nencapsulatedUser.setName(\"Jane\");\nconsole.log(encapsulatedUser.getName()); // \"Jane\"\n\n// Cannot directly access the data\nconsole.log(encapsulatedUser.userName); // undefined</code></pre>",
+      "task": "<p>Add a <code>getAge()</code> method to the encapsulated user code to return the private age.</p><p><strong>Tests check:</strong></p><ul><li data-list-item-id=\"efc0f9a3924025bbbaaf6edebaf3bd765\"><code>getAge()</code> exists</li><li data-list-item-id=\"ed213785a99aa9a24e491d042bf1ad9b1\">It returns the correct age</li><li data-list-item-id=\"e3b340836d1079634773b60af779286f4\">The age variable remains private</li></ul><p><strong>Expected output:</strong></p><p><code>john_doe\n</code></p><p><code>25</code></p>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "am9obl9kb2UKMjU=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "public_and_private_class_fields": {
+      "id": "public_and_private_class_fields",
+      "sectionId": "oop_js",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Public and private class fields",
+      "body": "<p>JavaScript classes support two kinds of fields: public and private.</p><p><strong>Public fields</strong> can be read and modified from outside the class:</p><pre><code class=\"language-javascript\">class Student {\n  name = '';\n  grade = 0;\n  \n  constructor(name, grade) {\n    this.name = name;\n    this.grade = grade;\n  }\n}</code></pre><pre><code class=\"language-javascript\">const student = new Student('Alice', 95);</code></pre><pre><code class=\"language-javascript\">console.log(student.name); // Output: \"Alice\"\nstudent.grade = 98;\nconsole.log(student.grade); // Output: 98</code></pre><p><strong>Private fields</strong> start with <code>#</code> and can only be accessed inside the class:</p><pre><code class=\"language-javascript\">class Student {\n  name = '';\n  #grade = 0;\n  \n  constructor(name, grade) {\n    this.name = name;\n    this.#grade = grade;\n  }\n  \n  getGrade() {\n    return this.#grade;\n  }\n  \n  updateGrade(newGrade) {\n    this.#grade = newGrade;\n  }\n}</code></pre><pre><code class=\"language-javascript\">const student = new Student('Bob', 87);\nconsole.log(student.name); // Output: \"Bob\"\n\n// Access private field using a method\nconsole.log(student.getGrade()); // Output: 87\n\n// Update private field using a method\nstudent.updateGrade(92);\nconsole.log(student.getGrade()); // Output: 92\n\n// This would cause an error:\n// console.log(student.#grade); // SyntaxError</code></pre>",
+      "task": "<ol><li data-list-item-id=\"e39571e18f7be8a76dfb76bc4e6d777c5\">Add two fields to <code>UserAccount</code>:<ol><li data-list-item-id=\"efa987161f53d8bab6f6848fdb7d65331\">A public field <code>username</code></li><li data-list-item-id=\"e5000c4249ec6951a97ae5f38ab2f2869\">A private field <code>#password</code></li></ol></li><li data-list-item-id=\"ecf3df19ca813e20cc58206e6855be33c\">Add a constructor that takes <code>username</code> and <code>password</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "YWxpY2U=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "private_methods": {
+      "id": "private_methods",
+      "sectionId": "oop_js",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Private methods",
+      "body": "<p>Starting in ES2022, private methods use the <code>#</code> prefix so internal helper logic cannot be called from outside the class:</p><pre><code class=\"language-javascript\">class Counter {\n  #count = 0;\n  \n  // Create a private method\n  #increment() {\n    this.#count++;\n  }\n  \n  // Public method that uses the private method\n  addOne() {\n    this.#increment();\n    return this.#count;\n  }\n}</code></pre><pre><code class=\"language-javascript\">const myCounter = new Counter();</code></pre><p>Call the public method:</p><pre><code class=\"language-javascript\">console.log(myCounter.addOne()); // Output: 1</code></pre><p>Calling the private method directly throws an error:</p><pre><code class=\"language-javascript\">myCounter.#increment(); // Error: Private method is not accessible outside class</code></pre>",
+      "task": "<p>Add a private method <code>#isValidMessage(text)</code> to the <code>MessageBox</code> class:</p><ul><li data-list-item-id=\"e42a79b81d9231eac1c37979fb64ab178\">Return <code>true</code> if <code>text</code> is not empty and has fewer than 100 characters.</li><li data-list-item-id=\"e4a48dc0b972352799bd761e562b29d2a\">Return <code>false</code> otherwise.</li></ul>",
+      "hints": [
+        "<p>Use <code>text.length</code> to get the length of the text.</p>"
+      ],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "TWVzc2FnZSBzZXQhCkludmFsaWQgbWVzc2FnZSE=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge_2": {
+      "id": "recap_challenge_2",
+      "sectionId": "oop_js",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Practice Challenge",
+      "body": "",
+      "task": "<p>Update the <code>GameCharacter</code> class:</p><ol><li data-list-item-id=\"e6693092b1eba551189a34af8ed587fc0\">Add a private field <code>#isAlive</code> initialized to <code>true</code>.</li><li data-list-item-id=\"efc87fc4b9413706e80f8d1d95063dc90\">Add a private method <code>#checkIfAlive()</code> that:<ul><li data-list-item-id=\"ea11e77bc179779e0e0ab3128ace2de98\">Sets <code>#isAlive</code> to <code>true</code> if <code>#health &gt; 0</code></li><li data-list-item-id=\"ea309f38b10e75e261b409ce99e12b42f\">Sets <code>#isAlive</code> to <code>false</code> if <code>#health &lt;= 0</code></li></ul></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QWxpdmUKRGVmZWF0ZWQK",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "bankaccount_class": {
+      "id": "bankaccount_class",
+      "sectionId": "oop_js",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "BankAccount class",
+      "body": "",
+      "task": "<p>Create a <code>BankAccount</code> class with:</p><ol><li data-list-item-id=\"ee2029bcd365f1405755d6b30c1902fa1\">A constructor taking <code>accountHolder</code> (string) and optional <code>initialBalance</code> (number, defaulting to <code>0</code>).</li><li data-list-item-id=\"ef6f358511663d09c2cce48fd4a43503c\">A <code>getBalance()</code> method taking no parameters and returning the current balance.</li><li data-list-item-id=\"eb96c1c978b3939d4210cc52c403e4f58\">A <code>getAccountInfo()</code> method returning <code>\"${accountHolder}: $${balance}\"</code> (for example, <code>\"John: $500\"</code>).</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Initial state:\nAlex Johnson: $500\nBalance: 500\n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "deposits_and_withdrawals": {
+      "id": "deposits_and_withdrawals",
+      "sectionId": "oop_js",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Deposits and withdrawals",
+      "body": "",
+      "task": "<p>Add <code>deposit(amount)</code> and <code>withdraw(amount)</code> methods to <code>BankAccount</code>:</p><p><strong>1. <code>deposit(amount)</code></strong></p><ul><li data-list-item-id=\"e2db13de2533d350597e9f1a3ddec3f44\">Check if <code>amount</code> is greater than <code>0</code>.</li><li class=\"ck-list-marker-bold\" data-list-item-id=\"eae211c7c78165c7d5817a421d55606ae\">If valid: add <code>amount</code> to the balance and log <code>Deposited $${amount}</code>.</li><li data-list-item-id=\"ee563f8d274f8c7c205300909ba167f4b\">If invalid: log <code>Invalid deposit amount</code>.</li></ul><p><strong>2. <code>withdraw(amount)</code></strong></p><ul><li data-list-item-id=\"e1bfd2a56f642a1bb861d05dc03c19ef4\">Check if <code>amount</code> is greater than <code>0</code> and less than or equal to the current balance.</li><li class=\"ck-list-marker-bold\" data-list-item-id=\"e12483272999567cf7900dc9080fe2928\">If valid: subtract <code>amount</code> from the balance and log <code>Withdrew $${amount}</code>.</li><li data-list-item-id=\"ed438402dc268d332f5848cd82e055ef7\">If invalid: log <code>Invalid withdrawal amount or insufficient funds</code>.</li></ul>",
+      "hints": [
+        "<p>Access the balance using <code>this.balance</code></p>",
+        "<p>Update <code>this.balance</code> when transactions succeed</p>"
+      ],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SW5pdGlhbCBzdGF0ZToKQWxleCBKb2huc29uOiAkNTAwCkRlcG9zaXRlZCAkMjAwCk5ldyBiYWxhbmNlOiA3MDAKSW52YWxpZCBkZXBvc2l0IGFtb3VudApCYWxhbmNlIHVuY2hhbmdlZDogNzAwCldpdGhkcmV3ICQxMDAKTmV3IGJhbGFuY2U6IDYwMApJbnZhbGlkIHdpdGhkcmF3YWwgYW1vdW50IG9yIGluc3VmZmljaWVudCBmdW5kcwpCYWxhbmNlIHVuY2hhbmdlZDogNjAw",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "balance_as_private_field": {
+      "id": "balance_as_private_field",
+      "sectionId": "oop_js",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Balance as private field",
+      "body": "",
+      "task": "<p>Convert <code>balance</code> in <code>BankAccount</code> to a private field:</p><ol><li data-list-item-id=\"e2e67f2a78f787e1c3f8dce06bd6f5ce7\">Declare <code>#balance</code> at the top of the class.</li><li data-list-item-id=\"e6d5b81096d59aa11429e5cd640ff9ffd\">Replace <code>this.balance</code> with <code>this.#balance</code> in the constructor.</li><li data-list-item-id=\"e41b37def6fe646725a7df2f65540c246\">Replace <code>this.balance</code> with <code>this.#balance</code> in all methods.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QWxleCBKb2huc29uOiAkNTAwCkJhbGFuY2U6IDUwMApCYWxhbmNlOiB1bmRlZmluZWQ=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "inheritance": {
+      "id": "inheritance",
+      "sectionId": "oop_js",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Inheritance",
+      "body": "<p>Inheritance lets a child class reuse properties and methods from a parent class.</p><pre><code class=\"language-javascript\">class Vehicle {\n constructor(brand, model) {\n   this.brand = brand;\n   this.model = model;\n }\n drive() {\n   console.log(\"Driving!\");\n }\n}</code></pre><p>Create a child class that inherits from <code>Vehicle</code>:</p><pre><code class=\"language-javascript\">// Car inherits from Vehicle\nclass Car extends Vehicle {\n honk() {\n   console.log(\"Beep beep!\");\n }\n}</code></pre><pre><code class=\"language-javascript\">const myCar = new Car(\"Toyota\", \"Camry\");</code></pre><pre><code class=\"language-javascript\">console.log(myCar.brand);  // \"Toyota\" - inherited from Vehicle\nconsole.log(myCar.model);  // \"Camry\" - inherited from Vehicle\n// Car can access Vehicle's methods\nmyCar.drive();  // \"Driving!\" - inherited from Vehicle\n// Car also has its own methods\nmyCar.honk();   // \"Beep beep!\" - specific to Car</code></pre>",
+      "task": "<p>Using the provided <code>Animal</code> and <code>Dog</code> classes, create a <code>myDog</code> instance with name <code>\"Buddy\"</code> and age <code>3</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QnVkZHkKMw==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "the_isa_relationship": {
+      "id": "the_isa_relationship",
+      "sectionId": "oop_js",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "The \"is-a\" relationship",
+      "body": "<p>Use the \"is-a\" test to decide when inheritance fits: if \"X is a Y\" makes sense, X can inherit from Y.</p><p><strong>Valid inheritance:</strong></p><ul><li data-list-item-id=\"e8a6398bf035f31bfe213c36693153818\">A Dog is an Animal: <code>class Dog extends Animal</code></li><li data-list-item-id=\"ef9a20efa2be2659af813a4e26e6d518c\">A Car is a Vehicle: <code>class Car extends Vehicle</code></li><li data-list-item-id=\"e81ba730e7b1a9187efbba362c30722c3\">A Textbook is a Book: <code>class Textbook extends Book</code></li></ul><p><strong>Not inheritance:</strong></p><ul><li data-list-item-id=\"e03d70889545307333d857cd9eed1a3d5\">A Driver is a Car: no, a driver uses a car</li><li data-list-item-id=\"e0dd7c963a152e4919fbe3b17298cdc43\">A Wheel is a Car: no, a wheel is part of a car</li><li data-list-item-id=\"eadbaa2d498f03c0d51a9ffca9d290c3a\">A Student is a Classroom: no, a student is in a classroom</li></ul><pre><code class=\"language-javascript\">// Base class - what they all ARE\nclass Book {\n  constructor(title, author, pages) {\n    this.title = title;\n    this.author = author;\n    this.pages = pages;\n  }\n  \n  read() {\n    console.log(`Reading ${this.title} by ${this.author}`);\n  }\n}\n\n// A Novel IS-A Book (correct inheritance)\nclass Novel extends Book {\n  constructor(title, author, pages, genre) {\n    super(title, author, pages);\n    this.genre = genre;\n  }\n}\n\n// Using the classes\nconst fiction = new Novel(\"1984\", \"George Orwell\", 328, \"Dystopian\");\nfiction.read();    // \"Reading 1984 by George Orwell\" - inherited from Book\n</code></pre>",
+      "task": "<p>Using the provided <code>ElectronicDevice</code> and <code>Smartphone</code> classes, create a <code>myPhone</code> instance with brand <code>\"Samsung\"</code> and model <code>\"Galaxy S23\"</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "U2Ftc3VuZyBHYWxheHkgUzIzIGlzIG5vdyBPTg==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "the_extends_keyword": {
+      "id": "the_extends_keyword",
+      "sectionId": "oop_js",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "The extends keyword",
+      "body": "<p>The <code>extends</code> keyword creates a child class that inherits properties and methods from a parent class.</p><pre><code class=\"language-javascript\">class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  \n  speak() {\n    return `${this.name} makes a noise.`;\n  }\n}</code></pre><pre><code class=\"language-javascript\">class Dog extends Animal {\n  // The Dog class inherits from Animal\n}</code></pre><p>Create an instance and call an inherited method:</p><pre><code class=\"language-javascript\">const dog = new Dog('Rex');</code></pre><pre><code class=\"language-javascript\">console.log(dog.speak()); // Outputs: \"Rex makes a noise.\"</code></pre>",
+      "task": "<p>Create and export a <code>Student</code> class that inherits from <code>Person</code> using <code>extends</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SGVsbG8sIEknbSBFbW1h",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "the_super_method": {
+      "id": "the_super_method",
+      "sectionId": "oop_js",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "The super() method",
+      "body": "<p>Inside a child class constructor, <code>super()</code> calls the parent class constructor to initialize inherited properties. You must call <code>super()</code> before using <code>this</code>.</p><pre><code class=\"language-javascript\">class Employee {\n  constructor(name) {\n    this.name = name;\n  }\n}</code></pre><pre><code class=\"language-javascript\">class Manager extends Employee {\n  constructor(name, department) {\n    super(name); // Call the parent constructor with name\n    this.department = department;\n  }\n}</code></pre><ol><li data-list-item-id=\"eb173da35e185d78ca924a72a14133ed6\"><code>constructor(name, department)</code> receives both values.</li><li data-list-item-id=\"ef5058eefd30317c9216fb75304a65a16\"><code>super(name)</code> passes <code>name</code> to <code>Employee</code>'s constructor.</li><li data-list-item-id=\"ec4a1185a8a55b42ee57bc1de00cce584\"><code>this.department</code> sets the child-specific property.</li></ol><pre><code class=\"language-javascript\">const myManager = new Manager(\"Sarah\", \"Engineering\");\nconsole.log(myManager.name);      // \"Sarah\"\nconsole.log(myManager.department); // \"Engineering\"</code></pre><p>Omitting <code>super()</code> before accessing <code>this</code> in a derived constructor throws a <code>ReferenceError</code>.</p>",
+      "task": "<p><code>Salad</code> extends <code>Meal</code> and needs both a <code>name</code> and <code>ingredients</code>.</p><p>Complete the <code>Salad</code> constructor:</p><ol><li data-list-item-id=\"ec93eae686739ce8b690b3c33d9a3c874\">Call <code>super()</code> with <code>name</code>.</li><li data-list-item-id=\"e17f8fc697b00b7cc73f96544cd32e14c\">Set the <code>ingredients</code> property.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Q2Flc2FyClsgImxldHR1Y2UiLCAiY3JvdXRvbnMiLCAiY2hlZXNlIiBd",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "inheriting_propertiesandmethods": {
+      "id": "inheriting_propertiesandmethods",
+      "sectionId": "oop_js",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Inheriting properties and methods",
+      "body": "<p>A child class inherits all properties and methods defined on its parent class.</p><pre><code class=\"language-javascript\">class Animal {\n  constructor(name, age) {\n    this.name = name;\n    this.age = age;\n  }\n  \n  eat() {\n    return `${this.name} is eating`;\n  }\n  \n  sleep() {\n    return `${this.name} is sleeping`;\n  }\n}</code></pre><pre><code class=\"language-javascript\">class Dog extends Animal {\n  constructor(name, age, breed) {\n    super(name, age);\n    this.breed = breed;\n  }\n}</code></pre><pre><code class=\"language-javascript\">const rex = new Dog(\"Rex\", 3, \"German Shepherd\");</code></pre><p>Even though <code>eat()</code> and <code>sleep()</code> are defined on <code>Animal</code>, <code>rex</code> can call them:</p><pre><code class=\"language-javascript\">console.log(rex.eat());  // Outputs: Rex is eating\nconsole.log(rex.sleep()); // Outputs: Rex is sleeping</code></pre><p>Inherited and child properties are both available on <code>rex</code>:</p><pre><code class=\"language-javascript\">console.log(rex.name);  // Outputs: Rex\nconsole.log(rex.age);   // Outputs: 3\nconsole.log(rex.breed); // Outputs: German Shepherd</code></pre>",
+      "task": "<p>Create and export a <code>Cake</code> class that extends <code>Dessert</code> with:</p><ul><li data-list-item-id=\"e8aec72026d5a53f7d55fa3b71a1aa69c\">All inherited properties and methods from <code>Dessert</code></li><li data-list-item-id=\"e9cfe0f823646927174c51716099f9bf8\">A <code>flavor</code> property</li><li data-list-item-id=\"ed092dbf5dfd938e3d7a10265f6ace32d\">An <code>addCandles()</code> method returning <code>\"Added candles to ${this.name}!\"</code></li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QmlydGhkYXkgQ2FrZSBoYXMgMzAwIGNhbG9yaWVzCkNob2NvbGF0ZQpBZGRlZCBjYW5kbGVzIHRvIEJpcnRoZGF5IENha2Uh",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge_3": {
+      "id": "recap_challenge_3",
+      "sectionId": "oop_js",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Practice Challenge",
+      "body": "",
+      "task": "<p><strong>Create furniture classes using inheritance</strong></p><p><strong>Task 1: Chair class</strong><br>Create a <code>Chair</code> class that extends <code>Furniture</code>:</p><ul><li data-list-item-id=\"e5df028ac626a41b4090005ef081213df\">Call <code>super()</code> in the constructor to inherit <code>material</code> and <code>color</code>.</li><li data-list-item-id=\"e4eec2223bae77767cbab0f4e6361af60\">Add property <code>numberOfLegs</code>.</li><li data-list-item-id=\"e3f38e1a4cd2085e719ce1518dda4238e\">Add method <code>sit()</code> returning <code>\"Sitting on the chair\"</code>.</li></ul><p><strong>Task 2: Table class</strong><br>Create a <code>Table</code> class that extends <code>Furniture</code>:</p><ul><li data-list-item-id=\"e72b85631417d29c99217bd48dc0238b5\">Call <code>super()</code> in the constructor to inherit <code>material</code> and <code>color</code>.</li><li data-list-item-id=\"e8e1609105d8a9b0fb28b538a7dc21724\">Add property <code>shape</code>.</li><li data-list-item-id=\"eee835ad447eff6bdf2d81f902efb19ad\">Add method <code>placeItem()</code> returning <code>\"Item placed on table\"</code>.</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "YnJvd24gd29vZCBmdXJuaXR1cmUKNApTaXR0aW5nIG9uIHRoZSBjaGFpcgpjbGVhciBnbGFzcyBmdXJuaXR1cmUKcm91bmQKSXRlbSBwbGFjZWQgb24gdGFibGU=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "organize_classes_into_modules": {
+      "id": "organize_classes_into_modules",
+      "sectionId": "oop_js",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Organize classes into modules",
+      "body": "<p>Keeping many classes in one file makes code hard to navigate. You can export each class from its own module and import it where needed, just like functions.</p><p>File 1: <code>furniture-base.js</code> (export the base class)</p><pre><code class=\"language-javascript\">export class Furniture {\n constructor(material) {\n   this.material = material;\n }\n \n describe() {\n   return `${this.material} furniture`;\n }\n}</code></pre><p>File 2: <code>chair.js</code> (import and extend)</p><pre><code class=\"language-javascript\">import { Furniture } from './furniture-base.js';\nexport class Chair extends Furniture {\n constructor(material, legs) {\n   super(material);\n   this.legs = legs;\n }\n \n sit() {\n   return \"Sitting comfortably\";\n }\n}</code></pre><p>File 3: <code>main.js</code> (use both classes)</p><pre><code class=\"language-javascript\">import { Chair } from './chair.js';\nimport { Table } from './table.js';\nconst myChair = new Chair(\"wood\", 4);\nconst myTable = new Table(\"glass\", \"round\");\nconsole.log(myChair.describe());  // \"wood furniture\"\nconsole.log(myTable.describe());  // \"glass furniture\"</code></pre><pre><code class=\"language-typescript\">// Laptop.ts\nexport class Laptop { ... }\n\n// main.ts\nimport { Laptop } from \"./Laptop\";</code></pre>",
+      "task": "<p>The <code>Laptop</code> and <code>Smartphone</code> classes live in separate files and need to be exported and imported:</p><ol><li data-list-item-id=\"ec6c852184d97af49ad23a313530b8fef\">Export the classes as named exports:<ul><li data-list-item-id=\"eaa99117c0de692b8e1915bc70fffcd2c\">In <code>laptop.js</code>: add <code>export</code> to <code>Laptop</code>.</li><li data-list-item-id=\"e30f52660a25c0cf9829ae4ac226f4af3\">In <code>smartphone.js</code>: add <code>export</code> to <code>Smartphone</code>.</li></ul></li><li data-list-item-id=\"e62e47370ab154b26e19a210185b99473\">Import the classes in <code>main.js</code>:<ul><li data-list-item-id=\"e0f953449d435f21b3786d300182d3d86\">Import <code>Laptop</code> from <code>laptop.js</code>.</li><li data-list-item-id=\"e2d02b725453c6c9d3bd8466ef3c01c0b\">Import <code>Smartphone</code> from <code>smartphone.js</code>.</li></ul></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "bGFwdG9wCnNtYXJ0cGhvbmU=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "classlevel_vs_instancelevel": {
+      "id": "classlevel_vs_instancelevel",
+      "sectionId": "oop_js",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Class-level vs. instance-level",
+      "body": "<p>JavaScript classes have two kinds of members:</p><ol><li data-list-item-id=\"e390bbf51c4f518c46c51bb9399a5ef97\">Instance-level: properties and methods on each object created from the class.</li><li data-list-item-id=\"ee53d1e73b3b6c7cd81d56defcd242999\">Class-level: properties and methods attached to the class itself.</li></ol><p>First, an instance method:</p><pre><code class=\"language-javascript\">class Car {\n  constructor(make) {\n    this.make = make;\n  }\n  \n  drive() {\n    return `The ${this.make} is driving`;\n  }\n}</code></pre><pre><code class=\"language-javascript\">const myCar = new Car(\"Toyota\");</code></pre><pre><code class=\"language-javascript\">console.log(myCar.drive()); // Outputs: \"The Toyota is driving\"</code></pre><p>Every instance shares <code>drive</code>, and <code>this</code> refers to the instance it was called on.</p><p>Next, add a <code>static</code> method that belongs to the class itself:</p><pre><code class=\"language-javascript\">class Car {\n  constructor(make) {\n    this.make = make;\n  }\n  \n  drive() {\n    return `The ${this.make} is driving`;\n  }\n  \n  static compareModels(car1, car2) {\n    return `Comparing ${car1.make} with ${car2.make}`;\n  }\n}</code></pre><p>Call a static method on the class, not on an instance:</p><pre><code class=\"language-javascript\">const car1 = new Car(\"Toyota\");\nconst car2 = new Car(\"Honda\");\n\nconsole.log(Car.compareModels(car1, car2)); // Outputs: \"Comparing Toyota with Honda\"</code></pre><p>Calling a static method on an instance throws an error:</p><pre><code class=\"language-javascript\">car1.compareModels(car1, car2); // Error: car1.compareModels is not a function</code></pre>",
+      "task": "<p>Add two methods to the provided <code>Calculator</code> class:</p><p><strong>1. Instance method <code>add(number)</code></strong></p><ul><li data-list-item-id=\"e732e62117a2764f6a538d69faee976ec\">Add <code>number</code> to <code>this.value</code> and return the updated value.</li><li data-list-item-id=\"eb7c2bdaa23dbea1c1602764d3a69b94f\">Called on instances: <code>calc.add(3)</code>.</li></ul><p><strong>2. Static method <code>multiply(num1, num2)</code></strong></p><ul><li data-list-item-id=\"ec7b3ca8902a0551036328f8779edae1d\">Return <code>num1 * num2</code> without using <code>this</code>.</li><li data-list-item-id=\"eb8ff5098ceba5b35c26e970aad0a63c4\">Called on the class: <code>Calculator.multiply(4, 6)</code>.</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "OAoyNA==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "static_properties": {
+      "id": "static_properties",
+      "sectionId": "oop_js",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Static properties",
+      "body": "<p>Static properties belong to the class itself rather than to any instance.</p><pre><code class=\"language-javascript\">class Counter {\n  // Define a static property\n  static count = 0;\n  \n  constructor() {\n    // Increment the static count each time a new instance is created\n    Counter.count++;\n  }\n}</code></pre><p>Read a static property on the class:</p><pre><code class=\"language-javascript\">console.log(Counter.count); // 0\n\n// Create some instances\nconst counter1 = new Counter();\nconst counter2 = new Counter();\n\nconsole.log(Counter.count); // 2</code></pre><p>Static properties work well for shared counters or class-level constants:</p><pre><code class=\"language-javascript\">class MathConstants {\n  static GOLDEN_RATIO = 1.61803;\n}\n\nconsole.log(MathConstants.GOLDEN_RATIO); // 1.61803</code></pre>",
+      "task": "<p>Add static properties <code>PI</code> and <code>E</code> to <code>MathConstants</code>:</p><ol><li data-list-item-id=\"e09ba08b1043ba2d2fcf52ccdabcd0237\"><code>PI</code> set to <code>3.14159</code></li><li data-list-item-id=\"e440026d48270b08e6789a5883da5eee8\"><code>E</code> set to <code>2.71828</code></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "My4xNDE1OQoyLjcxODI4",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "static_utility_methods": {
+      "id": "static_utility_methods",
+      "sectionId": "oop_js",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Static utility methods",
+      "body": "<p>Static methods work well for utility functions that do not need instance data.</p><pre><code class=\"language-javascript\">class MathHelper {\n  // Define a static method\n  static square(number) {\n    return number * number;\n  }\n}</code></pre><p>Call the method directly on the class without creating an instance:</p><pre><code class=\"language-javascript\">// Call the static method without creating an instance\nconst result = MathHelper.square(5);\nconsole.log(result); // 25</code></pre>",
+      "task": "<p>Create and export a <code>StringUtils</code> class with a static <code>capitalize(str)</code> method that returns the string with its first letter capitalized (for example, <code>\"javascript\"</code> becomes <code>\"Javascript\"</code>).</p><ol><li data-list-item-id=\"ed14e43bfab89c6f01571d9c9b213e787\">Handle empty or nullish strings: <code>if (!str || str.length === 0)</code> return <code>\"\"</code>.</li><li data-list-item-id=\"e20479c05df1c02dda7fcd48e7b3b7d0e\">Uppercase the first character with <code>str.charAt(0).toUpperCase()</code>.</li><li data-list-item-id=\"ec676abb9ca79662ee5b4460153b1c080\">Append the rest with <code>str.slice(1)</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "UHJvZ3JhbW1pbmc=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge_4": {
+      "id": "recap_challenge_4",
+      "sectionId": "oop_js",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Practice Challenge",
+      "body": "",
+      "task": "<p>Update the <code>ShoppingCart</code> class with:</p><ol><li class=\"ck-list-marker-bold\" data-list-item-id=\"e05293c3951244c1d5bfe0dfc87d26e1e\">Static properties:<ul><li data-list-item-id=\"eaa1908d1c54007011fa14b19d557a0f3\"><code>taxRate</code> set to <code>0.08</code></li><li data-list-item-id=\"e53ccebaa8b85079f4118c0a9c38eb592\"><code>currency</code> set to <code>\"USD\"</code></li></ul></li><li class=\"ck-list-marker-bold\" data-list-item-id=\"edfecc75e5641e3cded83acb22fb7c21f\">Static method:<ul><li data-list-item-id=\"e3f4d843a617151f86e6e89bffc9a48cb\"><code>calculateTax(amount)</code> returning <code>amount * taxRate</code></li></ul></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "VVNECjgKMjUKNzUKNg==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "what_is_polymorphism": {
+      "id": "what_is_polymorphism",
+      "sectionId": "oop_js",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "What is polymorphism?",
+      "body": "<p>Polymorphism allows objects of different classes to respond to the same method name in different ways. In JavaScript, this happens when child classes override a parent method.</p><pre><code class=\"language-javascript\">class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  \n  speak() {\n    return `${this.name} makes a sound`;\n  }\n}</code></pre><p>Two child classes override <code>speak()</code>:</p><pre><code class=\"language-javascript\">class Dog extends Animal {\n  speak() {\n    return `${this.name} barks`;\n  }\n}</code></pre><pre><code class=\"language-javascript\">class Cat extends Animal {\n  speak() {\n    return `${this.name} meows`;\n  }\n}</code></pre><p>Each class returns its own result for the same <code>speak()</code> call:</p><pre><code class=\"language-javascript\">const animal = new Animal(\"Some animal\");\nconst dog = new Dog(\"Rex\");\nconst cat = new Cat(\"Whiskers\");\n\nconsole.log(animal.speak()); // Some animal makes a sound\nconsole.log(dog.speak());    // Rex barks\nconsole.log(cat.speak());    // Whiskers meows</code></pre>",
+      "task": "<p>The notification system has a parent <code>Notification</code> class and two child classes. Add a <code>send(message)</code> method to each child class:</p><ol><li data-list-item-id=\"e3defc374bcea797bc653ade8ca79701c\">In <code>EmailNotification</code>, return <code>\"Sending '(message)' via Email\"</code>.</li><li data-list-item-id=\"eb7d6ea4e6207950aa8a13573d6e6d26a\">In <code>SMSNotification</code>, return <code>\"Sending '(message)' via SMS\"</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "U2VuZGluZyAnSGVsbG8hJyB2aWEgRW1haWwKU2VuZGluZyAnSGVsbG8hJyB2aWEgU01T",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "overriding_inherited_methods": {
+      "id": "overriding_inherited_methods",
+      "sectionId": "oop_js",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "Overriding inherited methods",
+      "body": "<p>Method overriding happens when a child class defines its own version of a method inherited from its parent class.</p><pre><code class=\"language-javascript\">class Vehicle {\n  start() {\n    return \"Vehicle starting...\";\n  }\n}</code></pre><pre><code class=\"language-javascript\">class Car extends Vehicle {\n  // This OVERRIDES Vehicle's start() method\n  start() {\n    return \"Car engine roaring to life!\";\n  }\n}</code></pre><pre><code class=\"language-javascript\">const vehicle = new Vehicle();\nconst car = new Car();\n\nconsole.log(vehicle.start());      // \"Vehicle starting...\" (original)\nconsole.log(car.start());          // \"Car engine roaring to life!\" (overridden)</code></pre><p>Rules for overriding:</p><ol><li data-list-item-id=\"edeeb2361878bea496087206f4c028cab\">Use the same method name as the parent.</li><li class=\"ck-list-marker-bold\" data-list-item-id=\"e5cfe4ee7ff3c3daa6f25fb89caf71cd8\">Keep compatible parameters.</li><li data-list-item-id=\"eeae516ad5a41bcac90e1263fe29b2a8f\">JavaScript calls the child's version on child instances.</li><li data-list-item-id=\"e5e668ec28a083c69994394476f243227\">No special keyword is needed; defining the method replaces it.</li></ol>",
+      "task": "<p>Override <code>calculateArea()</code> in <code>Circle</code> (which extends <code>Shape</code>) to return the circle's area using <code>Math.PI * this.radius * this.radius</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "NzguNTM5ODE2MzM5NzQ0ODM=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "using_super": {
+      "id": "using_super",
+      "sectionId": "oop_js",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "Using super",
+      "body": "<p>When overriding a method, you can call the parent's version with <code>super.methodName()</code> and build on its result instead of replacing it completely.</p><pre><code class=\"language-javascript\">class Animal {\n  makeSound() {\n    return \"Generic animal sound\";\n  }\n}</code></pre><pre><code class=\"language-javascript\">class Dog extends Animal {\n  makeSound() {\n    // Call the parent's method first\n    const parentSound = super.makeSound();\n    // Then extend with additional functionality\n    return `${parentSound}, but also Woof!`;\n  }\n}</code></pre><pre><code class=\"language-javascript\">const myDog = new Dog();\nconsole.log(myDog.makeSound());\n// Output: \"Generic animal sound, but also Woof!\"</code></pre>",
+      "task": "<p>Override <code>calculateArea()</code> in <code>Rectangle</code> (which extends <code>Shape</code>) using <code>super</code>:</p><ol><li data-list-item-id=\"e9ff5127ac91ceca9a107aa09a3e6c178\">Call <code>super.calculateArea()</code> and store the returned string.</li><li data-list-item-id=\"e0c7b7a573a7db6234f0b243b29df8eea\">Calculate <code>width * height</code>.</li><li data-list-item-id=\"e2e561e0fdd95b1c1bf5de3ffde9ea8f3\">Return the combined string, such as <code>Calculating area... Rectangle area: 50</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Q2FsY3VsYXRpbmcgYXJlYS4uLiBSZWN0YW5nbGUgYXJlYTogNTA=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge_5": {
+      "id": "recap_challenge_5",
+      "sectionId": "oop_js",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "Practice Challenge",
+      "body": "",
+      "task": "<p>Complete the two child classes that extend <code>Shape</code>:</p><ol><li data-list-item-id=\"ef67f4b3b05b47962842daedc12bedb4d\">In <code>Circle</code>, override <code>describe()</code> to return <code>\"This is a circle with radius [radius]\"</code>.</li><li data-list-item-id=\"eb01c9f74b918ad9eda5c31a5769577e0\">In <code>Square</code>, override <code>describe()</code> to return <code>\"This is a square with side [side]\"</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "VGhpcyBpcyBhIGNpcmNsZSB3aXRoIHJhZGl1cyA1ClRoaXMgaXMgYSBzcXVhcmUgd2l0aCBzaWRlIDEw",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "setup_shape_class_and_export": {
+      "id": "setup_shape_class_and_export",
+      "sectionId": "oop_js",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Setup: Shape class and export",
+      "body": "",
+      "task": "<p>Build the base class for a modular shape system:</p><ol><li data-list-item-id=\"e24efa41433ff7ad93d01617da9c1e621\">In <code>Shape.js</code>, create a <code>Shape</code> class with:<ul><li data-list-item-id=\"efac5ef6518c74e2a5d955572e83fddde\">A constructor taking <code>color</code></li><li data-list-item-id=\"eef6674d81a3f69ce0fe229522821db01\">A <code>describe()</code> method returning <code>\"A ${color} shape\"</code></li></ul></li><li data-list-item-id=\"e595298f9ac754d2ae55be928072452c2\">Export the class with <code>export</code>.</li><li data-list-item-id=\"e4acef3c668e03da4169e3d46c9c3f082\">In <code>main.js</code>, import it with <code>import { Shape } from './Shape.js';</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "A blue shape",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "circle_class_inheritance": {
+      "id": "circle_class_inheritance",
+      "sectionId": "oop_js",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Circle class inheritance",
+      "body": "",
+      "task": "<p>Create a <code>Circle</code> class that inherits from <code>Shape</code>:</p><ol><li data-list-item-id=\"edd0a9ab90477128871a911e1da51ce18\">In <code>Circle.js</code>, import <code>Shape</code>: <code>import { Shape } from './Shape.js';</code>.</li><li data-list-item-id=\"e8237f1fdeafb2f30c00e39a9aaa3782e\">Create and export <code>class Circle extends Shape</code>.</li><li data-list-item-id=\"e77da37621a3e907b49f3528c4720d688\">Add a constructor taking <code>color</code> and <code>radius</code>.</li><li data-list-item-id=\"e5501dfe0ee156f45ef04489486814071\">Call <code>super(color)</code>.</li><li data-list-item-id=\"e3d1cdfed209266738ab1a0d54a67e9e7\">Set <code>this.radius = radius</code>.</li><li data-list-item-id=\"e7a9c708f298372eb8e450f09d9a76c68\">Import <code>Circle</code> in <code>main.js</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QSByZWQgc2hhcGUKQSBibHVlIHNoYXBl",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "overriding_and_area_method": {
+      "id": "overriding_and_area_method",
+      "sectionId": "oop_js",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Overriding and area method",
+      "body": "",
+      "task": "<p>Update the <code>Circle</code> class:</p><ol><li data-list-item-id=\"e02ea6b325a8e21ca7d5e7f79c9535b2d\">Override <code>describe()</code> to return <code>${super.describe()} (Circle with radius ${this.radius})</code> (for example, <code>\"A blue shape (Circle with radius 10)\"</code>).</li><li data-list-item-id=\"e8a6203e2bee2db34d80f92defeff17c1\">Add <code>calculateArea()</code> returning <code>Math.PI * this.radius * this.radius</code> (do not log it).</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QSByZWQgc2hhcGUKQSBibHVlIHNoYXBlIChDaXJjbGUgd2l0aCByYWRpdXMgMTApCjMxNC4xNTkyNjUzNTg5Nzkz",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "static_shape_counter": {
+      "id": "static_shape_counter",
+      "sectionId": "oop_js",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Static shape counter",
+      "body": "",
+      "task": "<p>Track how many shapes have been created on <code>Shape</code>:</p><ol><li data-list-item-id=\"e02ea6b325a8e21ca7d5e7f79c9535b2d\">Add a static property <code>totalShapes</code> initialized to <code>0</code>.</li><li data-list-item-id=\"e6daddfacfbf7f52d98defc65cc8fae6f\">Increment it in the constructor: <code>Shape.totalShapes++;</code>.</li><li data-list-item-id=\"e10e8d50024e7933fc9d5078960d1f10e\">Add a static method <code>getTotalCreated()</code> returning <code>Shape.totalShapes</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SW5pdGlhbCBjb3VudDogMApBZnRlciBjcmVhdGluZyA0IHNoYXBlczogNA==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "the_get_and_set_keywords": {
+      "id": "the_get_and_set_keywords",
+      "sectionId": "oop_js",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "The get and set keywords",
+      "body": "<p>Getters and setters are methods accessed like properties, letting you control how properties are read and updated.</p><pre><code class=\"language-javascript\">class Person {\n  constructor(firstName, lastName) {\n    this._firstName = firstName;\n    this._lastName = lastName;\n  }\n  \n  // Getter for fullName\n  get fullName() {\n    return `${this._firstName} ${this._lastName}`;\n  }\n  \n  // Setter for fullName\n  set fullName(value) {\n    const parts = value.split(' ');\n    this._firstName = parts[0];\n    this._lastName = parts[1];\n  }\n}</code></pre><p>The leading underscore in <code>_firstName</code> and <code>_lastName</code> is a naming convention indicating internal properties meant to be accessed through the getter and setter. JavaScript does not enforce it.</p><p>Use them without parentheses:</p><pre><code class=\"language-javascript\">// Create a new Person\nconst person = new Person('John', 'Doe');\n\n// Use the getter\nconsole.log(person.fullName); // Output: John Doe\n\n// Use the setter\nperson.fullName = 'Jane Smith';\n\n// The setter has updated the internal properties\nconsole.log(person.fullName); // Output: Jane Smith</code></pre>",
+      "task": "<p>Add a getter and setter for <code>age</code> on the <code>User</code> class:</p><ol><li data-list-item-id=\"e8958e644203d6b9d60de54fe3f94603b\"><code>get age()</code>: returns the stored age.</li><li data-list-item-id=\"eb57aac1e73c3630e1ea64b6447ab2f1b\"><code>set age(newAge)</code>: checks that <code>newAge</code> is between <code>0</code> and <code>120</code>. If valid, store it in <code>this._age</code>. If invalid, leave it unchanged and log <code>\"Invalid age!\"</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "MjUKMzAKSW52YWxpZCBhZ2UhCjMw",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "computed_properties": {
+      "id": "computed_properties",
+      "sectionId": "oop_js",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "Computed properties",
+      "body": "<p>Computed properties are getters that calculate a value from other properties when accessed.</p><pre><code class=\"language-javascript\">const circle = {\n  radius: 5\n};</code></pre><p>Add a getter for <code>diameter</code>:</p><pre><code class=\"language-javascript\">const circle = {\n  radius: 5,\n  get diameter() {\n    return this.radius * 2;\n  }\n};</code></pre><pre><code class=\"language-javascript\">console.log(circle.diameter); // Outputs: 10</code></pre><p>When <code>radius</code> changes, <code>diameter</code> reflects the new value:</p><pre><code class=\"language-javascript\">circle.radius = 10;\nconsole.log(circle.diameter); // Outputs: 20</code></pre>",
+      "task": "<p>Add computed properties to <code>Rectangle</code>:</p><ol><li data-list-item-id=\"e8d69e7001d7c3b12b307cf1bdafe89ed\"><code>area</code>: returns <code>width * height</code></li><li data-list-item-id=\"eeb2d3167a2789434fdcdc1caa1c61236\"><code>perimeter</code>: returns <code>2 * (width + height)</code></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QXJlYTogNTAKUGVyaW1ldGVyOiAzMA==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "validation_and_side_effects": {
+      "id": "validation_and_side_effects",
+      "sectionId": "oop_js",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "Validation and side effects",
+      "body": "<p>Setters can validate incoming values and run side effects (such as logging) when a property changes.</p><pre><code class=\"language-javascript\">class User {\n  constructor(name, age) {\n    this._name = name;\n    this._age = age;\n  }\n  get age() {\n    return this._age;\n  }\n  set age(value) {\n    // Validate age is a number and within reasonable range\n    if (typeof value !== 'number') {\n      throw new Error('Age must be a number');\n    }\n    if (value &lt; 0 || value &gt; 120) {\n      throw new Error('Age must be between 0 and 120');\n    }\n    this._age = value;\n    // Side effect: log when age changes\n    console.log(`Age updated to ${value}`);\n  }\n}</code></pre><pre><code class=\"language-javascript\">const user = new User('Alice', 25);\n// This works\nuser.age = 30;  // Logs: \"Age updated to 30\"\n// This throws an error\nuser.age = -5;  // Error: Age must be between 0 and 120\n// This also throws an error\nuser.age = \"thirty\";  // Error: Age must be a number</code></pre>",
+      "task": "<p>Complete the <code>balance</code> setter in <code>BankAccount</code>:</p><ol><li data-list-item-id=\"e5aa4b19e0b790345698fa2fa7230a129\">If <code>value</code> is not a number or is less than <code>0</code>, log <code>\"Invalid balance\"</code> and <code>return</code>.</li><li data-list-item-id=\"ef8a3ba27c38cf1a4c7de186f469ee2f0\">After storing a valid value, log <code>`Balance updated to $${value}`</code>.</li></ol>",
+      "hints": [
+        "<p>Check both invalid cases with <code>typeof value !== 'number' || value &lt; 0</code> and log <code>console.log(\"Invalid balance\")</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QmFsYW5jZSB1cGRhdGVkIHRvICQxMDAKMTAwCkludmFsaWQgYmFsYW5jZQoxMDAKSW52YWxpZCBiYWxhbmNlCjEwMA==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge_6": {
+      "id": "recap_challenge_6",
+      "sectionId": "oop_js",
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12",
+      "title": "Practice Challenge",
+      "body": "",
+      "task": "<p>Add a getter and setter for <code>email</code> on <code>UserProfile</code>:</p><ol><li data-list-item-id=\"ec1f68dcd46705f423a733d88f3d200e1\"><code>get email()</code> returns the current email.</li><li data-list-item-id=\"ed32bdc96a8dde5ac834b40e3366527ce\"><code>set email(newEmail)</code> checks that <code>newEmail</code> contains <code>'@'</code>:<ul><li data-list-item-id=\"e671e0d2fe9b9deee4d452ee22b6c260d\">If valid: update the email and log <code>Email updated to [newEmail]</code>.</li><li data-list-item-id=\"edade87c0bae30e7e01e6077bfdb1b7b5\">If invalid: log <code>Invalid email!</code> and leave the email unchanged.</li></ul></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "RW1haWwgdXBkYXRlZCB0byBib2JAZW1haWwuY29tCkludmFsaWQgZW1haWwh",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "the_hasa_vs_isa": {
+      "id": "the_hasa_vs_isa",
+      "sectionId": "oop_js",
+      "chapterIndex": 13,
+      "chapterTitle": "Chapter 13",
+      "title": "The \"has-a\" vs. \"is-a\" relationship",
+      "body": "<p>Object-oriented design distinguishes two relationships: inheritance (\"is-a\") and composition (\"has-a\"). Inheritance builds parent-child hierarchies, while composition builds objects from smaller component objects.</p><pre><code class=\"language-javascript\">class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  \n  eat() {\n    console.log(`${this.name} is eating.`);\n  }\n}\n\n// Dog \"is-a\" Animal - inheritance relationship\nclass Dog extends Animal {\n  bark() {\n    console.log(`${this.name} says woof!`);\n  }\n}</code></pre><p>Composition stores another object as a property:</p><pre><code class=\"language-javascript\">class Engine {\n  start() {\n    console.log(\"Engine started\");\n  }\n}\n\n// Car \"has-a\" Engine - composition relationship\nclass Car {\n  constructor() {\n    this.engine = new Engine(); // Composition\n  }\n  \n  startCar() {\n    this.engine.start();\n    console.log(\"Car is running\");\n  }\n}</code></pre><ul><li data-list-item-id=\"ee693c4e9759b573c3d4e9c3c2a305aca\">Inheritance (is-a): a Dog is an Animal.</li><li data-list-item-id=\"ea2285b36688a6adf8f071556c510fb3e\">Composition (has-a): a Car has an Engine.</li></ul>",
+      "task": "<p>Complete the <code>Computer</code> constructor in <code>computer.js</code> using the provided <code>Processor</code> and <code>Memory</code> classes:</p><ol><li data-list-item-id=\"e10ffa7c984bee05cfac7c0ae1f815c1a\">Create <code>this.processor</code> using <code>new Processor(processorSpeed)</code>.</li><li data-list-item-id=\"e6c5514fcacefc4b279afbb6074197091\">Create <code>this.memory</code> using <code>new Memory(memorySize)</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Q29tcHV0ZXIgc3RhcnRpbmcgdXAuLi4KUHJvY2Vzc2luZyBhdCAzLjUgR0h6CkxvYWRpbmcgMTYgR0Igb2YgZGF0YQ==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "the_limits_of_deep_inheritance": {
+      "id": "the_limits_of_deep_inheritance",
+      "sectionId": "oop_js",
+      "chapterIndex": 13,
+      "chapterTitle": "Chapter 13",
+      "title": "The limits of deep inheritance",
+      "body": "<p>Deep inheritance chains (parent to child to grandchild) make code harder to follow and change.</p><pre><code class=\"language-javascript\">// Base class\nclass Vehicle {\n  constructor(type) {\n    this.type = type;\n    this.isRunning = false;\n  }\n  \n  start() {\n    this.isRunning = true;\n    console.log(`${this.type} started`);\n  }\n}\n\n// First level of inheritance\nclass Car extends Vehicle {\n  constructor(make, model) {\n    super(\"Car\");\n    this.make = make;\n    this.model = model;\n    this.wheels = 4;\n  }\n  \n  honk() {\n    console.log(\"Beep beep!\");\n  }\n}\n\n// Second level of inheritance\nclass SportsCar extends Car {\n  constructor(make, model, topSpeed) {\n    super(make, model);\n    this.topSpeed = topSpeed;\n  }\n  \n  race() {\n    this.start();\n    console.log(`Racing at ${this.topSpeed} mph!`);\n  }\n}</code></pre><p>Deep hierarchies cause three common issues:</p><ol><li data-list-item-id=\"e8e6314f67b4db357af73b7e850bc88f1\">Changes to <code>Vehicle</code> can break <code>SportsCar</code> unexpectedly.</li><li data-list-item-id=\"e90e74ded5e7b5f091f1aec6121548bef\">Long chains hide where a method or property is defined.</li><li data-list-item-id=\"e3f0b8502060d665e1176ac25e0727e9d\">Rigid \"is-a\" trees make it hard to mix behaviors across classes.</li></ol>",
+      "task": "<p>Complete <code>Robot.js</code> using composition (the robot has a speaker and a mover):</p><ol><li data-list-item-id=\"ee685db54a5c7592be1e515cc1c094d40\">Create the <code>speaker</code> and <code>mover</code> components in the <code>Robot</code> constructor.</li><li data-list-item-id=\"ecdc55d8ac77e3cb0734f918a25ca9851\">In <code>greet()</code>, call <code>this.speaker.speak(\"Hello!\");</code>.</li><li data-list-item-id=\"e941998439d4594fb3af4deb7a3dc43ea\">In <code>walkForward()</code>, call <code>this.mover.move(\"forward\");</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "U2F5aW5nOiAiSGVsbG8hIgpNb3ZpbmcgZm9yd2FyZA==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "building_objects": {
+      "id": "building_objects",
+      "sectionId": "oop_js",
+      "chapterIndex": 13,
+      "chapterTitle": "Chapter 13",
+      "title": "Building objects with composition",
+      "body": "<p>Composition builds objects by combining small component classes instead of inheriting from a deep hierarchy.</p><pre><code class=\"language-javascript\">// Step 1: Create small, focused components\nclass Engine {\n  constructor(power) {\n    this.power = power;\n  }\n  \n  start() {\n    console.log(`Engine (${this.power}HP) starting...`);\n  }\n}\n\nclass Wheels {\n  constructor(count) {\n    this.count = count;\n  }\n  \n  rotate() {\n    console.log(`${this.count} wheels rotating`);\n  }\n}\n\n// Step 2: Build objects by combining components\nclass Car {\n  constructor(brand, enginePower, wheelCount) {\n    this.brand = brand;\n    this.engine = new Engine(enginePower);    // HAS-AN engine\n    this.wheels = new Wheels(wheelCount);     // HAS wheels\n  }\n  \n  drive() {\n    console.log(`${this.brand} is driving:`);\n    this.engine.start();\n    this.wheels.rotate();\n  }\n}\n\n// Step 3: Use the composed object\nconst myCar = new Car('Toyota', 150, 4);\nmyCar.drive();\n// Output:\n// Toyota is driving:\n// Engine (150HP) starting...\n// 4 wheels rotating</code></pre><p>You can mix and match components for different models:</p><pre><code class=\"language-javascript\">// More specialized components\nclass TurboCharger {\n  boost() {\n    console.log('Turbo engaged! Extra power!');\n  }\n}\n\nclass SoundSystem {\n  constructor(type) {\n    this.type = type;\n  }\n  \n  playMusic() {\n    console.log(`Playing music on ${this.type} sound system`);\n  }\n}\n\n// Build different cars with different combinations\nclass SportsCar {\n  constructor(brand) {\n    this.brand = brand;\n    this.engine = new Engine(300);\n    this.wheels = new Wheels(4);\n    this.turbo = new TurboCharger();      // Sports car gets turbo\n    this.soundSystem = new SoundSystem('Premium'); // And good sound\n  }\n  \n  raceMode() {\n    console.log(`${this.brand} in race mode:`);\n    this.engine.start();\n    this.turbo.boost();\n    this.wheels.rotate();\n    console.log('VROOOOM!');\n  }\n  \n  cruise() {\n    console.log(`${this.brand} cruising:`);\n    this.engine.start();\n    this.wheels.rotate();\n    this.soundSystem.playMusic();\n  }\n}\n\nclass EconomyCar {\n  constructor(brand) {\n    this.brand = brand;\n    this.engine = new Engine(100);\n    this.wheels = new Wheels(4);\n    // No turbo for economy car\n    this.soundSystem = new SoundSystem('Basic'); // Basic sound only\n  }\n  \n  drive() {\n    console.log(`${this.brand} driving efficiently:`);\n    this.engine.start();\n    this.wheels.rotate();\n    this.soundSystem.playMusic();\n  }\n}\n\n// See how flexible this is!\nconst ferrari = new SportsCar('Ferrari');\nconst honda = new EconomyCar('Honda');\n\nferrari.raceMode();  // Has turbo boost!\nferrari.cruise();    // Has premium sound!\n\nhonda.drive();       // Just basic features</code></pre>",
+      "task": "<p>Complete <code>SmartBulb</code> in <code>SmartBulb.js</code>:</p><ol><li data-list-item-id=\"ef50028308d5a07cd057be51ce347d672\">Implement <code>activate()</code> to turn on the light.</li><li data-list-item-id=\"ed545572e7469a758116fb1ceafbc8c13\">Implement <code>adjustBrightness()</code> to set the brightness and log <code>Brightness set to ${this.brightness.level}%</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "MS4gQWN0aXZhdGluZyBsaWdodDoKd2FybSB3aGl0ZSBsaWdodCBpcyBPTgoKMi4gQWRqdXN0aW5nIGJyaWdodG5lc3M6CkJyaWdodG5lc3Mgc2V0IHRvIDc1JQ==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "designing_the_library": {
+      "id": "designing_the_library",
+      "sectionId": "oop_js",
+      "chapterIndex": 14,
+      "chapterTitle": "Chapter 14",
+      "title": "Designing the library",
+      "body": "",
+      "task": "<p>Start a library system by creating the <code>Author</code> class:</p><ol><li data-list-item-id=\"e60636d34fcb7f6043095e3ece2ce147e\">In <code>Author.js</code>, create an <code>Author</code> class with a constructor taking <code>name</code> and storing <code>this.name = name</code>.</li><li data-list-item-id=\"e5accecfdec5a14f33e7ed4cccacd2098\">Export the class with <code>export</code>.</li><li data-list-item-id=\"e1aeb9a5d3b0fbbb0ab9c3a3755da3f7a\">Import <code>Author</code> in <code>main.js</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Si5LLiBSb3dsaW5n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "book_class_with_composition": {
+      "id": "book_class_with_composition",
+      "sectionId": "oop_js",
+      "chapterIndex": 14,
+      "chapterTitle": "Chapter 14",
+      "title": "Book class with composition",
+      "body": "",
+      "task": "<p>Build <code>Book</code> using composition (a Book has an Author):</p><ol><li data-list-item-id=\"edc03ad51de9ce778eaaf622cd921872b\">In <code>Book.js</code>, import <code>Author</code>.</li><li data-list-item-id=\"e1f95e534776140c0bf4ace23b12a4ac0\">Create and export <code>Book</code> with:<ul><li data-list-item-id=\"e07c2ae6850b0f8e1096bc3d09d140208\">Private fields <code>#title</code>, <code>#author</code>, and <code>#isCheckedOut</code></li><li data-list-item-id=\"e79ecd92c0527027d3c041944beabfbd0\">A constructor taking <code>title</code> and <code>author</code></li><li data-list-item-id=\"efc07126be9dfac31886506c9fffb6106\">Getters <code>title</code> and <code>authorInfo</code> (returning the author's name)</li></ul></li><li data-list-item-id=\"e5b25084fcd63ce3738d1c73e3dda6345\">Import <code>Book</code> in <code>main.js</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Qm9vayB0aXRsZTogSGFycnkgUG90dGVyCkF1dGhvcjogSi5LLiBSb3dsaW5n",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "book_author_validation": {
+      "id": "book_author_validation",
+      "sectionId": "oop_js",
+      "chapterIndex": 14,
+      "chapterTitle": "Chapter 14",
+      "title": "Book author validation",
+      "body": "",
+      "task": "<p>Validate the <code>author</code> argument in the <code>Book</code> constructor so it accepts only an <code>Author</code> instance:</p><ol><li data-list-item-id=\"ec056575d7b402cfb8fbcef29bac8fc49\">Add an <code>if-else</code> check in the constructor.</li><li data-list-item-id=\"edd7c3e12b2f5c38cc4d063f3401ff530\">If <code>author instanceof Author</code> is true, set <code>this.#author = author</code>.</li><li data-list-item-id=\"ef7abb07d6729d4c9bb1a5716a342774a\">Otherwise, log <code>\"Invalid author: must be Author instance\"</code> and set <code>this.#author = null</code> so the book is still constructed.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "QXV0aG9yOiBKLksuIFJvd2xpbmcKSW52YWxpZCBhdXRob3I6IG11c3QgYmUgQXV0aG9yIGluc3RhbmNl",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "game_character_builder": {
+      "id": "game_character_builder",
+      "sectionId": "oop_js",
+      "chapterIndex": 15,
+      "chapterTitle": "Chapter 15",
+      "title": "Game character builder",
+      "body": "",
+      "task": "<p>Add two methods to the <code>Character</code> class:</p><p>1. <code>takeDamage(amount)</code>: reduces the character's health by <code>amount</code> and logs <code>${this.name} takes ${amount} damage</code>.</p><p>2. <code>equipWeapon(weapon)</code>: equips the weapon on the character and logs <code>${this.name} equipped ${weapon.name}</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "S25pZ2h0IGVxdWlwcGVkIFN3b3JkCktuaWdodCB0YWtlcyAyMCBkYW1hZ2UKODA=",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "ecommerce_product_system": {
+      "id": "ecommerce_product_system",
+      "sectionId": "oop_js",
+      "chapterIndex": 15,
+      "chapterTitle": "Chapter 15",
+      "title": "E-commerce product system",
+      "body": "",
+      "task": "<p>Complete the product classes:</p><p>1. In <code>product.js</code> (<code>Product</code> class):</p><ul><li data-list-item-id=\"e469afbee6ccd50b1e72a9a4d9cf53311\">Add <code>getPrice()</code> returning <code>this.#price</code>.</li><li data-list-item-id=\"ebef756aa923e8f044e749b42c1845fbf\">Add <code>getDescription()</code> returning <code>${this.name} - $${this.#price}</code>.</li></ul><p>2. In <code>physicalProduct.js</code> (<code>PhysicalProduct</code> class):</p><ul><li data-list-item-id=\"e30cbc67cccbbb9724d449c070a541f74\">Add <code>calculateShipping()</code> returning <code>this.weight * 0.5</code>.</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "Qm9vayAtICQyMApMYXB0b3AgLSAkMTAwMCAoNSBsYnMpClNoaXBwaW5nIGNvc3QgZm9yIGxhcHRvcDogJDIuNQpCb29rIHByaWNlOiAkMjAKTGFwdG9wIHByaWNlOiAkMTAwMA==",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "university_management_system": {
+      "id": "university_management_system",
+      "sectionId": "oop_js",
+      "chapterIndex": 15,
+      "chapterTitle": "Chapter 15",
+      "title": "University management system",
+      "body": "",
+      "task": "<p>Complete the three classes in the university system:</p><p>1. <code>Person</code>: add <code>introduce()</code> returning <code>\"Hi, I'm ${name}\"</code>.</p><p>2. <code>Student</code>:</p><ul><li data-list-item-id=\"ee34ef78ad790625d2b0f3a839ee46362\">Override <code>introduce()</code> to return <code>${super.introduce()}, a ${this.major} student</code> (for example, <code>\"Hi, I'm Alice, a Computer Science student\"</code>).</li><li data-list-item-id=\"eccb599379ce471b92655081a36f18ff0\">Add <code>addGrade(grade)</code>. If <code>grade</code> is between <code>0</code> and <code>100</code>, push it to <code>this.grades</code>; otherwise log <code>\"Grade must be between 0 and 100\"</code>.</li></ul><p>3. <code>Professor</code>: override <code>introduce()</code> to return <code>\"Prof. ${name} from ${department}\"</code> (for example, <code>\"Prof. Smith from Computer Science\"</code>).</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "SGksIEknbSBBbGljZSwgYSBDb21wdXRlciBTY2llbmNlIHN0dWRlbnQKUHJvZi4gRHIuIEpvaG5zb24gZnJvbSBNYXRoZW1hdGljcwpBbGljZSdzIEdQQTogMy42MApHcmFkZSBtdXN0IGJlIGJldHdlZW4gMCBhbmQgMTAw",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "smart_home_device_system": {
+      "id": "smart_home_device_system",
+      "sectionId": "oop_js",
+      "chapterIndex": 15,
+      "chapterTitle": "Chapter 15",
+      "title": "Smart home device system",
+      "body": "",
+      "task": "<p>Add static tracking to <code>SmartDevice</code>:</p><ol><li data-list-item-id=\"e20148c81fc6b89cdd46079833b3a8508\">Add <code>static totalDevices = 0;</code> at the top of the class.</li><li data-list-item-id=\"e99807631c332ff5f50732a0e51437589\">Increment <code>SmartDevice.totalDevices++;</code> in the constructor.</li><li data-list-item-id=\"ec6d790e8b302dce798da73359afee1ac\">Add <code>static getDeviceCount() { return SmartDevice.totalDevices; }</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "js": ""
+      },
+      "solutionCodes": {
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "base64",
+            "value": "RGV2aWNlIGNvdW50OiAwClRvdGFsIGRldmljZXMgbm93OiAy",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    }
+  }
+}

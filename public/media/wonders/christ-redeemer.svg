@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450">
+  <defs>
+    <linearGradient id="rioSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="35%" stop-color="#4338ca"/>
+      <stop offset="70%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+    <linearGradient id="statueStone" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="700" height="450" fill="url(#rioSky)"/>
+  <circle cx="350" cy="180" r="130" fill="#fef08a" opacity="0.3"/>
+
+  <!-- Rio Mountains (Sugarloaf & Guanabara Bay in Distance) -->
+  <path d="M0,320 Q120,220 220,320 L220,450 L0,450 Z" fill="#0f172a" opacity="0.8"/>
+  <path d="M460,330 Q580,240 700,340 L700,450 L460,450 Z" fill="#0f172a" opacity="0.8"/>
+
+  <!-- Corcovado Mountain Peak (Center) -->
+  <polygon points="180,450 350,220 520,450" fill="#064e3b"/>
+  <polygon points="350,220 520,450 350,450" fill="#022c22"/>
+
+  <!-- Statue Pedestal Base -->
+  <rect x="330" y="200" width="40" height="30" fill="#475569"/>
+  <rect x="325" y="195" width="50" height="6" fill="#334155"/>
+
+  <!-- Christ the Redeemer Statue -->
+  <g id="statue">
+    <!-- Robe / Body -->
+    <polygon points="338,110 362,110 372,195 328,195" fill="url(#statueStone)"/>
+    <!-- Fold Lines on Robe -->
+    <line x1="345" y1="120" x2="340" y2="195" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="355" y1="120" x2="360" y2="195" stroke="#64748b" stroke-width="1.5"/>
+
+    <!-- Monumental Outstretched Arms -->
+    <path d="M220,118 Q350,110 480,118 L480,128 Q350,122 220,128 Z" fill="url(#statueStone)"/>
+    <!-- Hands -->
+    <circle cx="218" cy="123" r="5" fill="#e2e8f0"/>
+    <circle cx="482" cy="123" r="5" fill="#cbd5e1"/>
+
+    <!-- Head & Halo/Crown Details -->
+    <ellipse cx="350" cy="98" rx="9" ry="12" fill="url(#statueStone)"/>
+    <circle cx="350" cy="98" r="14" fill="none" stroke="#fef08a" stroke-width="1.5" opacity="0.8"/>
+  </g>
+
+  <!-- Title -->
+  <text x="350" y="420" font-family="-apple-system, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" letter-spacing="3" text-anchor="middle">CHRIST THE REDEEMER • BRAZIL</text>
+</svg>

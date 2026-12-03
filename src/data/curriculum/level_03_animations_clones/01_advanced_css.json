@@ -1,0 +1,3338 @@
+{
+  "id": "css_mastery",
+  "title": "Advanced CSS",
+  "description": "Practice advanced CSS layout and styling techniques.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 6,
+      "lessonIds": [
+        "descendant_selector",
+        "child_selector",
+        "adjacent_sibling_selector",
+        "general_sibling_selector",
+        "recap_challenge",
+        "pseudo_elements_before_after"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "hover_effects",
+        "focus_effects",
+        "active_styles",
+        "recap_challenge_1"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 4,
+      "lessonIds": [
+        "targeting_the_first_child",
+        "targeting_the_last_child",
+        "pattern_power_using_nthchild",
+        "recap_challenge_2"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 4,
+      "lessonIds": [
+        "add_the_submenu",
+        "show_the_submenu",
+        "more_styling",
+        "input_and_button"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 5,
+      "lessonIds": [
+        "gradients",
+        "css_filters",
+        "transform",
+        "transitions_and_hover_effects",
+        "recap_challenge_3"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Chapter 6",
+      "lessonCount": 5,
+      "lessonIds": [
+        "style_the_header_section",
+        "style_the_button",
+        "section_layout_",
+        "card_layout_",
+        "add_finishing_touches"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Chapter 7",
+      "lessonCount": 4,
+      "lessonIds": [
+        "grid_basics",
+        "gridrow_item_placement",
+        "named_areas",
+        "recap_challenge_4"
+      ]
+    },
+    {
+      "index": 8,
+      "title": "Chapter 8",
+      "lessonCount": 4,
+      "lessonIds": [
+        "setting_the_grid",
+        "header",
+        "the_main_part",
+        "footer"
+      ]
+    },
+    {
+      "index": 9,
+      "title": "Chapter 9",
+      "lessonCount": 5,
+      "lessonIds": [
+        "highlight_active_menu",
+        "zebra_table_rows",
+        "button_hover_effect",
+        "grid_card_layout",
+        "blurred_hero_image"
+      ]
+    }
+  ],
+  "lessons": {
+    "descendant_selector": {
+      "id": "descendant_selector",
+      "sectionId": "css_mastery",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Descendant Selector",
+      "body": "<p>Earlier, you used basic selectors like tags, classes, IDs, group selectors, and the universal selector.</p><p>Next, you will target elements by their relationship to other elements. The <b>descendant selector</b> styles an element inside another element. The <b>adjacent sibling selector</b> styles an element that immediately follows another.</p><p>These selectors reduce the number of extra classes you need in your HTML.</p>\n<p>The <b>descendant selector</b> styles elements nested inside another element at any depth. For example, here are two paragraphs inside a container:</p><pre><code class=\"language-html\">&lt;div class=\"container\"&gt;\n    &lt;p&gt;This is a paragraph inside a div.&lt;/p&gt;\n    &lt;section&gt;\n        &lt;p&gt;This is a paragraph inside a section that is inside a div.&lt;/p&gt;\n    &lt;/section&gt;\n&lt;/div&gt;</code></pre><p>Use a space between selectors to style all paragraphs inside <code>.container</code>:</p><pre><code class=\"language-css\">.container p {\n    color: blue;\n}</code></pre><p>Both paragraphs inside <code>.container</code> turn blue, including the one nested inside <code>&lt;section&gt;</code>.</p>",
+      "task": "<p>Write a CSS rule that selects all <code>&lt;li&gt;</code> elements inside an element with the class <code>navigation</code> and sets their text color to purple.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n    <title>Descendant Selector</title>\n    <style>\n        /* Write CSS rules here */\n    </style>\n</head>\n<body>\n    <ul class=\"navigation\">\n        <li>Home</li>\n        <li>Team\n            <ul>\n                <li>Players</li>\n                <li>Coaches</li>\n            </ul>\n        </li>\n        <li>Tickets</li>\n    </ul>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n    <title>Descendant Selector</title>\n    <style>\n        /* Write CSS rules here */\n        .navigation li {\n            color: purple;\n        }\n    </style>\n</head>\n<body>\n    <ul class=\"navigation\">\n        <li>Home</li>\n        <li>Team\n            <ul>\n                <li>Players</li>\n                <li>Coaches</li>\n            </ul>\n        </li>\n        <li>Tickets</li>\n    </ul>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(128, 0, 128)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "byValue": "li",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "child_selector": {
+      "id": "child_selector",
+      "sectionId": "css_mastery",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Child Selector",
+      "body": "<p>The <b>child selector</b> (<code>&gt;</code>) styles elements that are direct children of another element. Unlike the descendant selector, it ignores deeper nested elements.</p><p>For example:</p><pre><code class=\"language-html\">&lt;div class=\"parent\"&gt;\n  &lt;p&gt;This is a direct child&lt;/p&gt;\n  &lt;section&gt;\n    &lt;p&gt;This is a grandchild (not a direct child)&lt;/p&gt;\n  &lt;/section&gt;\n&lt;/div&gt;</code></pre><p>Target only direct children:</p><pre><code class=\"language-css\">.parent &gt; p {\n  color: red;\n}</code></pre><p>Only the first paragraph turns red. The second paragraph stays unchanged because it is inside <code>&lt;section&gt;</code>, not a direct child of <code>.parent</code>.</p>",
+      "task": "<p>You have a <code>.team-container</code> that holds several team sections:</p><ol><li>Use the child selector to give direct child divs inside <code>.team-container</code> a light blue background, 10px padding, and 5px margin.</li><li>Use the child selector to give direct <code>&lt;h3&gt;</code> elements inside <code>.team</code> divs a green color and a 20px font size.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n    <title>Child Selector</title>\n    <style>\n       /* Write CSS rules here */\n       \n    </style>\n</head>\n<body>\n    <div class=\"team-container\">\n        <div class=\"team\">\n            <h3>Basketball Team</h3>\n            <ul>\n                <li>LeBron James</li>\n                <li>Stephen Curry</li>\n                <li>Kevin Durant</li>\n            </ul>\n        </div>\n        <div class=\"team\">\n            <h3>Football Team</h3>\n            <ul>\n                <li>Tom Brady</li>\n                <li>Patrick Mahomes</li>\n                <li>Davante Adams</li>\n            </ul>\n        </div>\n        <div class=\"team\">\n            <h3>Soccer Team</h3>\n            <ul>\n                <li>Lionel Messi</li>\n                <li>Cristiano Ronaldo</li>\n                <li>Neymar Jr.</li>\n            </ul>\n        </div>\n    </div>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n    <title>Child Selector</title>\n    <style>\n        /* Targeting only direct children of the .team-container */\n        .team-container > div {\n            background-color: lightblue;\n            padding: 10px;\n            margin: 5px;\n        }\n\n        /* Targeting only direct children of .team that are h3 elements */\n        .team > h3 {\n            color: green;\n            font-size: 20px;\n        }\n    </style>\n</head>\n<body>\n    <div class=\"team-container\">\n        <div class=\"team\">\n            <h3>Basketball Team</h3>\n            <ul>\n                <li>LeBron James</li>\n                <li>Stephen Curry</li>\n                <li>Kevin Durant</li>\n            </ul>\n        </div>\n        <div class=\"team\">\n            <h3>Football Team</h3>\n            <ul>\n                <li>Tom Brady</li>\n                <li>Patrick Mahomes</li>\n                <li>Davante Adams</li>\n            </ul>\n        </div>\n        <div class=\"team\">\n            <h3>Soccer Team</h3>\n            <ul>\n                <li>Lionel Messi</li>\n                <li>Cristiano Ronaldo</li>\n                <li>Neymar Jr.</li>\n            </ul>\n        </div>\n    </div>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(173, 216, 230)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "byValue": "team",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "byValue": "team",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "class",
+            "byValue": "team",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "byValue": "h3",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "tag",
+            "byValue": "h3",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "adjacent_sibling_selector": {
+      "id": "adjacent_sibling_selector",
+      "sectionId": "css_mastery",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Adjacent Sibling Selector",
+      "body": "<p>The <b>adjacent sibling selector</b> (<code>+</code>) styles an element that comes right after another element. Both elements must share the same parent.</p><p>For example:</p><pre><code class=\"language-html\">&lt;h2&gt;Heading&lt;/h2&gt;\n&lt;p&gt;This paragraph is styled&lt;/p&gt;</code></pre><p>With this CSS:</p><pre><code class=\"language-css\">h2 + p {\n  font-weight: bold;\n}</code></pre><p>The paragraph becomes bold because it immediately follows an <code>&lt;h2&gt;</code> element.</p>",
+      "task": "<p>Write a CSS selector that targets only <code>&lt;p&gt;</code> elements directly following an <code>&lt;h2&gt;</code> element describing a basketball game. Give these paragraphs a <strong>blue</strong> text color and an <strong>18px</strong> font size.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n    <title>Adjacent Sibling Selector</title>\n    <style>\n        /* CSS solution goes here */\n        \n    </style>\n</head>\n<body>\n    <h2>Basketball Game Overview</h2>\n    <p>The basketball game was an exciting match between the **Los Angeles Lakers** and the **Golden State Warriors**, featuring intense offense and solid defense from both teams.</p>\n    \n    <p>During the first half, the Lakers held a slight lead, with LeBron James making key plays, while Stephen Curry of the Warriors kept the game tight with impressive three-pointers.</p>\n    \n    <p>This paragraph is not directly after an h2, so it should not be affected.</p>\n    \n    <p>In the second half, the Warriors fought back, with Klay Thompson hitting critical shots, but the Lakers secured their win with solid defense and a game-winning dunk by Anthony Davis.</p>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n    <title>Adjacent Sibling Selector</title>\n    <style>\n        /* CSS solution goes here */\n        h2 + p {\n            color: blue;\n            font-size: 18px;\n        }\n    </style>\n</head>\n<body>\n    <h2>Basketball Game Overview</h2>\n    <p>The basketball game was an exciting match between the **Los Angeles Lakers** and the **Golden State Warriors**, featuring intense offense and solid defense from both teams.</p>\n    \n    <p>During the first half, the Lakers held a slight lead, with LeBron James making key plays, while Stephen Curry of the Warriors kept the game tight with impressive three-pointers.</p>\n    \n    <p>This paragraph is not directly after an h2, so it should not be affected.</p>\n    \n    <p>In the second half, the Warriors fought back, with Klay Thompson hitting critical shots, but the Lakers secured their win with solid defense and a game-winning dunk by Anthony Davis.</p>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "18px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "selector",
+            "byValue": "h2 + p ",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "selector",
+            "byValue": "h2 + p ",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "general_sibling_selector": {
+      "id": "general_sibling_selector",
+      "sectionId": "css_mastery",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "General Sibling Selector",
+      "body": "<p>The <b>general sibling selector</b> (<code>~</code>) selects all sibling elements that come after a specified element.</p><p>For example:</p><pre><code class=\"language-html\">&lt;div&gt;\n  &lt;p&gt;Paragraph 1&lt;/p&gt;\n  &lt;h2&gt;Heading&lt;/h2&gt;\n  &lt;p&gt;Paragraph 2&lt;/p&gt;\n  &lt;p&gt;Paragraph 3&lt;/p&gt;\n&lt;/div&gt;</code></pre><p>With this CSS:</p><pre><code class=\"language-css\">h2 ~ p {\n  color: blue;\n}</code></pre><p>Here is what happens:</p><ul><li>Paragraph 1 stays unchanged because it comes before <code>&lt;h2&gt;</code>.</li><li>Paragraph 2 turns blue because it is a sibling after <code>&lt;h2&gt;</code>.</li><li>Paragraph 3 turns blue because it is also a sibling after <code>&lt;h2&gt;</code>.</li></ul>",
+      "task": "<p>Write a CSS rule using the general sibling selector to color all <code>&lt;p&gt;</code> elements that come <strong>after</strong> the <code>&lt;h1&gt;</code> <strong>bright pink</strong> (<code>#ff69b4</code>).</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n    <title>General Sibling Selector</title>\n    <style>\n        /* CSS solution goes here */\n\n    </style>\n</head>\n<body>\n    <h1>Welcome to the Party!</h1>\n    <p>Grab a drink.</p>\n    <p>Say hello to new friends.</p>\n    <div>Dance floor area</div>\n    <p>Take a selfie!</p>\n    <p>Enjoy the snacks.</p>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n    <title>General Sibling Selector</title>\n    <style>\n        /* CSS solution goes here */\n        h1 ~ p {\n            color: #ff69b4;\n        }\n    </style>\n</head>\n<body>\n    <h1>Welcome to the Party!</h1>\n    <p>Grab a drink.</p>\n    <p>Say hello to new friends.</p>\n    <div>Dance floor area</div>\n    <p>Take a selfie!</p>\n    <p>Enjoy the snacks.</p>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 105, 180)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//p[1]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 105, 180)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//p[2]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 105, 180)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//p[3]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 105, 180)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//p[4]",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge": {
+      "id": "recap_challenge",
+      "sectionId": "css_mastery",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Practice Challenge",
+      "body": "",
+      "task": "<p>Combine the <strong>descendant</strong>, <strong>child</strong>, <strong>adjacent sibling</strong>, and <strong>general sibling</strong> combinators to style the page:</p><ol><li data-list-item-id=\"e2878827f84f948100e89d7071aa19660\">Style all <code>&lt;p&gt;</code> elements that are <strong>direct children</strong> of the <code>&lt;div&gt;</code> with class <code>.rooms</code> in <strong>turquoise blue</strong> (<code>#40e0d0</code>).</li><li data-list-item-id=\"e5db9a167f1e0e96530d9cb076c67c37b\">Style all <code>&lt;p&gt;</code> elements that are <strong>descendants</strong> of the <code>&lt;div&gt;</code> with class <code>.facilities</code> in <strong>seafoam green</strong> (<code>#2e8b57</code>).</li><li data-list-item-id=\"e00de125a1c4f215ebcf2c0d4e9a3b64d\">Style every <code>&lt;p&gt;</code> element that comes after a <code>&lt;div&gt;</code> in sandy beige (<code>#f4a300</code>).</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Practice Challenge</title>\n    <style>\n        /* Your CSS solution here */\n        \n    </style>\n</head>\n<body>\n    <section>\n  \t\t<h1>Welcome to Paradise Resort</h1>\n  \n  \t\t<div class=\"rooms\">\n    \t\t<h2>Ocean View Rooms</h2>\n    \t\t<p>Room 101</p>\n    \t\t<p>Room 102</p>\n  \t\t</div>\n\n  \t\t<div class=\"facilities\">\n    \t\t<h2>Resort Facilities</h2>\n    \t\t<div>\n      \t\t\t<p>Infinity Pool</p>\n      \t\t\t<p>Spa & Wellness Center</p>\n    \t\t</div>\n    \t\t<p>Beach Access</p>\n  \t\t</div>\n\n  \t\t<p>Beachfront Restaurant</p>\n  \t\t<p>Sunset Bar</p>\n  \t\t\n\t</section>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Practice Challenge</title>\n    <style>\n        /* Your CSS solution here */\n        .rooms > p {\n            color: #40e0d0;\n        }\n         .facilities p {\n            color: #2e8b57;\n        }\n        div ~ p {\n            color: #f4a300;\n        }\n    </style>\n</head>\n<body>\n    <section>\n  \t\t<h1>Welcome to Paradise Resort</h1>\n  \n  \t\t<div class=\"rooms\">\n    \t\t<h2>Ocean View Rooms</h2>\n    \t\t<p>Room 101</p>\n    \t\t<p>Room 102</p>\n  \t\t</div>\n\n  \t\t<div class=\"facilities\">\n    \t\t<h2>Resort Facilities</h2>\n    \t\t<div>\n      \t\t\t<p>Infinity Pool</p>\n      \t\t\t<p>Spa & Wellness Center</p>\n    \t\t</div>\n    \t\t<p>Beach Access</p>\n  \t\t</div>\n\n  \t\t<p>Beachfront Restaurant</p>\n  \t\t<p>Sunset Bar</p>\n  \t\t\n\t</section>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(64, 224, 208)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//p[1]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(64, 224, 208)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//p[2]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(46, 139, 87)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//section/div[2]/div/p[1]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(46, 139, 87)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//section/div[2]/div/p[2]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(46, 139, 87)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//section/div[2]/p[1]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(244, 163, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//section/p[1]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(244, 163, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//section/p[2]",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "hover_effects": {
+      "id": "hover_effects",
+      "sectionId": "css_mastery",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Hover Effects",
+      "body": "<p>Interactive pseudo-classes change how an element looks when a user hovers over it, clicks it, or focuses it.</p><p>Pseudo-class syntax:</p><pre><code class=\"language-css\">selector:pseudo-class {\n  property: value;\n}</code></pre>\n<p>The <code>:hover</code> pseudo-class changes an element's style when the pointer moves over it.</p><p>This example changes a button's text color on hover:</p><pre><code class=\"language-python\">button {\n  color: black;\n}\n\nbutton:hover {\n  color: red;\n}</code></pre><p>The button text is black by default and turns red when hovered.</p>",
+      "task": "<p>Style the button on hover:</p><ol><li data-list-item-id=\"ef1813726a320faf93ee5915626934d7f\">Use <code>:hover</code> to change the button's background color to green.</li><li data-list-item-id=\"ed27b1e3ca61d37ae0515494dfa426a9b\">Add a <code>box-shadow</code> on hover so the button looks lifted:</li></ol><pre><code class=\"language-css\">box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n    <title>Hover Effects</title>\n    <style>\n        .hover-button {\n            padding: 10px 20px;\n            font-size: 16px;\n            background-color: #3498db;\n            color: white;\n            border: none;\n            border-radius: 5px;\n        }\n        /* CSS solution goes here */\n        \n    </style>\n</head>\n<body>\n    <button class=\"hover-button\">Hover over me!</button>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n    <title>Hover Effects</title>\n    <style>\n        .hover-button {\n            padding: 10px 20px;\n            font-size: 16px;\n            background-color: #3498db;\n            color: white;\n            border: none;\n            border-radius: 5px;\n        }\n        /* CSS solution goes here */\n        .hover-button:hover{\n            background-color: green;\n            box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);\n        }\n    </style>\n</head>\n<body>\n    <button class=\"hover-button\">Hover over me!</button>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "byValue": "hover-button",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "byValue": "hover-button",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0.2) 4px 4px 8px 0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "class",
+            "byValue": "hover-button",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "focus_effects": {
+      "id": "focus_effects",
+      "sectionId": "css_mastery",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Focus Effects",
+      "body": "<p>The <code>:focus</code> pseudo-class styles an element when it receives focus, such as when a user clicks it or tabs to it with the keyboard.</p><pre><code class=\"language-html\">&lt;input type=\"text\"&gt;</code></pre><p>Style the input on focus:</p><pre><code class=\"language-css\">input {\n  border: 2px solid #ccc;\n}\n\ninput:focus {\n  border-color: #4285f4;\n  box-shadow: 0 0 5px rgba(66, 133, 244, 0.5);\n}</code></pre><p>When the user clicks or tabs into this input, the border turns blue and a blue shadow appears around it.</p>",
+      "task": "<p>Write a CSS rule to style a text input when it receives focus:</p><ol><li data-list-item-id=\"e7ecaec739b34949fdda5a982378e1be9\">Change the border to orange: <code>rgb(255, 152, 0)</code>.</li><li data-list-item-id=\"efa125ce50d7de8f06eb0e849e9b34017\">Set the background color to light yellow: <code>rgb(255, 243, 224)</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n     <title>Focus Effects</title>\n  <style>\n    input{\n      border: 2px solid gray;\n      padding: 8px;\n      outline: none;\n    }\n     /* Write your CSS here */\n    \n  </style>\n</head>\n<body>\n  <h3>Focus Effects Demo</h3>\n  <input type=\"text\" placeholder=\"Type here...\">\n  <button>Click Me</button>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n     <title>Focus Effects</title>\n  <style>\n     input{\n      border: 2px solid gray;\n      padding: 8px;\n      outline: none;\n    }\n     /* Write your CSS here */\n    input:focus{\n      border-color: rgb(255, 152, 0);\n      background-color: rgb(255, 243, 224);\n    }\n  </style>\n</head>\n<body>\n  <h3>Focus Effects Demo</h3>\n  <input type=\"text\" placeholder=\"Type here...\">\n  <button>Click Me</button>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "input",
+            "action": "mouse_down",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 152, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-color",
+            "by": "tag",
+            "byValue": "input",
+            "action": "mouse_down",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 243, 224)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "byValue": "input",
+            "action": "mouse_down",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "active_styles": {
+      "id": "active_styles",
+      "sectionId": "css_mastery",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Active Styles",
+      "body": "<p>The <code>:active</code> pseudo-class styles an element while the user activates it, such as holding down the mouse button on a click.</p><p>For example:</p><pre><code class=\"language-html\">&lt;button class=\"action-button\"&gt;Click Me!&lt;/button&gt;</code></pre><p>Style the button when active:</p><pre><code class=\"language-css\">.action-button {\n  background-color: blue;\n}\n.action-button:active {\n  background-color: darkblue;\n}</code></pre><p>While you click and hold the button, its background changes from blue to darkblue.</p>",
+      "task": "<p>Write CSS for <code>.special-link</code> when active:</p><ol><li>Change the text color to <code>#e74c3c</code>.</li><li>Add a text shadow of <code>1px 1px 2px rgba(0,0,0,0.3)</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Active Pseudo-class</title>\n    <style>\n        /* Write your CSS here */\n        \n    </style>\n</head>\n<body>\n    <a href=\"#\" class=\"special-link\">Interactive Link</a>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Active Pseudo-class Challenge</title>\n    <style>\n        /* Write your CSS here */\n        .special-link:active {\n            color: #e74c3c;\n            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);\n        }\n    </style>\n</head>\n<body>\n    <a href=\"#\" class=\"special-link\">Interactive Link</a>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "byValue": "special-link",
+            "action": "mouse_down",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(231, 76, 60)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "class",
+            "byValue": "special-link",
+            "action": "mouse_down",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0.3) 1px 1px 2px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-shadow",
+            "by": "class",
+            "byValue": "special-link",
+            "action": "mouse_down",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge_1": {
+      "id": "recap_challenge_1",
+      "sectionId": "css_mastery",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Practice Challenge",
+      "body": "",
+      "task": "<p>Style the HTML elements using interactive pseudo-classes:</p><ul><li data-list-item-id=\"e3dbe56123ea13c26ce9c4dc4f88a1d90\">When a <strong>button</strong> is hovered, give it a <strong>green background color</strong> and a <strong>20px font size</strong>.</li><li data-list-item-id=\"e638b713d8e2adad6213b69dbb979ffbd\">When an <strong>input field</strong> is focused, give it a <strong>yellow background color</strong> and a <strong>black border</strong> (any thickness and style).</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Practice Challenge</title>\n    <style>\n        /* General page styling */\n        body {\n            font-family: Arial, sans-serif;\n            padding: 20px;\n            background-color: #f0f8ff;\n        }\n        input {\n            padding: 8px;\n            font-size: 16px;\n            border: 2px solid #ccc;\n        }\n        a {\n            display: inline-block;\n            margin-top: 10px;\n            color: #0077cc;\n            text-decoration: none;\n        }\n        /* Write your CSS here */\n\n    </style>\n</head>\n<body>\n    <h1>Join the Jungle Adventure!</h1>\n    <p>Ready to embark on an epic journey? Sign up below:</p>\n\n    <button>Start Adventure</button>\n\n    <br><br>\n\n    <input type=\"text\" placeholder=\"Enter your explorer name\">\n\n    <br><br>\n\n    <a class=\"more\" ref=\"#\">Learn more about the adventure</a>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Practice Challenge</title>\n    <style>\n        /* General page styling */\n    body {\n        font-family: Arial, sans-serif;\n        padding: 20px;\n        background-color: #f0f8ff;\n    }\n    input {\n        padding: 8px;\n        font-size: 16px;\n        border: 2px solid #ccc;\n    }\n    a {\n        display: inline-block;\n        margin-top: 10px;\n        color: #0077cc;\n        text-decoration: none;\n    }\n    \n    /* Write your CSS here */\n    button:hover {\n        background-color: green;\n        font-size: 20px;\n    }\n\n    input:focus {\n        background-color: yellow;\n        border: 2px solid black;\n    }\n\n    .more:active {\n        color: rgb(0, 128, 0);\n    }\n    </style>\n</head>\n<body>\n    <h1>Join the Jungle Adventure!</h1>\n    <p>Ready to embark on an epic journey? Sign up below:</p>\n\n    <button>Start Adventure</button>\n\n    <br><br>\n\n    <input type=\"text\" placeholder=\"Enter your explorer name\">\n\n    <br><br>\n\n    <a href=\"#\">Learn more about the adventure</a>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "button",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "byValue": "button",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "tag",
+            "byValue": "button",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "input",
+            "action": "mouse_down",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "byValue": "input",
+            "action": "mouse_down",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-color",
+            "by": "tag",
+            "byValue": "input",
+            "action": "mouse_down",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "targeting_the_first_child": {
+      "id": "targeting_the_first_child",
+      "sectionId": "css_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Targeting the First Child",
+      "body": "<p>Structural pseudo-classes style elements based on their position in the HTML tree, without extra classes or IDs.</p><p>Common examples:</p><ul><li><code>:first-child</code>: selects the first child of a parent.</li><li><code>:last-child</code>: selects the last child of a parent.</li><li><code>:nth-child(n)</code>: selects the nth child (such as every 2nd or 3rd element).</li></ul>\n<p>The <code>:first-child</code> pseudo-class selects the first element among a group of siblings.</p><p>For example:</p><pre><code class=\"language-css\">&lt;section&gt;\n  &lt;p&gt;This paragraph will be blue and bold.&lt;/p&gt;\n  &lt;p&gt;This paragraph will have default styling.&lt;/p&gt;\n&lt;/section&gt;</code></pre><p>Any paragraph that is the first child of its parent becomes blue and bold:</p><pre><code class=\"language-html\">p:first-child {\n  color: blue;\n  font-weight: bold;\n}</code></pre><p>You can combine <code>:first-child</code> with other selectors for more specific targeting:</p><pre><code class=\"language-css\">div:first-child h1 {\n color: red;\n}</code></pre><p>This selects the first <code>&lt;div&gt;</code> among its siblings and turns the <code>&lt;h1&gt;</code> inside it red.</p>",
+      "task": "<p>Write a CSS rule that targets the first list item (<code>&lt;li&gt;</code>) in any unordered list (<code>&lt;ul&gt;</code>) and gives it:</p><ul><li>Blue text color</li><li>Light yellow background color</li><li>10px left padding</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Targeting the First Child</title>\n  <style>\n    /* Write your CSS rule here */\n    \n  </style>\n</head>\n<body>\n  <h2>Grocery List</h2>\n  <ul>\n    <li>Fresh Apples</li>\n    <li>Organic Bananas</li>\n    <li>Whole Wheat Bread</li>\n  </ul>\n  \n  <h2>To-Do List for the Day</h2>\n  <ul>\n    <li>Complete coding challenge</li>\n    <li>Go for a walk in the park</li>\n  </ul>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Targeting the First Child</title>\n    <style>\n        /* Write your CSS rule here */\n        li:first-child {\n        color: blue;              \n        background-color: lightyellow; \n        padding-left: 10px;     \n        }\n    </style>\n</head>\n<body>\n  <h2>Grocery List</h2>\n  <ul>\n    <li>Fresh Apples</li>\n    <li>Organic Bananas</li>\n    <li>Whole Wheat Bread</li>\n  </ul>\n  \n  <h2>To-Do List for the Day</h2>\n  <ul>\n    <li>Complete coding challenge</li>\n    <li>Go for a walk in the park</li>\n  </ul>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//ul[1]/li[1]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 224)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//ul[1]/li[1]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 224)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//ul[2]/li[1]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding-left",
+            "by": "xpath",
+            "byValue": "//ul[1]/li[1]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding-left",
+            "by": "xpath",
+            "byValue": "//ul[2]/li[1]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//ul[2]/li[1]",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "targeting_the_last_child": {
+      "id": "targeting_the_last_child",
+      "sectionId": "css_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Targeting the Last Child",
+      "body": "<p>The <code>:last-child</code> pseudo-class selects the last element among a group of siblings.</p><p>For example:</p><pre><code class=\"language-html\">&lt;div class=\"parent\"&gt;\n  &lt;p&gt;First paragraph&lt;/p&gt;\n  &lt;p&gt;Middle paragraph&lt;/p&gt;\n  &lt;p&gt;Last paragraph&lt;/p&gt;\n&lt;/div&gt;</code></pre><p>Target only the last paragraph:</p><pre><code class=\"language-css\">p:last-child {\n  color: red;\n  font-weight: bold;\n}</code></pre><p>Only \"Last paragraph\" turns red and bold because it is the last child of <code>.parent</code>.</p>",
+      "task": "<p>Write a CSS rule to style the last <code>&lt;p&gt;</code> element in any group of paragraphs:</p><ol><li>Give it a <strong>blue background color (<code>#046ae0</code>)</strong> and <strong>white</strong> text.</li><li>Set its <strong>font weight</strong> to <strong>bold</strong>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Targeting the Last Child</title>\n  <style>\n    /* Write your CSS rule here */\n\n  </style>\n</head>\n<body>\n    <div> \n        <h2>Exploring the Universe</h2>\n        <p>The universe is vast, with countless stars and galaxies waiting to be discovered.</p>\n        <p>New technologies allow us to explore deeper into space, revealing its many secrets.</p>\n        <p>We continue to learn more about distant planets and the possibility of life beyond Earth.</p> \n    </div>\n    <div>\n        <h2>The Deep Ocean</h2>\n        <p>Our oceans are mysterious, covering most of Earth, yet we know so little about them.</p>\n        <p>Many species live in extreme conditions, some of which are still being discovered today.</p>\n        <p>Exploring the ocean depths gives us insights into life at the planet's most remote locations.</p> \n    </div>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Targeting the Last Child</title>\n  <style>\n    /* Write your CSS rule here */\n    p:last-child {\n        background-color: #046ae0; \n        color: white;          \n        font-weight: bold;    \n    }\n  </style>\n</head>\n<body>\n    <div> \n        <h2>Exploring the Universe</h2>\n        <p>The universe is vast, with countless stars and galaxies waiting to be discovered.</p>\n        <p>New technologies allow us to explore deeper into space, revealing its many secrets.</p>\n        <p>We continue to learn more about distant planets and the possibility of life beyond Earth.</p> \n    </div>\n    <div>\n        <h2>The Deep Ocean</h2>\n        <p>Our oceans are mysterious, covering most of Earth, yet we know so little about them.</p>\n        <p>Many species live in extreme conditions, some of which are still being discovered today.</p>\n        <p>Exploring the ocean depths gives us insights into life at the planet's most remote locations.</p> \n    </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//div[1]/p[3]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//div[2]/p[3]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "700",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "xpath",
+            "byValue": "//div[1]/p[3]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "700",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "xpath",
+            "byValue": "//div[2]/p[3]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(4, 106, 224)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//div[1]/p[3]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(4, 106, 224)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//div[2]/p[3]",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "pattern_power_using_nthchild": {
+      "id": "pattern_power_using_nthchild",
+      "sectionId": "css_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Pattern Power: Using nth-child",
+      "body": "<p>The <code>:nth-child()</code> pseudo-class selects elements by their position inside a parent, using a number or pattern.</p><p>Consider this list:</p><pre><code class=\"language-python\">&lt;ul&gt;\n  &lt;li&gt;First item&lt;/li&gt;\n  &lt;li&gt;Second item&lt;/li&gt;\n  &lt;li&gt;Third item&lt;/li&gt;\n  &lt;li&gt;Fourth item&lt;/li&gt;\n  &lt;li&gt;Fifth item&lt;/li&gt;\n&lt;/ul&gt;</code></pre><p>Select even-numbered list items:</p><pre><code class=\"language-python\">li:nth-child(even) {\n  background-color: lightblue;\n}</code></pre><p>Select the 3rd item:</p><pre><code class=\"language-python\">li:nth-child(3) {\n  font-weight: bold;\n}</code></pre><p>Select every 5th item:</p><pre><code class=\"language-css\">li:nth-child(5n) {\n  color: red;\n}</code></pre>",
+      "task": "<p>Write a CSS rule using <code>:nth-child()</code> to give every third <code>&lt;div&gt;</code> a yellow background.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Pattern Power: Using nth-child</title>\n  <style>\n    /* Write your CSS rule here */\n    \n  </style>\n</head>\n<body>\n  <div class=\"container\">\n    <div>Item 1</div>\n    <div>Item 2</div>\n    <div>Item 3</div>\n    <div>Item 4</div>\n    <div>Item 5</div>\n    <div>Item 6</div>\n    <div>Item 7</div>\n    <div>Item 8</div>\n    <div>Item 9</div>\n    <div>Item 10</div>\n  </div>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Pattern Power: Using nth-child</title>\n    <style>\n     /* Write your CSS rule here */\n        div:nth-child(3n) {\n        background-color: yellow;\n        }\n    </style>\n</head>\n<body>\n  <div class=\"container\">\n    <div>Item 1</div>\n    <div>Item 2</div>\n    <div>Item 3</div>\n    <div>Item 4</div>\n    <div>Item 5</div>\n    <div>Item 6</div>\n    <div>Item 7</div>\n    <div>Item 8</div>\n    <div>Item 9</div>\n    <div>Item 10</div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//div[1]/div[3]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//div[1]/div[6]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//div[1]/div[9]",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge_2": {
+      "id": "recap_challenge_2",
+      "sectionId": "css_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Practice Challenge",
+      "body": "",
+      "task": "<p>Style the gallery page using structural pseudo-classes:</p><ol><li data-list-item-id=\"e1a42852b68bdbf48a103fa00c1bf3367\">Give the <strong>first image</strong> in the gallery a <code>3px solid rgb(0, 0, 255)</code> border.</li><li data-list-item-id=\"e2684c3de907122f97de6ae24616c0138\">Give the <strong>last image</strong> in the gallery a caption with <strong>red</strong> text.</li><li data-list-item-id=\"e52eb31698391dbadeb322fdfb9c0a06b\">Use <code>:nth-child</code> to give every <strong>odd-numbered image container</strong> a <strong>gray</strong> background (<code>rgba(153, 153, 153, 1)</code>).</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Photo Gallery</title>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            margin: 20px;\n        }   \n        .gallery {\n            display: flex;\n            flex-wrap: wrap;\n            gap: 15px;\n            justify-content: center;\n        }   \n        .image-container {\n            width: 200px;\n            padding: 10px;\n            box-shadow: 0 0 5px rgba(0,0,0,0.2);\n            text-align: center;\n        }     \n        img {\n            max-width: 100%;\n            height: auto;\n        }    \n        .caption {\n            margin-top: 8px;\n            font-size: 14px;\n        }\n        \n        /* Write your CSS rules here */\n        \n    </style>\n</head>\n<body>\n    <h1>My Photo Gallery</h1>\n    <div class=\"gallery\">\n        <div class=\"image-container\">\n            <img src=\"/media/nature/beach.svg\" alt=\"Image 1\">\n            <p class=\"caption\">Sunrise at the beach</p>\n        </div>\n        <div class=\"image-container\">\n            <img src=\"/media/nature/everest.svg\" alt=\"Image 2\">\n            <p class=\"caption\">Mountain landscape</p>\n        </div>\n        <div class=\"image-container\">\n            <img src=\"/media/nature/skyline.svg\" alt=\"Image 3\">\n            <p class=\"caption\">City skyline</p>\n        </div>\n        <div class=\"image-container\">\n            <img src=\"/media/nature/forest.svg\" alt=\"Image 4\">\n            <p class=\"caption\">Forest trail</p>\n        </div>\n        <div class=\"image-container\">\n            <img src=\"/media/nature/mountain.svg\" alt=\"Image 5\">\n            <p class=\"caption\">Desert sunset</p>\n        </div>\n        <div class=\"image-container\">\n            <img src=\"/media/nature/everest.svg\" alt=\"Image 6\">\n            <p class=\"caption\">Arctic wilderness</p>\n        </div>\n    </div>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Photo Gallery</title>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            margin: 20px;\n        }   \n        .gallery {\n            display: flex;\n            flex-wrap: wrap;\n            gap: 15px;\n            justify-content: center;\n        }   \n        .image-container {\n            width: 200px;\n            padding: 10px;\n            box-shadow: 0 0 5px rgba(0,0,0,0.2);\n            text-align: center;\n        }     \n        img {\n            max-width: 100%;\n            height: auto;\n        }    \n        .caption {\n            margin-top: 8px;\n            font-size: 14px;\n        }\n        \n        /* Write your CSS rules here */\n        .image-container:first-child img {\n            border: 3px solid rgb(0, 0, 255);\n        }\n        .image-container:last-child .caption {\n            color: red;\n            font-weight: bold;\n        }\n        .image-container:nth-child(odd) {\n            background-color: rgba(153, 153, 153, 1);\n        }\n    </style>\n</head>\n<body>\n    <h1>My Photo Gallery</h1>\n    <div class=\"gallery\">\n        <div class=\"image-container\">\n            <img src=\"/media/nature/beach.svg\" alt=\"Image 1\">\n            <p class=\"caption\">Sunrise at the beach</p>\n        </div>\n        <div class=\"image-container\">\n            <img src=\"/media/nature/everest.svg\" alt=\"Image 2\">\n            <p class=\"caption\">Mountain landscape</p>\n        </div>\n        <div class=\"image-container\">\n            <img src=\"/media/nature/skyline.svg\" alt=\"Image 3\">\n            <p class=\"caption\">City skyline</p>\n        </div>\n        <div class=\"image-container\">\n            <img src=\"/media/nature/forest.svg\" alt=\"Image 4\">\n            <p class=\"caption\">Forest trail</p>\n        </div>\n        <div class=\"image-container\">\n            <img src=\"/media/nature/mountain.svg\" alt=\"Image 5\">\n            <p class=\"caption\">Desert sunset</p>\n        </div>\n        <div class=\"image-container\">\n            <img src=\"/media/nature/everest.svg\" alt=\"Image 6\">\n            <p class=\"caption\">Arctic wilderness</p>\n        </div>\n    </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "3px solid rgb(0, 0, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border",
+            "by": "xpath",
+            "byValue": "//div[1]/div[1]/img",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//div[1]/div[6]/p",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(153, 153, 153)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//div[1]/div[1]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(153, 153, 153)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//div[1]/div[3]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(153, 153, 153)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//div[1]/div[5]",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "add_the_submenu": {
+      "id": "add_the_submenu",
+      "sectionId": "css_mastery",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Add the Submenu",
+      "body": "",
+      "task": "<p>Build a dropdown navigation menu in steps. Start from the top navigation bar and add a submenu under \"Games\":</p><ol><li data-list-item-id=\"ea7c3d73ae969c10cf5843bdf5f4f95a7\">Inside the <code>&lt;li class=\"has-submenu\"&gt;</code> for \"Games\", add a <code>&lt;ul class=\"submenu\"&gt;</code>.</li><li data-list-item-id=\"ec2b4c8d99c0241c521d4377584f4ddcf\">Inside the submenu, add 3 <code>&lt;li&gt;</code> items:<ol><li data-list-item-id=\"e4e1783f0eef948fb75071defe574065f\">Board Games</li><li data-list-item-id=\"edcbe0040db0869f54921cb76619fd0c0\">Card Games</li><li data-list-item-id=\"edfff27766847c4dcfef4e511e807e5a1\">Video Games</li></ol></li></ol><p>Focus on the HTML structure only. No CSS is needed yet.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "byValue": "submenu",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//nav/ul/li[3]/ul/li[1]",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//nav/ul/li[3]/ul/li[2]",
+            "type": "exist"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//nav/ul/li[3]/ul/li[3]",
+            "type": "exist"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "show_the_submenu": {
+      "id": "show_the_submenu",
+      "sectionId": "css_mastery",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Show the Submenu",
+      "body": "",
+      "task": "<p>Right now the submenu stays visible all the time. Hide it by default and show it when the user hovers over the parent item:</p><ol><li data-list-item-id=\"ea8449f7a202b2ac09bd96447c680c1d3\"><strong>Hide the submenu by default</strong><br>Set <code>display: none;</code> on <code>.submenu</code>.</li><li data-list-item-id=\"e4630df5a3cb0be37bcfecc83ca890e0a\"><strong>Show the submenu on hover</strong><br>Use <code>.has-submenu:hover .submenu</code> and set <code>display: block;</code>.</li><li data-list-item-id=\"ea3d3c94e571bbfe31287c2a7ad5bceb3\"><strong>Position the submenu below the parent item</strong><br>Set <code>position: absolute;</code> on <code>.submenu</code> and <code>position: relative;</code> on <code>.has-submenu</code>.</li><li class=\"ck-list-marker-bold\" data-list-item-id=\"eb9eeb3c0896ef6cdb5cfd8d5ebc2fa78\"><strong>Style the submenu</strong></li></ol><ul><li data-list-item-id=\"e202206283e184829f5f99a5246a6a8f0\">Set a background color.</li><li data-list-item-id=\"e5ed97adb09a63a872cbd4b088184354c\">Remove default list bullets with <code>list-style: none;</code>.</li><li data-list-item-id=\"e89c3a79816bac504d76549cb207b05f8\">Add <code>padding: 10px;</code> inside each item.</li><li data-list-item-id=\"ebf3e7c4c53950552f1a6c53504a52649\">Set a width on the submenu.</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "byValue": "submenu",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "byValue": "submenu",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "list-style-type",
+            "by": "class",
+            "byValue": "submenu",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "byValue": "submenu",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "byValue": "has-submenu",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "block",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "byValue": "submenu",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "more_styling": {
+      "id": "more_styling",
+      "sectionId": "css_mastery",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "More styling",
+      "body": "",
+      "task": "<p>Style specific paragraphs and menu items using structural and sibling selectors:</p><ol><li data-list-item-id=\"e71cc8131971c69a377e5730b8c857c40\">Style the <strong>first paragraph</strong> (<code>:first-child</code>) inside <code>.info-section</code> with a <code>20px</code> font size and a bolder font weight.</li><li data-list-item-id=\"ee8fe0ab4f0cc97b854a3a578cdb0be07\">Style <strong>all paragraphs that follow</strong> (general sibling) the <code>.intro</code> element by adding padding.</li><li data-list-item-id=\"e97cdda887dc73a494c97907c7f4ee26a\">Style <strong>every odd menu item</strong> (<code>:nth-child</code>) in the top navigation with a different color.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "class",
+            "byValue": "intro",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "500",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "class",
+            "byValue": "intro",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "xpath",
+            "byValue": "//section/div[2]/p[2]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "xpath",
+            "byValue": "//section/div[2]/p[3]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0,0,0,1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//li[1]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0,0,0,1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//li[3]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0,0,0,1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//li[5]",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "input_and_button": {
+      "id": "input_and_button",
+      "sectionId": "css_mastery",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Input and button",
+      "body": "",
+      "task": "<p>Style the search input and button with pseudo-classes:</p><p><strong>Input:</strong></p><ul><li data-list-item-id=\"e2a5b2a7265df1e4ca6195953cdcd8f14\">Add a <code>:focus</code> rule that:<ul><li data-list-item-id=\"ebc22da2afc84885258df10f236a270ca\">Changes the border color to any color other than <code>rgb(204, 204, 204)</code>.</li></ul></li><li data-list-item-id=\"ed0f5d763652d762e6f44d0a398c33999\">Sets <code>outline: none;</code>.</li></ul><p><strong>Button:</strong></p><ul><li data-list-item-id=\"ee477ca00f1ce087e862f9d5032863a12\">Add a <code>:hover</code> rule that:<ul><li data-list-item-id=\"ee3da5599ae353761fdc13b04f47a1da0\">Changes the background color to any color other than <code>rgb(255, 153, 0)</code>.</li></ul></li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "input",
+            "action": "mouse_down",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(204, 204, 204)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-color",
+            "by": "tag",
+            "byValue": "input",
+            "action": "mouse_down",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "outline-style",
+            "by": "tag",
+            "byValue": "input",
+            "action": "mouse_down",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "byValue": "cta-button",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 153, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "byValue": "cta-button",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "gradients": {
+      "id": "gradients",
+      "sectionId": "css_mastery",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Gradients",
+      "body": "<p>CSS gradients create smooth transitions between two or more colors.</p><p>A basic linear gradient:</p><pre><code class=\"language-css\">/* Create a linear gradient from top to bottom */\n.gradient-box {\n  background: linear-gradient(to bottom, #ff9966, #ff5e62);\n}</code></pre><p>This transitions from orange (<code>#ff9966</code>) at the top to red-orange (<code>#ff5e62</code>) at the bottom.</p><p>The direction is optional. Without it, <code>linear-gradient()</code> defaults to <code>to bottom</code>:</p><pre><code class=\"language-css\">background: linear-gradient(#ff9966, #ff5e62); /* top to bottom */</code></pre><p>You can also change the direction and pass more than two colors:</p><pre><code class=\"language-css\">/* Create a linear gradient from left to right */\n.gradient-box {\n  background: linear-gradient(to right, red, orange, yellow, green);\n}</code></pre>",
+      "task": "<p>Write a CSS rule for <code>.sunset-gradient</code> with a linear gradient background that:</p><ol><li>Runs from top to bottom</li><li>Starts with <code>#FFD700</code> (gold)</li><li>Ends with <code>#FF4500</code> (orangered)</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    .sunset-gradient {\n      border: 3px solid black;\n      height: 300px;\n      width: 100%;\n       /* Write your CSS rule here */\n       \n       \n    }\n  </style>\n</head>\n<body>\n  <div class=\"sunset-gradient\"></div>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    .sunset-gradient {\n      border: 3px solid black;\n      height: 300px;\n      width: 100%;\n       /* Write your CSS rule here */\n       \n      background: linear-gradient(to bottom, #FFD700, #FF4500);\n    }\n  </style>\n</head>\n<body>\n  <div class=\"sunset-gradient\"></div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) linear-gradient(rgb(255, 215, 0), rgb(255, 69, 0)) repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "class",
+            "byValue": "sunset-gradient",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "css_filters": {
+      "id": "css_filters",
+      "sectionId": "css_mastery",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "CSS Filters",
+      "body": "<p>CSS <code>filter</code> applies visual effects to images, backgrounds, and text.</p><p><strong>1. Blur (px)</strong>: softens the element.</p><pre><code class=\"language-css\">img {\n  filter: blur(5px);\n}\n//slightly out of focus</code></pre><p><strong>2. Brightness (%)</strong>: adjusts how light or dark the element appears.</p><pre><code class=\"language-css\">img {\n  filter: brightness(150%);\n}\n//brightens like turning on a spotlight.</code></pre><p><strong>3. Grayscale (%)</strong>: removes color.</p><pre><code class=\"language-css\">img {\n  filter: grayscale(100%);\n}\n//classic vintage or newspaper effect.</code></pre><p><strong>4. Sepia (%)</strong>: adds a warm brown tone.</p><pre><code class=\"language-css\">img {\n  filter: sepia(70%);\n}\n//like an old photo album.</code></pre>",
+      "task": "<p>Apply a filter to each of the four gallery images:</p><ol><li><strong>First Image (Blur)</strong>: Apply <code>blur(3px)</code>.</li><li><strong>Second Image (Brightness)</strong>: Apply <code>brightness(2.0)</code>.</li><li><strong>Third Image (Grayscale)</strong>: Apply <code>grayscale(100%)</code>.</li><li><strong>Fourth Image (Sepia)</strong>: Apply <code>sepia(70%)</code>.</li></ol><p>Each image sits inside a wrapper <code>&lt;div&gt;</code> with a class named after its filter (<code>blur</code>, <code>brightness</code>, <code>grayscale</code>, <code>sepia</code>). Target each image with a descendant selector such as <code>.blur img { filter: blur(3px); }</code>.</p>",
+      "hints": [
+        "<p>Use the descendant selector <code>.blur img</code> to target the <code>&lt;img&gt;</code> inside the <code>.blur</code> div.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <style>\n    .gallery {\n        display: flex;\n        flex-wrap: wrap; /* Allows the images to wrap into two rows */\n        gap: 20px; /* Space between the images */\n        justify-content: center; /* Centers the images */\n        margin-top: 20px;\n    }\n    .gallery img {\n        width: 200px;\n        height: 260px;\n    }\n    \n    /* Write your CSS rule here */\n    \n    </style>\n</head>\n<body>\n    <h1>CSS Filters Gallery Challenge</h1>\n\n    <div class=\"gallery\">\n        <div class=\"blur\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Blurred Image\">\n        </div>\n        <div class=\"brightness\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Brightened Image\">\n        </div>\n        <div class=\"grayscale\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Grayscale Image\">\n        </div>\n        <div class=\"sepia\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Sepia Image\">\n        </div>\n    </div>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <style>\n    .gallery {\n        display: flex;\n        flex-wrap: wrap; /* Allows the images to wrap into two rows */\n        gap: 20px; /* Space between the images */\n        justify-content: center; /* Centers the images */\n        margin-top: 20px;\n    }\n    .gallery img {\n        width: 200px;\n        height: 260px;\n    }\n    \n    /* Write your CSS rule here */\n     .blur img {\n        filter: blur(3px);\n    }\n    .brightness img {\n        filter: brightness(2.0);\n    }\n    .grayscale img {\n        filter: grayscale(100%);\n    }\n    .sepia img {\n        filter: sepia(70%);\n    }\n    </style>\n</head>\n<body>\n    <h1>CSS Filters Gallery Challenge</h1>\n\n    <div class=\"gallery\">\n        <div class=\"blur\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Blurred Image\">\n        </div>\n        <div class=\"brightness\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Brightened Image\">\n        </div>\n        <div class=\"grayscale\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Grayscale Image\">\n        </div>\n        <div class=\"sepia\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Sepia Image\">\n        </div>\n    </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "blur(3px)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "filter",
+            "by": "xpath",
+            "byValue": "//div/div[1]/img",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "brightness(2)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "filter",
+            "by": "xpath",
+            "byValue": "//div/div[2]/img",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "grayscale(1)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "filter",
+            "by": "xpath",
+            "byValue": "//div/div[3]/img",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "sepia(0.7)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "filter",
+            "by": "xpath",
+            "byValue": "//div/div[4]/img",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "transform": {
+      "id": "transform",
+      "sectionId": "css_mastery",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Transform",
+      "body": "<p>The CSS <code>transform</code> property scales, rotates, moves (translates), or skews an element. Changes apply immediately unless paired with a transition.</p><ul><li><strong><code>scale()</code></strong>: Resizes an element.</li><li><strong><code>rotate()</code></strong>: Rotates an element in degrees. Positive values turn clockwise; negative values turn counter-clockwise.</li><li><strong><code>translate()</code></strong>: Moves an element horizontally (X) and vertically (Y). Positive values move right and down; negative values move left and up.</li><li><strong><code>skew()</code></strong>: Slants an element along the X or Y axis.</li></ul><p>Examples:</p><pre><code class=\"language-css\">/* Makes the image 20% larger */\nimg {\n  transform: scale(1.2); \n}\n\n/* Rotates the box 45 degrees clockwise */\n.box {\n  transform: rotate(45deg); \n}\n\n/* Moves the element 50px to the right and 100px down */\ndiv {\n  transform: translate(50px, 100px); \n}\n\n/* Skews the element 20 degrees on the X axis and 10 degrees on the Y axis */\ndiv {\n  transform: skew(20deg, 10deg); \n}</code></pre>",
+      "task": "<p>Given a gallery with 4 images (<code>.img1</code> through <code>.img4</code>), apply these transforms <strong>on hover</strong>:</p><ol><li><strong>Image 1</strong> (<code>.img1</code>): Use <code>scale()</code> to make it 1.2 times larger.</li><li><strong>Image 2</strong> (<code>.img2</code>): Use <code>rotate()</code> to turn it 45 degrees.</li><li><strong>Image 3</strong> (<code>.img3</code>): Use <code>translate()</code> to shift it by <code>-5px</code> on X and <code>-3px</code> on Y.</li><li><strong>Image 4</strong> (<code>.img4</code>): Use <code>skew()</code> to slant it by 20 degrees on X and 10 degrees on Y.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <style>\n    .gallery {\n        display: flex;\n        flex-wrap: wrap; /* Allows the images to wrap into two rows */\n        gap: 20px; /* Space between the images */\n        justify-content: center; /* Centers the images */\n        margin-top: 20px;\n    }\n    .gallery img {\n        width: 200px;\n        height: 260px;\n    }\n    \n    /* Write your CSS rule here */\n    \n    </style>\n</head>\n<body>\n    <h1>CSS Filters Gallery Challenge</h1>\n\n    <div class=\"gallery\">\n        <div class=\"img1\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Blurred Image\">\n        </div>\n        <div class=\"img2\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Brightened Image\">\n        </div>\n        <div class=\"img3\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Grayscale Image\">\n        </div>\n        <div class=\"img4\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Sepia Image\">\n        </div>\n    </div>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <style>\n    .gallery {\n        display: flex;\n        flex-wrap: wrap; /* Allows the images to wrap into two rows */\n        gap: 20px; /* Space between the images */\n        justify-content: center; /* Centers the images */\n        margin-top: 20px;\n    }\n    .gallery img {\n        width: 200px;\n        height: 260px;\n    }\n    \n    /* Write your CSS rule here */\n    .img1:hover {\n        transform: scale(1.2);\n    }\n    .img2:hover {\n        transform: rotate(45deg);\n    }\n    .img3:hover {\n        transform: translate(-5px, -3px);\n    }\n    .img4:hover {\n        transform: skew(20deg, 10deg);\n    }\n    </style>\n</head>\n<body>\n    <h1>CSS Filters Gallery Challenge</h1>\n\n    <div class=\"gallery\">\n        <div class=\"img1\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Blurred Image\">\n        </div>\n        <div class=\"img2\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Brightened Image\">\n        </div>\n        <div class=\"img3\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Grayscale Image\">\n        </div>\n        <div class=\"img4\">\n            <img src=\"/media/animals/dog.svg\" alt=\"Sepia Image\">\n        </div>\n    </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "byValue": "img1",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "matrix(1.2, 0, 0, 1.2, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "byValue": "img1",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "byValue": "img2",
+            "action": "unhover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "byValue": "img2",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "byValue": "img3",
+            "action": "unhover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "matrix(1, 0, 0, 1, -5, -3)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "byValue": "img3",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "byValue": "img4",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "matrix(1, 0.176327, 0.36397, 1, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "byValue": "img4",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "transitions_and_hover_effects": {
+      "id": "transitions_and_hover_effects",
+      "sectionId": "css_mastery",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Transitions & Hover Effects",
+      "body": "<p>A <code>transition</code> changes a CSS property smoothly over a set duration instead of snapping immediately.</p><pre><code class=\"language-css\">selector {\n  transition: property duration timing-function delay;\n}</code></pre><ul><li><strong>property:</strong> The CSS property to animate (for example, <code>background-color</code>, <code>width</code>, or <code>opacity</code>).</li><li><strong>duration:</strong> How long the transition runs (for example, <code>1s</code>).</li><li><strong>timing-function:</strong> The speed curve of the transition (for example, <code>linear</code>, <code>ease</code>, or <code>ease-in</code>).</li><li><strong>delay:</strong> How long to wait before starting (optional).</li></ul><p>Example:</p><pre><code class=\"language-css\">.button {\n  background-color: green;\n  transition: background-color 0.3s ease;\n}\n.button:hover {\n  background-color: blue;\n}</code></pre><p>Hovering over the button shifts its background color from green to blue over 0.3 seconds.</p><p>To animate multiple properties, separate them with commas in one <code>transition</code> declaration (a second <code>transition</code> property overrides the first):</p><pre><code class=\"language-css\">transition: width 0.3s ease, opacity 0.3s ease;</code></pre>",
+      "task": "<p>Add a <code>transition</code> to <code>.card</code> so changes to <code>background-color</code> and <code>box-shadow</code> animate over <code>0.4s</code> with an <code>ease</code> timing function.</p><p>Then add a <code>.card:hover</code> rule that changes the card's background color and box-shadow.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    /* Write your CSS here */\n    .card {\n      background-color: white;\n      padding: 10px;\n      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);\n    }\n    \n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    Hover over me!\n  </div>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    .card {\n      background-color: white;\n      padding: 10px;\n      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);\n      transition: background-color 0.4s ease, box-shadow 0.4s ease;\n    }\n    \n    .card:hover {\n      background-color: gray;\n      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);\n    }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    Hover over me!\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "class",
+            "byValue": "card",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "class",
+            "byValue": "card",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "byValue": "card",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0.1) 0px 2px 5px 0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "class",
+            "byValue": "card",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge_3": {
+      "id": "recap_challenge_3",
+      "sectionId": "css_mastery",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Practice Challenge",
+      "body": "",
+      "task": "<p>Style the coffee shop page using gradients, filters, transforms, and transitions:</p><ol><li data-list-item-id=\"e3cbc81f47487decf94f3041728d7d356\">Give the hero section background a <strong>linear gradient</strong> with any colors.</li><li data-list-item-id=\"eb2e80844202548d91d63289382519c19\">On hover, rotate the CTA button with <code>transform: rotate(-3deg)</code> and add a smooth <strong>transition</strong>.</li><li data-list-item-id=\"e8c4c03ffad1c53ca04211edb546604b8\">Apply <code>filter: sepia(60%)</code> to the coffee image in its default state.</li><li data-list-item-id=\"eaa421ad04c0fa4fff24c7466bf353712\">On hover, change the coffee image filter to <code>sepia(0%)</code> and scale it with <code>transform: scale(1.1)</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n    <style>\n        * {\n        box-sizing: border-box;\n        margin: 0;\n        padding: 0;\n         text-align: center;\n        }\n\n        /* Hero Section with Gradient */\n        .hero {\n            padding: 80px 20px;\n            color: #3e2723;\n        }\n\n        .hero h1 {\n            font-size: 3rem;\n            margin-bottom: 10px;\n        }\n\n        .hero p {\n            font-size: 1.2rem;\n            margin-bottom: 20px;\n        }\n\n        .cta-btn {\n            background-color: #8d6e63;\n            color: white;\n            padding: 12px 24px;\n            border-radius: 8px;\n            font-size: 1rem;\n        }\n        /* Gallery section */\n        .gallery {\n            padding: 50px 20px;\n            background: #fffaf0;\n        }\n\n        .gallery h2 {\n            margin-bottom: 20px;\n            font-size: 2rem;\n            color: #4e342e;\n        }\n\n        .coffee-img {\n            max-width: 300px;\n            border-radius: 12px;\n        }\n        /*Add your CSS here */\n\n    </style>\n</head>\n<body>\n  <header class=\"hero\">\n    <h1>Welcome to Coffee Bliss</h1>\n    <p>Your daily dose of joy in a cup</p>\n    <button class=\"cta-btn\">Order Now</button>\n  </header>\n\n  <section class=\"gallery\">\n    <h2>Our Signature Blend</h2>\n    <img src=\"/media/nature/coffee.svg\" alt=\"Cup of Coffee\" class=\"coffee-img\" />\n  </section>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n    <style>\n        * {\n        box-sizing: border-box;\n        margin: 0;\n        padding: 0;\n         text-align: center;\n        }\n\n    /* Hero Section with Gradient */\n    .hero {\n        padding: 80px 20px;\n        color: #3e2723;\n    }\n    .hero h1 {\n        font-size: 3rem;\n        margin-bottom: 10px;\n    }\n    .hero p {\n        font-size: 1.2rem;\n        margin-bottom: 20px;\n    }\n    .cta-btn {\n        background-color: #8d6e63;\n        color: white;\n        padding: 12px 24px;\n        border-radius: 8px;\n        font-size: 1rem;\n    }\n    .gallery {\n        padding: 50px 20px;\n        background: #fffaf0;\n    }\n    .gallery h2 {\n        margin-bottom: 20px;\n        font-size: 2rem;\n        color: #4e342e;\n    }\n    .coffee-img {\n        max-width: 300px;\n        border-radius: 12px;\n    }\n    \n    /* Add your CSS here */\n    .hero {\n        background: linear-gradient(135deg, #d6b08c, #f8ede3);\n    }\n    .cta-btn:hover {\n        transform: rotate(-3deg);\n    }\n    .cta-btn {\n        transition: transform 0.3s ease;\n    }\n    .coffee-img {\n        filter: sepia(60%);\n    }\n    .coffee-img:hover {\n        filter: sepia(0%);\n        transform: scale(1.1);\n    }\n    </style>\n</head>\n<body>\n  <header class=\"hero\">\n    <h1>Welcome to Coffee Bliss</h1>\n    <p>Your daily dose of joy in a cup</p>\n    <button class=\"cta-btn\">Order Now</button>\n  </header>\n\n  <section class=\"gallery\">\n    <h2>Our Signature Blend</h2>\n    <img src=\"/media/nature/coffee.svg\" alt=\"Cup of Coffee\" class=\"coffee-img\" />\n  </section>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "class",
+            "byValue": "hero",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "class",
+            "byValue": "cta-btn",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "sepia(0.6)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "filter",
+            "by": "class",
+            "byValue": "coffee-img",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "byValue": "cta-btn",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "byValue": "cta-btn",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "img",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "sepia(0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "filter",
+            "by": "tag",
+            "byValue": "img",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "matrix(1.1, 0, 0, 1.1, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "tag",
+            "byValue": "img",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "style_the_header_section": {
+      "id": "style_the_header_section",
+      "sectionId": "css_mastery",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Style the Header Section",
+      "body": "",
+      "task": "<p>Style the hobbies landing page using CSS only. The HTML is already in place.</p><p>Start with the top header (<code>.hero</code>):</p><ol><li data-list-item-id=\"e59480ad9d36567fe280dfcb2ff2f315e\">Set <code>margin: 0</code> and a background color on <code>body</code>.</li><li data-list-item-id=\"e374f3c12626fbb5dd783c75f8332d1c3\">Give <code>.hero</code> a background color of <code>rgb(30, 207, 104)</code> and <code>50px</code> padding.</li><li data-list-item-id=\"edfcab39c565fd0713254d45dc1f1ead4\">Use Flexbox on <code>.hero</code> to center its content:<ol><li data-list-item-id=\"e36af65c7aec875835660ee98222a863e\"><code>display: flex</code></li><li data-list-item-id=\"e592534c7e3a16714a764f09abd239be3\"><code>flex-direction: column</code></li><li data-list-item-id=\"eb1fa8793c87c776c39d29592f061d85d\"><code>align-items: center</code></li><li data-list-item-id=\"ef14d13673d50131976680bebfc4420e5\"><code>justify-content: center</code></li><li data-list-item-id=\"e51c3054bd65bdbd71f3195259c58a6d8\"><code>text-align: center</code></li></ol></li><li data-list-item-id=\"eea63c1fbcb999f0c3c33bd80c2a6a603\">Style the text with <code>.hero h1</code> and <code>.hero p</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "tag",
+            "byValue": "body",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "byValue": "hero",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "byValue": "hero",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "column",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-direction",
+            "by": "class",
+            "byValue": "hero",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "byValue": "hero",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "byValue": "hero",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "class",
+            "byValue": "hero",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "style_the_button": {
+      "id": "style_the_button",
+      "sectionId": "css_mastery",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Style the button",
+      "body": "",
+      "task": "<p>Turn the call-to-action link into an interactive button:</p><ol><li data-list-item-id=\"e53ce9eb95b4020332411dfa742c0e648\">Style <code>.btn</code> with a background color of <code>#ff9933</code> and button spacing.</li><li data-list-item-id=\"e47224c960076568545b7c130510fb671\">Use <code>:hover</code> to change the background color on hover.</li><li data-list-item-id=\"e23ecd1998365ffcc3665b6e35f6c2477\">Use <code>:active</code> to change the background color while clicked.</li><li data-list-item-id=\"e727dedfa95a6da3f9df95b4e118ebc2d\">Add a <code>transition</code> for smooth hover and active changes.</li><li data-list-item-id=\"eeb3ec033d5bbba41e192c5267c63c41a\">Add <code>margin-bottom</code> to the header paragraph so it has space above the button.</li></ol>",
+      "hints": [
+        "<p>To make the button press down on click, add <code>transform: scale(0.96)</code> inside <code>:active</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "all 0s ease 0s",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "class",
+            "byValue": "btn",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 153, 51)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "byValue": "btn",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "margin-bottom",
+            "by": "xpath",
+            "byValue": "//header/div/p",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "byValue": "btn",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 153, 51)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "byValue": "btn",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "byValue": "btn",
+            "action": "mouse_down",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 153, 51)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "byValue": "btn",
+            "action": "mouse_down",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "section_layout_": {
+      "id": "section_layout_",
+      "sectionId": "css_mastery",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Section Layout",
+      "body": "",
+      "task": "<p>Lay out the hobby cards with Flexbox and style the section title:</p><ol><li data-list-item-id=\"eca86b8098f1e7c02d30f3083bc1409e2\">Add padding and centered text to <code>.features</code>.</li><li data-list-item-id=\"e1667b1381c2c2d3f17adc4eca16c7a1b\">Style <code>.section-title</code> with a font size, color, and bottom margin.</li><li data-list-item-id=\"e7d7e5254228421f067b313ab24a62745\">Use Flexbox on <code>.cards</code> to align the cards in a wrapping row with spacing between them.</li></ol>",
+      "hints": [
+        "<p>Apply these Flexbox properties to <code>.cards</code>:</p><ul><li><code>display: flex</code>: enables Flexbox layout.</li><li><code>flex-wrap: wrap</code>: wraps cards onto the next line when needed.</li><li><code>justify-content: center</code>: centers the cards horizontally.</li><li><code>gap: 20px</code>: adds space between the cards.</li></ul>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "byValue": "features",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "class",
+            "byValue": "features",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "byValue": "cards",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "wrap",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-wrap",
+            "by": "class",
+            "byValue": "cards",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "byValue": "cards",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "card_layout_": {
+      "id": "card_layout_",
+      "sectionId": "css_mastery",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Card Layout",
+      "body": "",
+      "task": "<p>Style the individual feature cards:</p><ol><li data-list-item-id=\"e036948e7d12f4879ae1a7cdd862a14f7\">Give <code>.feature</code> a white background, padding, and rounded corners.</li><li data-list-item-id=\"ec2bc10a10812954bd73a298551b7cb88\">Add a border and set a width on each card.</li><li data-list-item-id=\"ee7c4a3805cd907e7240bf117e28faed8\">Style <code>.feature .icon</code> with a larger font size and bottom margin.</li><li data-list-item-id=\"e2121470f6648b1f5eddf1f1eba852a59\">Style <code>.feature h3</code> with a text color and bottom margin.</li></ol>",
+      "hints": [
+        "<p>Use <code>border-radius</code> on <code>.feature</code> to round the corners, such as <code>border-radius: 10px;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "byValue": "feature",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "byValue": "feature",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "byValue": "feature",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px none rgb(0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border",
+            "by": "class",
+            "byValue": "feature",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "add_finishing_touches": {
+      "id": "add_finishing_touches",
+      "sectionId": "css_mastery",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Add Finishing Touches",
+      "body": "",
+      "task": "<p>Add a hover effect to <code>.feature</code> cards:</p><ol><li data-list-item-id=\"e0b9669ab8c934d781e10b4500b132a77\">On <code>:hover</code>, lift the card with <code>transform: translateY(-5px)</code>.</li><li data-list-item-id=\"e8b52752bc2cff8acea8e7ee108c7ea44\">Add a <code>box-shadow</code> on hover.</li><li data-list-item-id=\"e19f632bac81da1eb0e357bc167bbf5f3\">Add a <code>transition</code> so the hover effect animates smoothly.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0s",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transition-duration",
+            "by": "class",
+            "byValue": "feature",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "class",
+            "byValue": "feature",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "byValue": "feature",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "matrix(1, 0, 0, 1, 0, -5)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "byValue": "feature",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "grid_basics": {
+      "id": "grid_basics",
+      "sectionId": "css_mastery",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Grid Basics",
+      "body": "<p>CSS Grid arranges elements into rows and columns without floats or manual positioning.</p><p>Create a grid container with <code>display</code>:</p><pre><code class=\"language-css\">.container {\n  display: grid;\n}</code></pre><p>Define columns with <code>grid-template-columns</code> using <code>px</code> or <code>fr</code> (fraction) units:</p><pre><code class=\"language-css\">/* This creates three columns where the middle column takes up twice as much space as the other two. */\n.container {\n  display: grid;\n  grid-template-columns: 1fr 2fr 1fr;\n}</code></pre><p>Define rows with <code>grid-template-rows</code> and spacing between items with <code>gap</code>:</p><pre><code class=\"language-css\">/* Creates a grid with two rows: the first is 100px high, the second is 200px */\n.container {\n  display: grid;\n  grid-template-rows: 100px 200px;\n  gap: 20px;\n}</code></pre>",
+      "task": "<p>Write a CSS rule for <code>.grid-container</code> that:</p><ol><li>Sets <code>display</code> to create a grid</li><li>Creates three equal-width columns using the <code>fr</code> unit</li><li>Creates two rows: the first <code>150px</code> tall and the second <code>250px</code> tall</li><li>Adds a <code>20px</code> gap between grid items</li></ol><p>Write only the CSS for <code>.grid-container</code>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <style>\n        .item{\n            border: 2px solid black;\n            background-color: #82f5d0;\n        }\n     /* Add your CSS code here: */\n    \n    </style>\n</head>\n<body>\n    <div class=\"grid-container\">\n        <div class=\"item\">Item 1</div>\n        <div class=\"item\">Item 2</div>\n        <div class=\"item\">Item 3</div>\n        <div class=\"item\">Item 4</div>\n        <div class=\"item\">Item 5</div>\n        <div class=\"item\">Item 6</div>\n    </div>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <style>\n    .item{\n      border: 2px solid black;\n      background-color: #82f5d0;\n    }\n    .grid-container {\n      display: grid;\n      grid-template-columns: 1fr 1fr 1fr;\n      grid-template-rows: 150px 250px;\n      gap: 20px;\n    }\n    </style>\n</head>\n<body>\n    <div class=\"grid-container\">\n        <div class=\"item\">Item 1</div>\n        <div class=\"item\">Item 2</div>\n        <div class=\"item\">Item 3</div>\n        <div class=\"item\">Item 4</div>\n        <div class=\"item\">Item 5</div>\n        <div class=\"item\">Item 6</div>\n    </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "byValue": "grid-container",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "150px 250px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-template-rows",
+            "by": "class",
+            "byValue": "grid-container",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "class",
+            "byValue": "grid-container",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "gridrow_item_placement": {
+      "id": "gridrow_item_placement",
+      "sectionId": "css_mastery",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Grid-row Item Placement",
+      "body": "<p>The <code>grid-row</code> property sets where an item starts and ends vertically in a CSS Grid.</p><p>Grid layouts use <b>grid lines</b> and <b>grid tracks</b>. Grid lines are the numbered dividing lines (1, 2, 3, and so on). A grid track is the row or column space between two adjacent grid lines.</p><p>In a container with 8 items, this rule spans the first item from row line 1 to row line 4:</p><pre><code class=\"language-python\">.item1 {\n  grid-row: 1 / 4;\n}</code></pre><p>You can also use the <code>span</code> keyword:</p><pre><code class=\"language-python\">.item2 {\n  grid-row: 2 / span 2;\n  background-color: lightpink;\n}</code></pre><p>This starts <code>.item2</code> at row line 2 and spans 2 rows (2 tracks).</p>",
+      "task": "<p>Use <code>grid-row</code> to make the fourth grid item span <strong>from row line 2 to row line 4</strong>.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.grid-container {\n  display: grid;\n  grid-template-columns: auto auto auto;\n  gap: 10px;\n  background-color: dodgerblue;\n  padding: 10px;\n}\n\n.grid-container > div {\n  background-color: #f1f1f1;\n  text-align: center;\n  padding: 10px;\n  font-size: 30px;\n}\n/* Add your CSS styles here */\n\n</style>\n</head>\n<body>\n<div class=\"grid-container\">\n  <div class=\"item1\">1</div>\n  <div class=\"item2\">2</div>\n  <div class=\"item3\">3</div>  \n  <div class=\"item4\">4</div>\n  <div class=\"item5\">5</div>\n  <div class=\"item6\">6</div>\n  <div class=\"item7\">7</div>\n  <div class=\"item8\">8</div>  \n</div>\n\n</body>\n</html>\n\n\n"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n<style>\n.grid-container {\n  display: grid;\n  grid-template-columns: auto auto auto;\n  gap: 10px;\n  background-color: dodgerblue;\n  padding: 10px;\n}\n\n.grid-container > div {\n  background-color: #f1f1f1;\n  text-align: center;\n  padding: 10px;\n  font-size: 30px;\n}\n/* Add your CSS styles here */\n.item4 {\n  grid-row:2 / 4 ;\n}\n</style>\n</head>\n<body>\n<div class=\"grid-container\">\n  <div class=\"item1\">1</div>\n  <div class=\"item2\">2</div>\n  <div class=\"item3\">3</div>  \n  <div class=\"item4\">4</div>\n  <div class=\"item5\">5</div>\n  <div class=\"item6\">6</div>\n  <div class=\"item7\">7</div>\n  <div class=\"item8\">8</div>  \n</div>\n\n</body>\n</html>\n\n\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "2 / 4",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-row",
+            "by": "class",
+            "byValue": "item4",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "named_areas": {
+      "id": "named_areas",
+      "sectionId": "css_mastery",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Named Areas",
+      "body": "<p>You can name parts of a grid with <code>grid-template-areas</code> instead of placing items by line numbers.</p><p>Define named areas on the grid container:</p><pre><code class=\"language-css\">.container {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  grid-template-rows: auto auto auto;\n  grid-template-areas: \n    \"header header header\"\n    \"sidebar content content\"\n    \"footer footer footer\";\n}</code></pre><p>Each string defines a row, and each name represents a cell. Repeating a name stretches that area across multiple cells.</p><p>Match HTML elements to those areas with <code>grid-area</code>:</p><pre><code class=\"language-css\">.header { grid-area: header; }\n.sidebar { grid-area: sidebar; }\n.content { grid-area: content; }\n.footer { grid-area: footer; }</code></pre>",
+      "task": "<p>Build the grid layout shown in the image below:</p><p>Set these properties on <code>.container</code>:</p><ul><li data-list-item-id=\"e11ad26674d3c9dc8b2cf01fe9478919a\"><code>display</code> to <code>grid</code></li><li data-list-item-id=\"e2b843323975da09fa0947fa4bfe61646\"><code>grid-template-columns</code> to <code>1fr 3fr</code></li><li data-list-item-id=\"e771eb79531e1e429c1c7e85cb901a5f6\"><code>grid-template-rows</code> to <code>auto 1fr auto</code></li><li data-list-item-id=\"e97871ac5835edd2248188ac1b58c0702\"><p><code>grid-template-areas</code> to:</p><p><code>\"header header\"</code></p><p><code>\"profile main\"</code></p><p><code>\"footer footer\"</code></p></li></ul><p>Assign each element to its matching area using <code>grid-area</code> (for example, <code>grid-area: header;</code> on <code>.header</code>).</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    .container {\n      height: 100vh;\n      gap: 10px;\n      /* Set up your grid container here */\n      \n    }\n    \n    .header {\n      /* Assign to header area */\n      background-color: #f1c40f;\n      padding: 20px;\n    }\n    \n    .profile {\n      /* Assign to profile area */\n      background-color: #3498db;\n      padding: 20px;\n    }\n    \n    .main {\n      /* Assign to main area */\n      background-color: #2ecc71;\n      padding: 20px;\n    }\n    \n    .footer {\n      /* Assign to footer area */\n      background-color: #e74c3c;\n      padding: 20px;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"header\">Header</div>\n    <div class=\"profile\">Profile</div>\n    <div class=\"main\">Main Content</div>\n    <div class=\"footer\">Footer</div>\n  </div>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    .container {\n      display: grid;\n      grid-template-columns: 1fr 3fr;\n      grid-template-rows: auto 1fr auto;\n      grid-template-areas: \n        \"header header\"\n        \"profile main\"\n        \"footer footer\";\n      height: 100vh;\n      gap: 10px;\n    }\n    \n    .header {\n      grid-area: header;\n      background-color: #f1c40f;\n      padding: 20px;\n    }\n    \n    .profile {\n      grid-area: profile;\n      background-color: #3498db;\n      padding: 20px;\n    }\n    \n    .main {\n      grid-area: main;\n      background-color: #2ecc71;\n      padding: 20px;\n    }\n    \n    .footer {\n      grid-area: footer;\n      background-color: #e74c3c;\n      padding: 20px;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"header\">Header</div>\n    <div class=\"profile\">Profile</div>\n    <div class=\"main\">Main Content</div>\n    <div class=\"footer\">Footer</div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "byValue": "container",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": " \"header header\" \"profile main\" \"footer footer\"",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-template-areas",
+            "by": "class",
+            "byValue": "container",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": " header",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-area",
+            "by": "class",
+            "byValue": "header",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "profile",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-area",
+            "by": "class",
+            "byValue": "profile",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "main",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-area",
+            "by": "class",
+            "byValue": "main",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "footer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-area",
+            "by": "class",
+            "byValue": "footer",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge_4": {
+      "id": "recap_challenge_4",
+      "sectionId": "css_mastery",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Practice Challenge",
+      "body": "",
+      "task": "<p>Use CSS Grid to build a layout with a header and a 3-image gallery row as shown below:</p><ol><li>Set <code>.container</code> to <code>display: grid</code> and add a <code>gap</code> between items.</li><li>Create <strong>2 rows</strong> and <strong>3 columns</strong>.</li><li><p>Define grid areas using:</p><p><code>grid-template-areas:\n  \"header header header\"\n  \"img1 img2 img3\";\n</code></p></li><li>Assign each grid item to its area with <code>grid-area</code>.</li></ol>",
+      "hints": [
+        "<p>Use these properties for the grid tracks:</p><ul><li><code>grid-template-columns: 1fr 1fr 1fr;</code></li><li><code>grid-template-rows: auto auto;</code></li></ul>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body{\n        margin: 0;\n        padding: 0;\n    }\n    img{\n        width: 100%;\n    }\n    .header{\n        text-align: center;\n        padding: 10px;\n        background-color: #afe1e3; \n    }\n    /* Add you CSS code here */\n\n  </style>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"header\">My Gallery</div>\n    <div class=\"img1\"><img src=\"/media/animals/zebra.svg\"></div>\n    <div class=\"img2\"><img src=\"/media/animals/zebra.svg\"></div>\n    <div class=\"img3\"><img src=\"/media/animals/zebra.svg\"></div>\n</div>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body{\n        margin: 0;\n        padding: 0;\n    }\n    img{\n        width: 100%;\n    }\n    .header{\n        text-align: center;\n        padding: 10px;\n        background-color: #afe1e3; \n    }\n    .container{\n        display: grid;\n        gap: 10px;\n        grid-template-columns: 1fr 1fr 1fr;\n        grid-template-rows: auto auto;\n        grid-template-areas:  \"header header header\"  \"img1 img2 img3\";\n    }\n    .header { grid-area: header; }\n    .img1 { grid-area: img1; }\n    .img2 { grid-area: img2; }\n    .img3 { grid-area: img3; }\n  </style>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"header\">My Gallery</div>\n    <div class=\"img1\"><img src=\"/media/animals/zebra.svg\"></div>\n    <div class=\"img2\"><img src=\"/media/animals/zebra.svg\"></div>\n    <div class=\"img3\"><img src=\"/media/animals/zebra.svg\"></div>\n</div>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "byValue": "container",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "class",
+            "byValue": "container",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"header header header\" \"img1 img2 img3\"",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-template-areas",
+            "by": "class",
+            "byValue": "container",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "header",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-area",
+            "by": "class",
+            "byValue": "header",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "img1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-area",
+            "by": "class",
+            "byValue": "img1",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "img2",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-area",
+            "by": "class",
+            "byValue": "img2",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "img3",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-area",
+            "by": "class",
+            "byValue": "img3",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "setting_the_grid": {
+      "id": "setting_the_grid",
+      "sectionId": "css_mastery",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Setting the grid",
+      "body": "",
+      "task": "<p>Build a responsive page layout with CSS Grid containing a header, sidebar, main content area, and footer.</p><p>Set up the grid structure:</p><ol><li data-list-item-id=\"e55e3d7df9f8920d79f3f20db426c194e\">Turn <code>.container</code> into a grid layout.</li><li data-list-item-id=\"e387d53b827fed3ea5473ad0b70031373\">Create 3 columns.</li><li data-list-item-id=\"ed6519f9a0e6ce8e59865332f944afada\">Define 3 rows: header, main content, and footer.</li><li data-list-item-id=\"e41d2f8ef753d5467b810a97033785ede\">Arrange the layout with <code>grid-template-areas</code>: <code>\"header header header\" \"hero featured featured\" \"footer footer footer\"</code></li><li>Add spacing between grid items and padding around <code>.container</code>.</li><li>Assign each section to its <code>grid-area</code>: <code>.header</code>, <code>.hero</code>, <code>.featured</code>, and <code>.footer</code>.</li></ol>",
+      "hints": [
+        "<p>Use <code>gap</code> for spacing between grid items and <code>padding</code> for space inside <code>.container</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "byValue": "container",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "None",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "grid-template-areas",
+            "by": "class",
+            "byValue": "container",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "None",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "grid-template-columns",
+            "by": "class",
+            "byValue": "container",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "None",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "grid-template-rows",
+            "by": "class",
+            "byValue": "container",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "header",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-area",
+            "by": "class",
+            "byValue": "header",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "featured",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-area",
+            "by": "class",
+            "byValue": "featured",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hero",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-area",
+            "by": "class",
+            "byValue": "hero",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "footer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-area",
+            "by": "class",
+            "byValue": "footer",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "header": {
+      "id": "header",
+      "sectionId": "css_mastery",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Header",
+      "body": "",
+      "task": "<p>Style the <code>.header</code> section:</p><ol><li>Add a dark background color and white text.</li><li>Center the text inside the header.</li><li>Add padding.</li><li>Use a large font size for the title.</li><li>Add rounded corners and a small bottom margin.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "byValue": "header",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "byValue": "header",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "margin-bottom",
+            "by": "class",
+            "byValue": "header",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "class",
+            "byValue": "header",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "the_main_part": {
+      "id": "the_main_part",
+      "sectionId": "css_mastery",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "The main part",
+      "body": "",
+      "task": "<p>Style the main sections of the page:</p><ol><li>Style <code>.hero</code>:<ol><li>Add a white background and generous padding.</li><li>Add rounded corners and a subtle box shadow.</li></ol></li><li>Style <code>.featured</code>:<ul><li>Add a dark background and white text.</li><li>Add padding and slightly rounded corners.</li></ul></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "byValue": "hero",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "byValue": "hero",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "byValue": "hero",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "byValue": "featured",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "byValue": "featured",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "footer": {
+      "id": "footer",
+      "sectionId": "css_mastery",
+      "chapterIndex": 8,
+      "chapterTitle": "Chapter 8",
+      "title": "Footer",
+      "body": "",
+      "task": "<p>Style the <code>.footer</code> section:</p><ol><li>Add a dark background and white text.</li><li>Center the text horizontally.</li><li>Add padding and rounded corners.</li><li>Set a smaller font size.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "class",
+            "byValue": "footer",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "byValue": "footer",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "class",
+            "byValue": "footer",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "byValue": "footer",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "byValue": "footer",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "highlight_active_menu": {
+      "id": "highlight_active_menu",
+      "sectionId": "css_mastery",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Highlight Active Menu",
+      "body": "",
+      "task": "<p>Style the four navigation links using pseudo-classes:</p><ol><li data-list-item-id=\"e7afa79e06671b84471c50ba9e1460aa6\">On hover, change the link background color to <code>rgba(50, 168, 82, 1)</code>.</li><li data-list-item-id=\"e3821fbce38e5e9ffaf0e831eca1d93ca\">While active (clicked), change the link text color to <strong>white</strong>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n  <title>Highlight Active Menu</title>\n  <style> \n    nav a {\n      padding: 10px;\n      text-decoration: none;\n      color: black;\n    }\n    /* Add your styles here */\n\n  </style>\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#\">About</a>\n    <a href=\"#\" class=\"active\">Blog</a>\n    <a href=\"#\">Contact</a>\n  </nav>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n  <title>Highlight Active Menu</title>\n  <style> \n  /* Add your styles here */\n    nav a {\n      padding: 10px;\n      text-decoration: none;\n      color: black;\n    }\n    \n    nav a:hover {\n      background-color: #32a852;\n    }\n    \n    nav a:active {\n      color: white;\n    }\n  </style>\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#\">About</a>\n    <a href=\"#\" class=\"active\">Blog</a>\n    <a href=\"#\">Contact</a>\n  </nav>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//nav/a[1]",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(50, 168, 82)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//nav/a[1]",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//nav/a[2]",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(50, 168, 82)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//nav/a[2]",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//nav/a[3]",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(50, 168, 82)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//nav/a[3]",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//nav/a[4]",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(50, 168, 82)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//nav/a[4]",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "byValue": "//nav/a[1]",
+            "action": "mouse_down",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "xpath",
+            "byValue": "//nav/a[1]",
+            "action": "mouse_down",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "zebra_table_rows": {
+      "id": "zebra_table_rows",
+      "sectionId": "css_mastery",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Zebra Table Rows",
+      "body": "",
+      "task": "<p>Style the table rows using structural pseudo-classes:</p><ol><li>Use <code>:nth-child()</code> to give <strong>every second row</strong> a light gray background (<code>#f2f2f2</code>).</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n  <title>Zebra Table Rows</title>\n  <style> \n    .destinations {\n      width: 100%;\n      border-collapse: collapse;\n      font-family: sans-serif;\n    }\n    \n    .destinations th, .destinations td {\n      padding: 12px;\n      text-align: left;\n      border-bottom: 1px solid #ccc;\n    }\n    \n    /* Add your styles here */\n\n  </style>\n</head>\n<body>\n    <table class=\"destinations\">\n      <tr>\n        <th>Destination</th>\n        <th>Country</th>\n        <th>Best Season</th>\n      </tr>\n      <tr>\n        <td>Kyoto</td>\n        <td>Japan</td>\n        <td>Spring</td>\n      </tr>\n      <tr>\n        <td>Reykjavik</td>\n        <td>Iceland</td>\n        <td>Winter</td>\n      </tr>\n      <tr>\n        <td>Barcelona</td>\n        <td>Spain</td>\n        <td>Summer</td>\n      </tr>\n      <tr>\n        <td>Cape Town</td>\n        <td>South Africa</td>\n        <td>Autumn</td>\n      </tr>\n    </table>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n  <title>Zebra Table Rows</title>\n  <style> \n    .destinations {\n      width: 100%;\n      border-collapse: collapse;\n      font-family: sans-serif;\n    }\n    \n    .destinations th, .destinations td {\n      padding: 12px;\n      text-align: left;\n      border-bottom: 1px solid #ccc;\n    }\n    \n    /* Add your styles here */\n    .destinations tr:nth-child(even) {\n      background-color: #f2f2f2;\n    }\n  </style>\n</head>\n<body>\n    <table class=\"destinations\">\n      <tr>\n        <th>Destination</th>\n        <th>Country</th>\n        <th>Best Season</th>\n      </tr>\n      <tr>\n        <td>Kyoto</td>\n        <td>Japan</td>\n        <td>Spring</td>\n      </tr>\n      <tr>\n        <td>Reykjavik</td>\n        <td>Iceland</td>\n        <td>Winter</td>\n      </tr>\n      <tr>\n        <td>Barcelona</td>\n        <td>Spain</td>\n        <td>Summer</td>\n      </tr>\n      <tr>\n        <td>Cape Town</td>\n        <td>South Africa</td>\n        <td>Autumn</td>\n      </tr>\n    </table>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(242, 242, 242)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//tr[2]",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(242, 242, 242)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "byValue": "//tr[4]",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "button_hover_effect": {
+      "id": "button_hover_effect",
+      "sectionId": "css_mastery",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Button Hover Effect",
+      "body": "",
+      "task": "<p>Style <code>.cta-button</code> so it scales up on hover:</p><ul><li data-list-item-id=\"e30c00393208dc2a724ad68c34aefdde5\">Add <code>transition: transform 0.3s ease;</code>.</li><li data-list-item-id=\"e9f930e4671c11d353c36e5f19ebf6cfe\">On hover, scale it up with <code>transform: scale(1.05)</code>.</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n  <title>Button Hover Effect</title>\n  <style> \n    \n    /* Add your styles here */\n      .cta-button {\n      background-color: #6a1b9a;\n      color: white;\n      padding: 12px 24px;\n      border: none;\n      border-radius: 8px;\n      font-size: 1rem;\n    }\n\n  </style>\n</head>\n<body>\n    <button class=\"cta-button\">Click Me</button>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n  <title>Button Hover Effect</title>\n  <style> \n    \n    /* Add your styles here */\n    .cta-button {\n      background-color: #6a1b9a;\n      color: white;\n      padding: 12px 24px;\n      border: none;\n      border-radius: 8px;\n      font-size: 1rem;\n      transition: transform 0.3s ease;\n    }\n    \n    .cta-button:hover {\n      transform: scale(1.05);\n    }\n  </style>\n</head>\n<body>\n    <button class=\"cta-button\">Click Me</button>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "transform 0.3s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "class",
+            "byValue": "cta-button",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "class",
+            "byValue": "cta-button",
+            "action": "hover",
+            "type": "action"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "matrix(1.05, 0, 0, 1.05, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "byValue": "cta-button",
+            "action": "hover",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "grid_card_layout": {
+      "id": "grid_card_layout",
+      "sectionId": "css_mastery",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Grid Card Layout",
+      "body": "",
+      "task": "<p>Create a 2-column layout for the cards using CSS Grid:</p><ol><li>Display the cards in <strong>two equal columns</strong>.</li><li>Add <strong>space between the cards</strong>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n  <title>Grid Card Layout</title>\n  <style> \n    \n    .card {\n      background-color: #0252c9;\n      padding: 16px;\n      border-radius: 8px;\n      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);\n    }\n        /* Add your styles here */\n        \n  </style>\n</head>\n<body>\n    <div class=\"card-container\">\n      <div class=\"card\">\n        <h3>Card 1</h3>\n        <p>This is the first card with some text.</p>\n      </div>\n      <div class=\"card\">\n        <h3>Card 2</h3>\n        <p>This is the second card with more content.</p>\n      </div>\n    </div>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n  <title>Grid Card Layout</title>\n  <style> \n    .card {\n      background-color: #0252c9;\n      padding: 16px;\n      border-radius: 8px;\n      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);\n    }\n    /* Add your styles here */\n    .card-container {\n      display: grid;\n      grid-template-columns: 1fr 1fr;\n      gap: 20px;\n      padding: 20px;\n    }\n  </style>\n</head>\n<body>\n    <div class=\"card-container\">\n      <div class=\"card\">\n        <h3>Card 1</h3>\n        <p>This is the first card with some text.</p>\n      </div>\n      <div class=\"card\">\n        <h3>Card 2</h3>\n        <p>This is the second card with more content.</p>\n      </div>\n    </div>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "byValue": "card-container",
+            "type": "css_prop"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "None",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "grid-template-columns",
+            "by": "class",
+            "byValue": "card-container",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "blurred_hero_image": {
+      "id": "blurred_hero_image",
+      "sectionId": "css_mastery",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Blurred Hero Image",
+      "body": "",
+      "task": "<p>Apply a <code>2px</code> blur filter to the New York City image inside <code>.gallery</code> using CSS.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": "<html>\n<head>\n  <title>Blurred Hero Image</title>\n  <style> \n    /* Add your CSS styles here: */\n    img {\n    width: 100%;\n    }\n  </style>\n</head>\n<body>\n    <div class=\"gallery\">\n        <img src=\"/media/nature/skyline.svg\n\">\n    </div>\n</body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<html>\n<head>\n  <title>Blurred Hero Image</title>\n  <style> \n    /* Add your CSS styles here: */\n    img {\n    width: 100%;\n    filter: blur(2px);\n    }\n  </style>\n</head>\n<body>\n    <div class=\"gallery\">\n        <img src=\"/media/nature/skyline.svg\n\">\n    </div>\n</body>\n</html>\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "blur(2px)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "filter",
+            "by": "tag",
+            "byValue": "img",
+            "type": "css_prop"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "pseudo_elements_before_after": {
+      "id": "pseudo_elements_before_after",
+      "sectionId": "advanced_css",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Pseudo-elements: ::before and ::after",
+      "body": "<p>Pseudo-elements style specific parts of an element or insert decorative content with <code>::before</code> and <code>::after</code>. Both require a <code>content</code> property.</p>",
+      "task": "Add a ::before pseudo-element on .badge with content: '* ' and color: #ef4444.",
+      "hints": [
+        "Use .badge::before",
+        "Include content: '* '; and color: #ef4444;"
+      ],
+      "starterCodes": {
+        "html": "<span class=\"badge\">New</span>",
+        "css": ".badge { font-weight: bold; }"
+      },
+      "solutionCodes": {
+        "html": "<span class=\"badge\">New</span>",
+        "css": ".badge { font-weight: bold; }\n.badge::before {\n  content: '* ';\n  color: #ef4444;\n}"
+      },
+      "tests": [
+        {
+          "description": "Uses ::before or ::after pseudo-element with content",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "by": "css",
+            "type": "regex",
+            "regex": "::(before|after)\\s*\\{[^}]*content\\s*:"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

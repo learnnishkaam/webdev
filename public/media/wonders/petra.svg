@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450">
+  <defs>
+    <linearGradient id="jordanSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="60%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+    <linearGradient id="roseStone" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="50%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="700" height="450" fill="url(#jordanSky)"/>
+
+  <!-- Al-Khazneh (The Treasury) Carved Rock Facade -->
+  <g id="treasury" transform="translate(180, 70)">
+    <!-- Main Classical Two-Tier Facade -->
+    <rect x="0" y="0" width="340" height="330" fill="url(#roseStone)"/>
+
+    <!-- Upper Level Pediment & Tholos (Circular Pavilion) -->
+    <polygon points="10,40 170,0 330,40" fill="#9f1239"/>
+    <!-- Central Urn at summit -->
+    <ellipse cx="170" cy="8" rx="8" ry="12" fill="#881337"/>
+
+    <!-- Upper Columns -->
+    <rect x="30" y="40" width="16" height="80" fill="#fecdd3"/>
+    <rect x="80" y="40" width="16" height="80" fill="#fecdd3"/>
+    <rect x="162" y="40" width="16" height="80" fill="#fecdd3"/>
+    <rect x="244" y="40" width="16" height="80" fill="#fecdd3"/>
+    <rect x="294" y="40" width="16" height="80" fill="#fecdd3"/>
+
+    <!-- Entablature Dividing Upper and Lower Levels -->
+    <rect x="0" y="120" width="340" height="20" fill="#9f1239"/>
+
+    <!-- Lower Level Triangular Pediment -->
+    <polygon points="20,120 170,75 320,120" fill="#e11d48"/>
+
+    <!-- Grand Lower Columns (Corinthian Style) -->
+    <rect x="30" y="140" width="18" height="190" fill="#ffe4e6"/>
+    <rect x="85" y="140" width="18" height="190" fill="#ffe4e6"/>
+    <rect x="140" y="140" width="18" height="190" fill="#ffe4e6"/>
+    <rect x="182" y="140" width="18" height="190" fill="#ffe4e6"/>
+    <rect x="237" y="140" width="18" height="190" fill="#ffe4e6"/>
+    <rect x="292" y="140" width="18" height="190" fill="#ffe4e6"/>
+
+    <!-- The Great Dark Sanctuary Portal -->
+    <path d="M142,210 A28,30 0 0,1 198,210 L198,330 L142,330 Z" fill="#0f172a"/>
+  </g>
+
+  <!-- Siq Canyon Walls (Deep Framing Shadows Left & Right) -->
+  <path d="M0,0 L190,0 Q130,220 180,450 L0,450 Z" fill="#881337"/>
+  <path d="M0,0 L180,0 Q120,220 170,450 L0,450 Z" fill="#4c0519"/>
+
+  <path d="M700,0 L510,0 Q570,220 520,450 L700,450 Z" fill="#881337"/>
+  <path d="M700,0 L520,0 Q580,220 530,450 L700,450 Z" fill="#4c0519"/>
+
+  <!-- Desert Canyon Floor -->
+  <rect x="160" y="400" width="380" height="50" fill="#fed7aa"/>
+
+  <!-- Title -->
+  <text x="350" y="435" font-family="-apple-system, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" letter-spacing="3" text-anchor="middle">PETRA • JORDAN</text>
+</svg>

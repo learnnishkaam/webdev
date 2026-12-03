@@ -1,0 +1,313 @@
+{
+  "id": "offline_first",
+  "title": "Offline-First & Client-Side Storage",
+  "description": "Build web apps that work offline with IndexedDB, transactions, Service Workers, and caching.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "IndexedDB Deep Dive",
+      "lessonCount": 3,
+      "lessonIds": [
+        "opening_indexeddb_and_schema_upgrades",
+        "indexeddb_transactions_and_crud",
+        "indexeddb_indexes_and_cursor_queries"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Service Workers & Caching Strategies",
+      "lessonCount": 6,
+      "lessonIds": [
+        "service_worker_lifecycle",
+        "the_cache_storage_api",
+        "offline_caching_strategies_cookbook",
+        "local_vs_session_vs_idb",
+        "navigator_online_status",
+        "background_sync_queue"
+      ]
+    }
+  ],
+  "lessons": {
+    "opening_indexeddb_and_schema_upgrades": {
+      "id": "opening_indexeddb_and_schema_upgrades",
+      "sectionId": "offline_first",
+      "chapterIndex": 1,
+      "chapterTitle": "IndexedDB Deep Dive",
+      "title": "Opening IndexedDB and schema upgrades",
+      "body": "<h1>Why IndexedDB over localStorage?</h1>\n<p><code>localStorage</code> works for small key-value pairs, but it breaks down for offline-capable apps because:</p>\n<ol><li>It is synchronous and runs on the main UI thread. Reading or writing large values freezes clicks and animations.</li><li>Most browsers cap <code>localStorage</code> at 5MB.</li><li>It stores only strings, so Blobs, Files, ArrayBuffers, and nested objects require repeated <code>JSON.parse</code> and <code>JSON.stringify</code> calls.</li></ol>\n<h3>What IndexedDB provides</h3>\n<ul><li>Asynchronous operations that do not block the UI thread.</li><li>Large storage quotas (hundreds of megabytes or gigabytes, depending on disk space).</li><li>Native storage for <code>Blob</code>, <code>File</code>, <code>ArrayBuffer</code>, Dates, and nested objects.</li><li>ACID transactions that protect data integrity if the app closes mid-write.</li></ul>\n<h1>Opening IndexedDB and schema upgrades</h1>\n<p>IndexedDB is a transactional object database built into the browser.</p>\n<p>Call <code>indexedDB.open(dbName, version)</code> to open a database. Schema changes (creating or deleting object stores) can run only inside the <code>onupgradeneeded</code> event handler:</p>\n<pre><code class=\"language-javascript\">const request = indexedDB.open(&#x27;AppDatabase&#x27;, 1);\n\nrequest.onupgradeneeded = (event) =&gt; {\n  const db = event.target.result;\n  if (!db.objectStoreNames.contains(&#x27;notes&#x27;)) {\n    db.createObjectStore(&#x27;notes&#x27;, { keyPath: &#x27;id&#x27;, autoIncrement: true });\n  }\n};</code></pre>",
+      "task": "Implement `openAppDatabase(dbName, version)` to return a Promise that resolves with the opened `IDBDatabase` instance on `onsuccess`.",
+      "hints": [
+        "Wrap indexedDB.open in a new Promise((resolve, reject) => ...).",
+        "Set req.onsuccess = () => resolve(req.result); and req.onerror = () => reject(req.error);"
+      ],
+      "starterCodes": {
+        "js": "function openAppDatabase(dbName, version = 1) {\n  // Return a promise resolving the opened database\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function openAppDatabase(dbName, version = 1) {\n  return new Promise((resolve, reject) => {\n    const req = indexedDB.open(dbName, version);\n    req.onsuccess = () => resolve(req.result);\n    req.onerror = () => reject(req.error);\n  });\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "typeof openAppDatabase === 'function'"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "indexeddb_transactions_and_crud": {
+      "id": "indexeddb_transactions_and_crud",
+      "sectionId": "offline_first",
+      "chapterIndex": 1,
+      "chapterTitle": "IndexedDB Deep Dive",
+      "title": "Transactions and CRUD operations",
+      "body": "<h1>Transactions and CRUD operations</h1>\n<p>Every read or write in IndexedDB runs inside a <strong>transaction</strong>:</p>\n<pre><code class=\"language-javascript\">// 1. Start a transaction on the &#x27;notes&#x27; store\nconst tx = db.transaction(&#x27;notes&#x27;, &#x27;readwrite&#x27;);\nconst store = tx.objectStore(&#x27;notes&#x27;);\n\n// 2. Add an item\nstore.add({ title: &#x27;My Note&#x27;, content: &#x27;Offline works!&#x27; });\n\n// 3. Wait for transaction completion\ntx.oncomplete = () =&gt; console.log(&#x27;Saved successfully!&#x27;);</code></pre>",
+      "task": "Write `addRecord(db, storeName, item)` that opens a `readwrite` transaction on `storeName`, adds `item`, and resolves with the generated record key.",
+      "hints": [
+        "const tx = db.transaction(storeName, 'readwrite');",
+        "const req = tx.objectStore(storeName).add(item);",
+        "Resolve with req.result inside req.onsuccess."
+      ],
+      "starterCodes": {
+        "js": "function addRecord(db, storeName, item) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function addRecord(db, storeName, item) {\n  return new Promise((resolve, reject) => {\n    const tx = db.transaction(storeName, 'readwrite');\n    const store = tx.objectStore(storeName);\n    const req = store.add(item);\n    req.onsuccess = () => resolve(req.result);\n    req.onerror = () => reject(req.error);\n  });\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "typeof addRecord === 'function'"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "indexeddb_indexes_and_cursor_queries": {
+      "id": "indexeddb_indexes_and_cursor_queries",
+      "sectionId": "offline_first",
+      "chapterIndex": 1,
+      "chapterTitle": "IndexedDB Deep Dive",
+      "title": "Indexes and fast querying",
+      "body": "<h1>Indexes and fast querying</h1>\n<p>By default, IndexedDB looks up records by their primary <code>keyPath</code>. To query by another field (such as <code>tag</code> on notes or <code>email</code> on users), create an <strong>index</strong>:</p>\n<pre><code class=\"language-javascript\">store.createIndex(&#x27;tag_idx&#x27;, &#x27;tag&#x27;, { unique: false });\n\n// Querying by index:\nconst index = store.index(&#x27;tag_idx&#x27;);\nconst request = index.getAll(&#x27;work&#x27;);</code></pre>",
+      "task": "Implement `queryByIndex(db, storeName, indexName, value)` returning a Promise that resolves with all matching records.",
+      "hints": [
+        "const tx = db.transaction(storeName, 'readonly');",
+        "const req = tx.objectStore(storeName).index(indexName).getAll(value);"
+      ],
+      "starterCodes": {
+        "js": "function queryByIndex(db, storeName, indexName, value) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function queryByIndex(db, storeName, indexName, value) {\n  return new Promise((resolve, reject) => {\n    const tx = db.transaction(storeName, 'readonly');\n    const store = tx.objectStore(storeName);\n    const idx = store.index(indexName);\n    const req = idx.getAll(value);\n    req.onsuccess = () => resolve(req.result);\n    req.onerror = () => reject(req.error);\n  });\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "typeof queryByIndex === 'function'"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "service_worker_lifecycle": {
+      "id": "service_worker_lifecycle",
+      "sectionId": "offline_first",
+      "chapterIndex": 2,
+      "chapterTitle": "Service Workers & Caching Strategies",
+      "title": "The Service Worker lifecycle",
+      "body": "<h1>The Service Worker lifecycle</h1>\n<p>A <strong>Service Worker</strong> is a background script that sits between your web app and the network and can intercept outgoing HTTP requests.</p>\n<h3>Lifecycle stages</h3>\n<ol><li>Registration: <code>navigator.serviceWorker.register('/sw.js')</code>.</li><li>Install: pre-cache CSS, JS, and HTML shells with <code>event.waitUntil(caches.open('v1')...)</code>.</li><li>Activate: delete outdated cache versions.</li><li>Fetch: intercept outgoing requests and respond from the cache or the network.</li></ol>",
+      "task": "Write `registerServiceWorker(swPath)` that checks `'serviceWorker' in navigator`, registers the service worker, and returns the registration promise.",
+      "hints": [
+        "Check if navigator && 'serviceWorker' in navigator, then call navigator.serviceWorker.register(swPath)."
+      ],
+      "starterCodes": {
+        "js": "function registerServiceWorker(swPath = '/sw.js') {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function registerServiceWorker(swPath = '/sw.js') {\n  if ('serviceWorker' in navigator) {\n    return navigator.serviceWorker.register(swPath);\n  }\n  return Promise.reject(new Error('Service workers not supported'));\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "typeof registerServiceWorker === 'function'"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "the_cache_storage_api": {
+      "id": "the_cache_storage_api",
+      "sectionId": "offline_first",
+      "chapterIndex": 2,
+      "chapterTitle": "Service Workers & Caching Strategies",
+      "title": "The Cache Storage API",
+      "body": "<h1>The Cache Storage API</h1>\n<p>Inside Service Workers, <code>caches</code> exposes the <strong>Cache Storage API</strong>, which stores request/response pairs:</p>\n<pre><code class=\"language-javascript\">// Open or create cache bucket\nconst cache = await caches.open(&#x27;static-v1&#x27;);\n\n// Cache an array of asset URLs\nawait cache.addAll([\n  &#x27;/&#x27;,\n  &#x27;/styles.css&#x27;,\n  &#x27;/app.js&#x27;,\n  &#x27;/logo.svg&#x27;\n]);</code></pre>",
+      "task": "Implement `cacheCoreAssets(cacheName, assetUrls)` that opens the cache and calls `cache.addAll(assetUrls)`.",
+      "hints": [
+        "Use const cache = await caches.open(cacheName); await cache.addAll(assetUrls); return true;"
+      ],
+      "starterCodes": {
+        "js": "async function cacheCoreAssets(cacheName, assetUrls) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "async function cacheCoreAssets(cacheName, assetUrls) {\n  const cache = await caches.open(cacheName);\n  await cache.addAll(assetUrls);\n  return true;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "typeof cacheCoreAssets === 'function'"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "offline_caching_strategies_cookbook": {
+      "id": "offline_caching_strategies_cookbook",
+      "sectionId": "offline_first",
+      "chapterIndex": 2,
+      "chapterTitle": "Service Workers & Caching Strategies",
+      "title": "Offline caching strategies",
+      "body": "<h1>Offline caching strategies</h1>\n<p>Different resources need different caching strategies:</p>\n<ol><li>Cache First (static assets): check the cache first; if missing, fetch from the network.</li><li>Network First (live data): fetch from the network; if offline or the request fails, fall back to the cached copy.</li><li>Stale While Revalidate (fast UI with background refresh): return the cached response immediately, then fetch an updated copy in the background and update the cache.</li></ol>",
+      "task": "Implement `cacheFirstStrategy(cache, request)` to check the cache for `request`, and if missing, fetch from the network, store a clone in the cache, and return the response.",
+      "hints": [
+        "const cached = await cache.match(request); if (cached) return cached;",
+        "const res = await fetch(request); cache.put(request, res.clone()); return res;"
+      ],
+      "starterCodes": {
+        "js": "async function cacheFirstStrategy(cache, request) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "async function cacheFirstStrategy(cache, request) {\n  const cachedResponse = await cache.match(request);\n  if (cachedResponse) {\n    return cachedResponse;\n  }\n  const networkResponse = await fetch(request);\n  cache.put(request, networkResponse.clone());\n  return networkResponse;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "typeof cacheFirstStrategy === 'function'"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "local_vs_session_vs_idb": {
+      "id": "local_vs_session_vs_idb",
+      "title": "Choosing Storage: localStorage vs. IndexedDB",
+      "body": "<p><code>localStorage</code> is synchronous and capped around 5MB of strings, blocking the main thread. <code>IndexedDB</code> is asynchronous, transactional, and handles structured objects and Blobs at scale.</p>",
+      "task": "<p>Write <code>pickStorageEngine(payloadMb, needsBinary)</code> returning <code>\"indexeddb\"</code> if <code>payloadMb &gt; 2 || needsBinary</code>, otherwise <code>\"localstorage\"</code>.</p>",
+      "hints": [
+        "Use a conditional check on payloadMb > 2 || needsBinary."
+      ],
+      "starterCodes": {
+        "js": "function pickStorageEngine(payloadMb, needsBinary) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function pickStorageEngine(payloadMb, needsBinary) {\n  return payloadMb > 2 || needsBinary ? \"indexeddb\" : \"localstorage\";\n}"
+      },
+      "tests": [
+        {
+          "description": "Selects indexeddb for large payloads",
+          "expected": {
+            "type": "string",
+            "value": "indexeddb"
+          },
+          "properties": {
+            "code": "pickStorageEngine(5, false)"
+          }
+        }
+      ],
+      "sectionId": "offline_first",
+      "chapterIndex": 2,
+      "chapterTitle": "Service Workers & Caching Strategies"
+    },
+    "navigator_online_status": {
+      "id": "navigator_online_status",
+      "title": "Detecting Network State & Graceful Fallbacks",
+      "body": "<p>Use <code>navigator.onLine</code> along with <code>online</code> and <code>offline</code> window events to adapt the UI when connectivity drops.</p>",
+      "task": "<p>Write <code>createNetworkTracker(onChange)</code> that registers <code>online</code> and <code>offline</code> listeners on <code>window</code> and returns a cleanup function that removes both listeners.</p>",
+      "hints": [
+        "Store named handler functions so removeEventListener can detach them."
+      ],
+      "starterCodes": {
+        "js": "function createNetworkTracker(onChange) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function createNetworkTracker(onChange) {\n  const handleOnline = () => onChange(true);\n  const handleOffline = () => onChange(false);\n  window.addEventListener(\"online\", handleOnline);\n  window.addEventListener(\"offline\", handleOffline);\n  return () => {\n    window.removeEventListener(\"online\", handleOnline);\n    window.removeEventListener(\"offline\", handleOffline);\n  };\n}"
+      },
+      "tests": [
+        {
+          "description": "Returns cleanup function",
+          "expected": {
+            "type": "string",
+            "value": "function"
+          },
+          "properties": {
+            "code": "typeof createNetworkTracker(() => {})"
+          }
+        }
+      ],
+      "sectionId": "offline_first",
+      "chapterIndex": 2,
+      "chapterTitle": "Service Workers & Caching Strategies"
+    },
+    "background_sync_queue": {
+      "id": "background_sync_queue",
+      "title": "Offline Mutation Queue & Background Sync",
+      "body": "<p>When offline, queue user writes (POST/PATCH/DELETE) in IndexedDB and replay them in FIFO order once connectivity returns.</p>",
+      "task": "<p>Write <code>flushQueue(queue, sendFn)</code> as an async function that sends each queued item in order using <code>await sendFn(item)</code> and returns the count of flushed items.</p>",
+      "hints": [
+        "Loop with for (const item of queue) { await sendFn(item); count++; }."
+      ],
+      "starterCodes": {
+        "js": "async function flushQueue(queue, sendFn) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "async function flushQueue(queue, sendFn) {\n  let flushed = 0;\n  for (const item of queue) {\n    await sendFn(item);\n    flushed++;\n  }\n  return flushed;\n}"
+      },
+      "tests": [
+        {
+          "description": "Defines async flushQueue function",
+          "expected": {
+            "type": "string",
+            "value": "function"
+          },
+          "properties": {
+            "code": "typeof flushQueue"
+          }
+        }
+      ],
+      "sectionId": "offline_first",
+      "chapterIndex": 2,
+      "chapterTitle": "Service Workers & Caching Strategies"
+    }
+  }
+}

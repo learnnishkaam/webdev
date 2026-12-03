@@ -1,0 +1,355 @@
+{
+  "id": "login_form",
+  "title": "Project: Modern Polished Login Form",
+  "description": "Build and style a login form with HTML and CSS.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "form",
+        "input_and_label"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "body",
+        "input_and_label1",
+        "submit_button1",
+        "final_touch"
+      ]
+    }
+  ],
+  "lessons": {
+    "form": {
+      "id": "form",
+      "sectionId": "login_form",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Form",
+      "body": "<p>The HTML <code>&lt;form&gt;</code> tag creates a form for user input.</p><pre><code class=\"language-html\">&lt;form&gt;\n&lt;!-- Other form elements here --&gt;\n&lt;/form&gt;</code></pre>",
+      "task": "<p>Add a <code>&lt;form&gt;</code> tag inside the body.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "form"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "input_and_label": {
+      "id": "input_and_label",
+      "sectionId": "login_form",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Inputs, Labels, and Submit Button",
+      "body": "<p>The <code>&lt;input&gt;</code> tag defines form controls such as text fields, checkboxes, radio buttons, and submit buttons.</p><p>Set the control type with the <code>type</code> attribute:</p><pre><code class=\"language-html\">&lt;input type=\"text\"&gt;\n&lt;input type=\"radio\"&gt;\n&lt;input type=\"checkbox\"&gt;\n&lt;input type=\"password\"&gt;\n&lt;input type=\"submit\"&gt;</code></pre><p>Pair each input with a <code>&lt;label&gt;</code> tag:</p><pre><code class=\"language-html\">&lt;label for=\"password\"&gt;Password:&lt;/label&gt;\r\n&lt;input type=\"text\" id=\"password\"&gt;</code></pre><p>Match the label's <code>for</code> attribute to the input's <code>id</code> attribute to bind them together.</p>\n<p>Use <code>type=\"submit\"</code> on an <code>&lt;input&gt;</code> element to create a submit button, and set its label with the <code>value</code> attribute.</p><pre><code class=\"language-html\">&lt;input type=\"submit\" value=\"Login\"&gt;</code></pre>",
+      "task": "<p>Add two input elements with labels using the IDs <code>\"username\"</code> and <code>\"password\"</code>. Set their types to <code>\"text\"</code> and <code>\"password\"</code>, and link each label to its input.</p><p>You can add <code>&lt;br/&gt;</code> tags to space out the elements.</p> <p>Add a submit button to the form.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "text",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "by": "id",
+            "type": "attr",
+            "byValue": "username"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "password",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "by": "id",
+            "type": "attr",
+            "byValue": "password"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "username",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "for",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//label[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "password",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "for",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//label[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "by": "selector",
+            "type": "exist",
+            "byValue": "input[type=\"submit\"]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "body": {
+      "id": "body",
+      "sectionId": "login_form",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Body",
+      "body": "<p>Style the form with CSS. You can add extra styles to customize the login form.</p>",
+      "task": "<p>Set a background color and padding on the <code>&lt;body&gt;</code> tag.</p><blockquote><p>Write the CSS code in <code>styles.css</code>.</p></blockquote>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "input_and_label1": {
+      "id": "input_and_label1",
+      "sectionId": "login_form",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Input and label",
+      "body": "<p>By default, <code>&lt;input&gt;</code> elements have a <code>background-color</code>, <code>border</code>, and <code>outline</code>. Reset them like this:</p><pre><code class=\"language-css\">input {\n\tbackground-color: transparent;\n\tborder: none;\n\toutline: none;\n}</code></pre>",
+      "task": "<p>Style the username and password inputs and labels. Remove the <code>outline</code> and change the default <code>border</code>.</p><p>Optional properties for <code>label</code>:</p><ul><li>font-size</li><li>color</li><li>margin</li></ul><p>Optional properties for <code>input</code>:</p><ul><li>background-color</li><li>border-radius</li><li>font-size</li><li>color</li><li>padding</li></ul>",
+      "hints": [
+        "<p>Select both inputs with:</p><pre><code class=\"language-css\">#username,\n#password {\n\t\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "outline-style",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//input[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "outline-style",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//input[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2px inset rgb(118, 118, 118)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//input[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2px inset rgb(118, 118, 118)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//input[2]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "submit_button1": {
+      "id": "submit_button1",
+      "sectionId": "login_form",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Submit button",
+      "body": "<p>Buttons also have a default border that you can override or remove:</p><pre><code class=\"language-css\">#button {\n\tborder: none;\n}</code></pre>",
+      "task": "<p>Style the submit button with:</p><ul><li>A custom background color</li><li>Custom padding</li><li><code>cursor: pointer;</code></li></ul><p>Optional properties:</p><ul><li>border</li><li>width</li><li>margin</li><li>color</li><li>border-radius</li></ul>",
+      "hints": [
+        "<p>Select the submit button with:</p><pre><code class=\"language-css\">input[type=\"submit\"] {\r\n\r\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(239, 239, 239, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "input[type=\"submit\"]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px 6px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "input[type=\"submit\"]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "input[type=\"submit\"]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "final_touch": {
+      "id": "final_touch",
+      "sectionId": "login_form",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Final touch",
+      "body": "",
+      "task": "<p>Add final touches to the form.</p><p>Optional ideas:</p><ul><li>Hover effect on the button (<code>::hover</code>)</li><li>Focus effect on the inputs (<code>::focus</code>)</li><li>Additional styling for layout and spacing</li></ul><p>Run the code when you are done.</p>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "exist",
+            "byValue": "input"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "exist",
+            "byValue": "label"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

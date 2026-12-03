@@ -1,0 +1,329 @@
+{
+  "id": "loading_spinner",
+  "title": "UI Drill: Loading Spinner",
+  "description": "Build a CSS loading spinner for pages and content.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 1,
+      "lessonIds": [
+        "html_part"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "size_and_color",
+        "spin_it",
+        "border_styling",
+        "final_styling"
+      ]
+    }
+  ],
+  "lessons": {
+    "html_part": {
+      "id": "html_part",
+      "sectionId": "loading_spinner",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "HTML part",
+      "body": "<p>Build a working <strong>loading spinner</strong> with HTML and CSS.</p><p>You should already know the basics of HTML and CSS before starting.</p>\n<p>You will work in two files:</p><ul><li>index.html</li><li>styles.css</li></ul><p><code>index.html</code> already includes the starter structure and links to <code>styles.css</code>.</p><blockquote><p>Click the reset button in the upper-right corner to restore the default code at any time.</p></blockquote>",
+      "task": "<p>Add a <code>div</code> tag inside <code>body</code> with the <code>id</code> attribute set to <code>\"spinner\"</code>.</p>",
+      "hints": [
+        "<p>Complete the missing tag:</p><pre><code class=\"language-html\">&lt;... id=\"spinner\" ...</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "div"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "spinner",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "div"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "size_and_color": {
+      "id": "size_and_color",
+      "sectionId": "loading_spinner",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Size and Color",
+      "body": "<p>Next, style the spinner in <code>styles.css</code>.</p>",
+      "task": "<p>Give the spinner div a <code>64px</code> width and height, plus a <strong>background color of your choice</strong>.</p><p>Select the div by its id (<code>\"spinner\"</code>) in <code>styles.css</code>.</p>",
+      "hints": [
+        "<p>Select an element by its id <code>\"spinner\"</code> with:</p><pre><code class=\"language-css\">#spinner {\n\t...\n}</code></pre>",
+        "<p>Set the background color with:</p><pre><code class=\"language-css\">background-color: blueviolet;</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "64px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "spinner"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "64px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "spinner"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "spinner"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "spin_it": {
+      "id": "spin_it",
+      "sectionId": "loading_spinner",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Spin it!",
+      "body": "<p>CSS animations use <code>@keyframes</code> with this syntax:</p><pre><code class=\"language-css\">@keyframes animation_name {\n\tfrom {\n\t\t...\n\t}\n\tto {\n\t\t...\n\t}\n}</code></pre><p>Replace <code>animation_name</code> with your own name, and put the changing CSS properties inside <code>from</code> and <code>to</code>:</p><pre><code class=\"language-css\">@keyframes fade_out {\n\tfrom {\n\t\topacity: 1;\n\t}\n\tto {\n\t\topacity: 0;\n\t}\n}</code></pre><p>This animates opacity from 1 to 0.</p><p>Attach the keyframes to an element with the <code>animation</code> property:</p><pre><code class=\"language-css\">#spinner {\n\tanimation: fade_out 1.3s infinite;\n}</code></pre><p>This applies <code>fade_out</code> to <code>#spinner</code> with a <strong>duration of 1.3 seconds</strong> and repeats it <strong>infinitely</strong>.</p>",
+      "task": "<p>Use <code>@keyframes</code> to rotate <code>#spinner</code>.</p><p>Set the animation to run for 1.5 seconds and repeat infinitely.</p><blockquote><p>Give the animation any name you like.</p></blockquote><p><strong>Check the hint if you are unsure how to animate rotation.</strong></p>",
+      "hints": [
+        "<p>Fill in the rotation keyframes:</p><pre><code class=\"language-css\">@keyframes ... {\n\t... {\n\t\ttransform: rotate(0deg);\n    }\n    ... {\n    \ttransform: rotate(360deg);\n    }\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "1.5s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation-duration",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "spinner"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "infinite",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation-iteration-count",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "spinner"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "border_styling": {
+      "id": "border_styling",
+      "sectionId": "loading_spinner",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Border styling",
+      "body": "<p>Style the spinner with a rounded border.</p><p>Set <code>border-color</code> for each side in top, right, bottom, left order:</p><pre><code class=\"language-css\">border-color: black transparent black transparent</code></pre><p>This colors only the top and bottom borders black. You can also use <code>border-top-color</code> and <code>border-bottom-color</code>.</p><p>Remember to set <code>border-width</code> and <code>border-style</code> as well.</p>",
+      "task": "<p>Remove the background color from the spinner and add these CSS properties:</p><ul><li><code>border-width</code>: <code>6px</code></li><li><code>border-style</code>: <code>solid</code></li><li><code>border-color</code>: any color for <strong>top</strong> and <strong>bottom</strong>, with <code>transparent</code> on the left and right</li></ul><p>Make the spinner border a circle. Check the hint if needed.</p>",
+      "hints": [
+        "<p>Use <code>border-radius: 50%;</code> to make the border circular.</p>",
+        "<pre><code class=\"language-css\">border-color: mycolor transparent mycolor transparent</code></pre><p>Replace <code>mycolor</code> with your chosen color.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "spinner"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "6px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-width",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "spinner"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "solid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-style",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "spinner"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-left-color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "spinner"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-right-color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "spinner"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-top-color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "spinner"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-bottom-color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "spinner"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "spinner"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "final_styling": {
+      "id": "final_styling",
+      "sectionId": "loading_spinner",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Final styling",
+      "body": "<p>Your loading spinner is working. Customize its appearance as you like.</p>",
+      "task": "<p>Add your own styling to the spinner, then run the code to finish the project.</p><p>Ideas for customization:</p><ul><li>Change the size</li><li>Change the colors</li><li>Adjust border width and style</li><li>Add another animation, such as opacity</li></ul>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "spinner"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

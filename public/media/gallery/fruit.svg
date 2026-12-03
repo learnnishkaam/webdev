@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 380" width="500" height="380">
+  <defs>
+    <radialGradient id="bgVignette" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="70%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </radialGradient>
+    <linearGradient id="boardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <radialGradient id="appleGrad" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="40%" stop-color="#ef4444"/>
+      <stop offset="85%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </radialGradient>
+    <radialGradient id="orangeGrad" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="30%" stop-color="#fbbf24"/>
+      <stop offset="80%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+    <radialGradient id="grapeGrad" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="50%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </radialGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <radialGradient id="bananaGrad" cx="50%" cy="20%" r="80%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="70%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </radialGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.18 0"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="500" height="380" fill="url(#bgVignette)"/>
+
+  <!-- Rustic Wooden Table Surface & Plate -->
+  <ellipse cx="250" cy="315" rx="210" ry="42" fill="#000000" filter="url(#softShadow)"/>
+  <ellipse cx="250" cy="295" rx="195" ry="38" fill="url(#boardGrad)" stroke="#78350f" stroke-width="2"/>
+  <ellipse cx="250" cy="292" rx="180" ry="32" fill="#b45309" opacity="0.3"/>
+
+  <!-- Fruit Composition -->
+
+  <!-- 1. Bunch of Grapes in Background (Left) -->
+  <g id="grapes">
+    <ellipse cx="140" cy="225" rx="14" ry="16" fill="url(#grapeGrad)"/>
+    <ellipse cx="160" cy="230" rx="15" ry="17" fill="url(#grapeGrad)"/>
+    <ellipse cx="125" cy="245" rx="15" ry="17" fill="url(#grapeGrad)"/>
+    <ellipse cx="145" cy="248" rx="16" ry="18" fill="url(#grapeGrad)"/>
+    <ellipse cx="168" cy="250" rx="14" ry="16" fill="url(#grapeGrad)"/>
+    <ellipse cx="135" cy="268" rx="14" ry="16" fill="url(#grapeGrad)"/>
+    <ellipse cx="155" cy="270" rx="13" ry="15" fill="url(#grapeGrad)"/>
+    <ellipse cx="145" cy="288" rx="11" ry="13" fill="url(#grapeGrad)"/>
+    <!-- Grape Vine Stem -->
+    <path d="M148,220 C146,200 155,195 158,190" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 2. Bananas (Sweeping Curve Right) -->
+  <g id="bananas">
+    <path d="M220,180 Q320,195 380,270 Q340,305 230,230 Q280,200 220,180 Z" fill="url(#bananaGrad)" stroke="#a16207" stroke-width="1.5"/>
+    <path d="M215,182 Q300,200 360,265" stroke="#ca8a04" stroke-width="2.5" fill="none" opacity="0.6"/>
+    <!-- Banana Crown -->
+    <path d="M212,176 L224,182 L220,190 L208,184 Z" fill="#4d7c0f"/>
+  </g>
+
+  <!-- 3. Ripe Juicy Orange (Center-Right) -->
+  <g id="orange">
+    <circle cx="315" cy="235" r="48" fill="url(#orangeGrad)"/>
+    <!-- Orange Texture Pores -->
+    <circle cx="300" cy="215" r="1.5" fill="#fef08a" opacity="0.6"/>
+    <circle cx="325" cy="210" r="1.5" fill="#fef08a" opacity="0.6"/>
+    <circle cx="335" cy="240" r="1.5" fill="#fef08a" opacity="0.6"/>
+    <circle cx="310" cy="250" r="1.5" fill="#fef08a" opacity="0.6"/>
+    <!-- Orange Stem Dimple -->
+    <ellipse cx="315" cy="192" rx="5" ry="3" fill="#a16207"/>
+    <!-- Orange Leaf -->
+    <path d="M316,192 C330,175 360,175 365,185 C355,200 328,200 316,192 Z" fill="url(#leafGrad)"/>
+  </g>
+
+  <!-- 4. Glossy Honeycrisp Apple (Front Center) -->
+  <g id="apple">
+    <!-- Apple Body -->
+    <path d="M225,170 C240,165 260,175 265,190 C272,215 272,255 250,275 C235,288 215,288 200,275 C178,255 178,215 185,190 C190,175 210,165 225,170 Z" fill="url(#appleGrad)"/>
+    <!-- Specular Highlight Curve -->
+    <path d="M198,188 C192,205 194,235 204,248" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.45"/>
+    <circle cx="205" cy="182" r="3" fill="#ffffff" opacity="0.7"/>
+    <!-- Apple Stem & Leaf -->
+    <path d="M225,172 C223,150 232,138 238,132" stroke="#451a03" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M232,148 C250,140 270,146 274,158 C262,168 240,166 232,148 Z" fill="url(#leafGrad)"/>
+    <path d="M233,149 Q254,152 272,158" stroke="#166534" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- 5. Sliced Lemon / Kiwi Wedge (Foreground Left) -->
+  <g id="lemon-wedge" transform="translate(140, 260) rotate(-15)">
+    <path d="M0,20 A40,40 0 0,0 70,20 Z" fill="#facc15" stroke="#eab308" stroke-width="2"/>
+    <path d="M6,19 A34,34 0 0,0 64,19 Z" fill="#fef08a"/>
+    <circle cx="35" cy="18" r="4" fill="#ffffff"/>
+    <line x1="35" y1="18" x2="14" y2="10" stroke="#fef9c3" stroke-width="1.5"/>
+    <line x1="35" y1="18" x2="25" y2="4" stroke="#fef9c3" stroke-width="1.5"/>
+    <line x1="35" y1="18" x2="45" y2="4" stroke="#fef9c3" stroke-width="1.5"/>
+    <line x1="35" y1="18" x2="56" y2="10" stroke="#fef9c3" stroke-width="1.5"/>
+  </g>
+</svg>

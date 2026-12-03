@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450">
+  <defs>
+    <linearGradient id="chinaSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="45%" stop-color="#3b82f6"/>
+      <stop offset="75%" stop-color="#fed7aa"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="wallStone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="700" height="450" fill="url(#chinaSky)"/>
+
+  <!-- Rolling Mountain Ranges (Layer 1 - Distant Blue Mist) -->
+  <polygon points="0,260 140,160 310,240 450,140 620,230 700,170 700,450 0,450" fill="#334155" opacity="0.6"/>
+
+  <!-- Rolling Green Ridges (Layer 2) -->
+  <polygon points="-20,320 180,210 360,290 540,190 720,280 720,450 -20,450" fill="#15803d"/>
+  <polygon points="200,450 380,260 520,330 720,240 720,450" fill="#166534"/>
+
+  <!-- The Great Wall Winding Across Mountain Ridges -->
+  <g id="great-wall">
+    <!-- Ramparts Path -->
+    <path d="M-20,360 L140,280 L260,310 L440,210 L580,260 L720,210" stroke="url(#wallStone)" stroke-width="26" fill="none" stroke-linejoin="round"/>
+    <!-- Walkway Path Surface -->
+    <path d="M-20,355 L140,275 L260,305 L440,205 L580,255 L720,205" stroke="#cbd5e1" stroke-width="12" fill="none" stroke-linejoin="round"/>
+
+    <!-- Watchtower 1 (Left Ridge x=140) -->
+    <rect x="120" y="240" width="40" height="45" fill="url(#wallStone)" stroke="#334155" stroke-width="2"/>
+    <rect x="116" y="234" width="48" height="6" fill="#334155"/>
+    <!-- Crenellations -->
+    <rect x="118" y="228" width="8" height="6" fill="#475569"/>
+    <rect x="136" y="228" width="8" height="6" fill="#475569"/>
+    <rect x="154" y="228" width="8" height="6" fill="#475569"/>
+    <!-- Watchtower Arched Door & Windows -->
+    <path d="M133,260 A7,8 0 0,1 147,260 L147,285 L133,285 Z" fill="#0f172a"/>
+
+    <!-- Watchtower 2 (High Peak x=440) -->
+    <rect x="420" y="170" width="40" height="45" fill="url(#wallStone)" stroke="#334155" stroke-width="2"/>
+    <rect x="416" y="164" width="48" height="6" fill="#334155"/>
+    <rect x="418" y="158" width="8" height="6" fill="#475569"/>
+    <rect x="436" y="158" width="8" height="6" fill="#475569"/>
+    <rect x="454" y="158" width="8" height="6" fill="#475569"/>
+    <path d="M433,190 A7,8 0 0,1 447,190 L447,215 L433,215 Z" fill="#0f172a"/>
+  </g>
+
+  <!-- Title -->
+  <text x="350" y="420" font-family="-apple-system, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" letter-spacing="3" text-anchor="middle">GREAT WALL OF CHINA</text>
+</svg>

@@ -1,0 +1,2052 @@
+{
+  "id": "card_3d",
+  "title": "Project: 3D Perspective Card",
+  "description": "Build a 3D card design with HTML and CSS.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 8,
+      "lessonIds": [
+        "title_and_outers",
+        "div_sections",
+        "spans",
+        "content",
+        "bottom__i",
+        "bottom__ii",
+        "add_svgs",
+        "view_more_option"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 9,
+      "lessonIds": [
+        "universal_tag",
+        "body_",
+        "class_parent",
+        "class_card",
+        "class_glass",
+        "class_content",
+        "headline_title",
+        "class_text",
+        "class_bottom"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 4",
+      "lessonCount": 6,
+      "lessonIds": [
+        "class_viewmore",
+        "class_viewmorebutton",
+        "class_svg",
+        "socialbuttonscontainer",
+        "class_socialbutton",
+        "class_logo"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 5",
+      "lessonCount": 7,
+      "lessonIds": [
+        "class_circle",
+        "class_circle1",
+        "class_circle2",
+        "class_circle3",
+        "class_circle4",
+        "hovering_effect__i",
+        "hovering_effect__ii"
+      ]
+    }
+  ],
+  "lessons": {
+    "title_and_outers": {
+      "id": "title_and_outers",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Title and Outers",
+      "body": "<p>Build a 3D card with hover animations.</p>",
+      "task": "<ol><li>Create a <code>title</code> tag in the <code>head</code> with <code>3D card</code> or any text you prefer.</li><li>In the <code>body</code> tag, create a <code>div</code> with the class <code>parent</code>.</li><li>Inside <code>parent</code>, create another <code>div</code> with the class <code>card</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "parent",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "div"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "class",
+            "type": "exist",
+            "byValue": "card"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "tag",
+            "type": "exist",
+            "byValue": "title"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "div_sections": {
+      "id": "div_sections",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Div Sections",
+      "body": "",
+      "task": "<p>Inside <code>card</code>, create four <code>div</code> elements:</p><ol><li>Give the first the class <code>logo</code>.</li><li>Give the second the class <code>glass</code>.</li><li>Give the third the class <code>content</code>.</li><li>Give the fourth the class <code>bottom</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "logo"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "glass"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "content"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "bottom"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "spans": {
+      "id": "spans",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Spans",
+      "body": "",
+      "task": "<p>Inside <code>logo</code>, create four <code>span</code> elements:</p><ol><li>Give the first the classes <code>circle circle1</code>.</li><li>Give the second the classes <code>circle circle2</code>.</li><li>Give the third the classes <code>circle circle3</code>.</li><li>Give the fourth the classes <code>circle circle4</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "circle circle1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[1]/span[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "circle circle2",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[1]/span[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "circle circle3",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[1]/span[3]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "circle circle4",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[1]/span[4]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "content": {
+      "id": "content",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Content",
+      "body": "",
+      "task": "<p>Below <code>glass</code>, inside <code>content</code>:</p><ol><li>Create a <code>span</code> with the class <code>title</code> and add text of your choice.</li><li>Below <code>title</code>, create another <code>span</code> with the class <code>text</code> and add text of your choice.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "title",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[3]/span[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "text",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[3]/span[2]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "bottom__i": {
+      "id": "bottom__i",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Bottom - I",
+      "body": "",
+      "task": "<p>Inside <code>bottom</code>, create two <code>div</code> elements:</p><ol><li>Give the first the class <code>social-buttons-container</code>.</li><li>Give the second the class <code>view-more</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "social-buttons-container",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[4]/div[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "view-more",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[4]/div[2]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "bottom__ii": {
+      "id": "bottom__ii",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Bottom - II",
+      "body": "",
+      "task": "<p>Inside <code>social-buttons-container</code>, create three <code>button</code> elements:</p><ol><li>Give the first the classes <code>social-button social-button1</code>.</li><li>Give the second the classes <code>social-button social-button2</code>.</li><li>Give the third the classes <code>social-button social-button3</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "social-button social-button1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[4]/div[1]/button[1]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "social-button social-button2",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[4]/div[1]/button[2]"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "social-button social-button3",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[4]/div[1]/button[3]"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "add_svgs": {
+      "id": "add_svgs",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Add SVGs",
+      "body": "",
+      "task": "<p>Add these three SVGs, one inside each button:</p><ol><li>Instagram</li></ol><pre><code class=\"language-html\">&lt;svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"&gt;\n     &lt;path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z M 22 7 C 22.552 7 23 7.448 23 8 C 23 8.552 22.552 9 22 9 C 21.448 9 21 8.552 21 8 C 21 7.448 21.448 7 22 7 z M 15 9 C 18.309 9 21 11.691 21 15 C 21 18.309 18.309 21 15 21 C 11.691 21 9 18.309 9 15 C 9 11.691 11.691 9 15 9 z M 15 11 A 4 4 0 0 0 11 15 A 4 4 0 0 0 15 19 A 4 4 0 0 0 19 15 A 4 4 0 0 0 15 11 z\"&gt;&lt;/path&gt;\n&lt;/svg&gt;</code></pre><p>2. Twitter</p><pre><code class=\"language-html\">&lt;svg viewBox=\"0 0 512 512\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"&gt;\r\n     &lt;path d=\"M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z\"&gt;&lt;/path&gt;\r\n&lt;/svg&gt;</code></pre><p>3. Discord</p><pre><code class=\"language-html\">&lt;svg viewBox=\"0 0 640 512\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"&gt;\r\n     &lt;path\r d=\"M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z\"&gt;\r&lt;/path&gt;\r\n&lt;/svg&gt;</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "svg"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "path"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "view_more_option": {
+      "id": "view_more_option",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "View more option",
+      "body": "",
+      "task": "<p>Inside <code>view-more</code>:</p><ol><li>Create a <code>button</code> with the class <code>view-more-button</code> and the text <code>View more</code>.</li><li>Below the button, add this SVG:</li></ol><pre><code class=\"language-python\">&lt;svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\"\n                        stroke-linejoin=\"round\"&gt;\n     &lt;path d=\"m6 9 6 6 6-6\"&gt;&lt;/path&gt;\n&lt;/svg&gt;</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "view-more-button",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[4]/div[2]/button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "View more",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/div[4]/div[2]/button"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "universal_tag": {
+      "id": "universal_tag",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Universal Tag",
+      "body": "",
+      "task": "<p>Target the universal selector (<code>*</code>):</p><ol><li>Set <code>margin</code> and <code>padding</code> to <code>0</code>.</li><li>Add a <code>font-family</code> of your choice.</li><li>Set <code>box-sizing</code> to <code>border-box</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Times New Roman",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-family",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "body_": {
+      "id": "body_",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Body",
+      "body": "",
+      "task": "<p>Target the <code>body</code> tag:</p><ol><li>Set <code>height</code> to <code>100vh</code>.</li><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>align-items</code> and <code>justify-content</code> to <code>center</code>.</li><li>Set a background color of your choice.</li></ol><p>You can use <code>linear-gradient</code> for a gradient background:</p><pre><code class=\"language-html\">background: linear-gradient(#00c3ff, black)</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_parent": {
+      "id": "class_parent",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class 'parent'",
+      "body": "",
+      "task": "<p>Target the <code>parent</code> class:</p><ol><li>Set <code>width</code> to <code>290px</code>.</li><li>Set <code>height</code> to <code>300px</code>.</li><li>Set <code>perspective</code> to <code>1000px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "290px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "parent"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "300px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "parent"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1000px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "perspective",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "parent"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_card": {
+      "id": "class_card",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class 'card'",
+      "body": "",
+      "task": "<p>Target the <code>card</code> class:</p><ol><li>Set <code>height</code> to <code>100%</code>.</li><li>Set <code>border-radius</code> to <code>50px</code>.</li><li>Set <code>cursor</code> to <code>pointer</code>.</li></ol><p>Add these properties for the background, transition, and 3D transform context:</p><pre><code class=\"language-python\">background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\ntransition: all 0.4s ease-in-out;\ntransform-style: preserve-3d;  </code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "368px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_glass": {
+      "id": "class_glass",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class 'glass'",
+      "body": "",
+      "task": "<p>Target the <code>glass</code> class:</p><ol><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>inset</code> to <code>8px</code>.</li><li>Set <code>border-radius</code> to <code>55px</code>.</li><li>Set <code>border-left</code> and <code>border-bottom</code> to <code>1px solid white</code>.</li><li>Set <code>transform-style</code> to <code>preserve-3d</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "inset",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "55px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px solid rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-left",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px solid rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-bottom",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "preserve-3d",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform-style",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_content": {
+      "id": "class_content",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class 'content'",
+      "body": "",
+      "task": "<p>Target the <code>content</code> class:</p><ol><li>Set <code>padding</code>:<ol><li>Top: <code>100px</code></li><li>Right: <code>60px</code></li><li>Bottom: <code>0px</code></li><li>Left: <code>30px</code></li></ol></li><li><p>Set <code>transform</code> to:</p><pre><code class=\"language-python\">translate3d(0, 0, 26px)</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "100px 60px 0px 30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "content"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "content"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "headline_title": {
+      "id": "headline_title",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Headline Title",
+      "body": "",
+      "task": "<p>Target the <code>title</code> class:</p><ol><li>Set <code>display</code> to <code>block</code>.</li><li>Set <code>color</code> to <code>#008489</code>.</li><li>Set <code>font-weight</code> to <code>bold</code>.</li><li>Set <code>font-size</code> to <code>20px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "block",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "title"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "title"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "700",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "title"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "title"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_text": {
+      "id": "class_text",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class 'text'",
+      "body": "",
+      "task": "<p>Target the <code>text</code> class:</p><ol><li>Set <code>display</code> to <code>block</code>.</li><li>Set <code>color</code> to <code>#00897ec3</code>.</li><li>Set <code>font-size</code> to <code>15px</code>.</li><li>Set <code>margin-top</code> to <code>20px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "block",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "15px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_bottom": {
+      "id": "class_bottom",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class 'bottom'",
+      "body": "",
+      "task": "<p>Target the <code>bottom</code> class:</p><ol><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>align-items</code> to <code>center</code>.</li><li>Set <code>justify-content</code> to <code>space-between</code>.</li><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>bottom</code>, <code>left</code>, and <code>right</code> to <code>20px</code>.</li><li>Set <code>padding</code> to <code>10px</code> top and bottom, and <code>12px</code> left and right.</li></ol><p>Add these 3D transform properties:</p><pre><code class=\"language-python\">transform-style: preserve-3d;\ntransform: translate3d(0, 0, 26px); </code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "space-between",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "bottom",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px 12px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "preserve-3d",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform-style",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_viewmore": {
+      "id": "class_viewmore",
+      "sectionId": "card_3d",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Class 'view-more'",
+      "body": "",
+      "task": "<p>Target <code>view-more</code> inside <code>bottom</code>:</p><ol><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>align-items</code> to <code>center</code>.</li><li>Set <code>justify-content</code> to <code>flex-end</code>.</li><li>Set <code>width</code> to <code>40%</code>.</li><li><p>Add the transition:</p><pre><code class=\"language-python\">transition: all 0.2s ease-in-out;</code></pre><p>Add the hover effect:</p><pre><code class=\"language-python\">.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex-end",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "66.7188px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_viewmorebutton": {
+      "id": "class_viewmorebutton",
+      "sectionId": "card_3d",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Class 'view-more-button'",
+      "body": "",
+      "task": "<p>Target <code>view-more-button</code> inside <code>view-more</code>:</p><ol><li>Set <code>background</code> and <code>border</code> to <code>none</code>.</li><li>Set <code>color</code> to <code>#00b6c3</code>.</li><li>Set <code>font-weight</code> to <code>bolder</code>.</li><li>Set <code>font-size</code> to <code>12px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more-button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px none rgb(0, 182, 195)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more-button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more-button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "700",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more-button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "12px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more-button"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_svg": {
+      "id": "class_svg",
+      "sectionId": "card_3d",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Class 'svg'",
+      "body": "",
+      "task": "<p>Target the <code>svg</code> class:</p><ol><li>Set <code>fill</code> to <code>none</code>.</li><li>Set <code>stroke</code> to <code>#00bdc3</code>.</li><li>Set <code>stroke-width</code> to <code>3px</code>.</li><li>Set <code>max-height</code> to <code>15px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "fill",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "svg"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "stroke",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "svg"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "stroke-width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "svg"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "15px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "max-height",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "svg"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "socialbuttonscontainer": {
+      "id": "socialbuttonscontainer",
+      "sectionId": "card_3d",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "'social-buttons-container'",
+      "body": "",
+      "task": "<p>Target the <code>social-buttons-container</code> class:</p><ol><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>gap</code> to <code>10px</code>.</li><li>Set <code>transform-style</code> to <code>preserve-3d</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-buttons-container"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-buttons-container"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "preserve-3d",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform-style",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-buttons-container"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_socialbutton": {
+      "id": "class_socialbutton",
+      "sectionId": "card_3d",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Class 'social-button'",
+      "body": "",
+      "task": "<p>Target the <code>social-button</code> class:</p><ol><li>Set <code>width</code> to <code>30px</code>.</li><li>Set <code>aspect-ratio</code> to <code>1</code>.</li><li>Set <code>padding</code> to <code>5px</code>.</li><li>Set <code>background</code> to <code>white</code>.</li><li>Set <code>border-radius</code> to <code>50%</code>.</li><li>Set <code>border</code> to <code>none</code>.</li><li>Set <code>display</code> to <code>grid</code>.</li><li>Set <code>place-content</code> to <code>center</code>.</li><li><p>Add this <code>box-shadow</code> property:</p><pre><code class=\"language-python\">box-shadow: rgba(5, 71, 17, 0.5) 0px 7px 5px -5px; </code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1 / 1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "aspect-ratio",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "place-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_logo": {
+      "id": "class_logo",
+      "sectionId": "card_3d",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Class 'logo'",
+      "body": "",
+      "task": "<p>Target the <code>logo</code> class:</p><ol><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>right</code> to <code>0</code>.</li><li>Set <code>top</code> to <code>0</code>.</li><li>Set <code>transform-style</code> to <code>preserve-3d</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "logo"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "logo"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "logo"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "preserve-3d",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform-style",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "logo"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_circle": {
+      "id": "class_circle",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Class 'circle'",
+      "body": "",
+      "task": "<p>Target the <code>circle</code> class:</p><ol><li>Set <code>display</code> to <code>block</code>.</li><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>aspect-ratio</code> to <code>1</code>.</li><li>Set <code>border-radius</code> to <code>50%</code>.</li><li><p>Set <code>top</code> and <code>right</code> to <code>0</code>.</p><p>Add these background, transition, shadow, and blur properties:</p><pre><code class=\"language-python\">background: rgba(0, 249, 203, 0.2);\ntransition: all 0.5s ease-in-out;\nbox-shadow: rgba(100, 100, 111, 0.2) -10px 10px 20px 0px;\n-webkit-backdrop-filter: blur(5px);\nbackdrop-filter: blur(5px);</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "block",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1 / 1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "aspect-ratio",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_circle1": {
+      "id": "class_circle1",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Class 'circle1'",
+      "body": "",
+      "task": "<p>Target the <code>circle1</code> class:</p><ol><li>Set <code>width</code> to <code>170px</code>.</li><li>Set <code>transform</code> to <code>translate3d(0, 0, 20px)</code>.</li><li>Set <code>top</code> and <code>right</code> to <code>8px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "170px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle1"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle1"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle1"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_circle2": {
+      "id": "class_circle2",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Class 'circle2'",
+      "body": "",
+      "task": "<p>Target the <code>circle2</code> class:</p><ol><li>Set <code>width</code> to <code>140px</code>.</li><li>Set <code>right</code> and <code>top</code> to <code>10px</code>.</li><li>Set <code>transition-delay</code> to <code>0.4s</code>.</li></ol><p>Add these 3D transform and blur properties:</p><pre><code class=\"language-python\">transform: translate3d(0, 0, 40px);\n-webkit-backdrop-filter: blur(1px);\nbackdrop-filter: blur(1px);\n</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "140px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle2"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle2"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle2"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.4s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition-delay",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle2"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_circle3": {
+      "id": "class_circle3",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Class 'circle3'",
+      "body": "",
+      "task": "<p>Target the <code>circle3</code> class:</p><ol><li>Set <code>width</code> to <code>110px</code>.</li><li>Set <code>top</code> and <code>right</code> to <code>17px</code>.</li><li>Set <code>transition-delay</code> to <code>0.8s</code>.</li><li><p>Add this transform:</p><pre><code class=\"language-python\">transform: translate3d(0, 0, 60px);</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "110px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle3"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "17px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle3"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "17px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle3"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.8s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition-delay",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle3"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "class_circle4": {
+      "id": "class_circle4",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Class 'circle4'",
+      "body": "",
+      "task": "<p>Target the <code>circle4</code> class:</p><ol><li>Set <code>width</code> to <code>80px</code>.</li><li>Set <code>top</code> and <code>right</code> to <code>23px</code>.</li><li>Set <code>transition-delay</code> to <code>1.2s</code>.</li><li><p>Add this transform:</p><pre><code class=\"language-python\">transform: translate3d(0, 0, 80px);</code></pre></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "80px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle4"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "23px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle4"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "23px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle4"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1.2s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition-delay",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle4"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "hovering_effect__i": {
+      "id": "hovering_effect__i",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Hovering Effect - I",
+      "body": "<p>When the user hovers over <code>.parent</code>, the card tilts and its inner layers shift along the Z-axis:</p><ul><li><code>.card</code> rotates 30 degrees around the <code>(1, 1, 0)</code> axis and gains a box shadow.</li><li><code>.social-button</code> elements translate <code>50px</code> forward along Z and gain a shadow.</li><li><code>.circle2</code> translates <code>60px</code> forward along Z.</li><li><code>.circle3</code> translates <code>80px</code> forward along Z.</li><li><code>.circle4</code> translates <code>100px</code> forward along Z.</li></ul>",
+      "task": "<p>Add these hover rules:</p><pre><code class=\"language-python\">.parent:hover .card {\n  transform: rotate3d(1, 1, 0, 30deg);\n  box-shadow: rgba(5, 71, 17, 0.3) 30px 50px 25px -40px, rgba(5, 71, 17, 0.1) 0px 25px 30px 0px;\n}\n\n.parent:hover .card .bottom .social-buttons-container .social-button {\n  transform: translate3d(0, 0, 50px);\n  box-shadow: rgba(5, 71, 17, 0.2) -5px 20px 10px 0px;\n}\n\n.parent:hover .card .logo .circle2 {\n  transform: translate3d(0, 0, 60px);\n}\n\n.parent:hover .card .logo .circle3 {\n  transform: translate3d(0, 0, 80px);\n}\n\n.parent:hover .card .logo .circle4 {\n  transform: translate3d(0, 0, 100px);\n}</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "html"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "hovering_effect__ii": {
+      "id": "hovering_effect__ii",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Hovering Effect - II",
+      "body": "<p>These rules stagger the social button transitions and style their hover states and the glass layer:</p><ul><li>The first three rules stagger <code>transform</code> and <code>box-shadow</code> transitions across the three buttons (<code>0.4s</code>, <code>0.6s</code>, and <code>0.8s</code> delays).</li><li>The fourth rule sets the SVG width to <code>15px</code> and fill color to <code>#008982</code>.</li><li>The fifth and sixth rules turn the hovered button background black, set <code>cursor: pointer</code>, and change the SVG fill to white.</li><li>The <code>.glass</code> rule adds a curved top-right corner, a translucent white gradient, a <code>25px</code> Z-translation, and a <code>0.5s</code> transition.</li></ul>",
+      "task": "<p>Add these styles:</p><pre><code class=\"language-python\">.bottom .social-buttons-container .social-button:first-child {\n  transition: transform 0.2s ease-in-out 0.4s, box-shadow 0.2s ease-in-out 0.4s;\n}\n\n.bottom .social-buttons-container .social-button:nth-child(2) {\n  transition: transform 0.2s ease-in-out 0.6s, box-shadow 0.2s ease-in-out 0.6s;\n}\n\n.bottom .social-buttons-container .social-button:nth-child(3) {\n  transition: transform 0.2s ease-in-out 0.8s, box-shadow 0.2s ease-in-out 0.8s;\n}\n\n.bottom .social-buttons-container .social-button .svg {\n  width: 15px;\n  fill: #008982;\n}\n\n.bottom .social-buttons-container .social-button:hover {\n  background: black;\n  cursor: pointer;\n}\n\n.bottom .social-buttons-container .social-button:hover .svg {\n  fill: white;\n}\n\n.glass{\n  border-top-right-radius: 100%;\n  background: linear-gradient(0deg, rgba(255, 255, 255, 0.349) 0%, rgba(255, 255, 255, 0.815) 100%);\n  transform: translate3d(0px, 0px, 25px);\n  transition: all 0.5s ease-in-out;\n}</code></pre>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "all 0s ease 0s",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

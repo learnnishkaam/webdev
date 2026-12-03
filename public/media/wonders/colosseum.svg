@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450">
+  <defs>
+    <linearGradient id="romeSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="85%" stop-color="#fdba74"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="travertine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fed7aa"/>
+      <stop offset="60%" stop-color="#fbd38d"/>
+      <stop offset="100%" stop-color="#c05621"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="700" height="450" fill="url(#romeSky)"/>
+  <rect x="0" y="340" width="700" height="110" fill="#15803d"/>
+
+  <!-- Colosseum Oval Silhouette -->
+  <g id="colosseum" transform="translate(70, 130)">
+    <!-- Intact Outer Wall (Left/Center) & Broken Wall (Right) -->
+    <path d="M30,220 L30,40 Q150,20 280,20 Q400,20 530,90 L530,220 Z" fill="url(#travertine)" stroke="#7c2d12" stroke-width="2"/>
+
+    <!-- Tier 4 Attic Windows -->
+    <g fill="#451a03">
+      <rect x="60" y="45" width="12" height="18"/><rect x="100" y="42" width="12" height="18"/><rect x="140" y="40" width="12" height="18"/>
+      <rect x="180" y="38" width="12" height="18"/><rect x="220" y="38" width="12" height="18"/><rect x="260" y="38" width="12" height="18"/>
+      <rect x="300" y="40" width="12" height="18"/><rect x="340" y="44" width="12" height="18"/><rect x="380" y="50" width="12" height="18"/>
+    </g>
+
+    <!-- Tier 3 Classical Arches -->
+    <g fill="#451a03">
+      <path d="M55,80 A10,12 0 0,1 75,80 L75,110 L55,110 Z"/>
+      <path d="M95,78 A10,12 0 0,1 115,78 L115,110 L95,110 Z"/>
+      <path d="M135,76 A10,12 0 0,1 155,76 L155,110 L135,110 Z"/>
+      <path d="M175,75 A10,12 0 0,1 195,75 L195,110 L175,110 Z"/>
+      <path d="M215,75 A10,12 0 0,1 235,75 L235,110 L215,110 Z"/>
+      <path d="M255,75 A10,12 0 0,1 275,75 L275,110 L255,110 Z"/>
+      <path d="M295,76 A10,12 0 0,1 315,76 L315,110 L295,110 Z"/>
+      <path d="M335,78 A10,12 0 0,1 355,78 L355,110 L335,110 Z"/>
+      <path d="M375,82 A10,12 0 0,1 395,82 L395,110 L375,110 Z"/>
+      <path d="M415,88 A10,12 0 0,1 435,88 L435,110 L415,110 Z"/>
+    </g>
+
+    <!-- Tier 2 Arches -->
+    <g fill="#451a03">
+      <path d="M55,130 A10,14 0 0,1 75,130 L75,165 L55,165 Z"/>
+      <path d="M95,128 A10,14 0 0,1 115,128 L115,165 L95,165 Z"/>
+      <path d="M135,126 A10,14 0 0,1 155,126 L155,165 L135,165 Z"/>
+      <path d="M175,125 A10,14 0 0,1 195,125 L195,165 L175,165 Z"/>
+      <path d="M215,125 A10,14 0 0,1 235,125 L235,165 L215,165 Z"/>
+      <path d="M255,125 A10,14 0 0,1 275,125 L275,165 L255,165 Z"/>
+      <path d="M295,126 A10,14 0 0,1 315,126 L315,165 L295,165 Z"/>
+      <path d="M335,128 A10,14 0 0,1 355,128 L355,165 L335,165 Z"/>
+      <path d="M375,132 A10,14 0 0,1 395,132 L395,165 L375,165 Z"/>
+      <path d="M415,138 A10,14 0 0,1 435,138 L435,165 L415,165 Z"/>
+      <path d="M455,145 A10,14 0 0,1 475,145 L475,165 L455,165 Z"/>
+    </g>
+
+    <!-- Tier 1 Ground Entrances -->
+    <g fill="#271105">
+      <path d="M55,185 A10,14 0 0,1 75,185 L75,220 L55,220 Z"/>
+      <path d="M95,185 A10,14 0 0,1 115,185 L115,220 L95,220 Z"/>
+      <path d="M135,185 A10,14 0 0,1 155,185 L155,220 L135,220 Z"/>
+      <path d="M175,185 A10,14 0 0,1 195,185 L195,220 L175,220 Z"/>
+      <path d="M215,185 A10,14 0 0,1 235,185 L235,220 L215,220 Z"/>
+      <path d="M255,185 A10,14 0 0,1 275,185 L275,220 L255,220 Z"/>
+      <path d="M295,185 A10,14 0 0,1 315,185 L315,220 L295,220 Z"/>
+      <path d="M335,185 A10,14 0 0,1 355,185 L355,220 L335,220 Z"/>
+      <path d="M375,185 A10,14 0 0,1 395,185 L395,220 L375,220 Z"/>
+      <path d="M415,185 A10,14 0 0,1 435,185 L435,220 L415,220 Z"/>
+      <path d="M455,185 A10,14 0 0,1 475,185 L475,220 L455,220 Z"/>
+      <path d="M495,185 A10,14 0 0,1 515,185 L515,220 L495,220 Z"/>
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="350" y="420" font-family="-apple-system, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" letter-spacing="3" text-anchor="middle">COLOSSEUM • ROME, ITALY</text>
+</svg>

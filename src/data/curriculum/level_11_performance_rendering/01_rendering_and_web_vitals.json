@@ -1,0 +1,288 @@
+{
+  "id": "rendering_performance",
+  "title": "Browser Rendering Internals & Performance",
+  "description": "Learn how browsers render pixels, avoid layout thrashing, implement debouncing and throttling, and measure Core Web Vitals.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "The Critical Rendering Path",
+      "lessonCount": 1,
+      "lessonIds": [
+        "layout_thrashing_and_forced_reflows"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Event Optimization & Core Web Vitals",
+      "lessonCount": 7,
+      "lessonIds": [
+        "debounce_implementation_from_scratch",
+        "throttle_implementation_from_scratch",
+        "core_web_vitals_lcp_cls_inp",
+        "request_animation_frame_loop",
+        "lazy_loading_and_intersection_observer",
+        "memoization_and_expensive_computations",
+        "virtual_list_rendering"
+      ]
+    }
+  ],
+  "lessons": {
+    "layout_thrashing_and_forced_reflows": {
+      "id": "layout_thrashing_and_forced_reflows",
+      "sectionId": "rendering_performance",
+      "chapterIndex": 1,
+      "chapterTitle": "The Critical Rendering Path",
+      "title": "Layout thrashing and forced synchronous reflows",
+      "body": "<h1>The browser paint pipeline</h1>\n<p>When a browser renders a page, it runs these stages in order:</p>\n<pre><code>1. HTML Parsing   --&gt; DOM Tree\n2. CSS Parsing    --&gt; CSSOM Tree\n3. Combining      --&gt; Render Tree\n4. Layout (Reflow)--&gt; Calculates exact pixel coordinates for each box\n5. Paint          --&gt; Fills pixels (colors, borders, text, shadows)\n6. Composite      --&gt; Assembles GPU layers (opacity, transform)</code></pre>\n<h3>Cheap vs. expensive CSS properties</h3>\n<ul><li>Triggers Layout and Paint: <code>width</code>, <code>height</code>, <code>top</code>, <code>left</code>, <code>margin</code>, <code>padding</code>.</li><li>Composite only (GPU accelerated): <code>transform</code> (<code>translate3d</code>, <code>scale</code>) and <code>opacity</code>. The GPU updates these without recalculating layout.</li></ul>\n# Layout thrashing and forced synchronous reflows\n\nBrowsers normally batch style changes. If you set 10 style properties, the browser waits until the end of the frame to compute layout once.\n\n### The bug: layout thrashing\nReading a geometric property (`offsetWidth`, `clientHeight`, `offsetTop`) right after writing a style inside a loop forces the browser to recalculate layout synchronously on every iteration:\n\n```javascript\n// BAD: Forces 100 layout recalculations!\nfor (let i = 0; i < elements.length; i++) {\n  elements[i].style.width = elements[i].offsetWidth + 10 + 'px'; \n}\n```\n\n### The fix: batch reads, then batch writes\n```javascript\n// GOOD: Read all, then write all. 1 single layout recalculation!\nconst widths = elements.map(el => el.offsetWidth);\nelements.forEach((el, i) => el.style.width = widths[i] + 10 + 'px');\n```",
+      "task": "Implement `batchResizeElements(elements, increment)` by reading all `offsetWidth` values into an array first, then updating each element's `style.width` in a second loop.",
+      "hints": [
+        "First pass: const currentWidths = elements.map(el => el.offsetWidth);",
+        "Second pass: elements.forEach((el, i) => el.style.width = `${currentWidths[i] + increment}px`);"
+      ],
+      "starterCodes": {
+        "js": "function batchResizeElements(elements, increment = 10) {\n  // Batch reads, then batch writes\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function batchResizeElements(elements, increment = 10) {\n  const widths = elements.map(el => el.offsetWidth);\n  elements.forEach((el, i) => {\n    el.style.width = `${widths[i] + increment}px`;\n  });\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "typeof batchResizeElements === 'function'"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "debounce_implementation_from_scratch": {
+      "id": "debounce_implementation_from_scratch",
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "title": "Debouncing: search inputs and resize events",
+      "body": "<h1>Debouncing: search inputs and resize events</h1>\n<p>When a user types into a live search box, the <code>input</code> event fires on every keystroke. Sending an API request per character overloads your backend and wastes bandwidth.</p>\n<p><strong>Debouncing</strong> delays execution until a set amount of time has passed since the <em>last</em> call.</p>",
+      "task": "Implement `debounce(fn, delay)` from scratch, returning a wrapped function that clears the previous timer on each call and schedules `fn` after `delay` ms.",
+      "hints": [
+        "Declare let timer = null inside debounce.",
+        "In the returned function: clearTimeout(timer); timer = setTimeout(() => fn.apply(this, args), delay);"
+      ],
+      "starterCodes": {
+        "js": "function debounce(fn, delay = 300) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function debounce(fn, delay = 300) {\n  let timer = null;\n  return function(...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => {\n      fn.apply(this, args);\n    }, delay);\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "typeof debounce === 'function' && typeof debounce(() => {}) === 'function'"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "throttle_implementation_from_scratch": {
+      "id": "throttle_implementation_from_scratch",
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "title": "Throttling: scroll and drag performance",
+      "body": "<h1>Throttling: scroll and drag performance</h1>\n<p>While debouncing waits for calls to stop, <strong>throttling</strong> runs a function at most once per time window (for example, once every 100ms during continuous scrolling).</p>",
+      "task": "Implement `throttle(fn, limit)` returning a wrapped function that executes at most once every `limit` milliseconds.",
+      "hints": [
+        "Keep let inThrottle = false; inside throttle.",
+        "When called, if (!inThrottle) { fn.apply(this, args); inThrottle = true; setTimeout(() => inThrottle = false, limit); }"
+      ],
+      "starterCodes": {
+        "js": "function throttle(fn, limit = 100) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function throttle(fn, limit = 100) {\n  let inThrottle = false;\n  return function(...args) {\n    if (!inThrottle) {\n      fn.apply(this, args);\n      inThrottle = true;\n      setTimeout(() => {\n        inThrottle = false;\n      }, limit);\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "typeof throttle === 'function' && typeof throttle(() => {}) === 'function'"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "core_web_vitals_lcp_cls_inp": {
+      "id": "core_web_vitals_lcp_cls_inp",
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "title": "Core Web Vitals: LCP, CLS, and INP",
+      "body": "# Core Web Vitals: LCP, CLS, and INP\n\nCore Web Vitals measure user-facing performance:\n1. **LCP (Largest Contentful Paint):** Loading speed. Target: < 2.5s. Measures when the main hero image or heading renders.\n2. **CLS (Cumulative Layout Shift):** Visual stability. Target: < 0.1. Set explicit `width` and `height` attributes on images so the layout does not jump.\n3. **INP (Interaction to Next Paint):** Responsiveness. Target: < 200ms. Keep long tasks (> 50ms) off the main JavaScript thread.",
+      "task": "Write `isGoodVitalsScore(metricName, value)` returning `true` if `value` meets the 'Good' threshold (LCP <= 2500ms, CLS <= 0.1, INP <= 200ms) and `false` otherwise.",
+      "hints": [
+        "Handle 'lcp' (<= 2500), 'cls' (<= 0.1), and 'inp' (<= 200)."
+      ],
+      "starterCodes": {
+        "js": "function isGoodVitalsScore(metricName, value) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function isGoodVitalsScore(metricName, value) {\n  const metric = metricName.toLowerCase().trim();\n  if (metric === 'lcp') return value <= 2500;\n  if (metric === 'cls') return value <= 0.1;\n  if (metric === 'inp') return value <= 200;\n  return false;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "isGoodVitalsScore('lcp', 1800) && isGoodVitalsScore('cls', 0.05) && isGoodVitalsScore('inp', 80)"
+          }
+        },
+        {
+          "expected": {
+            "type": "terminal",
+            "value": "false",
+            "inverse": false
+          },
+          "properties": {
+            "code": "isGoodVitalsScore('lcp', 3200) || isGoodVitalsScore('cls', 0.25)"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "request_animation_frame_loop": {
+      "id": "request_animation_frame_loop",
+      "title": "Smooth 60fps Frames with requestAnimationFrame",
+      "body": "<p><code>requestAnimationFrame(cb)</code> schedules visual updates right before the browser's next repaint, avoiding wasted frames and tearing compared to <code>setInterval</code>.</p>",
+      "task": "<p>Write <code>animateOnce(stepFn)</code> that schedules <code>stepFn</code> using <code>requestAnimationFrame</code> and returns the animation frame ID.</p>",
+      "hints": [
+        "Return requestAnimationFrame(stepFn)."
+      ],
+      "starterCodes": {
+        "js": "function animateOnce(stepFn) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function animateOnce(stepFn) {\n  return requestAnimationFrame(stepFn);\n}"
+      },
+      "tests": [
+        {
+          "description": "Defines animateOnce function",
+          "expected": {
+            "type": "string",
+            "value": "function"
+          },
+          "properties": {
+            "code": "typeof animateOnce"
+          }
+        }
+      ],
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Event Optimization & Core Web Vitals"
+    },
+    "lazy_loading_and_intersection_observer": {
+      "id": "lazy_loading_and_intersection_observer",
+      "title": "Lazy Loading with IntersectionObserver",
+      "body": "<p><code>IntersectionObserver</code> asynchronously notifies you when an element enters the viewport without polling <code>getBoundingClientRect()</code> on scroll.</p>",
+      "task": "<p>Write <code>observeOnce(el, onVisible)</code> that creates an <code>IntersectionObserver</code>, calls <code>onVisible(entry.target)</code> when <code>entry.isIntersecting</code> is true, and then disconnects.</p>",
+      "hints": [
+        "Call observer.disconnect() right after onVisible(entry.target)."
+      ],
+      "starterCodes": {
+        "js": "function observeOnce(el, onVisible) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function observeOnce(el, onVisible) {\n  const observer = new IntersectionObserver((entries) => {\n    for (const entry of entries) {\n      if (entry.isIntersecting) {\n        onVisible(entry.target);\n        observer.disconnect();\n      }\n    }\n  });\n  observer.observe(el);\n}"
+      },
+      "tests": [
+        {
+          "description": "Defines observeOnce function",
+          "expected": {
+            "type": "string",
+            "value": "function"
+          },
+          "properties": {
+            "code": "typeof observeOnce"
+          }
+        }
+      ],
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Event Optimization & Core Web Vitals"
+    },
+    "memoization_and_expensive_computations": {
+      "id": "memoization_and_expensive_computations",
+      "title": "Memoization & Caching Expensive Computations",
+      "body": "<p>Memoization caches the result of pure functions keyed by their arguments so repeated renders or lookups run in O(1) time.</p>",
+      "task": "<p>Write <code>memoize(fn)</code> that caches results in a <code>Map</code> keyed by the single argument <code>x</code> and returns the cached value on repeat calls.</p>",
+      "hints": [
+        "Use const cache = new Map(); and check cache.has(x)."
+      ],
+      "starterCodes": {
+        "js": "function memoize(fn) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function memoize(fn) {\n  const cache = new Map();\n  return (x) => {\n    if (cache.has(x)) return cache.get(x);\n    const val = fn(x);\n    cache.set(x, val);\n    return val;\n  };\n}"
+      },
+      "tests": [
+        {
+          "description": "Computes only once per input",
+          "expected": {
+            "type": "integer",
+            "value": 1
+          },
+          "properties": {
+            "code": "(() => { let c = 0; const m = memoize(x => { c++; return x * 2; }); m(5); m(5); return c; })()"
+          }
+        }
+      ],
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Event Optimization & Core Web Vitals"
+    },
+    "virtual_list_rendering": {
+      "id": "virtual_list_rendering",
+      "title": "Virtualizing Long Lists for Constant DOM Size",
+      "body": "<p>Rendering 10,000 DOM nodes stalls layout and paint. Virtual scrolling renders only the visible slice of items based on <code>scrollTop</code> and <code>rowHeight</code>.</p>",
+      "task": "<p>Write <code>getVisibleRange(scrollTop, viewportHeight, rowHeight, totalItems)</code> returning <code>{ start, end }</code> indices clamped to <code>[0, totalItems]</code>.</p>",
+      "hints": [
+        "start = Math.floor(scrollTop / rowHeight), end = Math.min(totalItems, Math.ceil((scrollTop + viewportHeight) / rowHeight))."
+      ],
+      "starterCodes": {
+        "js": "function getVisibleRange(scrollTop, viewportHeight, rowHeight, totalItems) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function getVisibleRange(scrollTop, viewportHeight, rowHeight, totalItems) {\n  const start = Math.max(0, Math.floor(scrollTop / rowHeight));\n  const end = Math.min(totalItems, Math.ceil((scrollTop + viewportHeight) / rowHeight));\n  return { start, end };\n}"
+      },
+      "tests": [
+        {
+          "description": "Computes start index correctly",
+          "expected": {
+            "type": "integer",
+            "value": 5
+          },
+          "properties": {
+            "code": "getVisibleRange(200, 400, 40, 100).start"
+          }
+        }
+      ],
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Event Optimization & Core Web Vitals"
+    }
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "platform": "WebDev",
+  "track": "Complete Modern Web & Native Desktop Engineering",
+  "levelsCount": 13,
+  "levels": [
+    {
+      "id": "level_1_html_craftsperson",
+      "folder": "level_01_html",
+      "title": "Level 1: Pure HTML Craftsperson",
+      "tagline": "Semantic structure, modern markup, and zero-framework purity",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "html_fundamentals",
+          "title": "HTML Core Fundamentals",
+          "source": "curriculum/level_01_html/01_fundamentals.json",
+          "lessonCount": 53,
+          "testCount": 265
+        },
+        {
+          "id": "cool_tags",
+          "title": "Modern & Cool Tags in HTML",
+          "source": "curriculum/level_01_html/02_useful_tags.json",
+          "lessonCount": 12,
+          "testCount": 53
+        },
+        {
+          "id": "contact_form",
+          "title": "Semantic Contact Forms",
+          "source": "curriculum/level_01_html/03_contact_form.json",
+          "lessonCount": 4,
+          "testCount": 18
+        },
+        {
+          "id": "video_player_project",
+          "title": "Project: Custom Video Player & Embed Shell",
+          "source": "curriculum/level_01_html/04_video_player.json",
+          "lessonCount": 3,
+          "testCount": 27
+        }
+      ]
+    },
+    {
+      "id": "level_2_css_mastery",
+      "folder": "level_02_css",
+      "title": "Level 2: Modern CSS & Layouts",
+      "tagline": "Box model, selectors, flexbox, and modern centering without guesswork",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "css_styling",
+          "title": "Styling with CSS",
+          "source": "curriculum/level_02_css/01_styling_basics.json",
+          "lessonCount": 72,
+          "testCount": 355
+        },
+        {
+          "id": "css_selectors",
+          "title": "CSS Selectors Deep Dive",
+          "source": "curriculum/level_02_css/02_selectors.json",
+          "lessonCount": 12,
+          "testCount": 48
+        },
+        {
+          "id": "css_flexbox",
+          "title": "CSS Flexbox",
+          "source": "curriculum/level_02_css/03_flexbox.json",
+          "lessonCount": 12,
+          "testCount": 30
+        },
+        {
+          "id": "css_centering",
+          "title": "Centering Anything with CSS",
+          "source": "curriculum/level_02_css/04_centering.json",
+          "lessonCount": 8,
+          "testCount": 33
+        },
+        {
+          "id": "css_challenges_pack1",
+          "title": "CSS Drills & Challenges Pack I",
+          "source": "curriculum/level_02_css/05_challenges_1.json",
+          "lessonCount": 10,
+          "testCount": 90
+        },
+        {
+          "id": "css_challenges_pack2",
+          "title": "CSS Drills & Challenges Pack II",
+          "source": "curriculum/level_02_css/06_challenges_2.json",
+          "lessonCount": 5,
+          "testCount": 58
+        },
+        {
+          "id": "css_challenges_pack3",
+          "title": "CSS Drills & Challenges Pack III",
+          "source": "curriculum/level_02_css/07_challenges_3.json",
+          "lessonCount": 5,
+          "testCount": 59
+        }
+      ]
+    },
+    {
+      "id": "level_3_animations_and_clones",
+      "folder": "level_03_animations_clones",
+      "title": "Level 3: CSS Animations & Interactive Clones",
+      "tagline": "Hardware-accelerated animations, micro-interactions, and real-world UI clones",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "css_mastery",
+          "title": "Advanced CSS",
+          "source": "curriculum/level_03_animations_clones/01_advanced_css.json",
+          "lessonCount": 41,
+          "testCount": 186
+        },
+        {
+          "id": "css_animations",
+          "title": "CSS Keyframes & Transitions",
+          "source": "curriculum/level_03_animations_clones/02_keyframes_and_transitions.json",
+          "lessonCount": 8,
+          "testCount": 33
+        },
+        {
+          "id": "animation_html_css",
+          "title": "Animations in HTML & CSS",
+          "source": "curriculum/level_03_animations_clones/03_animation_practice.json",
+          "lessonCount": 16,
+          "testCount": 46
+        },
+        {
+          "id": "fancy_button",
+          "title": "UI Drill: Micro-Interaction Fancy Button",
+          "source": "curriculum/level_03_animations_clones/04_animated_button.json",
+          "lessonCount": 7,
+          "testCount": 16
+        },
+        {
+          "id": "loading_spinner",
+          "title": "UI Drill: Loading Spinner",
+          "source": "curriculum/level_03_animations_clones/05_loading_spinner.json",
+          "lessonCount": 5,
+          "testCount": 16
+        },
+        {
+          "id": "loaders",
+          "title": "UI Drill: Animated Loaders & Progress Bars",
+          "source": "curriculum/level_03_animations_clones/06_loaders_and_progress.json",
+          "lessonCount": 19,
+          "testCount": 110
+        },
+        {
+          "id": "speedy_truck",
+          "title": "UI Drill: Speedy Truck Animation",
+          "source": "curriculum/level_03_animations_clones/07_truck_animation.json",
+          "lessonCount": 24,
+          "testCount": 123
+        },
+        {
+          "id": "solar_eclipse",
+          "title": "UI Drill: Solar Eclipse Animation",
+          "source": "curriculum/level_03_animations_clones/08_solar_eclipse.json",
+          "lessonCount": 9,
+          "testCount": 35
+        },
+        {
+          "id": "card_3d",
+          "title": "Project: 3D Perspective Card",
+          "source": "curriculum/level_03_animations_clones/09_3d_card.json",
+          "lessonCount": 30,
+          "testCount": 114
+        },
+        {
+          "id": "image_accordion",
+          "title": "Project: Smooth Image Accordion",
+          "source": "curriculum/level_03_animations_clones/10_image_accordion.json",
+          "lessonCount": 16,
+          "testCount": 67
+        },
+        {
+          "id": "navbars",
+          "title": "Project: Page & Bottom Navigation Bars",
+          "source": "curriculum/level_03_animations_clones/11_navigation_bars.json",
+          "lessonCount": 25,
+          "testCount": 128
+        },
+        {
+          "id": "login_form",
+          "title": "Project: Modern Polished Login Form",
+          "source": "curriculum/level_03_animations_clones/12_login_form.json",
+          "lessonCount": 6,
+          "testCount": 17
+        },
+        {
+          "id": "learnnishkaam_signin",
+          "title": "Major Milestone: LearnNishkaam Sign-In Page",
+          "source": "curriculum/level_03_animations_clones/13_learnnishkaam_signin.json",
+          "lessonCount": 18,
+          "testCount": 88
+        },
+        {
+          "id": "social_profile_page",
+          "title": "Major Milestone: LearnNishkaam Social Profile",
+          "source": "curriculum/level_03_animations_clones/14_social_profile_page.json",
+          "lessonCount": 15,
+          "testCount": 77
+        }
+      ]
+    },
+    {
+      "id": "level_4_tailwind_branch",
+      "folder": "level_04_tailwind",
+      "title": "Level 4: [Optional Branch] Tailwind CSS Mastery",
+      "tagline": "Utility-first CSS, rapid prototyping, and design systems",
+      "type": "optional_branch",
+      "tracks": [
+        {
+          "id": "tailwind_fundamentals",
+          "title": "Tailwind CSS Fundamentals",
+          "source": "curriculum/level_04_tailwind/01_fundamentals.json",
+          "lessonCount": 49,
+          "testCount": 1026
+        },
+        {
+          "id": "tailwind_patterns",
+          "title": "Tailwind Responsive UI Patterns",
+          "source": "curriculum/level_04_tailwind/02_responsive_patterns.json",
+          "lessonCount": 55,
+          "testCount": 915
+        }
+      ]
+    },
+    {
+      "id": "level_5_js_fundamentals_and_logic",
+      "folder": "level_05_javascript",
+      "title": "Level 5: Vanilla JavaScript & Algorithmic Logic",
+      "tagline": "The core language: types, operators, conditionals, loops, and problem solving",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "js_fundamentals",
+          "title": "JavaScript Fundamentals",
+          "source": "curriculum/level_05_javascript/01_fundamentals.json",
+          "lessonCount": 70,
+          "testCount": 205
+        },
+        {
+          "id": "js_logic_and_flow",
+          "title": "Logic, Functions & Control Flow",
+          "source": "curriculum/level_05_javascript/02_logic_and_control_flow.json",
+          "lessonCount": 57,
+          "testCount": 312
+        },
+        {
+          "id": "js_30_days_logic",
+          "title": "30 Days of Logic Building in JavaScript",
+          "source": "curriculum/level_05_javascript/03_logic_challenges.json",
+          "lessonCount": 30,
+          "testCount": 100
+        },
+        {
+          "id": "js_practice_problems",
+          "title": "JavaScript Practice Drills",
+          "source": "curriculum/level_05_javascript/04_practice_problems.json",
+          "lessonCount": 5,
+          "testCount": 28
+        }
+      ]
+    },
+    {
+      "id": "level_6_dom_and_interactive_apps",
+      "folder": "level_06_dom_interactive",
+      "title": "Level 6: Interactive DOM & Browser UI Projects",
+      "tagline": "Manipulating elements, event delegation, and real browser applications",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "practical_frontend",
+          "title": "Practical Frontend Integration",
+          "source": "curriculum/level_06_dom_interactive/01_responsive_layouts.json",
+          "lessonCount": 34,
+          "testCount": 195
+        },
+        {
+          "id": "js_in_action",
+          "title": "JavaScript in Action",
+          "source": "curriculum/level_06_dom_interactive/02_dom_events_and_state.json",
+          "lessonCount": 27,
+          "testCount": 69
+        },
+        {
+          "id": "dom_methods",
+          "title": "JavaScript DOM Methods In-Depth",
+          "source": "curriculum/level_06_dom_interactive/03_dom_methods.json",
+          "lessonCount": 11,
+          "testCount": 29
+        },
+        {
+          "id": "calculator_project",
+          "title": "Project: Interactive DOM Calculator",
+          "source": "curriculum/level_06_dom_interactive/04_calculator.json",
+          "lessonCount": 13,
+          "testCount": 71
+        },
+        {
+          "id": "stopwatch_project",
+          "title": "Project: Millisecond Stopwatch",
+          "source": "curriculum/level_06_dom_interactive/05_stopwatch.json",
+          "lessonCount": 9,
+          "testCount": 47
+        },
+        {
+          "id": "slider_project",
+          "title": "Project: Interactive Image & Content Slider",
+          "source": "curriculum/level_06_dom_interactive/06_image_slider.json",
+          "lessonCount": 22,
+          "testCount": 95
+        },
+        {
+          "id": "sidebar_project",
+          "title": "Project: Collapsible Animated Sidebar",
+          "source": "curriculum/level_06_dom_interactive/07_collapsible_sidebar.json",
+          "lessonCount": 12,
+          "testCount": 49
+        },
+        {
+          "id": "circular_progress",
+          "title": "Project: Circular SVG Progress Bar",
+          "source": "curriculum/level_06_dom_interactive/08_circular_progress.json",
+          "lessonCount": 7,
+          "testCount": 39
+        },
+        {
+          "id": "moving_clouds",
+          "title": "Project: Moving Clouds Parallax",
+          "source": "curriculum/level_06_dom_interactive/09_moving_clouds.json",
+          "lessonCount": 14,
+          "testCount": 58
+        }
+      ]
+    },
+    {
+      "id": "level_7_modern_es6_functional_async",
+      "folder": "level_07_es6_async",
+      "title": "Level 7: Modern ES6+, Functional & Asynchronous JS",
+      "tagline": "Closures, prototypes, functional pipelines, Promises, and fetch",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "array_methods",
+          "title": "Array Methods (map, filter, reduce)",
+          "source": "curriculum/level_07_es6_async/01_array_methods.json",
+          "lessonCount": 15,
+          "testCount": 20
+        },
+        {
+          "id": "functional_programming",
+          "title": "Functional Programming in JavaScript",
+          "source": "curriculum/level_07_es6_async/02_functional_programming.json",
+          "lessonCount": 28,
+          "testCount": 278
+        },
+        {
+          "id": "tricky_parts_es6",
+          "title": "Tricky Parts of Modern JS (Scope, Closures, Prototypes)",
+          "source": "curriculum/level_07_es6_async/03_modern_es6_features.json",
+          "lessonCount": 8,
+          "testCount": 20
+        },
+        {
+          "id": "async_javascript",
+          "title": "Asynchronous Programming: Promises, Async/Await & Fetch",
+          "source": "curriculum/level_07_es6_async/04_promises_and_async_await.json",
+          "lessonCount": 16,
+          "testCount": 146
+        },
+        {
+          "id": "ajax_post",
+          "title": "AJAX & HTTP POST Requests",
+          "source": "curriculum/level_07_es6_async/05_ajax_post_requests.json",
+          "lessonCount": 4,
+          "testCount": 6
+        }
+      ]
+    },
+    {
+      "id": "level_8_typescript_and_oop",
+      "folder": "level_08_typescript_oop",
+      "title": "Level 8: TypeScript & Clean OOP Architecture",
+      "tagline": "Static typing, generics, interfaces, classes, and scalable codebases",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "intro_typescript",
+          "title": "Introduction to TypeScript",
+          "source": "curriculum/level_08_typescript_oop/01_typescript_basics.json",
+          "lessonCount": 67,
+          "testCount": 92
+        },
+        {
+          "id": "intermediate_typescript",
+          "title": "Intermediate TypeScript",
+          "source": "curriculum/level_08_typescript_oop/02_intermediate_typescript.json",
+          "lessonCount": 31,
+          "testCount": 126
+        },
+        {
+          "id": "oop_js",
+          "title": "Object-Oriented Programming (OOP) in TS/JS",
+          "source": "curriculum/level_08_typescript_oop/03_object_oriented_programming.json",
+          "lessonCount": 56,
+          "testCount": 61
+        }
+      ]
+    },
+    {
+      "id": "level_9_security_and_cryptography",
+      "folder": "level_09_security_crypto",
+      "title": "Level 9: Frontend Security & In-RAM Cryptography",
+      "tagline": "Preventing bundle leaks, stopping XSS, Web Crypto API, and Bitwarden RAM-decrypted vaults",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "frontend_security",
+          "title": "Frontend Security & Client-Side Cryptography",
+          "source": "curriculum/level_09_security_crypto/01_security_and_web_crypto.json",
+          "lessonCount": 15,
+          "testCount": 22
+        }
+      ]
+    },
+    {
+      "id": "level_10_offline_first_and_indexeddb",
+      "folder": "level_10_offline_indexeddb",
+      "title": "Level 10: Offline-First Architectures & Client-Side Storage",
+      "tagline": "IndexedDB schema & transactions, Service Workers, and zero-connectivity caching",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "offline_first",
+          "title": "Offline-First & Client-Side Storage",
+          "source": "curriculum/level_10_offline_indexeddb/01_indexeddb_and_service_workers.json",
+          "lessonCount": 9,
+          "testCount": 9
+        }
+      ]
+    },
+    {
+      "id": "level_11_rendering_and_performance",
+      "folder": "level_11_performance_rendering",
+      "title": "Level 11: Browser Rendering Internals & Performance Engineering",
+      "tagline": "Critical Rendering Path, eliminating layout thrashing, debounce/throttle, Core Web Vitals",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "rendering_performance",
+          "title": "Browser Rendering Internals & Performance",
+          "source": "curriculum/level_11_performance_rendering/01_rendering_and_web_vitals.json",
+          "lessonCount": 8,
+          "testCount": 9
+        }
+      ]
+    },
+    {
+      "id": "level_12_svelte_modern_ui",
+      "folder": "level_12_svelte_reactive",
+      "title": "Level 12: Svelte 5 Modern Reactive UI",
+      "tagline": "No Virtual DOM, Runes ($state, $derived, $effect, $props), and declarative animations",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "svelte5_reactive_ui",
+          "title": "Svelte 5: Modern Reactive UI Development",
+          "source": "curriculum/level_12_svelte_reactive/01_svelte5_runes_and_motion.json",
+          "lessonCount": 14,
+          "testCount": 18
+        }
+      ]
+    },
+    {
+      "id": "level_13_tauri_native_desktop",
+      "folder": "level_13_tauri_desktop",
+      "title": "Level 13: Tauri 2.0 Native Desktop Architecture",
+      "tagline": "Compiling web apps into ultra-lightweight desktop apps via Rust IPC and OS capabilities",
+      "type": "capstone",
+      "tracks": [
+        {
+          "id": "tauri2_desktop_bridge",
+          "title": "Tauri 2.0 Native Desktop Bridge",
+          "source": "curriculum/level_13_tauri_desktop/01_tauri2_ipc_and_native_apis.json",
+          "lessonCount": 8,
+          "testCount": 9
+        }
+      ]
+    }
+  ]
+}

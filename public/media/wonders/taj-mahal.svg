@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450">
+  <defs>
+    <linearGradient id="agraSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="45%" stop-color="#38bdf8"/>
+      <stop offset="75%" stop-color="#fbcfe8"/>
+      <stop offset="100%" stop-color="#fdf2f8"/>
+    </linearGradient>
+    <linearGradient id="marble" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="poolGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="700" height="450" fill="url(#agraSky)"/>
+  <circle cx="350" cy="150" r="120" fill="#fffbeb" opacity="0.3"/>
+
+  <!-- Red Sandstone Plinth Platform -->
+  <rect x="80" y="280" width="540" height="20" fill="#b91c1c"/>
+
+  <!-- Symmetrical Taj Mahal Mausoleum -->
+  <g id="taj-mahal">
+    <!-- Four Corner Minarets -->
+    <!-- Minaret 1 (Far Left) -->
+    <rect x="95" y="110" width="14" height="170" fill="url(#marble)"/>
+    <ellipse cx="102" cy="110" rx="9" ry="14" fill="url(#marble)"/>
+    <!-- Minaret 2 (Inner Left) -->
+    <rect x="180" y="130" width="12" height="150" fill="url(#marble)"/>
+    <ellipse cx="186" cy="130" rx="8" ry="12" fill="url(#marble)"/>
+    <!-- Minaret 3 (Inner Right) -->
+    <rect x="508" y="130" width="12" height="150" fill="url(#marble)"/>
+    <ellipse cx="514" cy="130" rx="8" ry="12" fill="url(#marble)"/>
+    <!-- Minaret 4 (Far Right) -->
+    <rect x="591" y="110" width="14" height="170" fill="url(#marble)"/>
+    <ellipse cx="598" cy="110" rx="9" ry="14" fill="url(#marble)"/>
+
+    <!-- Main Square Mausoleum Block -->
+    <rect x="230" y="170" width="240" height="110" fill="url(#marble)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- Central Grand Iwan Arch -->
+    <path d="M310,280 L310,210 Q350,185 390,210 L390,280 Z" fill="#334155"/>
+    <path d="M325,280 L325,230 Q350,215 375,230 L375,280 Z" fill="#0f172a"/>
+
+    <!-- Side Double Arches Left -->
+    <path d="M250,220 L250,195 Q265,185 280,195 L280,220 Z" fill="#475569"/>
+    <path d="M250,270 L250,245 Q265,235 280,245 L280,270 Z" fill="#475569"/>
+    <!-- Side Double Arches Right -->
+    <path d="M420,220 L420,195 Q435,185 450,195 L450,220 Z" fill="#475569"/>
+    <path d="M420,270 L420,245 Q435,235 450,245 L450,270 Z" fill="#475569"/>
+
+    <!-- Flanking Smaller Chhatris (Domes) -->
+    <ellipse cx="275" cy="150" rx="18" ry="24" fill="url(#marble)"/>
+    <ellipse cx="425" cy="150" rx="18" ry="24" fill="url(#marble)"/>
+
+    <!-- Central Majestic Onion Dome with Lotus Finial -->
+    <path d="M295,170 C290,110 350,70 350,55 C350,70 410,110 405,170 Z" fill="url(#marble)" stroke="#cbd5e1" stroke-width="2"/>
+    <!-- Golden Finial Spire -->
+    <line x1="350" y1="35" x2="350" y2="55" stroke="#f59e0b" stroke-width="3"/>
+    <circle cx="350" cy="32" r="3.5" fill="#f59e0b"/>
+  </g>
+
+  <!-- Charbagh Reflecting Pool Foreground -->
+  <polygon points="260,300 440,300 520,450 180,450" fill="url(#poolGrad)"/>
+  <!-- Marble Walkways on Pool Sides -->
+  <polygon points="0,300 260,300 180,450 0,450" fill="#15803d"/>
+  <polygon points="440,300 700,300 700,450 520,450" fill="#15803d"/>
+
+  <!-- Shimmering Reflection in the Pool -->
+  <g opacity="0.45" transform="translate(0, 310) scale(1, -0.4)">
+    <path d="M310,280 L310,210 Q350,185 390,210 L390,280 Z" fill="#ffffff"/>
+    <path d="M295,170 C290,110 350,70 350,55 C350,70 410,110 405,170 Z" fill="#ffffff"/>
+  </g>
+
+  <!-- Title -->
+  <text x="350" y="430" font-family="-apple-system, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" letter-spacing="3" text-anchor="middle">TAJ MAHAL • AGRA, INDIA</text>
+</svg>

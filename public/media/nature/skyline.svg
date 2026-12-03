@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450">
+  <defs>
+    <linearGradient id="twilightSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="40%" stop-color="#0f172a"/>
+      <stop offset="70%" stop-color="#1e1b4b"/>
+      <stop offset="90%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#c026d3"/>
+    </linearGradient>
+    <linearGradient id="harborGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#020408"/>
+    </linearGradient>
+    <linearGradient id="towerGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="700" height="450" fill="url(#twilightSky)"/>
+
+  <!-- Crescent Moon & Stars -->
+  <circle cx="120" cy="90" r="1.5" fill="#f8fafc" opacity="0.8"/>
+  <circle cx="280" cy="70" r="2" fill="#f8fafc" opacity="0.9"/>
+  <circle cx="450" cy="50" r="1.5" fill="#f8fafc" opacity="0.7"/>
+  <circle cx="620" cy="80" r="2" fill="#f8fafc" opacity="0.8"/>
+  <path d="M560,70 A22,22 0 1 0 575,98 A18,18 0 1 1 560,70 Z" fill="#fef08a"/>
+
+  <!-- Distant Background Buildings (Layer 1 - Deep Indigo) -->
+  <g fill="#111827" opacity="0.7">
+    <rect x="40" y="190" width="55" height="150"/>
+    <rect x="110" y="140" width="60" height="200"/>
+    <polygon points="140,80 138,140 142,140" fill="#e2e8f0"/>
+    <rect x="180" y="210" width="50" height="130"/>
+    <rect x="300" y="160" width="70" height="180"/>
+    <rect x="420" y="130" width="65" height="210"/>
+    <polygon points="452,70 450,130 454,130" fill="#e2e8f0"/>
+    <rect x="520" y="180" width="60" height="160"/>
+    <rect x="600" y="150" width="70" height="190"/>
+  </g>
+
+  <!-- Midground Iconic Towers (Layer 2 - Detailed With Lit Windows) -->
+  <g id="midground-towers">
+    <!-- Skyscraper 1 (Stepped Art Deco) -->
+    <rect x="80" y="170" width="65" height="170" fill="url(#towerGlass)" stroke="#0f172a" stroke-width="1"/>
+    <rect x="92" y="130" width="41" height="40" fill="url(#towerGlass)"/>
+    <rect x="102" y="100" width="21" height="30" fill="url(#towerGlass)"/>
+    <line x1="112" y1="50" x2="112" y2="100" stroke="#f8fafc" stroke-width="2"/>
+    <circle cx="112" cy="48" r="3" fill="#ef4444"/>
+
+    <!-- Windows Tower 1 -->
+    <g fill="#fef08a" opacity="0.85">
+      <rect x="88" y="180" width="5" height="7"/><rect x="98" y="180" width="5" height="7"/><rect x="115" y="180" width="5" height="7"/>
+      <rect x="88" y="200" width="5" height="7"/><rect x="125" y="200" width="5" height="7"/><rect x="108" y="215" width="5" height="7"/>
+      <rect x="88" y="235" width="5" height="7"/><rect x="98" y="235" width="5" height="7"/><rect x="125" y="235" width="5" height="7"/>
+      <rect x="108" y="255" width="5" height="7"/><rect x="118" y="255" width="5" height="7"/>
+      <rect x="88" y="275" width="5" height="7"/><rect x="98" y="275" width="5" height="7"/><rect x="125" y="275" width="5" height="7"/>
+    </g>
+
+    <!-- Skyscraper 2 (Slanted Glass Spire - Center Left x=220) -->
+    <polygon points="210,340 210,140 275,100 275,340" fill="#1e293b"/>
+    <polygon points="275,340 275,100 295,120 295,340" fill="#0f172a"/>
+    <line x1="275" y1="40" x2="275" y2="100" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="275" cy="38" r="3" fill="#ef4444"/>
+
+    <!-- Cyan/White Lit Office Windows -->
+    <g fill="#38bdf8" opacity="0.8">
+      <rect x="220" y="150" width="10" height="4"/><rect x="235" y="150" width="10" height="4"/><rect x="250" y="150" width="10" height="4"/>
+      <rect x="220" y="170" width="10" height="4"/><rect x="250" y="170" width="10" height="4"/>
+      <rect x="235" y="190" width="10" height="4"/><rect x="250" y="190" width="10" height="4"/>
+      <rect x="220" y="215" width="10" height="4"/><rect x="235" y="215" width="10" height="4"/>
+      <rect x="220" y="240" width="10" height="4"/><rect x="250" y="240" width="10" height="4"/>
+      <rect x="235" y="265" width="10" height="4"/>
+      <rect x="220" y="290" width="10" height="4"/><rect x="250" y="290" width="10" height="4"/>
+    </g>
+
+    <!-- Skyscraper 3 (Super-tall Central Monolith x=340) -->
+    <rect x="330" y="80" width="75" height="260" fill="url(#towerGlass)"/>
+    <line x1="367" y1="20" x2="367" y2="80" stroke="#f8fafc" stroke-width="2.5"/>
+    <circle cx="367" cy="18" r="3" fill="#ef4444"/>
+    <!-- Yellow Matrix Windows -->
+    <g fill="#fde047" opacity="0.9">
+      <rect x="340" y="100" width="6" height="6"/><rect x="352" y="100" width="6" height="6"/><rect x="375" y="100" width="6" height="6"/>
+      <rect x="340" y="120" width="6" height="6"/><rect x="364" y="120" width="6" height="6"/><rect x="388" y="120" width="6" height="6"/>
+      <rect x="352" y="140" width="6" height="6"/><rect x="364" y="140" width="6" height="6"/><rect x="375" y="140" width="6" height="6"/>
+      <rect x="340" y="165" width="6" height="6"/><rect x="388" y="165" width="6" height="6"/>
+      <rect x="352" y="190" width="6" height="6"/><rect x="364" y="190" width="6" height="6"/>
+      <rect x="340" y="220" width="6" height="6"/><rect x="375" y="220" width="6" height="6"/>
+      <rect x="352" y="250" width="6" height="6"/><rect x="364" y="250" width="6" height="6"/>
+      <rect x="340" y="280" width="6" height="6"/><rect x="388" y="280" width="6" height="6"/>
+    </g>
+
+    <!-- Skyscraper 4 (Diagonal Braced High-Tech Tower x=460) -->
+    <rect x="450" y="120" width="70" height="220" fill="#1e293b"/>
+    <!-- Truss Bracing -->
+    <line x1="450" y1="120" x2="520" y2="180" stroke="#0ea5e9" stroke-width="2" opacity="0.7"/>
+    <line x1="520" y1="120" x2="450" y2="180" stroke="#0ea5e9" stroke-width="2" opacity="0.7"/>
+    <line x1="450" y1="180" x2="520" y2="240" stroke="#0ea5e9" stroke-width="2" opacity="0.7"/>
+    <line x1="520" y1="180" x2="450" y2="240" stroke="#0ea5e9" stroke-width="2" opacity="0.7"/>
+
+    <!-- Skyscraper 5 (Right Waterfront Block x=560) -->
+    <rect x="560" y="150" width="80" height="190" fill="url(#towerGlass)"/>
+    <g fill="#fef08a" opacity="0.8">
+      <rect x="575" y="170" width="8" height="6"/><rect x="595" y="170" width="8" height="6"/><rect x="615" y="170" width="8" height="6"/>
+      <rect x="575" y="200" width="8" height="6"/><rect x="615" y="200" width="8" height="6"/>
+      <rect x="595" y="230" width="8" height="6"/><rect x="615" y="230" width="8" height="6"/>
+      <rect x="575" y="260" width="8" height="6"/><rect x="595" y="260" width="8" height="6"/>
+    </g>
+  </g>
+
+  <!-- Waterfront Promenade Highway & Streetlights -->
+  <rect x="0" y="335" width="700" height="15" fill="#0f172a"/>
+  <!-- Street traffic light streaks (red tail lights & yellow headlights) -->
+  <line x1="20" y1="342" x2="680" y2="342" stroke="#ef4444" stroke-width="2" stroke-dasharray="40 20"/>
+  <line x1="40" y1="345" x2="690" y2="345" stroke="#fef08a" stroke-width="2" stroke-dasharray="30 15"/>
+
+  <!-- Harbor Basin Water Foreground -->
+  <rect x="0" y="350" width="700" height="100" fill="url(#harborGrad)"/>
+  <!-- Vibrant Reflections in the Water -->
+  <g opacity="0.6">
+    <ellipse cx="112" cy="380" rx="22" ry="4" fill="#fef08a"/>
+    <ellipse cx="275" cy="385" rx="30" ry="4" fill="#38bdf8"/>
+    <ellipse cx="367" cy="390" rx="35" ry="4.5" fill="#fde047"/>
+    <ellipse cx="485" cy="385" rx="28" ry="4" fill="#0ea5e9"/>
+    <ellipse cx="600" cy="380" rx="25" ry="4" fill="#fef08a"/>
+    <!-- Ripple Waves -->
+    <ellipse cx="367" cy="415" rx="55" ry="3" fill="#fde047" opacity="0.3"/>
+    <ellipse cx="275" cy="425" rx="45" ry="2.5" fill="#38bdf8" opacity="0.3"/>
+  </g>
+</svg>

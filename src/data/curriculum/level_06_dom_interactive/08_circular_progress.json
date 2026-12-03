@@ -1,0 +1,665 @@
+{
+  "id": "circular_progress",
+  "title": "Project: Circular SVG Progress Bar",
+  "description": "Build a circular progress bar using HTML, CSS, and JavaScript.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 1,
+      "lessonIds": [
+        "set_up"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 5,
+      "lessonIds": [
+        "universal_selector",
+        "circular_progress_class",
+        "circular_progress_before",
+        "progress_value_class",
+        "text_class"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 4",
+      "lessonCount": 1,
+      "lessonIds": [
+        "make_it_work"
+      ]
+    }
+  ],
+  "lessons": {
+    "set_up": {
+      "id": "set_up",
+      "sectionId": "circular_progress",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "HTML Structure Setup",
+      "body": "<p>Build the circular progress bar shown below:</p>\n<p>Set up the page title and outer container.</p>\n<p>Complete the HTML structure shown below:</p>",
+      "task": "<ol><li>Add a <code>title</code> tag with any text you want.</li><li>Inside <code>body</code>, create a <code>div</code> with the class <code>container</code>.</li></ol> <p>Inside <code>.container</code>:</p><ol><li>Create a <code>div</code> with class <code>circular-progress</code>.</li><li>Inside <code>.circular-progress</code>, add a <code>span</code> with class <code>progress-value</code> and the text <code>0%</code>.</li><li>Below <code>.circular-progress</code>, add a <code>span</code> with class <code>text</code> and any label text you want.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "title"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "container",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "div"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "class",
+            "type": "exist",
+            "byValue": "circular-progress"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "progress-value",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "span"
+          }
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "class",
+            "type": "exist",
+            "byValue": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "class",
+            "by": "selector",
+            "type": "text",
+            "byValue": ".circular-progress ~ span"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "universal_selector": {
+      "id": "universal_selector",
+      "sectionId": "circular_progress",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Base Reset and Container Styles",
+      "body": "",
+      "task": "<p>Target the universal selector:</p><pre><code class=\"language-python\">* {\n ...\n}</code></pre><ol><li>Set <code>margin</code> and <code>padding</code> to <code>0</code>.</li><li>Set <code>box-sizing</code> to <code>border-box</code>.</li><li>Set a font family of your choice (you can use 'Space Grotesk', 'Nunito', or a system font stack).</li></ol> <p>Target <code>body</code>:</p><pre><code class=\"language-python\">body {\n   ...\n}</code></pre><ol><li>Set <code>display</code> to <code>flex</code> and center children with <code>align-items: center</code> and <code>justify-content: center</code>.</li><li>Set a background of your choice (for a gradient, try <code>background: linear-gradient(135deg, rgb(75, 204, 255), rgb(255, 35, 255));</code>).</li><li>Set <code>height</code> to <code>100vh</code>.</li></ol> <p>Target <code>.container</code>:</p><ol><li>Set <code>display: flex</code> and <code>align-items: center</code>.</li><li>Set <code>flex-direction: column</code>.</li><li>Set a background color of your choice.</li><li>Set <code>width</code> to <code>400px</code>.</li><li>Set <code>padding</code> and <code>border-radius</code> of your choice.</li><li>Set <code>gap</code> to <code>20px</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Times New Roman",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-family",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "600px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "column",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-direction",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "400px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "circular_progress_class": {
+      "id": "circular_progress_class",
+      "sectionId": "circular_progress",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Circular Progress Class",
+      "body": "",
+      "task": "<p>Target <code>.circular-progress</code>:</p><ol><li>Center its contents using <code>display: flex</code>, <code>align-items: center</code>, and <code>justify-content: center</code>.</li><li>Set <code>width</code> and <code>height</code> to <code>200px</code>.</li><li>Set <code>border-radius</code> to <code>50%</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circular-progress"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circular-progress"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circular-progress"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "200px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circular-progress"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "200px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circular-progress"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circular-progress"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "circular_progress_before": {
+      "id": "circular_progress_before",
+      "sectionId": "circular_progress",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Circular Progress::before",
+      "body": "<p>Write the CSS for:</p><pre><code class=\"language-html\">.circular-progress::before{\n    /*Write below*/\n\n}</code></pre>",
+      "task": "<ol><li>Set <code>content</code> to <code>\"\"</code>.</li><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>height</code> and <code>width</code> to <code>190px</code>.</li><li>Set <code>border-radius</code> to <code>50%</code>.</li><li>Set <code>background-color</code> to match the container background inside the ring.</li></ol>",
+      "hints": [
+        "<p>CSS solution:</p><pre><code class=\"language-html\">.circular-progress::before{\n    content: \"\";\n    position: absolute;\n    height: 190px;\n    width: 190px;\n    border-radius: 50%;\n    background-color: #fff;\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "n"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "progress_value_class": {
+      "id": "progress_value_class",
+      "sectionId": "circular_progress",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Progress Value Class",
+      "body": "",
+      "task": "<p>Target <code>.progress-value</code>:</p><ol><li>Set <code>position</code> to <code>relative</code>.</li><li>Set <code>font-size</code> to <code>40px</code> and <code>font-weight</code> to <code>600</code>.</li><li>Set a non-black text <code>color</code>.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "progress-value"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "40px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "progress-value"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "600",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "progress-value"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "progress-value"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "text_class": {
+      "id": "text_class",
+      "sectionId": "circular_progress",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Text Class",
+      "body": "",
+      "task": "<p>Target <code>.text</code>:</p><ol><li>Set <code>font-size</code> to <code>30px</code>.</li><li>Set <code>font-weight</code> to <code>500</code>.</li><li>Set a text color of your choice.</li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "500",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "text"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "text"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "make_it_work": {
+      "id": "make_it_work",
+      "sectionId": "circular_progress",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Make it work!",
+      "body": "<p>Add JavaScript to animate the progress ring and percentage counter. Try writing it yourself before checking the hints.</p><p>Quick reference:</p><p>Select an element:</p><pre><code class=\"language-javascript\">let component = document.querySelector(\".some-class\");</code></pre><p>Update text:</p><pre><code class=\"language-javascript\">component.textContent = \"new-text\"</code></pre><p>Update background:</p><pre><code class=\"language-javascript\">component.style.background = \"#fff\"</code></pre>",
+      "task": "<ol><li>Select <code>.circular-progress</code> and <code>.progress-value</code>, and store variables for the start value, end value, and speed.</li><li>Write a function that increments the progress, updates the text and <code>conic-gradient</code> background, and schedules the next step with <code>setTimeout</code>.</li><li>Refresh the webpage to see the animation.</li></ol>",
+      "hints": [
+        "<p>Part 1:</p><pre><code class=\"language-html\">let circularProgress = document.querySelector(\".circular-progress\");\nlet progressValue = document.querySelector(\".progress-value\");\n\nlet progressStartValue = 0,\r\n    progressEndValue = 90,\r\n    speed = 100;</code></pre>",
+        "<p>Part 2:</p><pre><code class=\"language-python\">function updateProgress() {\n    progressStartValue++;\n\n\n    progressValue.textContent = `${progressStartValue}%`\n    circularProgress.style.background = `conic-gradient(#7d2ae8 ${progressStartValue * 3.6}deg, #ededed 0deg)`\n\n\n    if (progressStartValue &lt; progressEndValue) {\n        setTimeout(updateProgress, speed);\n    }\n}\n\n\nupdateProgress();</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "text",
+            "byValue": "progress-value"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "delay",
+            "by": "class",
+            "actionValue": null,
+            "type": "action",
+            "byValue": "circular-progress"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0%",
+            "inverse": true
+          },
+          "properties": {
+            "by": "class",
+            "type": "text",
+            "byValue": "progress-value"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

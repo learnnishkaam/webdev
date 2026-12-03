@@ -1,0 +1,349 @@
+{
+  "id": "js_practice_problems",
+  "title": "JavaScript Practice Drills",
+  "description": "Test your JavaScript skills with practice problems.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "the_boring_student",
+        "the_number_9",
+        "kathys_pool",
+        "magic_digits"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 1,
+      "lessonIds": [
+        "dance_choreography"
+      ]
+    }
+  ],
+  "lessons": {
+    "the_boring_student": {
+      "id": "the_boring_student",
+      "sectionId": "js_practice_problems",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "The boring student",
+      "body": "<p>Now that you know JavaScript, put it to work on real problem-solving challenges.</p><p>Each problem gives you a challenge description, the exact input and output formats, and constraints like maximum input size, iteration counts, memory limits, and time limits. Real programs need to be both correct and efficient.</p><p>Later challenges focus on JavaScript-specific skills, best practices, and shortcuts.</p><p>These problems follow the format used on sites like <i>Hackerrank</i>, written specifically for this course.</p><p><strong>Enjoy and pace yourself!</strong></p>\n<p>Jamal never tries hard on tests or assignments, and he always bargains for extra points afterward.</p><p>After doing poorly on his last math test, he went to talk to his teacher. Whenever Jamal bargains, he knows how many extra points <strong>(N)</strong> he wants, and he talks for <strong>1 + 2 + 3 + 4... + N</strong> minutes. By the time he finishes, both of them forget how many points he wanted.</p><p>Find <strong>N</strong> given the total minutes he talked <strong>(1 + 2 + 3... + N)</strong>.</p>",
+      "task": "<h4>INPUT</h4><p>A single number K where K &gt; 1 and K &lt; 100000000. This is the number of minutes Jamal talked.</p><h4>OUTPUT</h4><p>RETURN the number of points Jamal wanted <strong>(N)</strong>. RETURN nothing else.</p><h4>EXAMPLES</h4><p>Input: 6</p><p>Output: 3</p><p>Explanation: Jamal talked to the teacher for 6 minutes (1 + 2 + 3), so he wanted 3 points.</p><hr><p>Input: 36</p><p>Output: 8</p><p>Explanation: 36 = 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8.</p>",
+      "hints": [
+        "<p>For a simple solution, start at 1 and keep adding consecutive numbers until you reach K. The last number added is your answer.</p><p>For a faster solution, use the formula for the sum of the first N natural numbers.</p>"
+      ],
+      "starterCodes": {
+        "js": "function pointsCalculator(k) {\n    // Write code in this function\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "// There are two ways we can solve this problem. The first (slower) is through brute force:\nfunction pointsCalculator(k) {\n    let lastNum = 1;\n    sum = 0;\n    while (sum !== k) {\n        sum += lastNum;\n        lastNum += 1;\n    }\n\n    return lastNum - 1;\n}\n\n\n// The second method is much faster, using a mathematical equation:\nfunction pointsCalculator(k) {\n    // We can use a mathematical formula to calculate this number\n    // The sum of the first n numbers is: K = (N * (N+1)) / 2\n    // We can transform this formula to: 2K = N^2 + N\n    // Then we get: N^2 + N - 2K = 0\n    // Using the quadratic equasion, we get: N = -1/2 + sqrt(1 + 8k)/2\n    // (We only use the positive solution because we are not using negatives)\n    return (-0.5 + Math.sqrt(1 + 8*k) / 2);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "the_number_9": {
+      "id": "the_number_9",
+      "sectionId": "js_practice_problems",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "The number 9",
+      "body": "<p>A university professor in \"Laboratory 9\" is obsessed with the number 9. One day, he gave his students an assignment: take any number (N), add the sum of its digits to N, and repeat until the result is divisible by 9.</p><p>For example, take N = 255. The sum of its digits is Z = 2 + 5 + 5 = 12. Since 255 is not divisible by 9, we take one step: N = 255 + 12 = 267. Still not divisible by 9, so we add Z again: N = 267 + 12 = 279, and continue adding 12 (Z) until N is divisible by 9.</p><p>To stump the class, the professor gave them <strong>3141592653589793238462643383279502884197169399375</strong>. After a short pause, one student said, \"It only takes 2 steps.\" The professor asked the student not to reveal the algorithm.</p><p>Figure out the algorithm to help the rest of the class!</p>",
+      "task": "<p><strong>INPUT:</strong></p><p>A single whole number N (1 &lt; N &lt; 10<sup>80</sup>), passed to your function as a string because it can exceed the safe JavaScript number range (use <code>BigInt</code> to work with it).</p><p><strong>OUTPUT:</strong></p><p>Return the number of steps to make N divisible by 9. In each step, add Z (the sum of the digits of the original N) to N. Return a single whole number.</p><hr><p><strong>EXAMPLES:</strong></p><p>Input: \"9\"</p><p>Output: 0</p><p><i>9 is already divisible by 9, so it takes 0 steps.</i></p><hr><p>Input: \"12\"</p><p>Output: 2</p><p><i>For 12, Z = 1 + 2 = 3. Step 1: N = 12 + 3 = 15. Step 2: N = 15 + 3 = 18. That takes 2 steps.</i></p><hr><p>Input: \"3141592653589793238462643383279502884197169399375\"</p><p>Output: 2</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function goldenAlgorithm(N) {\n    // N is given as a string because it can be very large\n    // Write code here\n\n}"
+      },
+      "solutionCodes": {
+        "js": "function goldenAlgorithm(N) {\n    // N is a string because it can be too large for a regular number, so use BigInt\n    let n = BigInt(N);\n    // Z is the sum of the digits of the original number\n    let z = 0n;\n    for (const digit of N) {\n        z += BigInt(digit);\n    }\n    let steps = 0;\n    while (n % 9n !== 0n) {\n        n += z;\n        steps++;\n    }\n    return steps;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "kathys_pool": {
+      "id": "kathys_pool",
+      "sectionId": "js_practice_problems",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Kathy's pool",
+      "body": "<p>Kathy wants to add a pool to her yard and needs to find the best spot for it. Her yard is a grid of blocks of size W x L, where each block has a height. A 4 x 4 yard looks like this:</p><p>Each block has up to 4 neighbors: top, bottom, left, and right. A hole is any block shorter than all of its neighbors. A hole can store water equal to the difference between its height and the height of its shortest neighbor.</p><p>In the image, the block with height 0 is a hole because it is shorter than all its neighbors. Its shortest neighbor has height 1, so it stores 1 unit of water (1 - 0 = 1). The block with height 6 is also a hole and stores 2 units (8 - 6 = 2).</p><p>Given the width (W), length (L), and block heights of Kathy's yard, calculate how much water each hole can store.</p><table class=\"border border-collapse my-3 text-center text-sm font-mono\"><tr class=\"bg-gray-100\"><td class=\"border px-3 py-1\">3</td><td class=\"border px-3 py-1\">2</td><td class=\"border px-3 py-1\">4</td><td class=\"border px-3 py-1\">5</td></tr><tr><td class=\"border px-3 py-1\">1</td><td class=\"border px-3 py-1\">1</td><td class=\"border px-3 py-1\">2</td><td class=\"border px-3 py-1\">4</td></tr><tr><td class=\"border px-3 py-1\">2</td><td class=\"border px-3 py-1\">3</td><td class=\"border px-3 py-1\">3</td><td class=\"border px-3 py-1\">2</td></tr><tr><td class=\"border px-3 py-1\">4</td><td class=\"border px-3 py-1\">2</td><td class=\"border px-3 py-1\">1</td><td class=\"border px-3 py-1\">1</td></tr></table>",
+      "task": "<h4>INPUT</h4><p>Your function <code>kathysPool</code> receives two numbers, W and L (1 &le; W &le; 100, 1 &le; L &le; 100, and W + L &ge; 3), and an array <code>yard</code> with W rows, where each row holds L block height values.</p><h4>OUTPUT</h4><p>Return an array containing the amount of water each hole can store, sorted in descending order. If there are no holes, return <code>[-1]</code>.</p><hr><h4>EXAMPLES</h4><p>Input: W = 4, L = 4, yard =</p><pre><code>[[3, 3, 1, 1],\n [7, 4, 0, 2],\n [8, 3, 3, 9],\n [6, 8, 8, 9]]</code></pre><p>Output: [2, 1]</p><p>Explanation: This is the example from above. It has two holes: one stores 2 units of water (8 - 6) and the other stores 1 unit (1 - 0).</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function kathysPool(W, L, yard) {\n    // Write code here\n\n}"
+      },
+      "solutionCodes": {
+        "js": "function kathysPool(W, L, yard) {\n    const holes = [];\n    const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];\n    for (let r = 0; r < W; r++) {\n        for (let c = 0; c < L; c++) {\n            const neighbors = [];\n            for (const [dr, dc] of directions) {\n                const nr = r + dr;\n                const nc = c + dc;\n                if (nr >= 0 && nr < W && nc >= 0 && nc < L) {\n                    neighbors.push(yard[nr][nc]);\n                }\n            }\n            // A hole is lower than every one of its neighbors\n            if (neighbors.length > 0 && neighbors.every(h => yard[r][c] < h)) {\n                holes.push(Math.min(...neighbors) - yard[r][c]);\n            }\n        }\n    }\n    if (holes.length === 0) return [-1];\n    return holes.sort((a, b) => b - a);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer-array",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "magic_digits": {
+      "id": "magic_digits",
+      "sectionId": "js_practice_problems",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Magic digits",
+      "body": "<p>Dr. Jaxson finally solved a hard math problem, but while cleaning, the janitor added extra digits and scrambled the answer.</p><p>To recover the answer, Dr. Jaxson first forms the largest possible number from those scrambled digits, then reads the Nth digit of that number.</p><p>Given the scrambled digits (with extra digits mixed in) and the target positions, find the digits of Dr. Jaxson's solution.</p>",
+      "task": "<h4>INPUT</h4><p>Your function <code>findDigits</code> receives a string <code>digits</code> containing the scrambled digits and an array of numbers <code>indices</code>. Each number N in <code>indices</code> asks for the Nth digit (1-indexed) of the largest number you can form from <code>digits</code>.</p><h4>OUTPUT</h4><p>Return a string containing the requested digits in the same order as <code>indices</code>.</p><hr><h4>EXAMPLES</h4><p>Input: digits = \"454\", indices = [1, 3]</p><p>Output: \"54\"</p><p>Explanation: From \"454\", you can form 454, 445, and 544. The largest is 544. Its 1st digit is 5 and its 3rd digit is 4, so return \"54\".</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function findDigits(digits, indices) {\n    // Write code here\n\n}"
+      },
+      "solutionCodes": {
+        "js": "function findDigits(digits, indices) {\n    // The biggest number uses the digits from largest to smallest\n    const biggest = digits.split(\"\").sort((a, b) => b.localeCompare(a)).join(\"\");\n    // indices are 1-based: index 1 is the first digit\n    return indices.map(i => biggest[i - 1]).join(\"\");\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "54",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "950",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "7",
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0123569",
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "dance_choreography": {
+      "id": "dance_choreography",
+      "sectionId": "js_practice_problems",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Dance choreography",
+      "body": "<p>Your dance team is preparing for a competition. All dancers stand <strong>in a line</strong> and can <strong>only move left and right</strong>.</p><p>You created a sequence of moves to match the music. Choose the direction (left or right) for each move to meet two goals:</p><ol><li>The dancers must stay on the stage (position must stay between 0 and the stage width, inclusive).</li><li>The dancers must finish as far to the right of the stage as possible (position 0 is the leftmost edge, so maximize the final position).</li></ol><p>Given the stage width, the starting position, and the sequence of moves (which must run in order), return the rightmost position the dancers can finish at. If no valid sequence exists, return -1.</p>",
+      "task": "<h4>INPUT</h4><p>Your function <code>danceChoreography</code> receives the starting position (<code>startingPosition</code>), the stage width (<code>stageWidth</code>), and an array of move distances (<code>moves</code>).</p><h4>OUTPUT</h4><p>Return the rightmost position the dancers can reach by choosing the optimal direction for each move. If they cannot finish without falling off the stage, return -1.</p><hr><h4>EXAMPLES</h4><p>Input: startingPosition = 5, stageWidth = 10, moves = [5, 3, 7]</p><p>Output: 10</p><p>Explanation: Start at 5 on a stage of width 10. Move 5 left (5 - 5 = 0), then 3 right (0 + 3 = 3), then 7 right (3 + 7 = 10). The rightmost final position is 10.</p><hr><p>Input: startingPosition = 8, stageWidth = 15, moves = [15, 2, 9, 10]</p><p>Output: -1</p><p>Explanation: Starting at 8 with stage width 15, the first move of 15 goes off stage in either direction (8 - 15 &lt; 0 and 8 + 15 &gt; 15). Return -1.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "function danceChoreography(startingPosition, stageWidth, moves) {\n    // Write code here\n\n}"
+      },
+      "solutionCodes": {
+        "js": "function danceChoreography(startingPosition, stageWidth, moves) {\n    // Keep every position the dancers can be at after each move\n    let positions = new Set([startingPosition]);\n    for (const move of moves) {\n        const next = new Set();\n        for (const p of positions) {\n            if (p - move >= 0) next.add(p - move);\n            if (p + move <= stageWidth) next.add(p + move);\n        }\n        if (next.size === 0) return -1;\n        positions = next;\n    }\n    return Math.max(...positions);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {}
+        }
+      ],
+      "questions": []
+    }
+  }
+}
