@@ -1,0 +1,293 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO="learnnishkaam/webdev"
+APP_NAME="WebDev"
+WEB_URL="https://learnnishkaam.github.io/webdev/"
+RELEASES_API="https://api.github.com/repos/${REPO}/releases"
+
+# --- Terminal styling (respects NO_COLOR and non-TTY) ---
+IS_TTY=0
+if [ -t 1 ] && [ "${TERM:-}" != "dumb" ]; then
+  IS_TTY=1
+fi
+
+if [ "$IS_TTY" -eq 1 ] && [ -z "${NO_COLOR:-}" ]; then
+  C_RESET='\033[0m'
+  C_BOLD='\033[1m'
+  C_DIM='\033[2m'
+  C_CYAN='\033[36m'
+  C_GREEN='\033[32m'
+  C_YELLOW='\033[33m'
+  C_RED='\033[31m'
+else
+  C_RESET=''
+  C_BOLD=''
+  C_DIM=''
+  C_CYAN=''
+  C_GREEN=''
+  C_YELLOW=''
+  C_RED=''
+fi
+
+SPINNER_PID=""
+TMP_DIR=""
+
+cleanup() {
+  if [ -n "${SPINNER_PID}" ] && kill -0 "${SPINNER_PID}" 2>/dev/null; then
+    kill "${SPINNER_PID}" 2>/dev/null || true
+    wait "${SPINNER_PID}" 2>/dev/null || true
+  fi
+  if [ "$IS_TTY" -eq 1 ]; then
+    printf '\033[?25h' >&2 || true
+  fi
+  if [ -n "${TMP_DIR}" ] && [ -d "${TMP_DIR}" ]; then
+    rm -rf "${TMP_DIR}"
+  fi
+}
+trap cleanup EXIT INT TERM
+
+print_header() {
+  printf '\n'
+  printf "  ${C_BOLD}${C_CYAN}%s${C_RESET} ${C_DIM}Desktop Installer${C_RESET}\n" "$APP_NAME"
+  printf "  ${C_DIM}%s${C_RESET}\n\n" "$WEB_URL"
+}
+
+step_ok() {
+  printf "  ${C_GREEN}✓${C_RESET} %s\n" "$1"
+}
+
+step_warn() {
+  printf "  ${C_YELLOW}⚠${C_RESET} %s\n" "$1"
+}
+
+step_fail() {
+  printf "  ${C_RED}✗${C_RESET} %s\n" "$1" >&2
+}
+
+run_with_spinner() {
+  local msg="$1"
+  shift
+
+  if [ "$IS_TTY" -eq 0 ]; then
+    printf "  - %s\n" "$msg"
+    "$@"
+    return $?
+  fi
+
+  local err_file="${TMP_DIR}/step.err"
+  : > "$err_file"
+
+  printf '\033[?25l' >&2
+  "$@" > /dev/null 2> "$err_file" &
+  local cmd_pid=$!
+
+  local frames='⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏'
+  local i=0
+  (
+    while kill -0 "$cmd_pid" 2>/dev/null; do
+      local ch="${frames:$((i % ${#frames})):1}"
+      printf "\r  ${C_CYAN}%s${C_RESET} %s" "$ch" "$msg"
+      i=$((i + 1))
+      sleep 0.08
+    done
+  ) &
+  SPINNER_PID=$!
+
+  local rc=0
+  wait "$cmd_pid" || rc=$?
+
+  kill "$SPINNER_PID" 2>/dev/null || true
+  wait "$SPINNER_PID" 2>/dev/null || true
+  SPINNER_PID=""
+
+  printf "\r\033[K"
+  printf '\033[?25h' >&2
+
+  if [ "$rc" -eq 0 ]; then
+    step_ok "$msg"
+  else
+    step_fail "$msg"
+    if [ -s "$err_file" ]; then
+      printf '\n' >&2
+      sed 's/^/    /' "$err_file" >&2
+    fi
+  fi
+  return "$rc"
+}
+
+detect_platform() {
+  # Termux / Android check
+  if [ -n "${TERMUX_VERSION:-}" ] || [[ "${PREFIX:-}" == *"com.termux"* ]] || [ "$(uname -o 2>/dev/null || true)" = "Android" ]; then
+    echo "termux"
+    return
+  fi
+
+  local sys
+  sys="$(uname -s 2>/dev/null || echo unknown)"
+  case "$sys" in
+    Linux)
+      if grep -qiE '(microsoft|wsl)' /proc/version 2>/dev/null; then
+        echo "windows"
+      else
+        echo "linux"
+      fi
+      ;;
+    MINGW*|MSYS*|CYGWIN*)
+      echo "windows"
+      ;;
+    Darwin)
+      echo "macos"
+      ;;
+    *)
+      echo "unsupported"
+      ;;
+  esac
+}
+
+unsupported_exit() {
+  local platform="$1"
+  printf '\n'
+  step_warn "Unsupported environment: ${platform}"
+  printf '\n'
+  printf "  %s desktop builds are currently available for:\n" "$APP_NAME"
+  printf "    ${C_CYAN}•${C_RESET} Linux (x86_64 AppImage)\n"
+  printf "    ${C_CYAN}•${C_RESET} Windows (x86_64 NSIS installer)\n\n"
+  printf "  You can use %s directly in your browser at:\n" "$APP_NAME"
+  printf "    ${C_BOLD}%s${C_RESET}\n\n" "$WEB_URL"
+  exit 0
+}
+
+fetch_asset_url() {
+  local ext_pattern="$1"
+  local json
+  json="$(curl -fsSL "${RELEASES_API}?per_page=10")"
+
+  # Extract first matching browser_download_url
+  printf '%s' "$json" \
+    | grep -oE '"browser_download_url"[[:space:]]*:[[:space:]]*"[^"]+"' \
+    | sed -E 's/.*"([^"]+)"$/\1/' \
+    | grep -E "${ext_pattern}$" \
+    | head -n 1 || true
+}
+
+install_linux() {
+  local arch
+  arch="$(uname -m)"
+  if [ "$arch" != "x86_64" ] && [ "$arch" != "amd64" ]; then
+    unsupported_exit "Linux (${arch})"
+  fi
+
+  local app_dir="${HOME}/.local/share/webdev"
+  local bin_dir="${HOME}/.local/bin"
+  local desktop_dir="${HOME}/.local/share/applications"
+  local icon_dir="${HOME}/.local/share/icons/hicolor/scalable/apps"
+  local appimage_path="${app_dir}/WebDev.AppImage"
+  local icon_path="${icon_dir}/webdev.svg"
+  local desktop_path="${desktop_dir}/webdev.desktop"
+
+  local download_url=""
+  download_url="$(fetch_asset_url '\.AppImage')"
+  if [ -z "$download_url" ]; then
+    step_fail "No Linux AppImage release found on GitHub."
+    exit 1
+  fi
+
+  mkdir -p "$app_dir" "$bin_dir" "$desktop_dir" "$icon_dir"
+
+  run_with_spinner "Downloading WebDev AppImage" \
+    curl -fsSL "$download_url" -o "${TMP_DIR}/WebDev.AppImage"
+
+  mv "${TMP_DIR}/WebDev.AppImage" "$appimage_path"
+  chmod +x "$appimage_path"
+
+  run_with_spinner "Installing application icon" \
+    curl -fsSL "https://raw.githubusercontent.com/${REPO}/main/public/logo.svg" -o "$icon_path"
+
+  ln -sf "$appimage_path" "${bin_dir}/webdev"
+
+  cat > "$desktop_path" <<EOF
+[Desktop Entry]
+Name=WebDev
+Comment=Offline-first web and desktop development learning platform
+Exec=${appimage_path} %U
+Icon=webdev
+Terminal=false
+Type=Application
+Categories=Development;Education;
+StartupWMClass=WebDev
+EOF
+  chmod +x "$desktop_path"
+
+  if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database "$desktop_dir" >/dev/null 2>&1 || true
+  fi
+  step_ok "Created desktop launcher (${desktop_path})"
+
+  printf '\n'
+  printf "  ${C_GREEN}${C_BOLD}Installed!${C_RESET} Launch ${C_BOLD}WebDev${C_RESET} from your app menu or run ${C_CYAN}%s${C_RESET}\n\n" "${bin_dir}/webdev"
+}
+
+install_windows() {
+  local download_url=""
+  download_url="$(fetch_asset_url '-setup\.exe')"
+  if [ -z "$download_url" ]; then
+    step_fail "No Windows installer (.exe) release found on GitHub."
+    exit 1
+  fi
+
+  local exe_path="${TMP_DIR}/WebDev-setup.exe"
+  run_with_spinner "Downloading WebDev Windows installer" \
+    curl -fsSL "$download_url" -o "$exe_path"
+
+  local win_exe_path="$exe_path"
+  if command -v cygpath >/dev/null 2>&1; then
+    win_exe_path="$(cygpath -w "$exe_path")"
+  elif command -v wslpath >/dev/null 2>&1; then
+    win_exe_path="$(wslpath -w "$exe_path")"
+  fi
+
+  step_ok "Launching installer (creates Start Menu & Desktop shortcuts)"
+  if command -v cmd.exe >/dev/null 2>&1; then
+    cmd.exe /c start "" "$win_exe_path" >/dev/null 2>&1 || "$exe_path"
+  else
+    "$exe_path"
+  fi
+
+  printf '\n'
+  printf "  ${C_GREEN}${C_BOLD}Ready!${C_RESET} Follow the setup window to finish installing ${C_BOLD}WebDev${C_RESET}.\n\n"
+}
+
+main() {
+  print_header
+
+  if ! command -v curl >/dev/null 2>&1; then
+    step_fail "curl is required to download WebDev."
+    exit 1
+  fi
+
+  TMP_DIR="$(mktemp -d)"
+
+  local platform
+  platform="$(detect_platform)"
+
+  case "$platform" in
+    linux)
+      install_linux
+      ;;
+    windows)
+      install_windows
+      ;;
+    termux)
+      unsupported_exit "Termux / Android"
+      ;;
+    macos)
+      unsupported_exit "macOS"
+      ;;
+    *)
+      unsupported_exit "$(uname -s 2>/dev/null || echo unknown)"
+      ;;
+  esac
+}
+
+main "$@"

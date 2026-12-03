@@ -50,6 +50,12 @@ WebDev pairs short interactive lessons with an in-browser studio. You edit HTML,
 
 ## Getting started
 
+### Desktop quick install (Linux & Windows)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/learnnishkaam/webdev/main/install.sh | bash
+```
+
 ### Prerequisites
 
 - Node.js 18 or newer (Node 20 or 22 recommended)
