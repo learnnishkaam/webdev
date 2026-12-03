@@ -116,6 +116,102 @@ run_with_spinner() {
   return "$rc"
 }
 
+format_bytes() {
+  local bytes="${1:-0}"
+  if [ "$bytes" -ge 1048576 ]; then
+    awk -v b="$bytes" 'BEGIN { printf "%.1f MB", b / 1048576 }'
+  elif [ "$bytes" -ge 1024 ]; then
+    awk -v b="$bytes" 'BEGIN { printf "%.0f KB", b / 1024 }'
+  else
+    printf "%d B" "$bytes"
+  fi
+}
+
+download_with_progress() {
+  local msg="$1"
+  local url="$2"
+  local out="$3"
+
+  if [ "$IS_TTY" -eq 0 ]; then
+    printf "  - %s\n" "$msg"
+    curl -fsSL "$url" -o "$out"
+    return $?
+  fi
+
+  local total=0
+  total="$(curl -fsSLI "$url" 2>/dev/null | tr -d '\r' | awk 'tolower($1)=="content-length:" { v=$2 } END { print v+0 }')"
+
+  local err_file="${TMP_DIR}/download.err"
+  : > "$err_file"
+
+  printf '\033[?25l' >&2
+  curl -fsSL "$url" -o "$out" 2> "$err_file" &
+  local dl_pid=$!
+
+  local frames='⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏'
+  local bar_width=22
+  local i=0
+  local start_ts
+  start_ts="$(date +%s)"
+
+  while kill -0 "$dl_pid" 2>/dev/null; do
+    local ch="${frames:$((i % ${#frames})):1}"
+    local cur=0
+    if [ -f "$out" ]; then
+      cur="$(wc -c < "$out" 2>/dev/null || echo 0)"
+    fi
+
+    local now_ts
+    now_ts="$(date +%s)"
+    local elapsed=$((now_ts - start_ts))
+    if [ "$elapsed" -lt 1 ]; then elapsed=1; fi
+    local speed=$((cur / elapsed))
+    local speed_str
+    speed_str="$(format_bytes "$speed")/s"
+
+    if [ "$total" -gt 0 ]; then
+      local pct=$((cur * 100 / total))
+      if [ "$pct" -gt 100 ]; then pct=100; fi
+      local filled=$((pct * bar_width / 100))
+      local empty=$((bar_width - filled))
+      local bar_fill=""
+      local bar_empty=""
+      if [ "$filled" -gt 0 ]; then
+        bar_fill="$(printf '%*s' "$filled" '' | tr ' ' '█')"
+      fi
+      if [ "$empty" -gt 0 ]; then
+        bar_empty="$(printf '%*s' "$empty" '' | tr ' ' '░')"
+      fi
+      printf "\r\033[K  ${C_CYAN}%s${C_RESET} %s  ${C_CYAN}[%s%s]${C_RESET} %3d%%  ${C_DIM}%s${C_RESET}" \
+        "$ch" "$msg" "$bar_fill" "$bar_empty" "$pct" "$speed_str"
+    else
+      local cur_str
+      cur_str="$(format_bytes "$cur")"
+      printf "\r\033[K  ${C_CYAN}%s${C_RESET} %s  ${C_DIM}%s  %s${C_RESET}" \
+        "$ch" "$msg" "$cur_str" "$speed_str"
+    fi
+
+    i=$((i + 1))
+    sleep 0.1
+  done
+
+  local rc=0
+  wait "$dl_pid" || rc=$?
+  printf "\r\033[K"
+  printf '\033[?25h' >&2
+
+  if [ "$rc" -eq 0 ]; then
+    step_ok "$msg"
+  else
+    step_fail "$msg"
+    if [ -s "$err_file" ]; then
+      printf '\n' >&2
+      sed 's/^/    /' "$err_file" >&2
+    fi
+  fi
+  return "$rc"
+}
+
 detect_platform() {
   # Termux / Android check
   if [ -n "${TERMUX_VERSION:-}" ] || [[ "${PREFIX:-}" == *"com.termux"* ]] || [ "$(uname -o 2>/dev/null || true)" = "Android" ]; then
@@ -195,8 +291,8 @@ install_linux() {
 
   mkdir -p "$app_dir" "$bin_dir" "$desktop_dir" "$icon_dir"
 
-  run_with_spinner "Downloading WebDev AppImage" \
-    curl -fsSL "$download_url" -o "${TMP_DIR}/WebDev.AppImage"
+  download_with_progress "Downloading WebDev AppImage" \
+    "$download_url" "${TMP_DIR}/WebDev.AppImage"
 
   mv "${TMP_DIR}/WebDev.AppImage" "$appimage_path"
   chmod +x "$appimage_path"
@@ -237,8 +333,8 @@ install_windows() {
   fi
 
   local exe_path="${TMP_DIR}/WebDev-setup.exe"
-  run_with_spinner "Downloading WebDev Windows installer" \
-    curl -fsSL "$download_url" -o "$exe_path"
+  download_with_progress "Downloading WebDev Windows installer" \
+    "$download_url" "$exe_path"
 
   local win_exe_path="$exe_path"
   if command -v cygpath >/dev/null 2>&1; then
