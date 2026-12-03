@@ -177,10 +177,10 @@ download_with_progress() {
       local bar_fill=""
       local bar_empty=""
       if [ "$filled" -gt 0 ]; then
-        bar_fill="$(printf '%*s' "$filled" '' | tr ' ' '█')"
+        bar_fill="$(printf '%*s' "$filled" '' | tr ' ' '#')"
       fi
       if [ "$empty" -gt 0 ]; then
-        bar_empty="$(printf '%*s' "$empty" '' | tr ' ' '░')"
+        bar_empty="$(printf '%*s' "$empty" '' | tr ' ' '-')"
       fi
       printf "\r\033[K  ${C_CYAN}%s${C_RESET} %s  ${C_CYAN}[%s%s]${C_RESET} %3d%%  ${C_DIM}%s${C_RESET}" \
         "$ch" "$msg" "$bar_fill" "$bar_empty" "$pct" "$speed_str"
