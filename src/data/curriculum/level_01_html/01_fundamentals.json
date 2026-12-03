@@ -132,12 +132,13 @@
     {
       "index": 12,
       "title": "Chapter 12",
-      "lessonCount": 4,
+      "lessonCount": 5,
       "lessonIds": [
         "simple_profile_card",
         "event_invitation_card",
         "simple_article_page",
-        "favorite_books_list"
+        "favorite_books_list",
+        "aria_accessibility_basics"
       ]
     }
   ],
@@ -4468,6 +4469,50 @@
         }
       ],
       "questions": []
+    },
+    "aria_accessibility_basics": {
+      "id": "aria_accessibility_basics",
+      "sectionId": "html_fundamentals",
+      "title": "Accessible Landmarks & aria-label",
+      "body": "<p>Use semantic landmarks like <code>&lt;main&gt;</code> and <code>&lt;nav&gt;</code> plus <code>aria-label</code> on icon-only buttons so screen readers can announce every control clearly.</p>",
+      "task": "<p>Add a <code>&lt;main&gt;</code> landmark containing a <code>&lt;button aria-label=\"Close dialog\"&gt;X&lt;/button&gt;</code>.</p>",
+      "hints": [
+        "Wrap the button inside <main> and set aria-label=\"Close dialog\"."
+      ],
+      "starterCodes": {
+        "html": "<!-- Add <main> and accessible <button> -->\n"
+      },
+      "solutionCodes": {
+        "html": "<main>\n  <button aria-label=\"Close dialog\">X</button>\n</main>\n"
+      },
+      "tests": [
+        {
+          "description": "Includes <main> landmark",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "tag",
+            "byValue": "main"
+          }
+        },
+        {
+          "description": "Button has aria-label attribute",
+          "expected": {
+            "type": "string",
+            "value": "Close dialog"
+          },
+          "properties": {
+            "code": "document.querySelector(\"button\").getAttribute(\"aria-label\")"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 12,
+      "chapterTitle": "Chapter 12"
     }
   }
 }

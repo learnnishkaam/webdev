@@ -14,15 +14,15 @@
           "id": "html_fundamentals",
           "title": "HTML Core Fundamentals",
           "source": "curriculum/level_01_html/01_fundamentals.json",
-          "lessonCount": 53,
-          "testCount": 265
+          "lessonCount": 54,
+          "testCount": 267
         },
         {
           "id": "cool_tags",
           "title": "Modern & Cool Tags in HTML",
           "source": "curriculum/level_01_html/02_useful_tags.json",
-          "lessonCount": 12,
-          "testCount": 53
+          "lessonCount": 15,
+          "testCount": 59
         },
         {
           "id": "contact_form",
@@ -51,8 +51,8 @@
           "id": "css_styling",
           "title": "Styling with CSS",
           "source": "curriculum/level_02_css/01_styling_basics.json",
-          "lessonCount": 72,
-          "testCount": 355
+          "lessonCount": 73,
+          "testCount": 357
         },
         {
           "id": "css_selectors",
@@ -65,8 +65,8 @@
           "id": "css_flexbox",
           "title": "CSS Flexbox",
           "source": "curriculum/level_02_css/03_flexbox.json",
-          "lessonCount": 12,
-          "testCount": 30
+          "lessonCount": 13,
+          "testCount": 32
         },
         {
           "id": "css_centering",
@@ -109,15 +109,15 @@
           "id": "css_mastery",
           "title": "Advanced CSS",
           "source": "curriculum/level_03_animations_clones/01_advanced_css.json",
-          "lessonCount": 41,
-          "testCount": 186
+          "lessonCount": 42,
+          "testCount": 188
         },
         {
           "id": "css_animations",
           "title": "CSS Keyframes & Transitions",
           "source": "curriculum/level_03_animations_clones/02_keyframes_and_transitions.json",
-          "lessonCount": 8,
-          "testCount": 33
+          "lessonCount": 10,
+          "testCount": 35
         },
         {
           "id": "animation_html_css",
@@ -216,15 +216,15 @@
           "id": "tailwind_fundamentals",
           "title": "Tailwind CSS Fundamentals",
           "source": "curriculum/level_04_tailwind/01_fundamentals.json",
-          "lessonCount": 49,
-          "testCount": 1026
+          "lessonCount": 50,
+          "testCount": 1027
         },
         {
           "id": "tailwind_patterns",
           "title": "Tailwind Responsive UI Patterns",
           "source": "curriculum/level_04_tailwind/02_responsive_patterns.json",
-          "lessonCount": 55,
-          "testCount": 915
+          "lessonCount": 57,
+          "testCount": 917
         }
       ]
     },
@@ -239,8 +239,8 @@
           "id": "js_fundamentals",
           "title": "JavaScript Fundamentals",
           "source": "curriculum/level_05_javascript/01_fundamentals.json",
-          "lessonCount": 70,
-          "testCount": 205
+          "lessonCount": 69,
+          "testCount": 204
         },
         {
           "id": "js_logic_and_flow",
@@ -260,8 +260,8 @@
           "id": "js_practice_problems",
           "title": "JavaScript Practice Drills",
           "source": "curriculum/level_05_javascript/04_practice_problems.json",
-          "lessonCount": 5,
-          "testCount": 28
+          "lessonCount": 6,
+          "testCount": 30
         }
       ]
     },
@@ -290,8 +290,8 @@
           "id": "dom_methods",
           "title": "JavaScript DOM Methods In-Depth",
           "source": "curriculum/level_06_dom_interactive/03_dom_methods.json",
-          "lessonCount": 11,
-          "testCount": 29
+          "lessonCount": 13,
+          "testCount": 32
         },
         {
           "id": "calculator_project",
@@ -369,15 +369,15 @@
           "id": "async_javascript",
           "title": "Asynchronous Programming: Promises, Async/Await & Fetch",
           "source": "curriculum/level_07_es6_async/04_promises_and_async_await.json",
-          "lessonCount": 16,
-          "testCount": 146
+          "lessonCount": 20,
+          "testCount": 150
         },
         {
           "id": "ajax_post",
           "title": "AJAX & HTTP POST Requests",
           "source": "curriculum/level_07_es6_async/05_ajax_post_requests.json",
-          "lessonCount": 4,
-          "testCount": 6
+          "lessonCount": 5,
+          "testCount": 11
         }
       ]
     },
@@ -392,8 +392,8 @@
           "id": "intro_typescript",
           "title": "Introduction to TypeScript",
           "source": "curriculum/level_08_typescript_oop/01_typescript_basics.json",
-          "lessonCount": 67,
-          "testCount": 92
+          "lessonCount": 69,
+          "testCount": 95
         },
         {
           "id": "intermediate_typescript",
@@ -406,8 +406,8 @@
           "id": "oop_js",
           "title": "Object-Oriented Programming (OOP) in TS/JS",
           "source": "curriculum/level_08_typescript_oop/03_object_oriented_programming.json",
-          "lessonCount": 56,
-          "testCount": 61
+          "lessonCount": 57,
+          "testCount": 63
         }
       ]
     },
@@ -422,8 +422,8 @@
           "id": "frontend_security",
           "title": "Frontend Security & Client-Side Cryptography",
           "source": "curriculum/level_09_security_crypto/01_security_and_web_crypto.json",
-          "lessonCount": 15,
-          "testCount": 22
+          "lessonCount": 17,
+          "testCount": 27
         }
       ]
     },
@@ -438,8 +438,8 @@
           "id": "offline_first",
           "title": "Offline-First & Client-Side Storage",
           "source": "curriculum/level_10_offline_indexeddb/01_indexeddb_and_service_workers.json",
-          "lessonCount": 9,
-          "testCount": 9
+          "lessonCount": 10,
+          "testCount": 10
         }
       ]
     },
@@ -454,8 +454,8 @@
           "id": "rendering_performance",
           "title": "Browser Rendering Internals & Performance",
           "source": "curriculum/level_11_performance_rendering/01_rendering_and_web_vitals.json",
-          "lessonCount": 8,
-          "testCount": 9
+          "lessonCount": 10,
+          "testCount": 12
         }
       ]
     },
@@ -486,8 +486,8 @@
           "id": "tauri2_desktop_bridge",
           "title": "Tauri 2.0 Native Desktop Bridge",
           "source": "curriculum/level_13_tauri_desktop/01_tauri2_ipc_and_native_apis.json",
-          "lessonCount": 8,
-          "testCount": 9
+          "lessonCount": 12,
+          "testCount": 17
         }
       ]
     }

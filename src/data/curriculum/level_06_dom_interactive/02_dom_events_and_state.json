@@ -75,20 +75,20 @@
     {
       "index": 8,
       "title": "Chapter 8",
-      "lessonCount": 3,
+      "lessonCount": 2,
       "lessonIds": [
-        "variables",
-        "event_listeners_",
-        "css_transition"
+        "state_variables_and_transitions",
+        "event_listeners_"
       ]
     },
     {
       "index": 9,
       "title": "Chapter 9",
-      "lessonCount": 4,
+      "lessonCount": 5,
       "lessonIds": [
         "interactive_faq_accordion",
-        "login_form",
+        "login_form_validation",
+        "proj_login_form",
         "responsive_navbar",
         "blog_page_with_theme"
       ]
@@ -1126,14 +1126,14 @@
       ],
       "questions": []
     },
-    "variables": {
-      "id": "variables",
+    "state_variables_and_transitions": {
+      "id": "state_variables_and_transitions",
       "sectionId": "js_in_action",
       "chapterIndex": 8,
       "chapterTitle": "Chapter 8",
-      "title": "Variables",
+      "title": "State Variables & CSS Transitions",
       "body": "<p>Build a collapsible side navigation menu with a CSS transition for smooth opening and closing.</p>",
-      "task": "<ol><li data-list-item-id=\"eb9b4a43ec9a07b43770d848aa64608aa\">Give the menu <code>div</code> the ID <code>sideNav</code>.</li><li data-list-item-id=\"e189d0406914d3364c9a87e4483b4a298\">Create three variables in your script:</li></ol><ul><li data-list-item-id=\"efd580e4c267b66346a1169a7a31bf384\"><code>sideNav</code> for the side navigation element</li><li data-list-item-id=\"ef915cb7e085ea1703238740e778442ea\"><code>openBtn</code> for the open button</li><li data-list-item-id=\"ee63900867e88876b3bd398ac85977607\"><code>closeBtn</code> for the close button</li></ul>",
+      "task": "<ol><li data-list-item-id=\"eb9b4a43ec9a07b43770d848aa64608aa\">Give the menu <code>div</code> the ID <code>sideNav</code>.</li><li data-list-item-id=\"e189d0406914d3364c9a87e4483b4a298\">Create three variables in your script:</li></ol><ul><li data-list-item-id=\"efd580e4c267b66346a1169a7a31bf384\"><code>sideNav</code> for the side navigation element</li><li data-list-item-id=\"ef915cb7e085ea1703238740e778442ea\"><code>openBtn</code> for the open button</li><li data-list-item-id=\"ee63900867e88876b3bd398ac85977607\"><code>closeBtn</code> for the close button</li></ul>\n<p>Animate the side navigation width:</p><ol><li data-list-item-id=\"e47764427aa22ca851bd68e407593ae2f\">Add the <code>transition</code> property to the side navigation CSS.</li><li data-list-item-id=\"e20cc28b233a79421ad50a4763c15397c\">Transition the <code>width</code> property over 0.3 to 0.5 seconds.</li></ol>",
       "hints": [
         "<p>Use <code>document.getElementById()</code> for each variable.</p>"
       ],
@@ -1153,6 +1153,19 @@
             "by": "class",
             "type": "attr",
             "attr": "id"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "all",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "sidenav",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "transition"
           }
         }
       ],
@@ -1225,36 +1238,6 @@
             "type": "css_prop",
             "action": "click",
             "attr": "width"
-          }
-        }
-      ],
-      "questions": []
-    },
-    "css_transition": {
-      "id": "css_transition",
-      "sectionId": "js_in_action",
-      "chapterIndex": 8,
-      "chapterTitle": "Chapter 8",
-      "title": "CSS transition",
-      "body": "",
-      "task": "<p>Animate the side navigation width:</p><ol><li data-list-item-id=\"e47764427aa22ca851bd68e407593ae2f\">Add the <code>transition</code> property to the side navigation CSS.</li><li data-list-item-id=\"e20cc28b233a79421ad50a4763c15397c\">Transition the <code>width</code> property over 0.3 to 0.5 seconds.</li></ol>",
-      "hints": [],
-      "starterCodes": {
-        "html": ""
-      },
-      "solutionCodes": {},
-      "tests": [
-        {
-          "expected": {
-            "type": "string",
-            "value": "all",
-            "inverse": true
-          },
-          "properties": {
-            "byValue": "sidenav",
-            "by": "class",
-            "type": "css_prop",
-            "attr": "transition"
           }
         }
       ],
@@ -1334,12 +1317,12 @@
       ],
       "questions": []
     },
-    "login_form": {
-      "id": "login_form",
+    "login_form_validation": {
+      "id": "login_form_validation",
       "sectionId": "js_in_action",
       "chapterIndex": 9,
       "chapterTitle": "Chapter 9",
-      "title": "Login Form",
+      "title": "Login Form Validation",
       "body": "",
       "task": "<p>Validate a login form when the login button is clicked. The username is pre-filled as <code>\"admin\"</code>.</p><ol><li class=\"ck-list-marker-bold\" data-list-item-id=\"eceb07e478e66145f07980b04979e8f09\"><strong>In JavaScript:</strong><ul><li data-list-item-id=\"eefd1009e0f940698bd479f9250c4267e\">Store references to the password input, login button, and message element.</li><li data-list-item-id=\"e0844e5a87cb40b63079cbcaa15fbbf92\">Attach a click event listener to the login button.</li></ul></li><li class=\"ck-list-marker-bold\" data-list-item-id=\"eef0464f95b4347a7c3521caaeb330da3\"><strong>On click:</strong><ul><li data-list-item-id=\"ee61ad1d40724b3a2645fa77ba0db8699\">Check if the password equals <code>\"admin123\"</code>.</li><li data-list-item-id=\"e1229ee51050e5db3453f0233d6ca3098\">If it matches, set the message text to <code>\"Logged in successfully!\"</code> and its class to <code>\"success\"</code>.</li><li data-list-item-id=\"e3d13e130fee983697ccd86a99c83ec88\">Otherwise, set the message text to <code>\"Invalid password\"</code> and its class to <code>\"error\"</code>.</li></ul></li></ol>",
       "hints": [],
@@ -1360,7 +1343,24 @@
             "type": "action",
             "action": "click"
           }
-        },
+        }
+      ],
+      "questions": []
+    },
+    "proj_login_form": {
+      "id": "proj_login_form",
+      "sectionId": "js_in_action",
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9",
+      "title": "Proj: Interactive Login Form",
+      "body": "",
+      "task": "<p>Validate a login form when the login button is clicked. The username is pre-filled as <code>\"admin\"</code>.</p><ol><li class=\"ck-list-marker-bold\" data-list-item-id=\"eceb07e478e66145f07980b04979e8f09\"><strong>In JavaScript:</strong><ul><li data-list-item-id=\"eefd1009e0f940698bd479f9250c4267e\">Store references to the password input, login button, and message element.</li><li data-list-item-id=\"e0844e5a87cb40b63079cbcaa15fbbf92\">Attach a click event listener to the login button.</li></ul></li><li class=\"ck-list-marker-bold\" data-list-item-id=\"eef0464f95b4347a7c3521caaeb330da3\"><strong>On click:</strong><ul><li data-list-item-id=\"ee61ad1d40724b3a2645fa77ba0db8699\">Check if the password equals <code>\"admin123\"</code>.</li><li data-list-item-id=\"e1229ee51050e5db3453f0233d6ca3098\">If it matches, set the message text to <code>\"Logged in successfully!\"</code> and its class to <code>\"success\"</code>.</li><li data-list-item-id=\"e3d13e130fee983697ccd86a99c83ec88\">Otherwise, set the message text to <code>\"Invalid password\"</code> and its class to <code>\"error\"</code>.</li></ul></li></ol>",
+      "hints": [],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {},
+      "tests": [
         {
           "expected": {
             "type": "string",

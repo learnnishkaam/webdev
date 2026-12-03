@@ -76,8 +76,8 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
-          tagName: ${{ inputs.channel == 'beta' && 'beta' || github.ref_name }}
-          releaseName: ${{ inputs.channel == 'beta' && 'WebDev Beta Release' || 'WebDev __VERSION__' }}
+          tagName: ${{ (inputs.channel == 'beta' || contains(github.ref_name, 'beta')) && 'beta' || github.ref_name }}
+          releaseName: ${{ (inputs.channel == 'beta' || contains(github.ref_name, 'beta')) && 'WebDev Beta Release' || 'WebDev __VERSION__' }}
           releaseBody: 'Automated desktop release (Linux AppImage & Windows Installer). User progress, app logo, and desktop shortcuts are preserved across updates.'
           releaseDraft: false
           prerelease: ${{ inputs.channel == 'beta' || contains(github.ref_name, 'beta') }}

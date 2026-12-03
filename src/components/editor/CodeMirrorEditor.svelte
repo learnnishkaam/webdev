@@ -5,7 +5,9 @@
   import { EditorState, Prec } from '@codemirror/state';
   import { html } from '@codemirror/lang-html';
   import { css } from '@codemirror/lang-css';
-  import { javascript } from '@codemirror/lang-javascript';
+  import { javascript, javascriptLanguage } from '@codemirror/lang-javascript';
+  import { autocompletion, completeFromList } from '@codemirror/autocomplete';
+  import { JS_WEB_API_COMPLETIONS } from '../../lib/editorCompletions';
 
   interface CodeMirrorEditorProps {
     code: string;
@@ -37,9 +39,16 @@
   function getLangExtension(lang: string) {
     if (lang === 'css') return css();
 
-    if (lang === 'js' || lang === 'ts') return javascript();
+    if (lang === 'js' || lang === 'ts') {
+      return [
+        javascript({ typescript: lang === 'ts' }),
+        javascriptLanguage.data.of({
+          autocomplete: completeFromList(JS_WEB_API_COMPLETIONS)
+        })
+      ];
+    }
 
-    return html();
+    return html({ autoCloseTags: true, matchClosingTags: true });
   }
 
   function createEditor() {
@@ -53,7 +62,7 @@
     const customTheme = EditorView.theme({
       '&': {
         height: '100%',
-        fontSize: '13px',
+        fontSize: 'inherit',
         fontFamily: "'JetBrains Mono', monospace",
       },
       '.cm-scroller': {
@@ -153,6 +162,7 @@
     const extensions = [
       studioKeymap,
       basicSetup,
+      autocompletion({ activateOnTyping: true, maxRenderedOptions: 20 }),
       getLangExtension(language),
       customTheme,
       updateListener,
@@ -170,15 +180,27 @@
     });
   }
 
-  $effect(() => {
-    // When language or theme changes, rebuild editor
-    if (editorElement) {
-      // If code changed externally (different lesson loaded)
-      const currentDoc = view?.state.doc.toString();
+  let lastLanguage = $state<string>('');
 
-      if (currentDoc !== code) {
-        createEditor();
-      }
+  $effect(() => {
+    const targetCode = code ?? '';
+    const targetLang = language;
+
+    if (!editorElement) return;
+
+    if (!view || lastLanguage !== targetLang) {
+      lastLanguage = targetLang;
+      createEditor();
+
+      return;
+    }
+
+    const currentDoc = view.state.doc.toString();
+
+    if (currentDoc !== targetCode) {
+      view.dispatch({
+        changes: { from: 0, to: currentDoc.length, insert: targetCode }
+      });
     }
   });
 

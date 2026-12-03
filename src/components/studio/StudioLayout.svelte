@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import confetti from 'canvas-confetti';
+  import { formatCode } from '../../lib/formatter';
   import {
     getLesson,
     getTrack,
@@ -34,6 +35,9 @@
     ArrowRight,
     Play,
     RotateCcw,
+    Sparkles,
+    Maximize2,
+    Minimize2,
     CheckCircle2,
     HelpCircle,
     Keyboard,
@@ -102,6 +106,39 @@
   let isRunningTests = $state(false);
   let allPassed = $state(false);
   let showHints = $state(false);
+  let revealedHintCount = $state(1);
+  let focusMode = $state(false);
+  let manualChecklist = $state<Record<number, boolean>>({});
+
+  let editorFontSize = $state(
+    typeof window !== 'undefined'
+      ? Math.min(20, Math.max(12, Number(localStorage.getItem('webdev_editor_font_size')) || 14))
+      : 14
+  );
+
+  function adjustFontSize(delta: number) {
+    editorFontSize = Math.min(20, Math.max(12, editorFontSize + delta));
+
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('webdev_editor_font_size', String(editorFontSize));
+    }
+  }
+
+  function handleFormatCode() {
+    if (activeTab === 'html') {
+      userHtml = formatCode(userHtml, 'html');
+      handleCodeChange(userHtml);
+    } else if (activeTab === 'css') {
+      userCss = formatCode(userCss, 'css');
+      handleCodeChange(userCss);
+    } else {
+      userJs = formatCode(userJs, 'js');
+      handleCodeChange(userJs);
+    }
+
+    playSound('tick');
+  }
+
   let showSolutionModal = $state(false);
   let showShortcutsModal = $state(false);
   let previewRefreshKey = $state(0);
@@ -149,6 +186,8 @@
       testLogs = [];
       allPassed = isCompleted(lesson.id);
       showHints = false;
+      revealedHintCount = 1;
+      manualChecklist = {};
 
       handleRefreshPreview();
       setCurrentLesson('', trackId, lessonId);
@@ -422,7 +461,8 @@
   <!-- Studio Main 3-Pane Body -->
   <div class="flex-1 grid grid-cols-1 md:grid-cols-12 min-h-0 overflow-hidden divide-y md:divide-y-0 md:divide-x-2 divide-slate-200 dark:divide-slate-800">
     <!-- Left Pane: Lesson Theory & Task (4 cols) -->
-    <div class="studio-pane md:col-span-4 h-full overflow-y-auto p-6 bg-surface flex flex-col justify-between scrollbar-themed">
+    {#if !focusMode}
+      <div class="studio-pane md:col-span-4 h-full overflow-y-auto p-6 bg-surface flex flex-col justify-between scrollbar-themed">
       <div class="space-y-5">
         <h1 class="text-2xl font-black font-display text-ink tracking-tight">
           {lesson?.title}
@@ -460,6 +500,55 @@
           </div>
         {/if}
 
+        <!-- Capstone / Project Requirements Checklist -->
+        {#if projectInfo && lesson?.tests && lesson.tests.length > 0}
+          {@const passedCount = testResults.length > 0
+            ? testResults.filter((r) => r.passed).length
+            : Object.values(manualChecklist).filter(Boolean).length}
+          <div class="p-4 bg-white dark:bg-slate-900/60 rounded-2xl border-2 border-b-4 border-slate-200 dark:border-slate-700/80 shadow-xs space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                Project Checklist
+              </span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold {passedCount === lesson.tests.length ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+                {passedCount}/{lesson.tests.length}
+              </span>
+            </div>
+            <ul class="space-y-1.5">
+              {#each lesson.tests as req, rIdx}
+                {@const autoResult = testResults[rIdx]}
+                {@const isChecked = autoResult ? autoResult.passed : Boolean(manualChecklist[rIdx])}
+                <li>
+                  <button
+                    type="button"
+                    onclick={() => {
+                      if (!autoResult) {
+                        manualChecklist = { ...manualChecklist, [rIdx]: !manualChecklist[rIdx] };
+                      }
+                    }}
+                    class="w-full flex items-start gap-2 text-left text-xs py-1 px-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+                  >
+                    <span
+                      class={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 text-[10px] font-black ${
+                        isChecked
+                          ? 'bg-emerald-600 border-emerald-600 text-white'
+                          : autoResult && !autoResult.passed
+                            ? 'bg-red-50 border-red-400 text-red-600'
+                            : 'bg-white border-slate-300 text-transparent'
+                      }`}
+                    >
+                      {isChecked ? '✓' : autoResult && !autoResult.passed ? '×' : ''}
+                    </span>
+                    <span class={isChecked ? 'text-slate-500 line-through' : 'text-slate-700 dark:text-slate-200 font-medium'}>
+                      {req.description || `Requirement ${rIdx + 1}`}
+                    </span>
+                  </button>
+                </li>
+              {/each}
+            </ul>
+          </div>
+        {/if}
+
         <!-- Expandable Hints -->
         {#if lesson?.hints && lesson.hints.length > 0}
           <div class="border-2 border-b-4 border-slate-200 dark:border-slate-700/80 rounded-2xl bg-slate-50 dark:bg-slate-800/50 p-3.5">
@@ -479,12 +568,30 @@
 
             {#if showHints}
               <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 space-y-2 text-xs text-slate-600 dark:text-slate-300 font-medium">
-                {#each lesson.hints as hint, hIdx}
+                {#each lesson.hints.slice(0, revealedHintCount) as hint, hIdx}
                   <div class="flex gap-2">
                     <span class="font-black text-ink font-mono">{hIdx + 1}.</span>
                     <span>{hint}</span>
                   </div>
                 {/each}
+                {#if revealedHintCount < lesson.hints.length}
+                  <div class="pt-1.5 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onclick={() => (revealedHintCount = Math.min(lesson?.hints?.length ?? 0, revealedHintCount + 1))}
+                      class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[11px] cursor-pointer transition-colors"
+                    >
+                      Reveal Next Hint ({revealedHintCount}/{lesson.hints.length})
+                    </button>
+                    <button
+                      type="button"
+                      onclick={() => (revealedHintCount = lesson?.hints?.length ?? 1)}
+                      class="px-2 py-1 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 font-semibold text-[11px] cursor-pointer transition-colors"
+                    >
+                      Show All
+                    </button>
+                  </div>
+                {/if}
               </div>
             {/if}
           </div>
@@ -492,8 +599,13 @@
       </div>
     </div>
 
-    <!-- Center Pane: CodeMirror Editor (4 cols) -->
-    <div class="studio-pane md:col-span-4 h-full flex flex-col bg-slate-50 dark:bg-slate-900/60 overflow-hidden">
+    {/if}
+
+    <!-- Center Pane: CodeMirror Editor -->
+    <div
+      class={`studio-pane ${focusMode ? 'md:col-span-6' : 'md:col-span-4'} h-full flex flex-col bg-slate-50 dark:bg-slate-900/60 overflow-hidden`}
+      style={`font-size: ${editorFontSize}px;`}
+    >
       <!-- Editor Header / Language Tabs -->
       <div class="h-12 bg-surface border-b-2 border-slate-200 dark:border-slate-800 px-3 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2">
@@ -532,15 +644,58 @@
           </button>
         </div>
 
-        <button
-          type="button"
-          data-sound="tick"
-          onclick={resetCode}
-          class="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-ink cursor-pointer transition-colors"
-          title="Reset to starter code"
-        >
-          <RotateCcw size={13} />
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick={() => adjustFontSize(-1)}
+            class="px-1.5 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-mono font-bold text-slate-600 dark:text-slate-300 hover:text-ink cursor-pointer transition-colors"
+            title="Decrease editor font size"
+          >
+            A-
+          </button>
+          <button
+            type="button"
+            onclick={() => adjustFontSize(1)}
+            class="px-1.5 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-mono font-bold text-slate-600 dark:text-slate-300 hover:text-ink cursor-pointer transition-colors"
+            title="Increase editor font size"
+          >
+            A+
+          </button>
+          <button
+            type="button"
+            onclick={handleFormatCode}
+            class="px-2 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-1 text-[11px] font-mono font-bold text-slate-600 dark:text-slate-300 hover:text-ink cursor-pointer transition-colors"
+            title="Format active tab"
+          >
+            <Sparkles size={12} />
+            <span class="hidden sm:inline">Format</span>
+          </button>
+          <button
+            type="button"
+            onclick={() => (focusMode = !focusMode)}
+            class={`w-7 h-7 rounded-lg border flex items-center justify-center cursor-pointer transition-colors ${
+              focusMode
+                ? 'bg-indigo-600 border-indigo-600 text-white'
+                : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-ink'
+            }`}
+            title={focusMode ? 'Exit Focus Mode' : 'Focus Mode (hide instructions)'}
+          >
+            {#if focusMode}
+              <Minimize2 size={13} />
+            {:else}
+              <Maximize2 size={13} />
+            {/if}
+          </button>
+          <button
+            type="button"
+            data-sound="tick"
+            onclick={resetCode}
+            class="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-ink cursor-pointer transition-colors"
+            title="Reset to starter code"
+          >
+            <RotateCcw size={13} />
+          </button>
+        </div>
       </div>
 
       <!-- Editor Canvas -->
@@ -586,7 +741,8 @@
     </div>
 
     <!-- Right Pane: Live Sandboxed Preview & Tests (4 cols) -->
-    <div class="studio-pane md:col-span-4 h-full flex flex-col bg-surface overflow-hidden">
+    <!-- Right Pane: Browser Preview & Test Output -->
+    <div class={`studio-pane ${focusMode ? 'md:col-span-6' : 'md:col-span-4'} h-full flex flex-col bg-surface overflow-hidden`}>
       <!-- Live Preview Container (Top Half) -->
       <div class="h-1/2 flex flex-col border-b-2 border-slate-200 dark:border-slate-800 overflow-hidden">
         <BrowserPreview

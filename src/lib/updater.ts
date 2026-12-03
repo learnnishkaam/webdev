@@ -52,6 +52,28 @@ export function isBetaVersionDismissed(version: string): boolean {
   return false;
 }
 
+async function invokeChannelCheck(
+  internals: TauriInternals,
+  channel: UpdateChannel
+): Promise<{ version: string; body?: string; channel: UpdateChannel } | null> {
+  try {
+    return await internals.invoke<{
+      version: string;
+      body?: string;
+      channel: UpdateChannel;
+    } | null>('check_channel_update', { channel });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+
+    // Treat missing release manifest (404 / no release on channel yet) as no update available.
+    if (/404|not found|status.*404|could not fetch/i.test(msg)) {
+      return null;
+    }
+
+    throw err;
+  }
+}
+
 /**
  * Checks stable release channel first, then beta channel if no stable update is found.
  * Returns `{ available: false }` when running in a standard web browser.
@@ -63,38 +85,47 @@ export async function checkForAppUpdate(includeBeta = true): Promise<AppUpdateIn
     return { available: false };
   }
 
-  const stable = await internals.invoke<{
-    version: string;
-    body?: string;
-    channel: UpdateChannel;
-  } | null>('check_channel_update', { channel: 'stable' });
+  let stableError: Error | string | null = null;
 
-  if (stable) {
-    return {
-      available: true,
-      channel: 'stable',
-      version: stable.version,
-      body: stable.body
-    };
+  try {
+    const stable = await invokeChannelCheck(internals, 'stable');
+
+    if (stable) {
+      return {
+        available: true,
+        channel: 'stable',
+        version: stable.version,
+        body: stable.body
+      };
+    }
+  } catch (err) {
+    stableError = err instanceof Error ? err : String(err);
   }
 
   if (!includeBeta) {
+    if (stableError) throw stableError;
+
     return { available: false };
   }
 
-  const beta = await internals.invoke<{
-    version: string;
-    body?: string;
-    channel: UpdateChannel;
-  } | null>('check_channel_update', { channel: 'beta' });
+  try {
+    const beta = await invokeChannelCheck(internals, 'beta');
 
-  if (beta) {
-    return {
-      available: true,
-      channel: 'beta',
-      version: beta.version,
-      body: beta.body
-    };
+    if (beta) {
+      return {
+        available: true,
+        channel: 'beta',
+        version: beta.version,
+        body: beta.body
+      };
+    }
+  } catch (err) {
+    if (stableError) throw stableError;
+    throw err;
+  }
+
+  if (stableError) {
+    throw stableError;
   }
 
   return { available: false };

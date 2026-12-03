@@ -387,6 +387,7 @@
         <!-- Close Button -->
         <button
           type="button"
+          data-sound="tick"
           onclick={() => (activeModalLevel = null)}
           class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer transition-colors"
           aria-label="Close"

@@ -125,26 +125,28 @@
     {
       "index": 10,
       "title": "Chapter 10",
-      "lessonCount": 5,
+      "lessonCount": 6,
       "lessonIds": [
         "project_generic_inventory_ite",
         "function_add_items_to_inv",
         "function_to_find_an_item_by_id",
         "create_specific_inventory_type",
-        "function_to_get_item_details"
+        "function_to_get_item_details",
+        "function_format_inventory_report"
       ]
     },
     {
       "index": 11,
       "title": "Chapter 11",
-      "lessonCount": 6,
+      "lessonCount": 7,
       "lessonIds": [
         "type_assertions",
         "_type_guards_in_and_instanceof",
         "the_never_type",
         "nullable_types_strictnull",
         "index_signatures_for_objects",
-        "recap_finetuning_types"
+        "recap_finetuning_types",
+        "utility_types_partial_pick_omit"
       ]
     }
   ],
@@ -2000,6 +2002,45 @@
       ],
       "questions": []
     },
+    "function_format_inventory_report": {
+      "id": "function_format_inventory_report",
+      "sectionId": "intro_typescript",
+      "chapterIndex": 10,
+      "chapterTitle": "Chapter 10",
+      "title": "Format Inventory Item Summary",
+      "body": "",
+      "task": "<p>Write a helper <code>formatInventorySummary(name, quantity)</code> that returns <code>\"[name]: [quantity] in stock\"</code> (or <code>\"[name]: Out of stock\"</code> when <code>quantity === 0</code>).</p>",
+      "hints": [],
+      "starterCodes": {
+        "ts": "function formatInventorySummary(name: string, quantity: number): string {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "ts": "function formatInventorySummary(name: string, quantity: number): string {\n  return quantity === 0 ? `${name}: Out of stock` : `${name}: ${quantity} in stock`;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Formats non-zero stock",
+          "expected": {
+            "type": "string",
+            "value": "Mouse: 4 in stock"
+          },
+          "properties": {
+            "code": "formatInventorySummary(\"Mouse\", 4)"
+          }
+        },
+        {
+          "description": "Formats out-of-stock item",
+          "expected": {
+            "type": "string",
+            "value": "Mouse: Out of stock"
+          },
+          "properties": {
+            "code": "formatInventorySummary(\"Mouse\", 0)"
+          }
+        }
+      ],
+      "questions": []
+    },
     "type_assertions": {
       "id": "type_assertions",
       "sectionId": "intro_typescript",
@@ -2158,6 +2199,37 @@
             "inverse": false
           },
           "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "utility_types_partial_pick_omit": {
+      "id": "utility_types_partial_pick_omit",
+      "sectionId": "intro_typescript",
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11",
+      "title": "Utility Types: Partial, Pick & Omit",
+      "body": "<p>TypeScript built-in utility types transform existing object types without duplicating fields: <code>Partial&lt;T&gt;</code> makes fields optional, <code>Pick&lt;T, K&gt;</code> keeps selected keys, and <code>Omit&lt;T, K&gt;</code> removes keys.</p>",
+      "task": "<p>Define <code>interface User { id: number; name: string; email: string; }</code>, type <code>UserPatch = Partial&lt;Omit&lt;User, \"id\"&gt;&gt;</code>, and write <code>applyUserPatch(user: User, patch: UserPatch): User</code>.</p>",
+      "hints": [
+        "Return { ...user, ...patch }."
+      ],
+      "starterCodes": {
+        "ts": "interface User {\n  id: number;\n  name: string;\n  email: string;\n}\n\n// Define UserPatch and applyUserPatch\n"
+      },
+      "solutionCodes": {
+        "ts": "interface User {\n  id: number;\n  name: string;\n  email: string;\n}\n\ntype UserPatch = Partial<Omit<User, \"id\">>;\n\nfunction applyUserPatch(user: User, patch: UserPatch): User {\n  return { ...user, ...patch };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Updates patched fields while keeping id",
+          "expected": {
+            "type": "string",
+            "value": "Ada"
+          },
+          "properties": {
+            "code": "applyUserPatch({ id: 1, name: \"Old\", email: \"a@b.c\" }, { name: \"Ada\" }).name"
+          }
         }
       ],
       "questions": []

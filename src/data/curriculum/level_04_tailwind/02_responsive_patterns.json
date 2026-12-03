@@ -126,13 +126,15 @@
     {
       "index": 11,
       "title": "Chapter 11",
-      "lessonCount": 5,
+      "lessonCount": 7,
       "lessonIds": [
         "portal_shell",
         "session_browser",
         "booking_panel",
         "schedule_table",
-        "responsive_event_portal"
+        "responsive_event_portal",
+        "tailwind_dark_mode_patterns",
+        "proj_tailwind_responsive_navbar"
       ]
     }
   ],
@@ -13027,6 +13029,68 @@
         }
       ],
       "questions": []
+    },
+    "tailwind_dark_mode_patterns": {
+      "id": "tailwind_dark_mode_patterns",
+      "sectionId": "tailwind_patterns",
+      "title": "Dark Mode Variants (dark:)",
+      "body": "<p>Prefix Tailwind color utilities with <code>dark:</code> to style surfaces and text cleanly in dark mode.</p>",
+      "task": "<p>Add <code>bg-white</code>, <code>dark:bg-slate-900</code>, <code>text-slate-900</code>, and <code>dark:text-white</code> to the <code>&lt;section&gt;</code> element.</p>",
+      "hints": [
+        "Use class=\"bg-white dark:bg-slate-900 text-slate-900 dark:text-white\"."
+      ],
+      "starterCodes": {
+        "html": "<section class=\"\">Theme Panel</section>"
+      },
+      "solutionCodes": {
+        "html": "<section class=\"bg-white dark:bg-slate-900 text-slate-900 dark:text-white\">Theme Panel</section>"
+      },
+      "tests": [
+        {
+          "description": "Includes dark:bg-slate-900 and dark:text-white",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "document.querySelector(\"section\").classList.contains(\"dark:bg-slate-900\") && document.querySelector(\"section\").classList.contains(\"dark:text-white\")"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11"
+    },
+    "proj_tailwind_responsive_navbar": {
+      "id": "proj_tailwind_responsive_navbar",
+      "sectionId": "tailwind_patterns",
+      "title": "Proj: Responsive Tailwind Navbar",
+      "body": "<p>Build a responsive navigation bar that stacks on mobile and aligns horizontally on medium screens.</p>",
+      "task": "<p>Add <code>flex</code>, <code>flex-col</code>, <code>md:flex-row</code>, <code>items-center</code>, and <code>justify-between</code> to the <code>&lt;nav&gt;</code> element.</p>",
+      "hints": [
+        "Use class=\"flex flex-col md:flex-row items-center justify-between\"."
+      ],
+      "starterCodes": {
+        "html": "<nav class=\"\"><span>Brand</span><div>Links</div></nav>"
+      },
+      "solutionCodes": {
+        "html": "<nav class=\"flex flex-col md:flex-row items-center justify-between\"><span>Brand</span><div>Links</div></nav>"
+      },
+      "tests": [
+        {
+          "description": "Uses flex and md:flex-row responsive layout",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "document.querySelector(\"nav\").classList.contains(\"flex\") && document.querySelector(\"nav\").classList.contains(\"md:flex-row\")"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11"
     }
   }
 }

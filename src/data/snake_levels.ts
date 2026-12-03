@@ -6,6 +6,7 @@ import {
   Database,
   Cpu
 } from '@lucide/svelte';
+import masterCurriculum from './master_curriculum.json';
 
 export interface SnakeLevelItem {
   id: string;
@@ -28,7 +29,7 @@ export interface SnakeLevelItem {
   direction: 'ltr' | 'rtl';
 }
 
-export const SNAKE_LEVELS: SnakeLevelItem[] = [
+const RAW_SNAKE_LEVELS: SnakeLevelItem[] = [
   // Row 1: Left to Right (Levels 1 to 5)
   {
     id: 'level_1_html_craftsperson',
@@ -295,3 +296,26 @@ export const SNAKE_LEVELS: SnakeLevelItem[] = [
     direction: 'ltr'
   }
 ];
+
+const masterCountsByLevel = new Map(
+  masterCurriculum.levels.map((level) => {
+    const trackCount = level.tracks.length;
+    const lessonCount = level.tracks.reduce((sum, t) => sum + t.lessonCount, 0);
+    const testCount = level.tracks.reduce((sum, t) => sum + t.testCount, 0);
+
+    return [level.id, { trackCount, lessonCount, testCount }];
+  })
+);
+
+export const SNAKE_LEVELS: SnakeLevelItem[] = RAW_SNAKE_LEVELS.map((item) => {
+  const counts = masterCountsByLevel.get(item.id);
+
+  if (!counts) return item;
+
+  return {
+    ...item,
+    trackCount: counts.trackCount,
+    lessonCount: counts.lessonCount,
+    testCount: counts.testCount
+  };
+});

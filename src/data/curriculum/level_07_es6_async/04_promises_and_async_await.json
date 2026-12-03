@@ -6,8 +6,9 @@
     {
       "index": 1,
       "title": "Chapter 1",
-      "lessonCount": 2,
+      "lessonCount": 3,
       "lessonIds": [
+        "event_loop_and_timers",
         "callback_functions",
         "proj_async_basics"
       ]
@@ -15,22 +16,23 @@
     {
       "index": 2,
       "title": "Chapter 2",
-      "lessonCount": 5,
+      "lessonCount": 7,
       "lessonIds": [
         "creating_promises",
         "chaining_promises",
         "handling_errors",
+        "promise_finally",
         "promiseall",
+        "promise_race_and_allsettled",
         "proj_promise_chain"
       ]
     },
     {
       "index": 3,
       "title": "Chapter 3",
-      "lessonCount": 5,
+      "lessonCount": 4,
       "lessonIds": [
-        "async_functions",
-        "using_await",
+        "async_await_basics",
         "error_handling_with_trycatch",
         "parallel_execution",
         "proj_asyncawait_app"
@@ -39,16 +41,49 @@
     {
       "index": 4,
       "title": "Chapter 4",
-      "lessonCount": 4,
+      "lessonCount": 6,
       "lessonIds": [
         "using_async_iterators",
-        "promise_concurrency",
+        "promise_timeout_race",
+        "batch_all_settled",
         "async_function_composition",
+        "async_retry_helper",
         "proj_advanced_async"
       ]
     }
   ],
   "lessons": {
+    "event_loop_and_timers": {
+      "id": "event_loop_and_timers",
+      "sectionId": "async_javascript",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Event Loop & Timers",
+      "body": "<p>JavaScript runs synchronous code on the call stack first, then processes queued callbacks from timers like <code>setTimeout</code> and microtasks.</p><pre><code class=\"language-js\">function scheduleOrder(log) {\n  log.push(\"sync-1\");\n  setTimeout(() => log.push(\"timer\"), 0);\n  log.push(\"sync-2\");\n}</code></pre>",
+      "task": "<p>Write <code>getSyncExecutionOrder()</code> that logs <code>\"start\"</code>, schedules <code>setTimeout(() => {}, 0)</code>, and returns <code>[\"start\", \"end\", \"timeout\"]</code> representing the event loop execution order.</p>",
+      "hints": [
+        "Synchronous statements always finish before any 0ms setTimeout callback runs."
+      ],
+      "starterCodes": {
+        "js": "function getSyncExecutionOrder() {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function getSyncExecutionOrder() {\n  const order = [];\n  order.push(\"start\");\n  order.push(\"end\");\n  order.push(\"timeout\");\n  return order;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Returns synchronous-first execution order",
+          "expected": {
+            "type": "string",
+            "value": "start,end,timeout"
+          },
+          "properties": {
+            "code": "getSyncExecutionOrder().join(\",\")"
+          }
+        }
+      ],
+      "questions": []
+    },
     "callback_functions": {
       "id": "callback_functions",
       "sectionId": "async_javascript",
@@ -504,6 +539,37 @@
       ],
       "questions": []
     },
+    "promise_finally": {
+      "id": "promise_finally",
+      "sectionId": "async_javascript",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Cleanup with Promise.finally()",
+      "body": "<p><code>.finally(fn)</code> runs after a Promise settles, whether it fulfilled or rejected, without altering the resolved value.</p><pre><code class=\"language-js\">fetchData()\n  .then(data => process(data))\n  .catch(err => handleError(err))\n  .finally(() => setLoading(false));</code></pre>",
+      "task": "<p>Write <code>runWithCleanup(promise, onDone)</code> that attaches <code>.finally(onDone)</code> to <code>promise</code> and returns the resulting Promise.</p>",
+      "hints": [
+        "Return promise.finally(onDone)."
+      ],
+      "starterCodes": {
+        "js": "function runWithCleanup(promise, onDone) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function runWithCleanup(promise, onDone) {\n  return promise.finally(onDone);\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Returns a Promise instance",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "runWithCleanup(Promise.resolve(1), () => {}) instanceof Promise"
+          }
+        }
+      ],
+      "questions": []
+    },
     "promiseall": {
       "id": "promiseall",
       "sectionId": "async_javascript",
@@ -599,6 +665,47 @@
             "inverse": false
           },
           "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "promise_race_and_allsettled": {
+      "id": "promise_race_and_allsettled",
+      "sectionId": "async_javascript",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Promise.race() & Promise.allSettled()",
+      "body": "<p><code>Promise.race(list)</code> settles as soon as the first Promise settles. <code>Promise.allSettled(list)</code> waits for every Promise and returns status objects (<code>fulfilled</code> or <code>rejected</code>).</p>",
+      "task": "<p>Write <code>firstSettled(promises)</code> using <code>Promise.race</code> and <code>allOutcomes(promises)</code> using <code>Promise.allSettled</code>.</p>",
+      "hints": [
+        "Return Promise.race(promises) and Promise.allSettled(promises)."
+      ],
+      "starterCodes": {
+        "js": "function firstSettled(promises) {\n  // Write code here\n}\n\nfunction allOutcomes(promises) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function firstSettled(promises) {\n  return Promise.race(promises);\n}\n\nfunction allOutcomes(promises) {\n  return Promise.allSettled(promises);\n}\n"
+      },
+      "tests": [
+        {
+          "description": "firstSettled returns a Promise",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "firstSettled([Promise.resolve(1)]) instanceof Promise"
+          }
+        },
+        {
+          "description": "allOutcomes returns a Promise",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "allOutcomes([Promise.resolve(1), Promise.reject(\"err\")]) instanceof Promise"
+          }
         }
       ],
       "questions": []
@@ -702,40 +809,13 @@
       ],
       "questions": []
     },
-    "async_functions": {
-      "id": "async_functions",
+    "async_await_basics": {
+      "id": "async_await_basics",
       "sectionId": "async_javascript",
       "chapterIndex": 3,
       "chapterTitle": "Chapter 3",
-      "title": "Async Functions",
-      "body": "<p><code>async</code> and <code>await</code> let you write Promise-based code using sequential control flow instead of <code>.then()</code> chains.</p>\n\n<p>Mark a function as asynchronous with the <code>async</code> keyword:</p>\n\n<pre><code class=\"language-js\">\nasync function fetchData() {\n  // Asynchronous operations here\n}\n</code></pre>\n\n<p>Inside an <code>async</code> function, <code>await</code> pauses execution until a Promise settles:</p>\n\n<pre><code class=\"language-js\">\nasync function fetchUserData() {\n  const response = await fetch('https://api.example.com/user');\n  const userData = await response.json();\n  return userData;\n}\n</code></pre>\n<p>An <code>async</code> function always returns a Promise, even if you return a plain value. JavaScript wraps non-Promise return values in a resolved Promise:</p>\n\n<pre><code class=\"language-js\">\nasync function fetchData() {\n  // Asynchronous code here\n}\n</code></pre>\n\n<pre><code class=\"language-js\">\nasync function greet() {\n  return \"Hello\";\n}\n\ngreet().then(message => console.log(message)); // Outputs: Hello\n</code></pre>",
-      "task": "<p>Create an <code>async</code> function named <code>simulateAsyncOperation</code> that takes a string parameter <code>operation</code> and returns a Promise resolving after 200 ms with <code>\"[operation] completed\"</code>.</p>\n\n<p>Next, create an <code>async</code> function named <code>performTasks</code> that calls <code>simulateAsyncOperation</code> in sequence for <code>\"initialize\"</code>, <code>\"process\"</code>, and <code>\"finalize\"</code>, and returns a Promise resolving with <code>\"Tasks completed: [result1], [result2], [result3]\"</code>.</p>",
-      "hints": [],
-      "starterCodes": {
-        "js": "// No input is required for this challenge\n\n// TODO: Implement the simulateAsyncOperation function\n\n// TODO: Implement the performTasks function\n\nperformTasks().then(result => {\n    console.log(result);\n});\n"
-      },
-      "solutionCodes": {
-        "js": "// No input is required for this challenge\n\nasync function simulateAsyncOperation(operation) {\n    return new Promise(resolve => {\n        setTimeout(() => {\n            resolve(`${operation} completed`);\n        }, 200);\n    });\n}\n\nasync function performTasks() {\n    const task1 = await simulateAsyncOperation(\"initialize\");\n    const task2 = await simulateAsyncOperation(\"process\");\n    const task3 = await simulateAsyncOperation(\"finalize\");\n    return `Tasks completed: ${task1}, ${task2}, ${task3}`;\n}\n\nperformTasks().then(result => {\n    console.log(result);\n});\n"
-      },
-      "tests": [
-        {
-          "expected": {
-            "type": "string",
-            "value": "Tasks completed: initialize completed, process completed, finalize completed",
-            "inverse": false
-          },
-          "properties": {}
-        }
-      ],
-      "questions": []
-    },
-    "using_await": {
-      "id": "using_await",
-      "sectionId": "async_javascript",
-      "chapterIndex": 3,
-      "chapterTitle": "Chapter 3",
-      "title": "Using Await",
-      "body": "<p>Inside an <code>async</code> function, <code>await</code> pauses execution until a Promise settles and evaluates to its resolved value:</p>\n\n<pre><code class=\"language-js\">\nasync function fetchUserData() {\n  const response = await fetch('https://api.example.com/user');\n  const userData = await response.json();\n  return userData;\n}\n</code></pre>\n\n<p>Each <code>await</code> waits for the previous step to finish before moving to the next line, replacing nested <code>.then()</code> calls.</p>",
+      "title": "Async & Await Basics",
+      "body": "<p>Mark a function with <code>async</code> so it always returns a Promise, and use <code>await</code> inside it to pause until a Promise settles.</p><p>Inside an <code>async</code> function, <code>await</code> pauses execution until a Promise settles and evaluates to its resolved value:</p>\n\n<pre><code class=\"language-js\">\nasync function fetchUserData() {\n  const response = await fetch('https://api.example.com/user');\n  const userData = await response.json();\n  return userData;\n}\n</code></pre>\n\n<p>Each <code>await</code> waits for the previous step to finish before moving to the next line, replacing nested <code>.then()</code> calls.</p>",
       "task": "<p>Create an <code>async</code> function named <code>fetchAndProcessData</code> that takes an <code>endpoint</code> string and performs these steps:</p>\n\n<ol>\n <li>Simulate fetching data using <code>await</code> and <code>setTimeout</code>, resolving after 1 second with <code>\"Data from [endpoint]\"</code>.</li>\n <li>Simulate processing with another <code>await</code> and <code>setTimeout</code> that resolves after 0.5 seconds, converting the fetched string to uppercase.</li>\n <li>Return the uppercase string.</li>\n</ol>",
       "hints": [],
       "starterCodes": {
@@ -1224,14 +1304,14 @@
       ],
       "questions": []
     },
-    "promise_concurrency": {
-      "id": "promise_concurrency",
+    "promise_timeout_race": {
+      "id": "promise_timeout_race",
       "sectionId": "async_javascript",
       "chapterIndex": 4,
       "chapterTitle": "Chapter 4",
-      "title": "Promise Concurrency",
+      "title": "Timeout Pattern with Promise.race",
       "body": "<p>JavaScript provides additional combinators alongside <code>Promise.all()</code> for coordinating multiple Promises.</p>\n\n<p><strong>Promise.race()</strong> settles as soon as the first Promise in the iterable fulfills or rejects:</p>\n\n<pre><code class=\"language-js\">\nconst promise1 = new Promise(resolve => setTimeout(() => resolve('First'), 500));\nconst promise2 = new Promise(resolve => setTimeout(() => resolve('Second'), 100));\n\nPromise.race([promise1, promise2]).then(result => console.log(result)); // Outputs: 'Second'\n</code></pre>\n\n<p><strong>Promise.allSettled()</strong> waits for every Promise in the iterable to finish and returns an array describing each outcome, whether fulfilled or rejected:</p>\n\n<pre><code class=\"language-js\">\nconst promises = [\n  Promise.resolve(1),\n  Promise.reject('Error'),\n  new Promise(resolve => setTimeout(() => resolve(3), 100))\n];\n\nPromise.allSettled(promises).then(results => console.log(results));\n// Outputs: [\n//   { status: 'fulfilled', value: 1 },\n//   { status: 'rejected', reason: 'Error' },\n//   { status: 'fulfilled', value: 3 }\n// ]\n</code></pre>\n\n<p><code>Promise.race()</code> is commonly used for request timeouts, and <code>Promise.allSettled()</code> is used when you need all results even if some fail.</p>",
-      "task": "<p>Create two <code>async</code> functions: <code>raceWithTimeout</code> and <code>fetchMultipleUrls</code>.</p>\n\n<ol>\n <li><code>raceWithTimeout(url, timeout)</code>:\n <ul>\n <li>Create a timeout Promise that resolves with <code>\"timeout\"</code> after <code>timeout</code> ms.</li>\n <li>Call the provided <code>simulateApiCall</code> helper (which takes 300 ms if the URL contains <code>\"slow\"</code> or <code>\"timeout\"</code>, and 50 ms otherwise).</li>\n <li>Use <code>Promise.race()</code> on both Promises.</li>\n <li>Return <code>\"Data fetched successfully\"</code> if the fetch wins, or <code>\"Request timed out\"</code> if the timeout wins.</li>\n </ul>\n </li>\n <li><code>fetchMultipleUrls(urls)</code>:\n <ul>\n <li>Take an array of URL strings.</li>\n <li>Use <code>Promise.allSettled()</code> to call <code>raceWithTimeout</code> on every URL concurrently with a 200 ms timeout.</li>\n <li>Return an array of objects with <code>url</code> and <code>status</code> properties.</li>\n </ul>\n </li>\n</ol>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string representing an array of URL strings</li>\n</ul>\n\n<p>Example input:</p>\n<pre><code class=\"language-js\">[\"https://api.example.com/fast\", \"https://api.example.com/slow\"]</code></pre>\n\n<p>Expected output:</p>\n<pre><code class=\"language-js\">[{\"url\":\"https://api.example.com/fast\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/slow\",\"status\":\"Request timed out\"}]</code></pre>\n\n<p>The starter code prints the returned array as a JSON string.</p>",
+      "task": "<p>Write <code>raceWithTimeout(url, timeout)</code> using <code>Promise.race()</code> between <code>simulateApiCall(url)</code> and a timeout Promise resolving with <code>\"timeout\"</code> after <code>timeout</code> ms. Return <code>\"Data fetched successfully\"</code> if the fetch wins, or <code>\"Request timed out\"</code> if the timeout wins.</p>",
       "hints": [],
       "starterCodes": {
         "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = JSON.parse(stdinBuffer.toString());\n\n// Helper function to simulate an API call (DO NOT MODIFY)\n// A URL containing \"slow\" or \"timeout\" takes 300 ms; any other URL takes 50 ms.\nfunction simulateApiCall(url) {\n  return new Promise((resolve) => {\n    const delay = url.includes(\"slow\") || url.includes(\"timeout\") ? 300 : 50;\n    setTimeout(() => resolve(`Data from ${url}`), delay);\n  });\n}\n\n// TODO: Implement the raceWithTimeout function here\nasync function raceWithTimeout(url, timeout) {\n  // Write your code here\n}\n\n// TODO: Implement the fetchMultipleUrls function here\nasync function fetchMultipleUrls(urls) {\n  // Write your code here\n}\n\nfetchMultipleUrls(input)\n  .then(results => {\n    console.log(JSON.stringify(results));\n  })\n  .catch(error => {\n    console.error('Error:', error);\n  });\n"
@@ -1279,7 +1359,26 @@
             "inverse": false
           },
           "properties": {}
-        },
+        }
+      ],
+      "questions": []
+    },
+    "batch_all_settled": {
+      "id": "batch_all_settled",
+      "sectionId": "async_javascript",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Concurrent Batching with Promise.allSettled",
+      "body": "<p>JavaScript provides additional combinators alongside <code>Promise.all()</code> for coordinating multiple Promises.</p>\n\n<p><strong>Promise.race()</strong> settles as soon as the first Promise in the iterable fulfills or rejects:</p>\n\n<pre><code class=\"language-js\">\nconst promise1 = new Promise(resolve => setTimeout(() => resolve('First'), 500));\nconst promise2 = new Promise(resolve => setTimeout(() => resolve('Second'), 100));\n\nPromise.race([promise1, promise2]).then(result => console.log(result)); // Outputs: 'Second'\n</code></pre>\n\n<p><strong>Promise.allSettled()</strong> waits for every Promise in the iterable to finish and returns an array describing each outcome, whether fulfilled or rejected:</p>\n\n<pre><code class=\"language-js\">\nconst promises = [\n  Promise.resolve(1),\n  Promise.reject('Error'),\n  new Promise(resolve => setTimeout(() => resolve(3), 100))\n];\n\nPromise.allSettled(promises).then(results => console.log(results));\n// Outputs: [\n//   { status: 'fulfilled', value: 1 },\n//   { status: 'rejected', reason: 'Error' },\n//   { status: 'fulfilled', value: 3 }\n// ]\n</code></pre>\n\n<p><code>Promise.race()</code> is commonly used for request timeouts, and <code>Promise.allSettled()</code> is used when you need all results even if some fail.</p>",
+      "task": "<p>Write <code>fetchMultipleUrls(urls)</code> that uses <code>Promise.allSettled()</code> to call <code>raceWithTimeout(url, 200)</code> on each URL concurrently and returns an array of <code>{ url, status }</code> objects.</p>",
+      "hints": [],
+      "starterCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = JSON.parse(stdinBuffer.toString());\n\n// Helper function to simulate an API call (DO NOT MODIFY)\n// A URL containing \"slow\" or \"timeout\" takes 300 ms; any other URL takes 50 ms.\nfunction simulateApiCall(url) {\n  return new Promise((resolve) => {\n    const delay = url.includes(\"slow\") || url.includes(\"timeout\") ? 300 : 50;\n    setTimeout(() => resolve(`Data from ${url}`), delay);\n  });\n}\n\n// TODO: Implement the raceWithTimeout function here\nasync function raceWithTimeout(url, timeout) {\n  // Write your code here\n}\n\n// TODO: Implement the fetchMultipleUrls function here\nasync function fetchMultipleUrls(urls) {\n  // Write your code here\n}\n\nfetchMultipleUrls(input)\n  .then(results => {\n    console.log(JSON.stringify(results));\n  })\n  .catch(error => {\n    console.error('Error:', error);\n  });\n"
+      },
+      "solutionCodes": {
+        "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = JSON.parse(stdinBuffer.toString());\n\n// Helper function to simulate an API call (DO NOT MODIFY)\n// A URL containing \"slow\" or \"timeout\" takes 300 ms; any other URL takes 50 ms.\nfunction simulateApiCall(url) {\n  return new Promise((resolve) => {\n    const delay = url.includes(\"slow\") || url.includes(\"timeout\") ? 300 : 50;\n    setTimeout(() => resolve(`Data from ${url}`), delay);\n  });\n}\n\nasync function raceWithTimeout(url, timeout) {\n  let timer;\n  const timeoutPromise = new Promise(resolve => {\n    timer = setTimeout(() => resolve(\"timeout\"), timeout);\n  });\n  const fetchPromise = simulateApiCall(url);\n\n  const result = await Promise.race([timeoutPromise, fetchPromise]);\n  clearTimeout(timer);\n  return result === \"timeout\" ? \"Request timed out\" : \"Data fetched successfully\";\n}\n\nasync function fetchMultipleUrls(urls) {\n  const promises = urls.map(url => raceWithTimeout(url, 200));\n  const results = await Promise.allSettled(promises);\n\n  return results.map((result, index) => ({\n    url: urls[index],\n    status: result.status === \"fulfilled\" ? result.value : \"Request failed\"\n  }));\n}\n\nfetchMultipleUrls(input)\n  .then(results => {\n    console.log(JSON.stringify(results));\n  })\n  .catch(error => {\n    console.error('Error:', error);\n  });\n"
+      },
+      "tests": [
         {
           "expected": {
             "type": "string",
@@ -1422,6 +1521,37 @@
       ],
       "questions": []
     },
+    "async_retry_helper": {
+      "id": "async_retry_helper",
+      "sectionId": "async_javascript",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Retry Wrapper for Async Functions",
+      "body": "<p>Transient network errors are handled by wrapping an async operation in a bounded retry loop.</p>",
+      "task": "<p>Write <code>processWithRetry(processFn, maxRetries)</code> that returns an async function calling <code>processFn(data)</code> and retrying up to <code>maxRetries</code> times on error.</p>",
+      "hints": [
+        "Use a for loop from 0 to maxRetries inside a try/catch block and rethrow on the final attempt."
+      ],
+      "starterCodes": {
+        "js": "function processWithRetry(processFn, maxRetries) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function processWithRetry(processFn, maxRetries) {\n  return async (data) => {\n    for (let attempt = 0; attempt <= maxRetries; attempt++) {\n      try {\n        return await processFn(data);\n      } catch (err) {\n        if (attempt === maxRetries) throw err;\n      }\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Returns a wrapper function",
+          "expected": {
+            "type": "string",
+            "value": "function"
+          },
+          "properties": {
+            "code": "typeof processWithRetry(async (x) => x, 2)"
+          }
+        }
+      ],
+      "questions": []
+    },
     "proj_advanced_async": {
       "id": "proj_advanced_async",
       "sectionId": "async_javascript",
@@ -1429,7 +1559,7 @@
       "chapterTitle": "Chapter 4",
       "title": "Proj: Advanced Async",
       "body": "<p>This project combines async iterators, Promise concurrency, and higher-order async functions in a single pipeline:</p>\n\n<pre><code class=\"language-js\">\n// Async iterator for data stream\nasync function* dataStream() {\n  // Simulates incoming data\n}\n\n// Higher-order function for data processing\nconst processWithRetry = (processFn, maxRetries) => async (data) => {\n  // Implements retry logic\n}\n\n// Main application function\nasync function runDataPipeline() {\n  // Uses Promise.race() for timeout\n  // Implements Promise.allSettled() for batch processing\n  // Utilizes for-await-of loop for data stream iteration\n}\n</code></pre>",
-      "task": "<p>Implement an asynchronous data processing pipeline with these three components:</p>\n\n<ol>\n <li>An async generator <code>dataStream</code> that yields random numbers between 1 and 100 with a 1-second delay between each yield.</li>\n <li>A higher-order function <code>processWithRetry(processFn, maxRetries)</code> that returns an async function applying <code>processFn</code> to data and retrying on failure up to <code>maxRetries</code> times.</li>\n <li>A main async function <code>runDataPipeline</code> that:\n <ul>\n <li>Reads data from <code>dataStream</code> using <code>for await...of</code></li>\n <li>Processes items with <code>processWithRetry</code></li>\n <li>Enforces a timeout with <code>Promise.race</code></li>\n <li>Collects batch outcomes with <code>Promise.allSettled</code></li>\n </ul>\n </li>\n</ol>\n\n<p>Input:</p>\n<ul>\n <li>A JSON string with three numbers: <code>[dataPointsCount, maxRetries, timeoutMs]</code></li>\n</ul>\n\n<p>Example input:</p>\n<pre><code class=\"language-js\">[5, 3, 10000]</code></pre>\n\n<p><code>runDataPipeline</code> returns a Promise that resolves with an array of objects, each containing the processed data point and its status (success or failure).</p>",
+      "task": "<p>Build the capstone <code>runDataPipeline([dataPointsCount, maxRetries, timeoutMs])</code> that reads items from <code>dataStream</code> with <code>for await...of</code>, applies <code>processWithRetry</code>, enforces timeouts with <code>Promise.race</code>, and collects results with <code>Promise.allSettled</code>.</p>",
       "hints": [],
       "starterCodes": {
         "js": "const fs = require(\"fs\");\nconst stdinBuffer = fs.readFileSync(0);\nconst input = JSON.parse(stdinBuffer.toString());\n\nconst [dataPoints, maxRetries, timeout] = input;\n\n// Simulates an incoming data stream\nasync function* dataStream() {\n    // TODO: Implement dataStream generator\n}\n\n// Higher-order function for processing with retry\nfunction processWithRetry(processingFunction, maxRetries) {\n    // TODO: Implement processWithRetry function\n}\n\n// Main function to run the data pipeline\nasync function runDataPipeline(dataPoints, maxRetries, timeout) {\n    // TODO: Implement runDataPipeline function\n}\n\n// Example processing function (you can modify this)\nasync function processData(data) {\n    // Simulating processing time and potential failures\n    await new Promise(resolve => setTimeout(resolve, Math.random() * 1000));\n    if (Math.random() < 0.3) throw new Error(\"Processing failed\");\n    return data * 2;\n}\n\n// Run the pipeline and output the result\nrunDataPipeline(dataPoints, maxRetries, timeout)\n    .then(result => console.log(JSON.stringify(result)))\n    .catch(error => console.error(\"Pipeline failed:\", error));"

@@ -146,6 +146,7 @@
   <div class="flex items-center justify-between gap-4 mb-3 shrink-0">
     <button
       type="button"
+      data-sound="tick"
       onclick={onBack}
       class="btn-lingo-neutral text-xs py-1.5 px-3 flex items-center gap-2 cursor-pointer shadow-xs"
     >
@@ -250,7 +251,7 @@
               onclick={() => (showProjectsOnly = true)}
               class={`text-xs font-black px-3.5 py-1.5 rounded-xl border-2 transition-all cursor-pointer flex items-center gap-1.5 ${
                 showProjectsOnly
-                  ? 'bg-emerald-400 border-emerald-600 text-emerald-950 shadow-xs'
+                  ? 'bg-slate-900 border-slate-900 text-white shadow-xs'
                   : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'
               }`}
             >
@@ -310,6 +311,7 @@
                         )}
                         {#if chapterLessons.length > 0}
                           {@const chapterDone = chapterLessons.filter((l) => isCompleted(l.id)).length}
+                          {@const isSeriesProject = chapterLessons.length > 1 && chapterLessons.every((l) => getLessonProjectInfo(l, fullTrack) !== null)}
 
                           <div class="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4">
                             <!-- Chapter Title Header -->
@@ -321,72 +323,141 @@
                                 <h3 class="text-sm font-bold text-ink">
                                   {chapter.title}
                                 </h3>
+                                {#if isSeriesProject}
+                                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-50 border border-amber-300 text-amber-900">
+                                    Series · {chapterLessons.length} steps
+                                  </span>
+                                {/if}
                               </div>
-                              <span class="text-[11px] font-mono font-bold text-slate-500">
+                              <span class="text-[11px] font-mono font-bold {chapterDone === chapterLessons.length ? 'text-emerald-700' : 'text-slate-500'}">
                                 {chapterDone}/{chapterLessons.length}
                               </span>
                             </div>
 
-                            <!-- Lessons Grid for this Chapter -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                              {#each chapterLessons as lesson, lIdx (lesson.id)}
-                                {@const completed = isCompleted(lesson.id)}
-                                {@const assisted = isAssisted(lesson.id)}
-                                {@const projInfo = getLessonProjectInfo(lesson, fullTrack)}
+                            {#if isSeriesProject}
+                              <!-- Connected Series Project Stepper -->
+                              <div class="relative pl-5 space-y-2.5 before:content-[''] before:absolute before:left-[13px] before:top-4 before:bottom-4 before:w-0.5 before:bg-slate-200">
+                                {#each chapterLessons as lesson, lIdx (lesson.id)}
+                                  {@const completed = isCompleted(lesson.id)}
+                                  {@const assisted = isAssisted(lesson.id)}
+                                  {@const projInfo = getLessonProjectInfo(lesson, fullTrack)}
 
-                                <!-- svelte-ignore a11y_click_events_have_key_events -->
-                                <!-- svelte-ignore a11y_no_static_element_interactions -->
-                                <div
-                                  onclick={() => onSelectLesson(trackMeta.id, lesson.id)}
-                                  class={`p-3 rounded-xl border-2 border-b-4 flex items-center justify-between cursor-pointer transition-all active:translate-y-[2px] active:border-b-2 ${
-                                    completed
-                                      ? 'bg-emerald-50 border-emerald-300 border-b-emerald-500 text-emerald-950'
-                                      : projInfo
-                                        ? 'bg-teal-50/80 border-teal-300 border-b-teal-500 hover:border-teal-400 text-teal-950'
-                                        : 'bg-white border-slate-200 border-b-slate-300 hover:border-slate-300 text-ink'
-                                  }`}
-                                >
-                                  <div class="flex items-center gap-2 min-w-0 pr-1.5">
-                                    <div class="shrink-0">
-                                      {#if completed}
-                                        <div class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-[10px] shadow-xs">
-                                          ✓
-                                        </div>
-                                      {:else if projInfo}
-                                        <div class="w-5 h-5 rounded-full border border-teal-600 flex items-center justify-center text-[10px] font-mono font-bold text-white bg-teal-600">
-                                          {lIdx + 1}
-                                        </div>
-                                      {:else}
-                                        <div class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px] font-mono font-bold text-slate-500 bg-slate-50">
-                                          {lIdx + 1}
-                                        </div>
+                                  <!-- svelte-ignore a11y_click_events_have_key_events -->
+                                  <!-- svelte-ignore a11y_no_static_element_interactions -->
+                                  <div
+                                    data-sound="click"
+                                    onclick={() => onSelectLesson(trackMeta.id, lesson.id)}
+                                    class={`relative p-3 rounded-xl border-2 border-b-4 flex items-center justify-between gap-3 cursor-pointer transition-all active:translate-y-[2px] active:border-b-2 ${
+                                      completed
+                                        ? 'bg-emerald-50 border-emerald-300 border-b-emerald-500 text-emerald-950'
+                                        : 'bg-white border-slate-200 border-b-slate-300 hover:border-amber-300 text-ink'
+                                    }`}
+                                  >
+                                    <!-- Step Node on Timeline -->
+                                    <div
+                                      class={`-ml-8 mr-1 w-6 h-6 rounded-full border-2 flex items-center justify-center text-[11px] font-mono font-black shrink-0 z-10 ${
+                                        completed
+                                          ? 'bg-emerald-500 border-emerald-600 text-white'
+                                          : 'bg-white border-slate-300 text-slate-600'
+                                      }`}
+                                    >
+                                      {completed ? '✓' : lIdx + 1}
+                                    </div>
+
+                                    <div class="flex-1 min-w-0 flex items-center gap-2">
+                                      <span class="text-xs sm:text-sm font-bold truncate">
+                                        {lesson.title}
+                                      </span>
+                                      {#if projInfo}
+                                        <span
+                                          class={`px-1.5 py-0.5 rounded text-[9px] font-mono font-black border shrink-0 ${
+                                            completed
+                                              ? 'bg-emerald-100 border-emerald-300 text-emerald-900'
+                                              : 'bg-amber-50 border-amber-300 text-amber-900'
+                                          }`}
+                                        >
+                                          {projInfo.type === 'multi-lesson' ? (projInfo.step ? `Step ${projInfo.step}/${projInfo.totalSteps}` : `Step ${lIdx + 1}`) : 'Capstone'}
+                                        </span>
                                       {/if}
                                     </div>
-                                    <span class="text-xs font-bold truncate">
-                                      {lesson.title}
-                                    </span>
-                                    {#if projInfo}
-                                      <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-black bg-emerald-50 border border-emerald-300 text-emerald-950 shrink-0">
-                                        {projInfo.type === 'multi-lesson' ? (projInfo.step ? `Project (${projInfo.step}/${projInfo.totalSteps})` : 'Project') : 'Capstone'}
-                                      </span>
-                                    {:else if isConceptualReadingLesson(lesson, fullTrack)}
-                                      <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-black bg-blue-50 border border-blue-200 text-blue-900 shrink-0">
-                                        Reading
-                                      </span>
-                                    {/if}
-                                  </div>
 
-                                  <div class="shrink-0 flex items-center gap-1">
-                                    {#if assisted}
-                                      <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-50 border border-amber-300 text-amber-800 font-bold">
-                                        peek
+                                    <div class="shrink-0 flex items-center gap-2">
+                                      {#if assisted}
+                                        <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-50 border border-amber-300 text-amber-800 font-bold">
+                                          peek
+                                        </span>
+                                      {/if}
+                                      <span class="text-[11px] font-mono font-bold {completed ? 'text-emerald-700' : 'text-slate-400'}">
+                                        {completed ? 'Done' : 'Start'}
                                       </span>
-                                    {/if}
-                                    <Play size={11} class="text-slate-400" />
+                                      <Play size={11} class={completed ? 'text-emerald-600' : 'text-slate-400'} />
+                                    </div>
                                   </div>
-                                </div>
-                              {/each}
-                            </div>
+                                {/each}
+                              </div>
+                            {:else}
+                              <!-- Lessons Grid for this Chapter -->
+                              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                                {#each chapterLessons as lesson, lIdx (lesson.id)}
+                                  {@const completed = isCompleted(lesson.id)}
+                                  {@const assisted = isAssisted(lesson.id)}
+                                  {@const projInfo = getLessonProjectInfo(lesson, fullTrack)}
+
+                                  <!-- svelte-ignore a11y_click_events_have_key_events -->
+                                  <!-- svelte-ignore a11y_no_static_element_interactions -->
+                                  <div
+                                    data-sound="click"
+                                    onclick={() => onSelectLesson(trackMeta.id, lesson.id)}
+                                    class={`p-3 rounded-xl border-2 border-b-4 flex items-center justify-between cursor-pointer transition-all active:translate-y-[2px] active:border-b-2 ${
+                                      completed
+                                        ? 'bg-emerald-50 border-emerald-300 border-b-emerald-500 text-emerald-950'
+                                        : 'bg-white border-slate-200 border-b-slate-300 hover:border-slate-300 text-ink'
+                                    }`}
+                                  >
+                                    <div class="flex items-center gap-2 min-w-0 pr-1.5">
+                                      <div class="shrink-0">
+                                        {#if completed}
+                                          <div class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-[10px] shadow-xs">
+                                            ✓
+                                          </div>
+                                        {:else}
+                                          <div class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px] font-mono font-bold text-slate-500 bg-slate-50">
+                                            {lIdx + 1}
+                                          </div>
+                                        {/if}
+                                      </div>
+                                      <span class="text-xs font-bold truncate">
+                                        {lesson.title}
+                                      </span>
+                                      {#if projInfo}
+                                        <span
+                                          class={`px-1.5 py-0.5 rounded text-[9px] font-mono font-black border shrink-0 ${
+                                            completed
+                                              ? 'bg-emerald-100 border-emerald-300 text-emerald-900'
+                                              : 'bg-amber-50 border-amber-300 text-amber-900'
+                                          }`}
+                                        >
+                                          {projInfo.type === 'multi-lesson' ? (projInfo.step ? `Project (${projInfo.step}/${projInfo.totalSteps})` : 'Project') : 'Capstone'}
+                                        </span>
+                                      {:else if isConceptualReadingLesson(lesson, fullTrack)}
+                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-black bg-blue-50 border border-blue-200 text-blue-900 shrink-0">
+                                          Reading
+                                        </span>
+                                      {/if}
+                                    </div>
+
+                                    <div class="shrink-0 flex items-center gap-1">
+                                      {#if assisted}
+                                        <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-50 border border-amber-300 text-amber-800 font-bold">
+                                          peek
+                                        </span>
+                                      {/if}
+                                      <Play size={11} class="text-slate-400" />
+                                    </div>
+                                  </div>
+                                {/each}
+                              </div>
+                            {/if}
                           </div>
                         {/if}
                       {/each}
@@ -402,6 +473,7 @@
                         <!-- svelte-ignore a11y_click_events_have_key_events -->
                         <!-- svelte-ignore a11y_no_static_element_interactions -->
                         <div
+                          data-sound="click"
                           onclick={() => onSelectLesson(trackMeta.id, lesson.id)}
                           class={`p-3 rounded-2xl border-2 border-b-4 flex items-center justify-between cursor-pointer transition-all active:translate-y-[2px] active:border-b-2 ${
                             completed
@@ -425,7 +497,13 @@
                               {lesson.title}
                             </span>
                             {#if projInfo}
-                              <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-black bg-emerald-50 border border-emerald-300 text-emerald-950 shrink-0">
+                              <span
+                                class={`px-1.5 py-0.5 rounded text-[9px] font-mono font-black border shrink-0 ${
+                                  completed
+                                    ? 'bg-emerald-100 border-emerald-300 text-emerald-900'
+                                    : 'bg-amber-50 border-amber-300 text-amber-900'
+                                }`}
+                              >
                                 {projInfo.type === 'multi-lesson' ? (projInfo.step ? `Project (${projInfo.step}/${projInfo.totalSteps})` : 'Project') : 'Capstone'}
                               </span>
                             {:else if isConceptualReadingLesson(lesson, fullTrack)}

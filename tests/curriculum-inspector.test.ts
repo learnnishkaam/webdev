@@ -5,8 +5,8 @@ describe('CurriculumDevInspector', () => {
   it('successfully scans and profiles all curriculum lessons', () => {
     const { profiles, stats } = profileCurriculum();
 
-    expect(profiles.length).toBe(1129);
-    expect(stats.totalLessons).toBe(1129);
+    expect(profiles.length).toBe(1160);
+    expect(stats.totalLessons).toBe(1160);
     expect(stats.totalLevels).toBe(13);
     expect(stats.totalTracks).toBe(53);
 

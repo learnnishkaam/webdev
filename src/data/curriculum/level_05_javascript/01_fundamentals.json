@@ -15,13 +15,12 @@
     {
       "index": 2,
       "title": "Chapter 2",
-      "lessonCount": 5,
+      "lessonCount": 4,
       "lessonIds": [
         "primitive_types",
         "naming_conventions",
-        "empty_variables",
-        "recap__initialize_variables",
-        "constants"
+        "variables_and_constants",
+        "recap__initialize_variables"
       ]
     },
     {
@@ -261,27 +260,27 @@
       ],
       "questions": []
     },
-    "empty_variables": {
-      "id": "empty_variables",
+    "variables_and_constants": {
+      "id": "variables_and_constants",
       "sectionId": "js_fundamentals",
       "chapterIndex": 2,
       "chapterTitle": "Chapter 2",
-      "title": "Empty Variables",
-      "body": "<p>You can declare a variable without assigning a value right away when you plan to set it later.</p><p>Use the <code>let</code> keyword followed by the variable name:</p><pre><code class=\"language-javascript\">let myVariable;</code></pre><p>This creates <code>myVariable</code> without a value. The variable is <strong>uninitialized</strong>.</p><p>Reading an uninitialized variable returns <code>undefined</code>:</p><pre><code class=\"language-javascript\">console.log(myVariable); // Output: undefined</code></pre><p>Assign a value to it later with <code>=</code>:</p><pre><code class=\"language-javascript\">myVariable = 10;\nconsole.log(myVariable); // Output: 10</code></pre>",
-      "task": "<p>Declare two empty variables named <code>a</code> and <code>b</code>.</p>",
+      "title": "Variables & Constants (let vs const)",
+      "body": "<p>You can declare a variable without assigning a value right away when you plan to set it later.</p><p>Use the <code>let</code> keyword followed by the variable name:</p><pre><code class=\"language-javascript\">let myVariable;</code></pre><p>This creates <code>myVariable</code> without a value. The variable is <strong>uninitialized</strong>.</p><p>Reading an uninitialized variable returns <code>undefined</code>:</p><pre><code class=\"language-javascript\">console.log(myVariable); // Output: undefined</code></pre><p>Assign a value to it later with <code>=</code>:</p><pre><code class=\"language-javascript\">myVariable = 10;\nconsole.log(myVariable); // Output: 10</code></pre><p>Use <code>const</code> to create constants whose values stay fixed after assignment.</p><p>Write <code>const</code> just like <code>let</code>, but once you set its value, you <strong>cannot reassign it</strong>:</p><pre><code class=\"language-javascript\">const pi = 3.14;\nconsole.log(pi); // Output: 3.14\n\n// Trying to change pi will cause an error:\npi = 3.14159; // Error: Assignment to constant variable.</code></pre><p>Use <code>const</code> for values that should never change, such as:</p><ul><li>Mathematical constants (<code>pi = 3.14</code>)</li><li>Fixed settings (<code>maxUsers = 100</code>)</li></ul><p>Using <code>const</code> prevents accidental reassignments.</p>",
+      "task": "<p>Declare an uninitialized variable <code>let score;</code> and a constant <code>const MAX_SCORE = 100;</code>, then log <code>MAX_SCORE</code>.</p>",
       "hints": [],
       "starterCodes": {
-        "js": "// Type your code below\n"
+        "js": "// Declare let score and const MAX_SCORE = 100\n"
       },
       "solutionCodes": {
-        "js": "// Type your code below\nlet a;\nlet b;\n"
+        "js": "let score;\nconst MAX_SCORE = 100;\nconsole.log(MAX_SCORE);\n"
       },
       "tests": [
         {
+          "description": "Logs MAX_SCORE constant",
           "expected": {
             "type": "string",
-            "value": "a = undefined, b = undefined\n",
-            "inverse": false
+            "value": "100\n"
           },
           "properties": {}
         }
@@ -310,33 +309,6 @@
           "expected": {
             "type": "base64",
             "value": "ayA9IDg4ClBJID0gMy4xNApuYW1lID0gYm9iCg==",
-            "inverse": false
-          },
-          "properties": {}
-        }
-      ],
-      "questions": []
-    },
-    "constants": {
-      "id": "constants",
-      "sectionId": "js_fundamentals",
-      "chapterIndex": 2,
-      "chapterTitle": "Chapter 2",
-      "title": "Constants",
-      "body": "<p>Use <code>const</code> to create constants whose values stay fixed after assignment.</p><p>Write <code>const</code> just like <code>let</code>, but once you set its value, you <strong>cannot reassign it</strong>:</p><pre><code class=\"language-javascript\">const pi = 3.14;\nconsole.log(pi); // Output: 3.14\n\n// Trying to change pi will cause an error:\npi = 3.14159; // Error: Assignment to constant variable.</code></pre><p>Use <code>const</code> for values that should never change, such as:</p><ul><li>Mathematical constants (<code>pi = 3.14</code>)</li><li>Fixed settings (<code>maxUsers = 100</code>)</li></ul><p>Using <code>const</code> prevents accidental reassignments.</p>",
-      "task": "<p>Initialize a <strong>constant</strong> variable named <code>minSize</code> with the value of <code>50</code></p>",
-      "hints": [],
-      "starterCodes": {
-        "js": "// Type your code below\n\n\n// Don't change the line below\nconsole.log(`minSize = ${minSize}`)"
-      },
-      "solutionCodes": {
-        "js": "const minSize = 50;\n\n// Don't change the line below\nconsole.log(`minSize = ${minSize}`)"
-      },
-      "tests": [
-        {
-          "expected": {
-            "type": "string",
-            "value": "minSize = 50\n",
             "inverse": false
           },
           "properties": {}

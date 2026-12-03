@@ -5,28 +5,104 @@
   "chapters": [
     {
       "index": 1,
-      "title": "Tauri Architecture & Inter-Process Communication",
-      "lessonCount": 2,
+      "title": "Chapter 1",
+      "lessonCount": 4,
       "lessonIds": [
+        "tauri_web_to_desktop_config",
+        "tauri_browser_fallback_edge_case",
         "ipc_calling_rust_with_invoke",
         "handling_tauri_events_and_listeners"
       ]
     },
     {
       "index": 2,
-      "title": "Native OS Capabilities & Security",
-      "lessonCount": 6,
+      "title": "Chapter 2",
+      "lessonCount": 8,
       "lessonIds": [
         "native_filesystem_access_and_dialogs",
         "tauri_security_model_and_permissions",
         "tauri_window_management",
         "tauri_app_state_management",
         "tauri_os_notifications_and_clipboard",
-        "tauri_system_tray_and_menus"
+        "tauri_system_tray_and_menus",
+        "tauri_updater_and_offline_edge_cases",
+        "proj_desktop_wrapper_bridge"
       ]
     }
   ],
   "lessons": {
+    "tauri_web_to_desktop_config": {
+      "id": "tauri_web_to_desktop_config",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Wrapping a Web App with tauri.conf.json",
+      "body": "<p>Tauri 2 turns any web app (Vite, Svelte, React, or plain HTML) into a native desktop app by pointing <code>build.frontendDist</code> at your built <code>dist</code> folder and <code>build.devUrl</code> at your dev server.</p>",
+      "task": "<p>Write <code>createTauriBuildConfig(port, distDir)</code> returning <code>{ devUrl: `http://localhost:${port}`, frontendDist: distDir, beforeBuildCommand: \"npm run build\" }</code>.</p>",
+      "hints": [
+        "Return an object with devUrl, frontendDist, and beforeBuildCommand."
+      ],
+      "starterCodes": {
+        "js": "function createTauriBuildConfig(port, distDir) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createTauriBuildConfig(port, distDir) {\n  return {\n    devUrl: `http://localhost:${port}`,\n    frontendDist: distDir,\n    beforeBuildCommand: \"npm run build\"\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Sets devUrl and frontendDist",
+          "expected": {
+            "type": "string",
+            "value": "http://localhost:5173"
+          },
+          "properties": {
+            "code": "createTauriBuildConfig(5173, \"../dist\").devUrl"
+          }
+        },
+        {
+          "description": "Includes beforeBuildCommand",
+          "expected": {
+            "type": "string",
+            "value": "npm run build"
+          },
+          "properties": {
+            "code": "createTauriBuildConfig(5173, \"../dist\").beforeBuildCommand"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "tauri_browser_fallback_edge_case": {
+      "id": "tauri_browser_fallback_edge_case",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Edge Case: Browser Fallback When Not in Tauri",
+      "body": "<p>When the same codebase runs in both Tauri desktop and a standard web browser, <code>window.__TAURI_INTERNALS__</code> is undefined in the browser. Always guard native calls with a fallback.</p>",
+      "task": "<p>Write <code>safeInvoke(internals, cmd, fallbackValue)</code> that calls <code>internals.invoke(cmd)</code> when <code>internals</code> is truthy, or returns <code>fallbackValue</code> in a browser.</p>",
+      "hints": [
+        "Check if (!internals) return fallbackValue; otherwise return internals.invoke(cmd)."
+      ],
+      "starterCodes": {
+        "js": "function safeInvoke(internals, cmd, fallbackValue) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function safeInvoke(internals, cmd, fallbackValue) {\n  if (!internals) return fallbackValue;\n  return internals.invoke(cmd);\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Returns fallbackValue when internals is null",
+          "expected": {
+            "type": "string",
+            "value": "web-fallback"
+          },
+          "properties": {
+            "code": "safeInvoke(null, \"get_version\", \"web-fallback\")"
+          }
+        }
+      ],
+      "questions": []
+    },
     "ipc_calling_rust_with_invoke": {
       "id": "ipc_calling_rust_with_invoke",
       "sectionId": "tauri2_desktop_bridge",
@@ -280,6 +356,98 @@
       "sectionId": "tauri2_desktop_bridge",
       "chapterIndex": 2,
       "chapterTitle": "Native OS Capabilities & Security"
+    },
+    "tauri_updater_and_offline_edge_cases": {
+      "id": "tauri_updater_and_offline_edge_cases",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Edge Case: Updater 404 & Offline Resilience",
+      "body": "<p>Auto-updaters must handle offline networks or missing release manifests (HTTP 404) gracefully without blocking app startup, and back up user progress before restarting.</p>",
+      "task": "<p>Write <code>isMissingManifestError(message)</code> returning <code>true</code> when <code>message</code> contains <code>\"404\"</code> or <code>\"not found\"</code> (case-insensitive), and <code>false</code> otherwise.</p>",
+      "hints": [
+        "Test /404|not found/i against message."
+      ],
+      "starterCodes": {
+        "js": "function isMissingManifestError(message) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function isMissingManifestError(message) {\n  return /404|not found/i.test(String(message || \"\"));\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Detects 404 manifest errors",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "isMissingManifestError(\"HTTP 404 Not Found\")"
+          }
+        },
+        {
+          "description": "Returns false for other errors",
+          "expected": {
+            "type": "boolean",
+            "value": false
+          },
+          "properties": {
+            "code": "isMissingManifestError(\"Invalid signature\")"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "proj_desktop_wrapper_bridge": {
+      "id": "proj_desktop_wrapper_bridge",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Proj: Web-to-Desktop Bridge",
+      "body": "<p>Build a unified bridge that wraps native Tauri window controls and falls back cleanly when running on the web.</p>",
+      "task": "<p>Write <code>createDesktopBridge(internals)</code> returning <code>{ isDesktop(), minimize(), close() }</code>. <code>isDesktop()</code> returns <code>Boolean(internals)</code>; <code>minimize()</code> and <code>close()</code> invoke <code>\"plugin:window|minimize\"</code> and <code>\"plugin:window|close\"</code> when in desktop mode, or return <code>false</code> in browser mode.</p>",
+      "hints": [
+        "Check if (!internals) return false; inside minimize and close."
+      ],
+      "starterCodes": {
+        "js": "function createDesktopBridge(internals) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createDesktopBridge(internals) {\n  return {\n    isDesktop() { return Boolean(internals); },\n    minimize() {\n      if (!internals) return false;\n      return internals.invoke(\"plugin:window|minimize\");\n    },\n    close() {\n      if (!internals) return false;\n      return internals.invoke(\"plugin:window|close\");\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Reports isDesktop() false in browser mode",
+          "expected": {
+            "type": "boolean",
+            "value": false
+          },
+          "properties": {
+            "code": "createDesktopBridge(null).isDesktop()"
+          }
+        },
+        {
+          "description": "Returns false safely when minimize() runs in browser",
+          "expected": {
+            "type": "boolean",
+            "value": false
+          },
+          "properties": {
+            "code": "createDesktopBridge(null).minimize()"
+          }
+        },
+        {
+          "description": "Reports isDesktop() true when internals exist",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "createDesktopBridge({ invoke: Boolean }).isDesktop()"
+          }
+        }
+      ],
+      "questions": []
     }
   }
 }

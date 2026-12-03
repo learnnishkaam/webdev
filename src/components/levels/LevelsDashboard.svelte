@@ -128,6 +128,7 @@
       <!-- svelte-ignore a11y_click_events_have_key_events -->
       <!-- svelte-ignore a11y_no_static_element_interactions -->
       <div
+        data-sound="click"
         onclick={() => onSelectLevel(lvl.id)}
         class="dashboard-level-card card-lingo p-6 flex flex-col justify-between hover:-translate-y-1 cursor-pointer transition-all relative overflow-hidden bg-surface border-2 border-slate-200"
       >

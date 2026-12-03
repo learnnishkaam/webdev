@@ -34,9 +34,11 @@
     {
       "index": 4,
       "title": "Chapter 4",
-      "lessonCount": 1,
+      "lessonCount": 3,
       "lessonIds": [
-        "keyframe_animations"
+        "keyframe_animations",
+        "cubic_bezier_easing",
+        "proj_pulse_notification_badge"
       ]
     }
   ],
@@ -614,6 +616,80 @@
         }
       ],
       "questions": []
+    },
+    "cubic_bezier_easing": {
+      "id": "cubic_bezier_easing",
+      "sectionId": "css_animations",
+      "title": "Custom Easing with cubic-bezier",
+      "body": "<p><code>cubic-bezier(x1, y1, x2, y2)</code> defines custom acceleration curves, and <code>animation-fill-mode: forwards</code> retains the final keyframe state.</p>",
+      "task": "<p>Set <code>transition-property: transform</code>, <code>transition-duration: 0.3s</code>, and <code>transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1)</code> on <code>.card</code>.</p>",
+      "hints": [
+        "Use transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"card\">Hover</div>",
+        "css": ".card {\n  /* Write CSS here */\n}\n"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"card\">Hover</div>",
+        "css": ".card {\n  transition-property: transform;\n  transition-duration: 0.3s;\n  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Sets transition-duration to 0.3s",
+          "expected": {
+            "type": "string",
+            "value": "0.3s",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "card",
+            "attr": "transition-duration"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4"
+    },
+    "proj_pulse_notification_badge": {
+      "id": "proj_pulse_notification_badge",
+      "sectionId": "css_animations",
+      "title": "Proj: Pulsing Notification Badge",
+      "body": "<p>Create an accessible pulsing badge using <code>@keyframes</code> and <code>prefers-reduced-motion</code>.</p>",
+      "task": "<p>Define <code>@keyframes pulse</code> scaling from <code>1</code> to <code>1.15</code>, apply <code>animation: pulse 1.5s infinite</code> to <code>.badge</code>, and disable animation inside <code>@media (prefers-reduced-motion: reduce)</code>.</p>",
+      "hints": [
+        "Use @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }."
+      ],
+      "starterCodes": {
+        "html": "<span class=\"badge\">3</span>",
+        "css": "/* Define @keyframes pulse and .badge */\n"
+      },
+      "solutionCodes": {
+        "html": "<span class=\"badge\">3</span>",
+        "css": "@keyframes pulse {\n  0%, 100% { transform: scale(1); }\n  50% { transform: scale(1.15); }\n}\n.badge {\n  display: inline-block;\n  animation: pulse 1.5s infinite;\n}\n@media (prefers-reduced-motion: reduce) {\n  .badge { animation: none; }\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Applies pulse animation name to .badge",
+          "expected": {
+            "type": "string",
+            "value": "pulse",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "badge",
+            "attr": "animation-name"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4"
     }
   }
 }

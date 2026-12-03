@@ -1,0 +1,31 @@
+import type { Completion } from '@codemirror/autocomplete';
+
+export const JS_WEB_API_COMPLETIONS: Completion[] = [
+  { label: 'console', type: 'variable', info: 'Browser console object' },
+  { label: 'console.log', type: 'function', apply: 'console.log()', info: 'Log output to console' },
+  { label: 'console.warn', type: 'function', apply: 'console.warn()', info: 'Log warning to console' },
+  { label: 'console.error', type: 'function', apply: 'console.error()', info: 'Log error to console' },
+  { label: 'document', type: 'variable', info: 'DOM Document' },
+  { label: 'document.querySelector', type: 'function', apply: 'document.querySelector("")', info: 'Select first matching element' },
+  { label: 'document.querySelectorAll', type: 'function', apply: 'document.querySelectorAll("")', info: 'Select all matching elements' },
+  { label: 'document.getElementById', type: 'function', apply: 'document.getElementById("")', info: 'Get element by ID' },
+  { label: 'document.createElement', type: 'function', apply: 'document.createElement("")', info: 'Create a new DOM element' },
+  { label: 'addEventListener', type: 'method', apply: 'addEventListener("", () => {})', info: 'Attach an event listener' },
+  { label: 'classList.add', type: 'method', apply: 'classList.add("")', info: 'Add CSS class' },
+  { label: 'classList.remove', type: 'method', apply: 'classList.remove("")', info: 'Remove CSS class' },
+  { label: 'classList.toggle', type: 'method', apply: 'classList.toggle("")', info: 'Toggle CSS class' },
+  { label: 'textContent', type: 'property', info: 'Element text content' },
+  { label: 'innerHTML', type: 'property', info: 'Element inner HTML' },
+  { label: 'window', type: 'variable', info: 'Global window object' },
+  { label: 'localStorage.getItem', type: 'function', apply: 'localStorage.getItem("")', info: 'Read from localStorage' },
+  { label: 'localStorage.setItem', type: 'function', apply: 'localStorage.setItem("", "")', info: 'Write to localStorage' },
+  { label: 'fetch', type: 'function', apply: 'fetch("")', info: 'Fetch a network resource' },
+  { label: 'JSON.stringify', type: 'function', apply: 'JSON.stringify()', info: 'Serialize value to JSON' },
+  { label: 'JSON.parse', type: 'function', apply: 'JSON.parse()', info: 'Parse JSON string' },
+  { label: 'setTimeout', type: 'function', apply: 'setTimeout(() => {}, 1000)', info: 'Run callback after delay' },
+  { label: 'setInterval', type: 'function', apply: 'setInterval(() => {}, 1000)', info: 'Run callback repeatedly' },
+  { label: 'Math.floor', type: 'function', apply: 'Math.floor()', info: 'Round down to integer' },
+  { label: 'Math.random', type: 'function', apply: 'Math.random()', info: 'Random number in [0, 1)' },
+  { label: 'Array.from', type: 'function', apply: 'Array.from()', info: 'Create array from iterable' },
+  { label: 'Promise.all', type: 'function', apply: 'Promise.all([])', info: 'Await multiple promises' }
+];

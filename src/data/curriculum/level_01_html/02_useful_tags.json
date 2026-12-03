@@ -69,10 +69,13 @@
     {
       "index": 7,
       "title": "Chapter 7",
-      "lessonCount": 2,
+      "lessonCount": 5,
       "lessonIds": [
         "web_skills_showdown",
-        "movie_rating_form"
+        "movie_rating_form",
+        "figure_and_figcaption",
+        "dialog_and_time_tags",
+        "proj_semantic_article_html"
       ]
     }
   ],
@@ -977,6 +980,147 @@
           "description": "Video width is 320"
         }
       ]
+    },
+    "figure_and_figcaption": {
+      "id": "figure_and_figcaption",
+      "sectionId": "cool_tags",
+      "title": "Figures & Captions (<figure>, <figcaption>)",
+      "body": "<p>Wrap self-contained media or diagrams in <code>&lt;figure&gt;</code> and pair them with a descriptive <code>&lt;figcaption&gt;</code>.</p>",
+      "task": "<p>Create a <code>&lt;figure&gt;</code> containing an <code>&lt;img src=\"chart.png\" alt=\"Sales chart\" /&gt;</code> and a <code>&lt;figcaption&gt;</code> with text.</p>",
+      "hints": [
+        "Place both <img> and <figcaption> inside <figure>."
+      ],
+      "starterCodes": {
+        "html": "<!-- Add <figure> with <img> and <figcaption> -->\n"
+      },
+      "solutionCodes": {
+        "html": "<figure>\n  <img src=\"chart.png\" alt=\"Sales chart\" />\n  <figcaption>Quarterly growth</figcaption>\n</figure>\n"
+      },
+      "tests": [
+        {
+          "description": "Includes <figure> element",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "tag",
+            "byValue": "figure"
+          }
+        },
+        {
+          "description": "Includes <figcaption> element",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "tag",
+            "byValue": "figcaption"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7"
+    },
+    "dialog_and_time_tags": {
+      "id": "dialog_and_time_tags",
+      "sectionId": "cool_tags",
+      "title": "Native Modals & Dates (<dialog>, <time>)",
+      "body": "<p><code>&lt;dialog&gt;</code> provides native modal semantics and <code>&lt;time datetime=\"...\"&gt;</code> marks machine-readable dates.</p>",
+      "task": "<p>Add a <code>&lt;time datetime=\"2026-12-04\"&gt;Dec 4, 2026&lt;/time&gt;</code> and a <code>&lt;dialog open&gt;Notice&lt;/dialog&gt;</code>.</p>",
+      "hints": [
+        "Include both <time datetime=\"...\"> and <dialog open>."
+      ],
+      "starterCodes": {
+        "html": "<!-- Add <time> and <dialog> -->\n"
+      },
+      "solutionCodes": {
+        "html": "<time datetime=\"2026-12-04\">Dec 4, 2026</time>\n<dialog open>Notice</dialog>\n"
+      },
+      "tests": [
+        {
+          "description": "Includes <time> element",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "tag",
+            "byValue": "time"
+          }
+        },
+        {
+          "description": "Includes <dialog> element",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "tag",
+            "byValue": "dialog"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7"
+    },
+    "proj_semantic_article_html": {
+      "id": "proj_semantic_article_html",
+      "sectionId": "cool_tags",
+      "title": "Proj: Semantic Article Page",
+      "body": "<p>Combine semantic HTML5 elements into a complete, accessible article layout.</p>",
+      "task": "<p>Build an <code>&lt;article&gt;</code> containing an <code>&lt;h1&gt;</code>, a <code>&lt;time&gt;</code>, a <code>&lt;figure&gt;</code> with <code>&lt;figcaption&gt;</code>, and a <code>&lt;details&gt;</code> block with <code>&lt;summary&gt;</code>.</p>",
+      "hints": [
+        "Nest h1, time, figure > figcaption, and details > summary inside <article>."
+      ],
+      "starterCodes": {
+        "html": "<article>\n  <!-- Build semantic article -->\n</article>\n"
+      },
+      "solutionCodes": {
+        "html": "<article>\n  <h1>Web Standards</h1>\n  <time datetime=\"2026-12-04\">Dec 4, 2026</time>\n  <figure>\n    <img src=\"diagram.png\" alt=\"DOM Tree\" />\n    <figcaption>DOM hierarchy</figcaption>\n  </figure>\n  <details>\n    <summary>References</summary>\n    <p>HTML Living Standard</p>\n  </details>\n</article>\n"
+      },
+      "tests": [
+        {
+          "description": "Includes <article> element",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "tag",
+            "byValue": "article"
+          }
+        },
+        {
+          "description": "Includes <figure> and <details>",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "tag",
+            "byValue": "details"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7"
     }
   }
 }

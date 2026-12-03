@@ -120,13 +120,14 @@
     {
       "index": 11,
       "title": "Chapter 11",
-      "lessonCount": 5,
+      "lessonCount": 6,
       "lessonIds": [
         "dashboard_shell",
         "dashboard_metrics",
         "dashboard_layout",
         "dashboard_controls",
-        "responsive_dashboard"
+        "responsive_dashboard",
+        "proj_tailwind_feature_card"
       ]
     }
   ],
@@ -14247,6 +14248,37 @@
         }
       ],
       "questions": []
+    },
+    "proj_tailwind_feature_card": {
+      "id": "proj_tailwind_feature_card",
+      "sectionId": "tailwind_fundamentals",
+      "title": "Proj: Tailwind Feature Card",
+      "body": "<p>Combine Tailwind spacing, rounded corners, borders, and hover elevation utilities into a clean feature card.</p>",
+      "task": "<p>Add Tailwind classes <code>p-6</code>, <code>rounded-2xl</code>, <code>border</code>, and <code>bg-white</code> to the <code>&lt;article&gt;</code> element.</p>",
+      "hints": [
+        "Set class=\"p-6 rounded-2xl border bg-white\" on <article>."
+      ],
+      "starterCodes": {
+        "html": "<article class=\"\"><h3>Fast Builds</h3><p>Instant feedback loop.</p></article>"
+      },
+      "solutionCodes": {
+        "html": "<article class=\"p-6 rounded-2xl border bg-white\"><h3>Fast Builds</h3><p>Instant feedback loop.</p></article>"
+      },
+      "tests": [
+        {
+          "description": "Applies p-6 and rounded-2xl classes",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "document.querySelector(\"article\").classList.contains(\"p-6\") && document.querySelector(\"article\").classList.contains(\"rounded-2xl\")"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 11,
+      "chapterTitle": "Chapter 11"
     }
   }
 }

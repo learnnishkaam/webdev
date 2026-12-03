@@ -8,7 +8,11 @@
     ExternalLink,
     Monitor,
     Tablet,
-    Smartphone
+    Smartphone,
+    Terminal,
+    Trash2,
+    ChevronUp,
+    ChevronDown
   } from '@lucide/svelte';
 
   interface BrowserPreviewProps {
@@ -17,6 +21,7 @@
     js?: string;
     defaultTitle?: string;
     refreshKey?: number;
+    autoOpenConsole?: boolean;
   }
 
   let {
@@ -24,7 +29,8 @@
     css = '',
     js = '',
     defaultTitle = 'index.html',
-    refreshKey = 0
+    refreshKey = 0,
+    autoOpenConsole = false
   }: BrowserPreviewProps = $props();
 
   type ViewportMode = 'responsive' | 'tablet' | 'mobile';
@@ -40,6 +46,18 @@
   let currentBlobUrl = $state<string | null>(null);
   let stageEl = $state<HTMLDivElement | null>(null);
   let stageWidth = $state(0);
+
+  interface ConsoleEntry {
+    id: number;
+    level: 'log' | 'warn' | 'error' | 'info';
+    text: string;
+    timestamp: string;
+  }
+
+  let consoleEntries = $state<ConsoleEntry[]>([]);
+  let isConsoleOpen = $state(false);
+  let nextConsoleId = 1;
+  let errorCount = $derived(consoleEntries.filter((e) => e.level === 'error').length);
 
   let targetWidth = $derived(viewport === 'responsive' ? 0 : VIEWPORT_WIDTHS[viewport]);
 
@@ -74,7 +92,30 @@
     const userStyles = c ? '<st' + 'yle id="user-styles">' + c + '</st' + 'yle>' : '';
     const baseStyles = '<st' + 'yle id="base-styles">' + defaultStyles + '</st' + 'yle>';
     const safeJs = protectLoops(j || '');
-    const modalShim = '<scr' + 'ipt>window.alert = function(m){console.log("[Preview alert]:", m);}; window.confirm = function(){return false;}; window.prompt = function(){return null;};</scr' + 'ipt>';
+
+    const modalShim = '<scr' + 'ipt>'
+      + 'window.alert = function(m){console.log("[Preview alert]:", m);};'
+      + 'window.confirm = function(){return false;};'
+      + 'window.prompt = function(){return null;};'
+      + '(function(){'
+      + 'function fmt(a){try{if(a instanceof Error)return a.stack||a.message;if(typeof a==="object"&&a!==null)return JSON.stringify(a);return String(a);}catch(_){return String(a);}}'
+      + '["log","warn","error","info"].forEach(function(lvl){'
+      + 'var orig=console[lvl];'
+      + 'console[lvl]=function(){'
+      + 'var args=Array.prototype.slice.call(arguments).map(fmt).join(" ");'
+      + 'try{window.parent.postMessage({source:"webdev-preview-console",level:lvl,text:args},"*");}catch(_){}'
+      + 'if(orig)orig.apply(console,arguments);'
+      + '};'
+      + '});'
+      + 'window.addEventListener("error",function(ev){'
+      + 'try{window.parent.postMessage({source:"webdev-preview-console",level:"error",text:(ev.message||"Runtime Error")+(ev.lineno?" (line "+ev.lineno+")":"")},"*");}catch(_){}'
+      + '});'
+      + 'window.addEventListener("unhandledrejection",function(ev){'
+      + 'try{window.parent.postMessage({source:"webdev-preview-console",level:"error",text:"Unhandled Promise Rejection: "+fmt(ev.reason)},"*");}catch(_){}'
+      + '});'
+      + '})();'
+      + '</scr' + 'ipt>';
+
     const scriptBlock = j ? '<scr' + 'ipt>try { ' + safeJs + ' } catch(e) { console.error("[Preview Error]:", e); }</scr' + 'ipt>' : '';
 
     // If user provided a complete document with <html> or <!DOCTYPE html>
@@ -117,24 +158,44 @@
 </html>`;
   }
 
-  function compilePreview() {
+  let lastRefreshKey = -1;
+  let lastCompiledSignature = '';
+
+  function runCompile(force = false) {
+    const signature = `${html}\0${css}\0${js}\0${refreshKey}`;
+
+    if (!force && signature === lastCompiledSignature) {
+      return;
+    }
+
+    lastCompiledSignature = signature;
+    consoleEntries = [];
+    const doc = buildFullDocument(html, css, js);
+    srcdocContent = `${doc}\n<!-- run:${refreshKey} -->`;
+
+    // Update Blob URL for high-capacity / cross-context playgrounds
+    if (currentBlobUrl) {
+      URL.revokeObjectURL(currentBlobUrl);
+    }
+
+    try {
+      const blob = new Blob([doc], { type: 'text/html' });
+      currentBlobUrl = URL.createObjectURL(blob);
+    } catch (err) {
+      console.error('Blob URL creation error:', err);
+    }
+  }
+
+  function compilePreview(immediate = false) {
     clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => {
-      const doc = buildFullDocument(html, css, js);
-      srcdocContent = doc;
 
-      // Update Blob URL for high-capacity / cross-context playgrounds
-      if (currentBlobUrl) {
-        URL.revokeObjectURL(currentBlobUrl);
-      }
+    if (immediate) {
+      runCompile(true);
 
-      try {
-        const blob = new Blob([doc], { type: 'text/html' });
-        currentBlobUrl = URL.createObjectURL(blob);
-      } catch (err) {
-        console.error('Blob URL creation error:', err);
-      }
-    }, 200);
+      return;
+    }
+
+    debounceTimer = setTimeout(() => runCompile(false), 80);
   }
 
   // React to prop changes
@@ -143,8 +204,16 @@
     const _h = html;
     const _c = css;
     const _j = js;
-    const _r = refreshKey;
-    compilePreview();
+    const currentRefresh = refreshKey;
+    const signature = `${_h}\0${_c}\0${_j}\0${currentRefresh}`;
+
+    if (signature === lastCompiledSignature) {
+      return;
+    }
+
+    const isExplicitRun = lastRefreshKey !== currentRefresh;
+    lastRefreshKey = currentRefresh;
+    compilePreview(isExplicitRun);
   });
 
   onMount(() => {
@@ -160,7 +229,32 @@
 
     ro.observe(stageEl);
 
-    return () => ro.disconnect();
+    const handleConsoleMessage = (event: MessageEvent) => {
+      const data = event.data;
+
+      if (!data || data.source !== 'webdev-preview-console') return;
+
+      const level: ConsoleEntry['level'] =
+        data.level === 'warn' || data.level === 'error' || data.level === 'info' ? data.level : 'log';
+
+      const now = new Date();
+      const timestamp = now.toTimeString().slice(0, 8);
+      consoleEntries = [
+        ...consoleEntries.slice(-99),
+        { id: nextConsoleId++, level, text: String(data.text ?? ''), timestamp }
+      ];
+
+      if (autoOpenConsole && !isConsoleOpen) {
+        isConsoleOpen = true;
+      }
+    };
+
+    window.addEventListener('message', handleConsoleMessage);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('message', handleConsoleMessage);
+    };
   });
 
   function reloadPreview() {
@@ -317,6 +411,70 @@
             class="w-full h-full border-0 bg-white"
           ></iframe>
         </div>
+      </div>
+    {/if}
+  </div>
+
+  <!-- Collapsible Preview Console -->
+  <div class="border-t border-slate-200 dark:border-slate-700 bg-slate-900 text-slate-200 shrink-0 select-text">
+    <div class="h-8 px-3 flex items-center justify-between bg-slate-800/90">
+      <button
+        type="button"
+        onclick={() => (isConsoleOpen = !isConsoleOpen)}
+        class="flex items-center gap-2 text-xs font-mono font-bold text-slate-300 hover:text-white cursor-pointer transition-colors"
+      >
+        <Terminal size={13} class="text-slate-400" />
+        <span>Console</span>
+        {#if consoleEntries.length > 0}
+          <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-700 text-slate-200">
+            {consoleEntries.length}
+          </span>
+        {/if}
+        {#if errorCount > 0}
+          <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-red-600 text-white">
+            {errorCount} {errorCount === 1 ? 'error' : 'errors'}
+          </span>
+        {/if}
+        {#if isConsoleOpen}
+          <ChevronDown size={13} class="text-slate-400" />
+        {:else}
+          <ChevronUp size={13} class="text-slate-400" />
+        {/if}
+      </button>
+
+      {#if isConsoleOpen && consoleEntries.length > 0}
+        <button
+          type="button"
+          onclick={() => (consoleEntries = [])}
+          class="flex items-center gap-1 text-[11px] font-mono text-slate-400 hover:text-white cursor-pointer transition-colors"
+          title="Clear console"
+        >
+          <Trash2 size={12} />
+          <span>Clear</span>
+        </button>
+      {/if}
+    </div>
+
+    {#if isConsoleOpen}
+      <div class="max-h-40 overflow-y-auto px-3 py-2 font-mono text-xs space-y-1 bg-slate-950">
+        {#if consoleEntries.length === 0}
+          <div class="text-slate-500 italic py-1">No console output yet. Use console.log() in your JS to inspect values.</div>
+        {:else}
+          {#each consoleEntries as entry (entry.id)}
+            <div
+              class={`flex items-start gap-2 px-2 py-1 rounded ${
+                entry.level === 'error'
+                  ? 'bg-red-950/60 text-red-300 border-l-2 border-red-500'
+                  : entry.level === 'warn'
+                    ? 'bg-amber-950/50 text-amber-300 border-l-2 border-amber-500'
+                    : 'text-slate-200'
+              }`}
+            >
+              <span class="text-[10px] text-slate-500 shrink-0 mt-0.5">{entry.timestamp}</span>
+              <span class="whitespace-pre-wrap break-all">{entry.text}</span>
+            </div>
+          {/each}
+        {/if}
       </div>
     {/if}
   </div>

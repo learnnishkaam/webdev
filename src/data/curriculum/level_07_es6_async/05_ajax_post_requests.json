@@ -6,46 +6,78 @@
     {
       "index": 1,
       "title": "Modern Fetch API & Mutations",
-      "lessonCount": 4,
+      "lessonCount": 5,
       "lessonIds": [
-        "fetch_post_json_payload",
-        "fetch_post_form_data",
+        "fetch_get_and_query",
+        "fetch_post_payloads",
         "fetch_error_handling",
-        "fetch_put_and_delete"
+        "fetch_put_and_delete",
+        "proj_crud_api_client"
       ]
     }
   ],
   "lessons": {
-    "fetch_post_json_payload": {
-      "id": "fetch_post_json_payload",
-      "sectionId": "ajax_post_requests",
+    "fetch_get_and_query": {
+      "id": "fetch_get_and_query",
+      "sectionId": "ajax_post",
       "chapterIndex": 1,
-      "chapterTitle": "Chapter 1",
-      "title": "Sending JSON with fetch POST",
-      "body": "<p>The POST method submits data to a web server. The client sends the data in the HTTP request body as a single unit, followed by an end-of-line marker.</p><p>Common uses include creating and updating server resources, sending data from one user action (like a payment) to another (like creating an order), and updating database records.</p>\n<p>An AJAX request has four common parts:</p><ul><li><code>type</code>: The HTTP method for the request.</li><li><code>url</code>: The target endpoint for the request.</li><li><code>data</code>: The payload you send with the request.</li><li><code>success</code>: A callback function that runs if the request succeeds.</li></ul><pre><code class=\"language-javascript\">$.ajax({\n  type: \"POST\",\n  url: url,\n  data: data,\n  success: success,\n});\n</code></pre>\n<p>Use <code>fetch(url, options)</code> with <code>method: 'POST'</code>, a <code>Content-Type: application/json</code> header, and <code>JSON.stringify(body)</code> to send data to an API.</p>",
-      "task": "Write buildPostOptions(payload) that returns a fetch options object with method 'POST', Content-Type 'application/json', and JSON-stringified body.",
+      "chapterTitle": "Modern Fetch API & Mutations",
+      "title": "Building GET Requests & Query Strings",
+      "body": "<p>Use <code>URLSearchParams</code> to build safe query strings for <code>fetch()</code> GET requests.</p><pre><code class=\"language-js\">const qs = new URLSearchParams({ page: \"1\", q: \"js\" }).toString();\nconst url = `/api/items?${qs}`;</code></pre>",
+      "task": "<p>Write <code>buildGetUrl(baseUrl, params)</code> that appends serialized <code>URLSearchParams</code> from <code>params</code> to <code>baseUrl</code> using <code>?</code>.</p>",
       "hints": [
-        "Return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }"
+        "Create new URLSearchParams(params).toString() and return `${baseUrl}?${query}`."
       ],
       "starterCodes": {
-        "js": "function buildPostOptions(payload) {\n  \n}"
+        "js": "function buildGetUrl(baseUrl, params) {\n  // Write code here\n}\n"
       },
       "solutionCodes": {
-        "js": "function buildPostOptions(payload) {\n  return {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(payload)\n  };\n}"
+        "js": "function buildGetUrl(baseUrl, params) {\n  const query = new URLSearchParams(params).toString();\n  return query ? `${baseUrl}?${query}` : baseUrl;\n}\n"
       },
       "tests": [
         {
-          "description": "Sets POST method in fetch options",
+          "description": "Serializes query parameters onto base URL",
           "expected": {
             "type": "string",
-            "value": "POST"
+            "value": "https://api.dev/posts?page=2&tag=async"
           },
           "properties": {
-            "code": "buildPostOptions({ title: \"Hi\" }).method"
+            "code": "buildGetUrl(\"https://api.dev/posts\", { page: \"2\", tag: \"async\" })"
           }
         },
         {
-          "description": "Serializes payload to JSON body",
+          "description": "Returns baseUrl unchanged when params are empty",
+          "expected": {
+            "type": "string",
+            "value": "https://api.dev/posts"
+          },
+          "properties": {
+            "code": "buildGetUrl(\"https://api.dev/posts\", {})"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "fetch_post_payloads": {
+      "id": "fetch_post_payloads",
+      "sectionId": "ajax_post",
+      "chapterIndex": 1,
+      "chapterTitle": "Modern Fetch API & Mutations",
+      "title": "Sending JSON & FormData with POST",
+      "body": "<p><code>fetch()</code> supports both JSON payloads (with <code>Content-Type: application/json</code>) and multipart <code>FormData</code> bodies for POST requests.</p>",
+      "task": "<p>Write <code>buildPostOptions(payload)</code> returning <code>{ method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify(payload) }</code>, and <code>buildFormRequest(name, email)</code> returning <code>{ method: \"POST\", body: formData }</code> with <code>name</code> and <code>email</code> appended.</p>",
+      "hints": [
+        "Set Content-Type to application/json for JSON, and let the browser set headers for FormData."
+      ],
+      "starterCodes": {
+        "js": "function buildPostOptions(payload) {\n  // Write code here\n}\n\nfunction buildFormRequest(name, email) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildPostOptions(payload) {\n  return {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(payload)\n  };\n}\n\nfunction buildFormRequest(name, email) {\n  const formData = new FormData();\n  formData.append(\"name\", name);\n  formData.append(\"email\", email);\n  return { method: \"POST\", body: formData };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Sets POST method and JSON body",
           "expected": {
             "type": "string",
             "value": "{\"title\":\"Hi\"}"
@@ -53,39 +85,19 @@
           "properties": {
             "code": "buildPostOptions({ title: \"Hi\" }).body"
           }
+        },
+        {
+          "description": "Creates FormData request with name and email",
+          "expected": {
+            "type": "string",
+            "value": "Ada"
+          },
+          "properties": {
+            "code": "buildFormRequest(\"Ada\", \"ada@dev.io\").body.get(\"name\")"
+          }
         }
       ],
       "questions": []
-    },
-    "fetch_post_form_data": {
-      "id": "fetch_post_form_data",
-      "sectionId": "ajax_post",
-      "chapterIndex": 1,
-      "chapterTitle": "Modern Fetch API & Mutations",
-      "title": "Sending FormData with fetch POST",
-      "body": "<p>When submitting forms or uploading files, pass a <code>FormData</code> instance directly as the <code>body</code> of <code>fetch()</code>. The browser automatically sets the multipart <code>Content-Type</code> boundary.</p>",
-      "task": "<p>Write <code>buildFormRequest(name, email)</code> that creates a <code>FormData</code> object with <code>name</code> and <code>email</code> fields and returns <code>{ method: \"POST\", body: formData }</code>.</p>",
-      "hints": [
-        "Use const formData = new FormData(); formData.append(\"name\", name);"
-      ],
-      "starterCodes": {
-        "js": "function buildFormRequest(name, email) {\n  \n}"
-      },
-      "solutionCodes": {
-        "js": "function buildFormRequest(name, email) {\n  const formData = new FormData();\n  formData.append(\"name\", name);\n  formData.append(\"email\", email);\n  return { method: \"POST\", body: formData };\n}"
-      },
-      "tests": [
-        {
-          "description": "Sets method to POST with FormData body",
-          "expected": {
-            "type": "string",
-            "value": "POST"
-          },
-          "properties": {
-            "code": "buildFormRequest(\"Ada\", \"ada@dev.io\").method"
-          }
-        }
-      ]
     },
     "fetch_error_handling": {
       "id": "fetch_error_handling",
@@ -156,6 +168,67 @@
           }
         }
       ]
+    },
+    "proj_crud_api_client": {
+      "id": "proj_crud_api_client",
+      "sectionId": "ajax_post",
+      "chapterIndex": 1,
+      "chapterTitle": "Modern Fetch API & Mutations",
+      "title": "Proj: CRUD API Client",
+      "body": "<p>Combine URL building, JSON request options, and response status checks into a reusable client.</p>",
+      "task": "<p>Write <code>createApiClient(baseUrl)</code> that returns an object with <code>listUrl(path, params)</code>, <code>postOptions(data)</code>, <code>patchOptions(data)</code>, and <code>deleteOptions()</code>.</p>",
+      "hints": [
+        "Trim any trailing slash on baseUrl and reuse JSON headers for POST and PATCH."
+      ],
+      "starterCodes": {
+        "js": "function createApiClient(baseUrl) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createApiClient(baseUrl) {\n  const cleanBase = baseUrl.replace(/\\/+$/, \"\");\n  return {\n    listUrl(path, params = {}) {\n      const qs = new URLSearchParams(params).toString();\n      const full = `${cleanBase}/${path.replace(/^\\/+/, \"\")}`;\n      return qs ? `${full}?${qs}` : full;\n    },\n    postOptions(data) {\n      return { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify(data) };\n    },\n    patchOptions(data) {\n      return { method: \"PATCH\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify(data) };\n    },\n    deleteOptions() {\n      return { method: \"DELETE\" };\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Builds full list URL with query string",
+          "expected": {
+            "type": "string",
+            "value": "https://api.dev/users?role=admin"
+          },
+          "properties": {
+            "code": "createApiClient(\"https://api.dev/\").listUrl(\"/users\", { role: \"admin\" })"
+          }
+        },
+        {
+          "description": "Builds POST request options",
+          "expected": {
+            "type": "string",
+            "value": "POST"
+          },
+          "properties": {
+            "code": "createApiClient(\"https://api.dev\").postOptions({ a: 1 }).method"
+          }
+        },
+        {
+          "description": "Builds PATCH request options",
+          "expected": {
+            "type": "string",
+            "value": "{\"done\":true}"
+          },
+          "properties": {
+            "code": "createApiClient(\"https://api.dev\").patchOptions({ done: true }).body"
+          }
+        },
+        {
+          "description": "Builds DELETE request options",
+          "expected": {
+            "type": "string",
+            "value": "DELETE"
+          },
+          "properties": {
+            "code": "createApiClient(\"https://api.dev\").deleteOptions().method"
+          }
+        }
+      ],
+      "questions": []
     }
   }
 }

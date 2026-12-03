@@ -17,9 +17,10 @@
     {
       "index": 2,
       "title": "Chapter 3",
-      "lessonCount": 1,
+      "lessonCount": 2,
       "lessonIds": [
-        "dance_choreography"
+        "dance_choreography",
+        "proj_expense_tracker_cli"
       ]
     }
   ],
@@ -341,6 +342,47 @@
             "inverse": false
           },
           "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "proj_expense_tracker_cli": {
+      "id": "proj_expense_tracker_cli",
+      "sectionId": "js_practice_problems",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Proj: Expense Summary Tracker",
+      "body": "<p>Aggregate an array of expense records into category totals and total spend.</p>",
+      "task": "<p>Write <code>summarizeExpenses(expenses)</code> where each item is <code>{ category, amount }</code>. Return <code>{ total, byCategory }</code> summing all amounts and grouping totals by category.</p>",
+      "hints": [
+        "Loop over expenses, add to total, and accumulate byCategory[item.category]."
+      ],
+      "starterCodes": {
+        "js": "function summarizeExpenses(expenses) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function summarizeExpenses(expenses) {\n  let total = 0;\n  const byCategory = {};\n  for (const item of expenses) {\n    total += item.amount;\n    byCategory[item.category] = (byCategory[item.category] || 0) + item.amount;\n  }\n  return { total, byCategory };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Computes total spend",
+          "expected": {
+            "type": "number",
+            "value": 45
+          },
+          "properties": {
+            "code": "summarizeExpenses([{ category: \"food\", amount: 20 }, { category: \"books\", amount: 15 }, { category: \"food\", amount: 10 }]).total"
+          }
+        },
+        {
+          "description": "Groups totals by category",
+          "expected": {
+            "type": "number",
+            "value": 30
+          },
+          "properties": {
+            "code": "summarizeExpenses([{ category: \"food\", amount: 20 }, { category: \"books\", amount: 15 }, { category: \"food\", amount: 10 }]).byCategory.food"
+          }
         }
       ],
       "questions": []

@@ -148,9 +148,11 @@
           </button>
           <button
             type="button"
+            data-sound="tick"
             onclick={onClose}
             class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 border border-transparent hover:border-slate-200 transition-colors cursor-pointer"
             title="Close (Esc)"
+            aria-label="Close inspector"
           >
             <X size={16} />
           </button>
@@ -224,8 +226,10 @@
           {#if search}
             <button
               type="button"
+              data-sound="tick"
               onclick={() => search = ''}
               class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+              aria-label="Clear search"
             >
               <X size={13} />
             </button>

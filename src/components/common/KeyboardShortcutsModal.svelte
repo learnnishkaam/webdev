@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Keyboard, X, Download, RefreshCw, Volume2, VolumeX } from '@lucide/svelte';
+  import { Keyboard, X, Download, Upload, Trash2, RefreshCw, Volume2, VolumeX } from '@lucide/svelte';
   import { isSoundEnabled, setSoundEnabled, playSound } from '../../lib/sound';
+  import { exportProgress, importProgress, resetAllProgress } from '../../lib/storage';
   import {
     isTauriDesktop,
     checkForAppUpdate,
@@ -14,14 +15,70 @@
     isOpen?: boolean;
     onClose?: () => void;
     availableUpdate?: AppUpdateInfo | null;
+    onProgressImported?: () => void;
   }
 
-  let { isOpen = false, onClose = () => {}, availableUpdate = null }: ShortcutsModalProps = $props();
+  let { isOpen = false, onClose = () => {}, availableUpdate = null, onProgressImported = () => {} }: ShortcutsModalProps = $props();
 
   let updateState = $state<'idle' | 'checking' | 'available' | 'up-to-date' | 'installing' | 'error'>('idle');
   let updateInfo = $state<AppUpdateInfo | null>(null);
   let updateError = $state('');
   let soundEnabled = $state(isSoundEnabled());
+  let backupStatus = $state<{ type: 'idle' | 'success' | 'error'; message: string }>({ type: 'idle', message: '' });
+  let confirmReset = $state(false);
+  let importInputEl: HTMLInputElement | undefined = $state();
+
+  function handleResetProgress() {
+    resetAllProgress();
+    confirmReset = false;
+    backupStatus = { type: 'success', message: 'All progress and drafts cleared.' };
+    playSound('tick');
+    onProgressImported();
+  }
+
+  function handleExportProgress() {
+    const json = exportProgress();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `webdev-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    playSound('pop');
+    backupStatus = { type: 'success', message: 'Progress exported as JSON.' };
+  }
+
+  async function handleImportFile(e: Event) {
+    const input = e.currentTarget;
+
+    if (!(input instanceof HTMLInputElement)) return;
+
+    const file = input.files?.[0];
+
+    if (!file) return;
+
+    try {
+      const text = await file.text();
+      const ok = importProgress(text);
+
+      if (ok) {
+        playSound('success');
+        backupStatus = { type: 'success', message: 'Progress imported successfully.' };
+        onProgressImported();
+      } else {
+        playSound('error');
+        backupStatus = { type: 'error', message: 'Invalid progress backup file.' };
+      }
+    } catch {
+      playSound('error');
+      backupStatus = { type: 'error', message: 'Failed to read backup file.' };
+    } finally {
+      input.value = '';
+    }
+  }
 
   function toggleSoundEffects() {
     const next = !soundEnabled;
@@ -29,7 +86,7 @@
     setSoundEnabled(next);
 
     if (next) {
-      playSound('tick');
+      playSound('pop');
     }
   }
 
@@ -131,6 +188,7 @@
         </div>
         <button
           type="button"
+          data-sound="tick"
           onclick={onClose}
           class="w-7 h-7 rounded-full bg-white/80 hover:bg-white text-ink flex items-center justify-center border border-ink/20 cursor-pointer transition-colors"
           aria-label="Close shortcuts dialog"
@@ -230,6 +288,79 @@
           {/if}
         </div>
       {/if}
+
+      <!-- Progress & Backup -->
+      <div class="px-5 py-3.5 bg-slate-50 border-t-2 border-slate-100 space-y-2.5">
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-slate-800">Progress &amp; Backup</div>
+          {#if backupStatus.type === 'success'}
+            <div class="text-[11px] text-emerald-700 font-semibold">{backupStatus.message}</div>
+          {:else if backupStatus.type === 'error'}
+            <div class="text-[11px] text-red-600 font-semibold">{backupStatus.message}</div>
+          {:else}
+            <div class="text-[11px] text-slate-500">Export, restore, or reset completed lessons &amp; drafts</div>
+          {/if}
+        </div>
+
+        <input
+          bind:this={importInputEl}
+          type="file"
+          accept=".json,application/json"
+          onchange={handleImportFile}
+          class="hidden"
+        />
+
+        {#if confirmReset}
+          <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-red-50 border border-red-200">
+            <span class="text-[11px] font-bold text-red-800">Erase all saved progress?</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                data-sound="tick"
+                onclick={() => (confirmReset = false)}
+                class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                data-sound="none"
+                onclick={handleResetProgress}
+                class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer transition-colors"
+              >
+                Yes, Reset
+              </button>
+            </div>
+          </div>
+        {:else}
+          <div class="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              onclick={() => importInputEl?.click()}
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold cursor-pointer transition-colors"
+            >
+              <Upload size={13} />
+              Import
+            </button>
+            <button
+              type="button"
+              onclick={handleExportProgress}
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition-colors"
+            >
+              <Download size={13} />
+              Export
+            </button>
+            <button
+              type="button"
+              onclick={() => (confirmReset = true)}
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-red-700 text-xs font-bold cursor-pointer transition-colors"
+            >
+              <Trash2 size={13} />
+              Reset
+            </button>
+          </div>
+        {/if}
+      </div>
 
       <!-- Footer -->
       <div class="px-5 py-3 bg-slate-50 border-t-2 border-slate-100 flex items-center justify-between">

@@ -5,7 +5,7 @@
   "chapters": [
     {
       "index": 1,
-      "title": "The Critical Rendering Path",
+      "title": "Chapter 1",
       "lessonCount": 1,
       "lessonIds": [
         "layout_thrashing_and_forced_reflows"
@@ -13,16 +13,18 @@
     },
     {
       "index": 2,
-      "title": "Event Optimization & Core Web Vitals",
-      "lessonCount": 7,
+      "title": "Chapter 2",
+      "lessonCount": 9,
       "lessonIds": [
-        "debounce_implementation_from_scratch",
-        "throttle_implementation_from_scratch",
+        "debounce_and_throttle",
         "core_web_vitals_lcp_cls_inp",
         "request_animation_frame_loop",
         "lazy_loading_and_intersection_observer",
         "memoization_and_expensive_computations",
-        "virtual_list_rendering"
+        "virtual_list_rendering",
+        "web_workers_off_main_thread",
+        "resource_hints_and_code_splitting",
+        "proj_virtual_search_feed"
       ]
     }
   ],
@@ -59,65 +61,43 @@
       ],
       "questions": []
     },
-    "debounce_implementation_from_scratch": {
-      "id": "debounce_implementation_from_scratch",
+    "debounce_and_throttle": {
+      "id": "debounce_and_throttle",
       "sectionId": "rendering_performance",
       "chapterIndex": 2,
       "chapterTitle": "Event Optimization & Core Web Vitals",
-      "title": "Debouncing: search inputs and resize events",
-      "body": "<h1>Debouncing: search inputs and resize events</h1>\n<p>When a user types into a live search box, the <code>input</code> event fires on every keystroke. Sending an API request per character overloads your backend and wastes bandwidth.</p>\n<p><strong>Debouncing</strong> delays execution until a set amount of time has passed since the <em>last</em> call.</p>",
-      "task": "Implement `debounce(fn, delay)` from scratch, returning a wrapped function that clears the previous timer on each call and schedules `fn` after `delay` ms.",
+      "title": "Debouncing & Throttling Events",
+      "body": "<h1>Debouncing: search inputs and resize events</h1>\n<p>When a user types into a live search box, the <code>input</code> event fires on every keystroke. Sending an API request per character overloads your backend and wastes bandwidth.</p>\n<p><strong>Debouncing</strong> delays execution until a set amount of time has passed since the <em>last</em> call.</p><h1>Throttling: scroll and drag performance</h1>\n<p>While debouncing waits for calls to stop, <strong>throttling</strong> runs a function at most once per time window (for example, once every 100ms during continuous scrolling).</p>",
+      "task": "<p>Write <code>debounce(fn, delay)</code> and <code>throttle(fn, limit)</code> to control high-frequency event handlers.</p>",
       "hints": [
         "Declare let timer = null inside debounce.",
         "In the returned function: clearTimeout(timer); timer = setTimeout(() => fn.apply(this, args), delay);"
       ],
       "starterCodes": {
-        "js": "function debounce(fn, delay = 300) {\n  // Your code here\n}\n"
+        "js": "function debounce(fn, delay) {\n  // Write code here\n}\n\nfunction throttle(fn, limit) {\n  // Write code here\n}\n"
       },
       "solutionCodes": {
-        "js": "function debounce(fn, delay = 300) {\n  let timer = null;\n  return function(...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => {\n      fn.apply(this, args);\n    }, delay);\n  };\n}\n"
+        "js": "function debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}\n\nfunction throttle(fn, limit) {\n  let waiting = false;\n  return (...args) => {\n    if (waiting) return;\n    fn(...args);\n    waiting = true;\n    setTimeout(() => { waiting = false; }, limit);\n  };\n}\n"
       },
       "tests": [
         {
+          "description": "debounce returns a wrapper function",
           "expected": {
-            "type": "terminal",
-            "value": "true",
-            "inverse": false
+            "type": "string",
+            "value": "function"
           },
           "properties": {
-            "code": "typeof debounce === 'function' && typeof debounce(() => {}) === 'function'"
+            "code": "typeof debounce(() => {}, 100)"
           }
-        }
-      ],
-      "questions": []
-    },
-    "throttle_implementation_from_scratch": {
-      "id": "throttle_implementation_from_scratch",
-      "sectionId": "rendering_performance",
-      "chapterIndex": 2,
-      "chapterTitle": "Event Optimization & Core Web Vitals",
-      "title": "Throttling: scroll and drag performance",
-      "body": "<h1>Throttling: scroll and drag performance</h1>\n<p>While debouncing waits for calls to stop, <strong>throttling</strong> runs a function at most once per time window (for example, once every 100ms during continuous scrolling).</p>",
-      "task": "Implement `throttle(fn, limit)` returning a wrapped function that executes at most once every `limit` milliseconds.",
-      "hints": [
-        "Keep let inThrottle = false; inside throttle.",
-        "When called, if (!inThrottle) { fn.apply(this, args); inThrottle = true; setTimeout(() => inThrottle = false, limit); }"
-      ],
-      "starterCodes": {
-        "js": "function throttle(fn, limit = 100) {\n  // Your code here\n}\n"
-      },
-      "solutionCodes": {
-        "js": "function throttle(fn, limit = 100) {\n  let inThrottle = false;\n  return function(...args) {\n    if (!inThrottle) {\n      fn.apply(this, args);\n      inThrottle = true;\n      setTimeout(() => {\n        inThrottle = false;\n      }, limit);\n    }\n  };\n}\n"
-      },
-      "tests": [
+        },
         {
+          "description": "throttle returns a wrapper function",
           "expected": {
-            "type": "terminal",
-            "value": "true",
-            "inverse": false
+            "type": "string",
+            "value": "function"
           },
           "properties": {
-            "code": "typeof throttle === 'function' && typeof throttle(() => {}) === 'function'"
+            "code": "typeof throttle(() => {}, 100)"
           }
         }
       ],
@@ -283,6 +263,99 @@
       "sectionId": "rendering_performance",
       "chapterIndex": 2,
       "chapterTitle": "Event Optimization & Core Web Vitals"
+    },
+    "web_workers_off_main_thread": {
+      "id": "web_workers_off_main_thread",
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Offloading Work with Web Workers",
+      "body": "<p>Web Workers run heavy CPU tasks on a background thread so the UI thread stays responsive at 60fps.</p>",
+      "task": "<p>Write <code>createWorkerMessage(type, payload)</code> returning <code>{ type, payload, timestamp }</code> for structured Worker communication.</p>",
+      "hints": [
+        "Return an object with type, payload, and Date.now() as timestamp."
+      ],
+      "starterCodes": {
+        "js": "function createWorkerMessage(type, payload) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createWorkerMessage(type, payload) {\n  return { type, payload, timestamp: Date.now() };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Includes type and payload fields",
+          "expected": {
+            "type": "string",
+            "value": "COMPUTE"
+          },
+          "properties": {
+            "code": "createWorkerMessage(\"COMPUTE\", [1, 2]).type"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "resource_hints_and_code_splitting": {
+      "id": "resource_hints_and_code_splitting",
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Resource Hints & Lazy Code Splitting",
+      "body": "<p>Use <code>&lt;link rel=\"preload\"&gt;</code> for critical assets and dynamic <code>import()</code> to split non-critical bundles.</p>",
+      "task": "<p>Write <code>buildPreloadLink(href, asType)</code> returning <code>&lt;link rel=\"preload\" href=\"...\" as=\"...\" /&gt;</code>.</p>",
+      "hints": [
+        "Return a template string with rel=\"preload\", href, and as attributes."
+      ],
+      "starterCodes": {
+        "js": "function buildPreloadLink(href, asType) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildPreloadLink(href, asType) {\n  return `<link rel=\"preload\" href=\"${href}\" as=\"${asType}\" />`;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Builds preload link tag",
+          "expected": {
+            "type": "string",
+            "value": "<link rel=\"preload\" href=\"/app.css\" as=\"style\" />"
+          },
+          "properties": {
+            "code": "buildPreloadLink(\"/app.css\", \"style\")"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "proj_virtual_search_feed": {
+      "id": "proj_virtual_search_feed",
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Proj: Virtualized Search Feed",
+      "body": "<p>Combine memoized filtering and virtual window slicing to render large feeds in constant time.</p>",
+      "task": "<p>Write <code>getVisibleSlice(items, scrollTop, rowHeight, viewportHeight)</code> returning the visible items slice using <code>start = Math.floor(scrollTop / rowHeight)</code> and <code>count = Math.ceil(viewportHeight / rowHeight)</code>.</p>",
+      "hints": [
+        "Return items.slice(start, start + count)."
+      ],
+      "starterCodes": {
+        "js": "function getVisibleSlice(items, scrollTop, rowHeight, viewportHeight) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function getVisibleSlice(items, scrollTop, rowHeight, viewportHeight) {\n  const start = Math.floor(scrollTop / rowHeight);\n  const count = Math.ceil(viewportHeight / rowHeight);\n  return items.slice(start, start + count);\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Slices visible window of items",
+          "expected": {
+            "type": "string",
+            "value": "c,d"
+          },
+          "properties": {
+            "code": "getVisibleSlice([\"a\", \"b\", \"c\", \"d\", \"e\"], 100, 50, 100).join(\",\")"
+          }
+        }
+      ],
+      "questions": []
     }
   }
 }

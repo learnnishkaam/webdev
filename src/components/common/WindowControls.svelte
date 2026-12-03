@@ -39,6 +39,7 @@
     </button>
     <button
       type="button"
+      data-sound="tick"
       onclick={() => invokeWindow('close')}
       class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-red-500 hover:text-white text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
       title="Close"

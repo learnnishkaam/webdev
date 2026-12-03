@@ -5,6 +5,7 @@
   import StudioLayout from './components/studio/StudioLayout.svelte';
   import CurriculumExplorer from './components/explorer/CurriculumExplorer.svelte';
   import KeyboardShortcutsModal from './components/common/KeyboardShortcutsModal.svelte';
+  import LessonSearchModal from './components/common/LessonSearchModal.svelte';
   import WindowControls from './components/common/WindowControls.svelte';
   import { getCompletedCount } from './lib/storage';
   import { getTrackLocation } from './lib/curriculum';
@@ -17,9 +18,9 @@
     isBetaVersionDismissed,
     type AppUpdateInfo
   } from './lib/updater';
-  import { CheckCircle2, Map, LayoutGrid, Terminal, Settings } from '@lucide/svelte';
+  import { CheckCircle2, Map, LayoutGrid, Terminal, Settings, Search, Code2 } from '@lucide/svelte';
 
-  type ViewState = 'explorer' | 'levels' | 'tracks' | 'studio';
+  type ViewState = 'explorer' | 'levels' | 'tracks' | 'studio' | 'playground';
 
   let currentView: ViewState = $state('explorer');
   let activeLevelId: string = $state('level_1_html_craftsperson');
@@ -27,14 +28,17 @@
   let activeLessonId: string = $state('');
   let isDevInspectorOpen: boolean = $state(false);
   let isSettingsOpen: boolean = $state(false);
+  let isSearchOpen: boolean = $state(false);
   let pendingUpdate: AppUpdateInfo | null = $state(null);
   let showUpdatePrompt = $state(false);
   let isInstallingPromptUpdate = $state(false);
 
   let completedCount = $state(0);
+  let progressVersion = $state(0);
 
   function refreshCompleted() {
     completedCount = getCompletedCount();
+    progressVersion++;
   }
 
   function handleSelectLevel(levelId: string) {
@@ -89,6 +93,9 @@
       } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'U' || e.key === 'u')) {
         e.preventDefault();
         isSettingsOpen = true;
+      } else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        isSearchOpen = !isSearchOpen;
       }
     };
 
@@ -141,8 +148,8 @@
           </div>
         </button>
 
-        <!-- View Switcher (Only visible on main explorer and levels views, not inside tracks) -->
-        {#if currentView === 'explorer' || currentView === 'levels'}
+        <!-- View Switcher (Visible on explorer, levels, and playground views) -->
+        {#if currentView === 'explorer' || currentView === 'levels' || currentView === 'playground'}
           <nav class="hidden md:flex items-center gap-1.5 p-1 bg-slate-100 rounded-2xl border-2 border-slate-200">
             <button
               type="button"
@@ -168,12 +175,36 @@
               <LayoutGrid size={14} />
               <span>Level Cards</span>
             </button>
+            <button
+              type="button"
+              onclick={() => (currentView = 'playground')}
+              class={`px-3 py-1 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all ${
+                currentView === 'playground'
+                  ? 'bg-white text-ink border-2 border-b-4 border-slate-300 shadow-xs'
+                  : 'text-slate-600 hover:text-ink'
+              }`}
+            >
+              <Code2 size={14} />
+              <span>Playground</span>
+            </button>
           </nav>
         {/if}
       </div>
 
       <!-- Right Header Actions -->
       <div class="flex items-center gap-3">
+        <!-- Quick Search Button (Ctrl+K) -->
+        <button
+          type="button"
+          onclick={() => (isSearchOpen = true)}
+          class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-200 text-xs font-mono font-bold text-slate-700 transition-all cursor-pointer"
+          title="Quick Jump to Lesson (Ctrl+K)"
+        >
+          <Search size={14} />
+          <span class="hidden sm:inline">Search</span>
+          <kbd class="hidden md:inline text-[10px] text-slate-400 font-sans ml-0.5">Ctrl+K</kbd>
+        </button>
+
         <!-- Settings / Shortcuts Button -->
         <button
           type="button"
@@ -212,37 +243,43 @@
 
   <!-- Active View Body -->
   <div class="flex-1 min-h-0 overflow-hidden">
-    {#if currentView === 'explorer'}
-      <CurriculumExplorer
-        onSelectLevel={handleSelectLevel}
-        onSelectLesson={handleSelectLesson}
-      />
-    {:else if currentView === 'levels'}
-      <div class="h-full overflow-y-auto scrollbar-themed">
-        <LevelsDashboard onSelectLevel={handleSelectLevel} />
-      </div>
-    {:else if currentView === 'tracks'}
-      <LevelTracksView
-        levelId={activeLevelId}
-        currentTrackId={activeTrackId}
-        onBack={handleBackFromTracks}
-        onSelectLesson={handleSelectLesson}
-      />
-    {:else if currentView === 'studio'}
-      <StudioLayout
-        trackId={activeTrackId}
-        lessonId={activeLessonId}
-        onBack={handleBackFromStudio}
-        onNavigateLesson={(tId: string, lId: string) => {
-          activeTrackId = tId;
-          activeLessonId = lId;
-          const loc = getTrackLocation(tId);
-          if (loc?.levelId) {
-            activeLevelId = loc.levelId;
-          }
-        }}
-      />
-    {/if}
+    {#key progressVersion}
+      {#if currentView === 'explorer'}
+        <CurriculumExplorer
+          onSelectLevel={handleSelectLevel}
+          onSelectLesson={handleSelectLesson}
+        />
+      {:else if currentView === 'levels'}
+        <div class="h-full overflow-y-auto scrollbar-themed">
+          <LevelsDashboard onSelectLevel={handleSelectLevel} />
+        </div>
+      {:else if currentView === 'tracks'}
+        <LevelTracksView
+          levelId={activeLevelId}
+          currentTrackId={activeTrackId}
+          onBack={handleBackFromTracks}
+          onSelectLesson={handleSelectLesson}
+        />
+      {:else if currentView === 'playground'}
+        {#await import('./components/playground/PlaygroundView.svelte') then { default: PlaygroundView }}
+          <PlaygroundView />
+        {/await}
+      {:else if currentView === 'studio'}
+        <StudioLayout
+          trackId={activeTrackId}
+          lessonId={activeLessonId}
+          onBack={handleBackFromStudio}
+          onNavigateLesson={(tId: string, lId: string) => {
+            activeTrackId = tId;
+            activeLessonId = lId;
+            const loc = getTrackLocation(tId);
+            if (loc?.levelId) {
+              activeLevelId = loc.levelId;
+            }
+          }}
+        />
+      {/if}
+    {/key}
   </div>
 
   <!-- Curriculum & Exercise Inspector (lazy-loaded on demand) -->
@@ -261,6 +298,14 @@
     isOpen={isSettingsOpen}
     onClose={() => (isSettingsOpen = false)}
     availableUpdate={pendingUpdate}
+    onProgressImported={refreshCompleted}
+  />
+
+  <!-- Lesson Search & Quick Jump (Ctrl+K) -->
+  <LessonSearchModal
+    isOpen={isSearchOpen}
+    onClose={() => (isSearchOpen = false)}
+    onSelectLesson={handleSelectLesson}
   />
 
   <!-- Beta / Stable Update Choice Prompt (Tauri Desktop) -->

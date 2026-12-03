@@ -98,13 +98,14 @@
     {
       "index": 9,
       "title": "Chapter 9",
-      "lessonCount": 5,
+      "lessonCount": 6,
       "lessonIds": [
         "highlight_active_menu",
         "zebra_table_rows",
         "button_hover_effect",
         "grid_card_layout",
-        "blurred_hero_image"
+        "blurred_hero_image",
+        "proj_css_grid_dashboard"
       ]
     }
   ],
@@ -3333,6 +3334,57 @@
         }
       ],
       "questions": []
+    },
+    "proj_css_grid_dashboard": {
+      "id": "proj_css_grid_dashboard",
+      "sectionId": "css_mastery",
+      "title": "Proj: CSS Grid Dashboard Shell",
+      "body": "<p>Build a responsive two-column dashboard layout with CSS Grid and custom spacing.</p>",
+      "task": "<p>Set <code>display: grid</code>, <code>grid-template-columns: 240px 1fr</code>, and <code>gap: 20px</code> on <code>.dashboard</code>.</p>",
+      "hints": [
+        "Use display: grid; grid-template-columns: 240px 1fr; gap: 20px;."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"dashboard\"><aside>Nav</aside><main>Content</main></div>",
+        "css": ".dashboard {\n  /* Write CSS here */\n}\n"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"dashboard\"><aside>Nav</aside><main>Content</main></div>",
+        "css": ".dashboard {\n  display: grid;\n  grid-template-columns: 240px 1fr;\n  gap: 20px;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Uses display: grid",
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "dashboard",
+            "attr": "display"
+          }
+        },
+        {
+          "description": "Sets gap: 20px",
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "dashboard",
+            "attr": "gap"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 9,
+      "chapterTitle": "Chapter 9"
     }
   }
 }

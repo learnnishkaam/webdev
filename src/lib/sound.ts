@@ -82,11 +82,11 @@ export function installButtonSoundListener(): () => void {
 
     if (!(target instanceof Element)) return;
 
-    const button = target.closest('button');
+    const button = target.closest('button, [data-sound], [role="button"], a[href]');
 
-    if (!button || button.disabled) return;
+    if (!button || button.hasAttribute('disabled') || button.getAttribute('aria-disabled') === 'true') return;
 
-    const override = button.dataset.sound;
+    const override = button instanceof HTMLElement ? button.dataset.sound : undefined;
 
     if (override === 'none') return;
 
@@ -107,7 +107,7 @@ export function installButtonSoundListener(): () => void {
     playSound('click');
   };
 
-  document.addEventListener('click', handleClick);
+  document.addEventListener('click', handleClick, true);
 
-  return () => document.removeEventListener('click', handleClick);
+  return () => document.removeEventListener('click', handleClick, true);
 }

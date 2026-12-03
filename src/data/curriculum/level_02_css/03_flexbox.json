@@ -21,12 +21,13 @@
     {
       "index": 2,
       "title": "Chapter 3",
-      "lessonCount": 4,
+      "lessonCount": 5,
       "lessonIds": [
         "order",
         "flexgrow",
         "alignself",
-        "css_grid_basics"
+        "css_grid_basics",
+        "proj_flexbox_pricing_row"
       ]
     }
   ],
@@ -631,6 +632,57 @@
           "description": "gap is 16px"
         }
       ]
+    },
+    "proj_flexbox_pricing_row": {
+      "id": "proj_flexbox_pricing_row",
+      "sectionId": "css_flexbox",
+      "title": "Proj: Flexbox Pricing Row",
+      "body": "<p>Align a multi-tier pricing row with Flexbox spacing and vertical alignment.</p>",
+      "task": "<p>Set <code>display: flex</code>, <code>justify-content: space-between</code>, <code>align-items: center</code>, and <code>gap: 16px</code> on <code>.pricing-row</code>.</p>",
+      "hints": [
+        "Use display: flex; justify-content: space-between; align-items: center; gap: 16px;."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"pricing-row\"><div>Starter</div><div>Pro</div><div>Team</div></div>",
+        "css": ".pricing-row {\n  /* Write CSS here */\n}\n"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"pricing-row\"><div>Starter</div><div>Pro</div><div>Team</div></div>",
+        "css": ".pricing-row {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Uses display: flex",
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "pricing-row",
+            "attr": "display"
+          }
+        },
+        {
+          "description": "Sets gap: 16px",
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          },
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "pricing-row",
+            "attr": "gap"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3"
     }
   }
 }

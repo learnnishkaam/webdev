@@ -71,11 +71,10 @@
     {
       "index": 7,
       "title": "Chapter 7",
-      "lessonCount": 6,
+      "lessonCount": 5,
       "lessonIds": [
-        "inheritance",
+        "inheritance_with_extends",
         "the_isa_relationship",
-        "the_extends_keyword",
         "the_super_method",
         "inheriting_propertiesandmethods",
         "recap_challenge_3"
@@ -156,12 +155,14 @@
     {
       "index": 15,
       "title": "Chapter 15",
-      "lessonCount": 4,
+      "lessonCount": 6,
       "lessonIds": [
         "game_character_builder",
         "ecommerce_product_system",
         "university_management_system",
-        "smart_home_device_system"
+        "smart_home_device_system",
+        "polymorphism_and_overriding",
+        "proj_bank_account_system"
       ]
     }
   ],
@@ -834,14 +835,14 @@
       ],
       "questions": []
     },
-    "inheritance": {
-      "id": "inheritance",
+    "inheritance_with_extends": {
+      "id": "inheritance_with_extends",
       "sectionId": "oop_js",
       "chapterIndex": 7,
       "chapterTitle": "Chapter 7",
-      "title": "Inheritance",
-      "body": "<p>Inheritance lets a child class reuse properties and methods from a parent class.</p><pre><code class=\"language-javascript\">class Vehicle {\n constructor(brand, model) {\n   this.brand = brand;\n   this.model = model;\n }\n drive() {\n   console.log(\"Driving!\");\n }\n}</code></pre><p>Create a child class that inherits from <code>Vehicle</code>:</p><pre><code class=\"language-javascript\">// Car inherits from Vehicle\nclass Car extends Vehicle {\n honk() {\n   console.log(\"Beep beep!\");\n }\n}</code></pre><pre><code class=\"language-javascript\">const myCar = new Car(\"Toyota\", \"Camry\");</code></pre><pre><code class=\"language-javascript\">console.log(myCar.brand);  // \"Toyota\" - inherited from Vehicle\nconsole.log(myCar.model);  // \"Camry\" - inherited from Vehicle\n// Car can access Vehicle's methods\nmyCar.drive();  // \"Driving!\" - inherited from Vehicle\n// Car also has its own methods\nmyCar.honk();   // \"Beep beep!\" - specific to Car</code></pre>",
-      "task": "<p>Using the provided <code>Animal</code> and <code>Dog</code> classes, create a <code>myDog</code> instance with name <code>\"Buddy\"</code> and age <code>3</code>.</p>",
+      "title": "Class Inheritance with extends",
+      "body": "<p>Inheritance lets a child class reuse properties and methods from a parent class.</p><pre><code class=\"language-javascript\">class Vehicle {\n constructor(brand, model) {\n   this.brand = brand;\n   this.model = model;\n }\n drive() {\n   console.log(\"Driving!\");\n }\n}</code></pre><p>Create a child class that inherits from <code>Vehicle</code>:</p><pre><code class=\"language-javascript\">// Car inherits from Vehicle\nclass Car extends Vehicle {\n honk() {\n   console.log(\"Beep beep!\");\n }\n}</code></pre><pre><code class=\"language-javascript\">const myCar = new Car(\"Toyota\", \"Camry\");</code></pre><pre><code class=\"language-javascript\">console.log(myCar.brand);  // \"Toyota\" - inherited from Vehicle\nconsole.log(myCar.model);  // \"Camry\" - inherited from Vehicle\n// Car can access Vehicle's methods\nmyCar.drive();  // \"Driving!\" - inherited from Vehicle\n// Car also has its own methods\nmyCar.honk();   // \"Beep beep!\" - specific to Car</code></pre><p>The <code>extends</code> keyword creates a child class that inherits properties and methods from a parent class.</p><pre><code class=\"language-javascript\">class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  \n  speak() {\n    return `${this.name} makes a noise.`;\n  }\n}</code></pre><pre><code class=\"language-javascript\">class Dog extends Animal {\n  // The Dog class inherits from Animal\n}</code></pre><p>Create an instance and call an inherited method:</p><pre><code class=\"language-javascript\">const dog = new Dog('Rex');</code></pre><pre><code class=\"language-javascript\">console.log(dog.speak()); // Outputs: \"Rex makes a noise.\"</code></pre>",
+      "task": "<p>Create and export a <code>Student</code> class that inherits from <code>Person</code> using <code>extends</code>.</p>",
       "hints": [],
       "starterCodes": {
         "js": ""
@@ -853,7 +854,7 @@
         {
           "expected": {
             "type": "base64",
-            "value": "QnVkZHkKMw==",
+            "value": "SGVsbG8sIEknbSBFbW1h",
             "inverse": false
           },
           "properties": {}
@@ -881,33 +882,6 @@
           "expected": {
             "type": "base64",
             "value": "U2Ftc3VuZyBHYWxheHkgUzIzIGlzIG5vdyBPTg==",
-            "inverse": false
-          },
-          "properties": {}
-        }
-      ],
-      "questions": []
-    },
-    "the_extends_keyword": {
-      "id": "the_extends_keyword",
-      "sectionId": "oop_js",
-      "chapterIndex": 7,
-      "chapterTitle": "Chapter 7",
-      "title": "The extends keyword",
-      "body": "<p>The <code>extends</code> keyword creates a child class that inherits properties and methods from a parent class.</p><pre><code class=\"language-javascript\">class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  \n  speak() {\n    return `${this.name} makes a noise.`;\n  }\n}</code></pre><pre><code class=\"language-javascript\">class Dog extends Animal {\n  // The Dog class inherits from Animal\n}</code></pre><p>Create an instance and call an inherited method:</p><pre><code class=\"language-javascript\">const dog = new Dog('Rex');</code></pre><pre><code class=\"language-javascript\">console.log(dog.speak()); // Outputs: \"Rex makes a noise.\"</code></pre>",
-      "task": "<p>Create and export a <code>Student</code> class that inherits from <code>Person</code> using <code>extends</code>.</p>",
-      "hints": [],
-      "starterCodes": {
-        "js": ""
-      },
-      "solutionCodes": {
-        "js": ""
-      },
-      "tests": [
-        {
-          "expected": {
-            "type": "base64",
-            "value": "SGVsbG8sIEknbSBFbW1h",
             "inverse": false
           },
           "properties": {}
@@ -1723,6 +1697,78 @@
             "inverse": false
           },
           "properties": {}
+        }
+      ],
+      "questions": []
+    },
+    "polymorphism_and_overriding": {
+      "id": "polymorphism_and_overriding",
+      "sectionId": "oop_js",
+      "chapterIndex": 15,
+      "chapterTitle": "Chapter 15",
+      "title": "Polymorphism & Method Overriding",
+      "body": "<p>Subclasses can override parent methods with specialized behavior while sharing a common interface.</p>",
+      "task": "<p>Create a base class <code>Shape</code> with <code>area() { return 0; }</code> and a subclass <code>Rectangle extends Shape</code> taking <code>(w, h)</code> and overriding <code>area()</code> to return <code>w * h</code>.</p>",
+      "hints": [
+        "Use constructor(w, h) { super(); this.w = w; this.h = h; }."
+      ],
+      "starterCodes": {
+        "js": "class Shape {\n  area() { return 0; }\n}\n\n// Define Rectangle extends Shape\n"
+      },
+      "solutionCodes": {
+        "js": "class Shape {\n  area() { return 0; }\n}\n\nclass Rectangle extends Shape {\n  constructor(w, h) {\n    super();\n    this.w = w;\n    this.h = h;\n  }\n  area() {\n    return this.w * this.h;\n  }\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Overrides area() on Rectangle",
+          "expected": {
+            "type": "number",
+            "value": 24
+          },
+          "properties": {
+            "code": "new Rectangle(4, 6).area()"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "proj_bank_account_system": {
+      "id": "proj_bank_account_system",
+      "sectionId": "oop_js",
+      "chapterIndex": 15,
+      "chapterTitle": "Chapter 15",
+      "title": "Proj: Bank Account OOP System",
+      "body": "<p>Build an object-oriented account hierarchy with encapsulated balance mutations and inheritance.</p>",
+      "task": "<p>Create <code>Account(balance)</code> with <code>deposit(n)</code> and <code>withdraw(n)</code> (ignoring withdrawals larger than balance), and <code>SavingsAccount extends Account</code> taking <code>(balance, rate)</code> with <code>applyInterest()</code> adding <code>balance * rate</code>.</p>",
+      "hints": [
+        "Call super(balance) in SavingsAccount and reuse this.deposit(this.balance * this.rate)."
+      ],
+      "starterCodes": {
+        "js": "// Define Account and SavingsAccount\n"
+      },
+      "solutionCodes": {
+        "js": "class Account {\n  constructor(balance = 0) {\n    this.balance = balance;\n  }\n  deposit(amount) {\n    if (amount > 0) this.balance += amount;\n    return this.balance;\n  }\n  withdraw(amount) {\n    if (amount > 0 && amount <= this.balance) this.balance -= amount;\n    return this.balance;\n  }\n}\n\nclass SavingsAccount extends Account {\n  constructor(balance, rate) {\n    super(balance);\n    this.rate = rate;\n  }\n  applyInterest() {\n    return this.deposit(this.balance * this.rate);\n  }\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Applies interest on SavingsAccount",
+          "expected": {
+            "type": "number",
+            "value": 110
+          },
+          "properties": {
+            "code": "new SavingsAccount(100, 0.1).applyInterest()"
+          }
+        },
+        {
+          "description": "Prevents overdraft on withdraw",
+          "expected": {
+            "type": "number",
+            "value": 100
+          },
+          "properties": {
+            "code": "new Account(100).withdraw(200)"
+          }
         }
       ],
       "questions": []
