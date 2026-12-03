@@ -83,13 +83,10 @@ jobs:
           prerelease: ${{ inputs.channel == 'beta' || contains(github.ref_name, 'beta') }}
           args: --bundles ${{ matrix.bundles }}
 
-  deploy-pages:
-    name: Deploy to GitHub Pages
+  build-pages:
+    name: Build GitHub Pages
     needs: verify
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -105,5 +102,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: build-pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
