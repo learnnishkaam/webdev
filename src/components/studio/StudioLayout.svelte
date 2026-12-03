@@ -234,7 +234,7 @@
     persistCodeSnapshot();
 
     testResults = [];
-    playSound('whoosh');
+    playSound('tick');
     handleRefreshPreview();
   }
 

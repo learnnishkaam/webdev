@@ -3,7 +3,7 @@ import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { getSoundUrl, isSoundEnabled, playSound, setSoundEnabled, type SoundEffect } from '../src/lib/sound';
 
-const EFFECTS: SoundEffect[] = ['click', 'tick', 'pop', 'whoosh', 'success', 'error'];
+const EFFECTS: SoundEffect[] = ['click', 'tick', 'pop', 'success', 'error'];
 
 describe('Sound effects module & bundled CC0 assets', () => {
   beforeEach(() => {

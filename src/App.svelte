@@ -58,13 +58,13 @@
   }
 
   function handleBackFromTracks() {
-    playSound('whoosh');
+    playSound('tick');
     currentView = 'explorer';
     refreshCompleted();
   }
 
   function handleBackFromStudio() {
-    playSound('whoosh');
+    playSound('tick');
     if (activeTrackId) {
       const loc = getTrackLocation(activeTrackId);
 

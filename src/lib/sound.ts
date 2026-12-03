@@ -1,14 +1,13 @@
-export type SoundEffect = 'click' | 'tick' | 'pop' | 'whoosh' | 'success' | 'error';
+export type SoundEffect = 'click' | 'tick' | 'pop' | 'success' | 'error';
 
 const SOUND_PREF_KEY = 'webdev_sound_enabled';
 
 const SOUND_VOLUMES: Record<SoundEffect, number> = {
-  click: 0.35,
-  tick: 0.25,
-  pop: 0.45,
-  whoosh: 0.25,
-  success: 0.5,
-  error: 0.35,
+  click: 0.22,
+  tick: 0.18,
+  pop: 0.22,
+  success: 0.3,
+  error: 0.22,
 };
 
 const audioCache = new Map<SoundEffect, HTMLAudioElement>();
