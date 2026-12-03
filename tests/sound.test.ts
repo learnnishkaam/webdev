@@ -1,13 +1,30 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getSoundUrl, isSoundEnabled, playSound, setSoundEnabled, type SoundEffect } from '../src/lib/sound';
 
 const EFFECTS: SoundEffect[] = ['click', 'tick', 'pop', 'success', 'error'];
 
+interface MockDesktopWindow extends Window {
+  __TAURI_INTERNALS__?: Record<string, never>;
+  AudioContext?: typeof AudioContext;
+}
+
 describe('Sound effects module & bundled CC0 assets', () => {
+  const originalUserAgent = navigator.userAgent;
+  const originalAudioContext = window.AudioContext;
+
   beforeEach(() => {
     window.localStorage.clear();
+  });
+
+  afterEach(() => {
+    // SAFETY: Restore jsdom test globals after Linux Tauri simulation.
+    delete (window as MockDesktopWindow).__TAURI_INTERNALS__;
+    Object.defineProperty(navigator, 'userAgent', { value: originalUserAgent, configurable: true });
+    // SAFETY: Restore original AudioContext property on jsdom window.
+    (window as MockDesktopWindow).AudioContext = originalAudioContext;
+    vi.restoreAllMocks();
   });
 
   it('includes all 6 CC0 OGG files in public/sounds', () => {
@@ -35,5 +52,53 @@ describe('Sound effects module & bundled CC0 assets', () => {
       expect(getSoundUrl(effect)).toMatch(new RegExp(`sounds/${effect}\\.ogg$`));
       expect(() => playSound(effect)).not.toThrow();
     }
+  });
+
+  it('uses Web Audio synthesis instead of HTMLAudioElement on Linux Tauri desktop', () => {
+    const startSpy = vi.fn();
+    const stopSpy = vi.fn();
+    const audioSpy = vi.spyOn(globalThis, 'Audio');
+
+    class MockAudioContext {
+      currentTime = 0;
+      state = 'running';
+      destination = {};
+
+      createOscillator() {
+        return {
+          type: 'sine',
+          frequency: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() },
+          connect: vi.fn(),
+          start: startSpy,
+          stop: stopSpy
+        };
+      }
+
+      createGain() {
+        return {
+          gain: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() },
+          connect: vi.fn()
+        };
+      }
+    }
+
+    // SAFETY: Extend jsdom window with Tauri internals and MockAudioContext for Linux desktop test.
+    (window as MockDesktopWindow).__TAURI_INTERNALS__ = {};
+    Object.defineProperty(navigator, 'userAgent', {
+      value: 'Mozilla/5.0 (X11; Linux x86_64)',
+      configurable: true
+    });
+    Object.defineProperty(window, 'AudioContext', {
+      value: MockAudioContext,
+      configurable: true
+    });
+
+    for (const effect of EFFECTS) {
+      playSound(effect);
+    }
+
+    expect(startSpy).toHaveBeenCalledTimes(EFFECTS.length);
+    expect(stopSpy).toHaveBeenCalledTimes(EFFECTS.length);
+    expect(audioSpy).not.toHaveBeenCalled();
   });
 });

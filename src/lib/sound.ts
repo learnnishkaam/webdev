@@ -43,10 +43,95 @@ export function getSoundUrl(effect: SoundEffect): string {
   return `${normalizedBase}sounds/${effect}.ogg`;
 }
 
+let sharedAudioCtx: AudioContext | null = null;
+
+function shouldUseWebAudioSynth(): boolean {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+
+  const isTauri = '__TAURI_INTERNALS__' in window;
+  const isLinux = /Linux/i.test(navigator.userAgent);
+
+  return isTauri && isLinux;
+}
+
+function playSynthSound(effect: SoundEffect): void {
+  try {
+    const AudioCtx = window.AudioContext;
+
+    if (!AudioCtx) return;
+
+    if (!sharedAudioCtx) {
+      sharedAudioCtx = new AudioCtx();
+    }
+
+    if (sharedAudioCtx.state === 'suspended') {
+      void sharedAudioCtx.resume();
+    }
+
+    const now = sharedAudioCtx.currentTime;
+    const osc = sharedAudioCtx.createOscillator();
+    const gain = sharedAudioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(sharedAudioCtx.destination);
+
+    const vol = SOUND_VOLUMES[effect];
+
+    if (effect === 'tick') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(620, now);
+      gain.gain.setValueAtTime(vol * 0.4, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      osc.start(now);
+      osc.stop(now + 0.045);
+    } else if (effect === 'pop') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.07);
+      gain.gain.setValueAtTime(vol * 0.45, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now);
+      osc.stop(now + 0.085);
+    } else if (effect === 'success') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.07);
+      gain.gain.setValueAtTime(vol * 0.5, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.start(now);
+      osc.stop(now + 0.23);
+    } else if (effect === 'error') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.14);
+      gain.gain.setValueAtTime(vol * 0.5, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.start(now);
+      osc.stop(now + 0.16);
+    } else {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(480, now);
+      gain.gain.setValueAtTime(vol * 0.35, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+      osc.start(now);
+      osc.stop(now + 0.04);
+    }
+  } catch {
+    // Ignore unsupported Web Audio playback
+  }
+}
+
 export function playSound(effect: SoundEffect): void {
   if (!isSoundEnabled()) return;
 
-  if (typeof window === 'undefined' || typeof Audio === 'undefined') return;
+  if (typeof window === 'undefined') return;
+
+  if (shouldUseWebAudioSynth()) {
+    playSynthSound(effect);
+
+    return;
+  }
+
+  if (typeof Audio === 'undefined') return;
 
   try {
     let audio = audioCache.get(effect);
