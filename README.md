@@ -1,6 +1,21 @@
-# WebDev
+<div align="center">
+  <img src="public/logo.svg" alt="WebDev Logo" width="96" height="96" />
 
-WebDev is an offline-first learning platform for web and desktop development. It runs in the browser and as a native desktop app through Tauri 2, with an embedded code editor, a sandboxed live preview, client-side test runners, and a 13-level curriculum.
+  <h1>WebDev</h1>
+
+  <p>
+    Offline-first learning platform for web and desktop development.<br />
+    Runs in the browser and as a native Tauri 2 desktop app with an embedded CodeMirror 6 editor, sandboxed live preview, client-side test runner, and 13-level curriculum.
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Svelte-5-FF3E00?style=flat-square&logo=svelte&logoColor=white" alt="Svelte 5" />
+    <img src="https://img.shields.io/badge/Tauri-2-24C8D8?style=flat-square&logo=tauri&logoColor=white" alt="Tauri 2" />
+    <img src="https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 5" />
+    <img src="https://img.shields.io/badge/Lessons-1%2C129-10B981?style=flat-square" alt="1,129 Lessons" />
+    <img src="https://img.shields.io/badge/License-GPLv3-blue?style=flat-square" alt="License: GPLv3" />
+  </p>
+</div>
 
 ---
 
