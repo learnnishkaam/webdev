@@ -67,3 +67,36 @@ export function playSound(effect: SoundEffect): void {
     // Ignore unsupported audio playback in headless environments
   }
 }
+
+export function installButtonSoundListener(): () => void {
+  if (typeof document === 'undefined') {
+    return () => {};
+  }
+
+  const handleClick = (event: MouseEvent) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const button = target.closest('button');
+    if (!button || button.disabled) return;
+
+    const override = button.dataset.sound;
+    if (override === 'none') return;
+
+    if (override === 'click' || override === 'tick' || override === 'pop') {
+      playSound(override);
+      return;
+    }
+
+    const role = button.getAttribute('role');
+    if (role === 'tab' || button.getAttribute('aria-label')?.toLowerCase().includes('close')) {
+      playSound('tick');
+      return;
+    }
+
+    playSound('click');
+  };
+
+  document.addEventListener('click', handleClick);
+  return () => document.removeEventListener('click', handleClick);
+}

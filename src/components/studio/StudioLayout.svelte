@@ -234,7 +234,6 @@
     persistCodeSnapshot();
 
     testResults = [];
-    playSound('tick');
     handleRefreshPreview();
   }
 
@@ -352,6 +351,7 @@
       <!-- Back Button -->
       <button
         type="button"
+        data-sound="tick"
         onclick={onBack}
         class="w-8 h-8 rounded-xl bg-white border-2 border-b-4 border-slate-200 hover:border-slate-300 flex items-center justify-center cursor-pointer transition-colors active:translate-y-[2px] active:border-b-2 shrink-0 text-ink"
         title="Back to Track Overview"
@@ -526,6 +526,7 @@
 
         <button
           type="button"
+          data-sound="tick"
           onclick={resetCode}
           class="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-ink cursor-pointer transition-colors"
           title="Reset to starter code"
@@ -649,6 +650,7 @@
       {:else}
         <button
           type="button"
+          data-sound="none"
           onclick={runValidation}
           disabled={isRunningTests}
           class="btn-lingo-js text-xs py-2 px-5"
@@ -688,6 +690,7 @@
           </button>
           <button
             type="button"
+            data-sound="none"
             onclick={revealSolution}
             class="btn-lingo-html text-xs py-1.5 px-3.5"
           >

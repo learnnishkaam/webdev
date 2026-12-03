@@ -162,6 +162,7 @@
         </div>
         <button
           type="button"
+          data-sound="none"
           onclick={toggleSoundEffects}
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl {soundEnabled ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'} text-xs font-bold cursor-pointer transition-colors shrink-0"
         >

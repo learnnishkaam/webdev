@@ -8,7 +8,7 @@
   import WindowControls from './components/common/WindowControls.svelte';
   import { getCompletedCount } from './lib/storage';
   import { getTrackLocation } from './lib/curriculum';
-  import { playSound } from './lib/sound';
+  import { installButtonSoundListener } from './lib/sound';
   import {
     isTauriDesktop,
     checkForAppUpdate,
@@ -38,14 +38,12 @@
   }
 
   function handleSelectLevel(levelId: string) {
-    playSound('click');
     activeLevelId = levelId;
     activeTrackId = '';
     currentView = 'tracks';
   }
 
   function handleSelectLesson(trackId: string, lessonId: string) {
-    playSound('click');
     activeTrackId = trackId;
     activeLessonId = lessonId;
     const loc = getTrackLocation(trackId);
@@ -58,13 +56,11 @@
   }
 
   function handleBackFromTracks() {
-    playSound('tick');
     currentView = 'explorer';
     refreshCompleted();
   }
 
   function handleBackFromStudio() {
-    playSound('tick');
     if (activeTrackId) {
       const loc = getTrackLocation(activeTrackId);
 
@@ -78,6 +74,7 @@
   }
 
   onMount(() => {
+    const uninstallButtonSounds = installButtonSoundListener();
     document.documentElement.classList.remove('dark');
     document.documentElement.removeAttribute('data-theme');
     document.body.classList.remove('dark');
@@ -110,6 +107,7 @@
 
     window.addEventListener('keydown', handleGlobalKeyDown);
     return () => {
+      uninstallButtonSounds();
       window.removeEventListener('keydown', handleGlobalKeyDown);
     };
   });
