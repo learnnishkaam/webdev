@@ -125,7 +125,7 @@
           class="flex items-center gap-2.5 text-left cursor-pointer group"
         >
           <img
-            src="/logo.svg"
+            src={`${import.meta.env.BASE_URL}logo.svg`}
             alt="WebDev"
             class="w-9 h-9 rounded-xl shadow-xs transition-transform group-hover:scale-105"
           />
