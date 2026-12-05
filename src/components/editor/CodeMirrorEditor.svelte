@@ -3,11 +3,23 @@
   import { EditorView, basicSetup } from 'codemirror';
   import { keymap } from '@codemirror/view';
   import { EditorState, Prec } from '@codemirror/state';
-  import { html } from '@codemirror/lang-html';
-  import { css } from '@codemirror/lang-css';
+  import { indentWithTab, moveLineUp, moveLineDown, copyLineDown, toggleComment } from '@codemirror/commands';
+  import { highlightSelectionMatches } from '@codemirror/search';
+  import { html, htmlLanguage } from '@codemirror/lang-html';
+  import { css, cssLanguage } from '@codemirror/lang-css';
   import { javascript, javascriptLanguage } from '@codemirror/lang-javascript';
   import { autocompletion, completeFromList } from '@codemirror/autocomplete';
-  import { JS_WEB_API_COMPLETIONS } from '../../lib/editorCompletions';
+  import {
+    JS_WEB_API_COMPLETIONS,
+    CSS_MODERN_COMPLETIONS,
+    HTML_TAILWIND_SVELTE_COMPLETIONS
+  } from '../../lib/editorCompletions';
+  import {
+    smartAutoCloseTags,
+    wrapSelectionWithTag,
+    wrapJsSelection,
+    colorSwatchPlugin
+  } from '../../lib/editorEnhancements';
 
   interface CodeMirrorEditorProps {
     code: string;
@@ -37,7 +49,15 @@
   let view: EditorView | null = null;
 
   function getLangExtension(lang: string) {
-    if (lang === 'css') return css();
+    if (lang === 'css') {
+      return [
+        css(),
+        cssLanguage.data.of({
+          autocomplete: completeFromList(CSS_MODERN_COMPLETIONS)
+        }),
+        colorSwatchPlugin
+      ];
+    }
 
     if (lang === 'js' || lang === 'ts') {
       return [
@@ -48,7 +68,14 @@
       ];
     }
 
-    return html({ autoCloseTags: true, matchClosingTags: true });
+    return [
+      html({ autoCloseTags: false, matchClosingTags: true }),
+      htmlLanguage.data.of({
+        autocomplete: completeFromList(HTML_TAILWIND_SVELTE_COMPLETIONS)
+      }),
+      smartAutoCloseTags,
+      colorSwatchPlugin
+    ];
   }
 
   function createEditor() {
@@ -150,6 +177,40 @@
         }
       },
       {
+        key: 'Alt-w',
+        run: (cmView) =>
+          language === 'html'
+            ? wrapSelectionWithTag(cmView)
+            : language === 'js' || language === 'ts'
+              ? wrapJsSelection(cmView)
+              : false
+      },
+      {
+        key: 'Alt-W',
+        run: (cmView) =>
+          language === 'html'
+            ? wrapSelectionWithTag(cmView)
+            : language === 'js' || language === 'ts'
+              ? wrapJsSelection(cmView)
+              : false
+      },
+      {
+        key: 'Alt-/',
+        run: toggleComment
+      },
+      {
+        key: 'Alt-ArrowUp',
+        run: moveLineUp
+      },
+      {
+        key: 'Alt-ArrowDown',
+        run: moveLineDown
+      },
+      {
+        key: 'Shift-Alt-ArrowDown',
+        run: copyLineDown
+      },
+      {
         key: 'Escape',
         run: (cmView) => {
           cmView.contentDOM.blur();
@@ -161,7 +222,9 @@
 
     const extensions = [
       studioKeymap,
+      keymap.of([indentWithTab]),
       basicSetup,
+      highlightSelectionMatches(),
       autocompletion({ activateOnTyping: true, maxRenderedOptions: 20 }),
       getLangExtension(language),
       customTheme,

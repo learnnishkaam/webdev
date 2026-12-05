@@ -26,6 +26,7 @@
     setCurrentLesson
   } from '../../lib/storage';
   import CodeMirrorEditor from '../editor/CodeMirrorEditor.svelte';
+  import EditorFeaturesModal from '../editor/EditorFeaturesModal.svelte';
   import BrowserPreview from './BrowserPreview.svelte';
   import TestResultsPanel from './TestResultsPanel.svelte';
   import KeyboardShortcutsModal from '../common/KeyboardShortcutsModal.svelte';
@@ -141,6 +142,7 @@
 
   let showSolutionModal = $state(false);
   let showShortcutsModal = $state(false);
+  let showEditorFeaturesModal = $state(false);
   let previewRefreshKey = $state(0);
   let studioContainer = $state<HTMLElement | null>(null);
 
@@ -693,6 +695,15 @@
           </button>
           <button
             type="button"
+            onclick={() => (showEditorFeaturesModal = true)}
+            class="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-ink cursor-pointer transition-colors"
+            title="Code Editor Features & Shortcuts"
+            aria-label="Code Editor Features"
+          >
+            <HelpCircle size={13} />
+          </button>
+          <button
+            type="button"
             data-sound="tick"
             onclick={resetCode}
             class="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-ink cursor-pointer transition-colors"
@@ -874,5 +885,10 @@
   <KeyboardShortcutsModal
     isOpen={showShortcutsModal}
     onClose={() => (showShortcutsModal = false)}
+  />
+
+  <EditorFeaturesModal
+    isOpen={showEditorFeaturesModal}
+    onClose={() => (showEditorFeaturesModal = false)}
   />
 </div>

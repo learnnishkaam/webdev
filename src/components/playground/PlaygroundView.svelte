@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import CodeMirrorEditor from '../editor/CodeMirrorEditor.svelte';
+  import EditorFeaturesModal from '../editor/EditorFeaturesModal.svelte';
   import BrowserPreview from '../studio/BrowserPreview.svelte';
   import { formatCode } from '../../lib/formatter';
   import {
@@ -25,7 +26,8 @@
     Minimize2,
     FolderCode,
     Play,
-    Download
+    Download,
+    HelpCircle
   } from '@lucide/svelte';
 
   let projects = $state<PlaygroundProject[]>([]);
@@ -33,6 +35,7 @@
   let activeTab = $state<'html' | 'css' | 'js'>('html');
   let focusMode = $state(false);
   let showTemplateMenu = $state(false);
+  let showEditorFeaturesModal = $state(false);
   let refreshKey = $state(0);
 
   let editorFontSize = $state(
@@ -346,6 +349,15 @@
         </button>
         <button
           type="button"
+          onclick={() => (showEditorFeaturesModal = true)}
+          class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-ink cursor-pointer transition-colors"
+          title="Code Editor Features & Shortcuts"
+          aria-label="Code Editor Features"
+        >
+          <HelpCircle size={13} />
+        </button>
+        <button
+          type="button"
           onclick={() => (focusMode = !focusMode)}
           class={`w-7 h-7 rounded-lg border flex items-center justify-center cursor-pointer transition-colors ${
             focusMode
@@ -409,3 +421,8 @@
     {/if}
   </div>
 </div>
+
+<EditorFeaturesModal
+  isOpen={showEditorFeaturesModal}
+  onClose={() => (showEditorFeaturesModal = false)}
+/>
