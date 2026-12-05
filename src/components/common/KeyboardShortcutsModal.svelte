@@ -175,20 +175,20 @@
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
     onclick={onClose}
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
+    class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
   >
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
     <div
       tabindex="-1"
       onclick={(e) => e.stopPropagation()}
-      class="shortcuts-modal-panel w-full max-w-md bg-white card-lingo rounded-3xl overflow-hidden shadow-2xl border-2 border-b-6 border-slate-300 outline-none"
+      class="shortcuts-modal-panel w-full max-w-md max-h-[88vh] flex flex-col bg-white card-lingo rounded-3xl overflow-hidden shadow-2xl border-2 border-b-6 border-slate-300 outline-none"
       role="dialog"
       aria-modal="true"
       aria-labelledby="shortcuts-dialog-title"
     >
       <!-- Header -->
-      <div class="flex items-center justify-between px-5 py-3.5 bg-[#F7DF1E] border-b-2 border-[#C9B50C]">
+      <div class="shrink-0 flex items-center justify-between px-5 py-3.5 bg-[#F7DF1E] border-b-2 border-[#C9B50C]">
         <div class="flex items-center gap-2 font-black text-sm uppercase tracking-wider text-[#1c1917]" id="shortcuts-dialog-title">
           <Keyboard size={18} />
           <span>Editor Shortcuts</span>
@@ -204,8 +204,10 @@
         </button>
       </div>
 
-      <!-- Shortcuts list -->
-      <div class="p-5 space-y-2.5 divide-y divide-slate-100 text-xs">
+      <!-- Scrollable Body -->
+      <div class="flex-1 min-h-0 overflow-y-auto">
+        <!-- Shortcuts list -->
+        <div class="p-5 space-y-2.5 divide-y divide-slate-100 text-xs">
         {#each STUDIO_SHORTCUTS as item, idx (idx)}
           <div class="flex items-center justify-between pt-2.5 first:pt-0">
             <span class="text-slate-700 font-bold">{item.desc}</span>
@@ -395,9 +397,10 @@
           </div>
         {/if}
       </div>
+      </div>
 
       <!-- Footer -->
-      <div class="px-5 py-3 bg-slate-50 border-t-2 border-slate-100 flex items-center justify-between">
+      <div class="shrink-0 px-5 py-3 bg-slate-50 border-t-2 border-slate-100 flex items-center justify-between">
         <span class="text-xs text-slate-500 font-medium">
           Press <kbd class="kbd-lingo text-[11px]">?</kbd> to toggle
         </span>

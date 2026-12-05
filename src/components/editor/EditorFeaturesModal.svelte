@@ -48,22 +48,22 @@
     <div
       tabindex="-1"
       onclick={(e) => e.stopPropagation()}
-      class="w-full max-w-lg bg-white border-2 border-b-4 border-slate-300 rounded-2xl shadow-2xl overflow-hidden outline-none"
+      class="w-full max-w-lg max-h-[88vh] flex flex-col bg-white card-lingo border-2 border-b-6 border-slate-300 rounded-3xl shadow-2xl overflow-hidden outline-none"
       role="dialog"
       aria-modal="true"
       aria-labelledby="editor-features-title"
     >
       <!-- Header -->
-      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
-        <div class="flex items-center gap-2 text-xs font-mono font-black uppercase tracking-wider" id="editor-features-title">
-          <Code2 size={16} class="text-amber-400" />
+      <div class="shrink-0 px-5 py-3.5 bg-[#3178C6] border-b-2 border-[#235A96] text-white flex items-center justify-between">
+        <div class="flex items-center gap-2 text-sm font-black uppercase tracking-wider" id="editor-features-title">
+          <Code2 size={17} />
           <span>Code Editor Features &amp; Shortcuts</span>
         </div>
         <button
           type="button"
           data-sound="tick"
           onclick={onClose}
-          class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+          class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center border border-white/30 cursor-pointer transition-colors"
           aria-label="Close editor features"
         >
           <X size={15} />
@@ -71,7 +71,7 @@
       </div>
 
       <!-- Body -->
-      <div class="p-5 space-y-5 max-h-[75vh] overflow-y-auto">
+      <div class="flex-1 min-h-0 p-5 space-y-5 overflow-y-auto">
         <!-- Editing & Smart Shortcuts -->
         <div>
           <div class="flex items-center gap-1.5 text-[11px] font-mono font-black uppercase tracking-wider text-slate-500 mb-2">
@@ -87,7 +87,7 @@
                 </div>
                 <div class="flex items-center gap-1 shrink-0 mt-0.5">
                   {#each item.keys as k}
-                    <kbd class="px-1.5 py-0.5 rounded border border-slate-300 bg-slate-100 text-[10px] font-mono font-bold text-slate-800">{k}</kbd>
+                    <kbd class="kbd-lingo text-[10px]">{k}</kbd>
                   {/each}
                 </div>
               </div>
@@ -109,7 +109,7 @@
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
                   {#each item.keys as k}
-                    <kbd class="px-1.5 py-0.5 rounded border border-slate-300 bg-slate-100 text-[10px] font-mono font-bold text-slate-800">{k}</kbd>
+                    <kbd class="kbd-lingo text-[10px]">{k}</kbd>
                   {/each}
                 </div>
               </div>
@@ -135,13 +135,13 @@
       </div>
 
       <!-- Footer -->
-      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
+      <div class="shrink-0 px-5 py-3 bg-slate-50 border-t-2 border-slate-100 flex items-center justify-end">
         <button
           type="button"
           onclick={onClose}
-          class="px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer transition-colors"
+          class="btn-lingo-neutral text-xs py-1.5 px-4"
         >
-          Close
+          Got It
         </button>
       </div>
     </div>

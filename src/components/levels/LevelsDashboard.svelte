@@ -163,30 +163,30 @@
           <h3 class="text-xl font-black font-display text-ink leading-snug mb-2">
             {lvl.title.replace(/^Level \d+:\s*/, '')}
           </h3>
-          <p class="text-xs sm:text-sm text-ink-muted line-clamp-2 mb-6 font-medium">
+          <p class="text-xs sm:text-sm text-ink-muted line-clamp-2 mb-5 font-medium">
             {lvl.tagline}
           </p>
         </div>
 
         <!-- Meta & CTA -->
-        <div class="pt-4 border-t-2 border-slate-100 flex items-center justify-between">
-          <div class="text-xs font-mono text-ink-subtle flex items-center gap-2 font-bold">
-            <span>{lvl.tracks.length} tracks</span>
+        <div class="pt-4 border-t-2 border-slate-100 space-y-3">
+          <div class="text-xs font-mono text-ink-subtle flex items-center gap-2 font-bold whitespace-nowrap">
+            <span>{lvl.tracks.length} {lvl.tracks.length === 1 ? 'track' : 'tracks'}</span>
             <span>•</span>
             <span>{stats.totalLessons} lessons</span>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               onclick={(e) => handleStartPractice(e, lvl.id)}
-              class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1 border-b-4 border-emerald-800 active:translate-y-[2px] active:border-b-2 transition-all cursor-pointer"
+              class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 border-2 border-emerald-700 border-b-4 border-b-emerald-800 active:translate-y-[2px] active:border-b-2 transition-all cursor-pointer"
             >
               <Play size={12} class="fill-current" />
               <span>Practice</span>
             </button>
             <button
               type="button"
-              class="px-3 py-1.5 rounded-xl bg-ink text-white text-xs font-black uppercase tracking-wider flex items-center gap-1 border-b-4 border-slate-900 active:translate-y-[2px] active:border-b-2 transition-transform"
+              class="w-full py-2 px-3 rounded-xl bg-ink text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 border-2 border-slate-900 border-b-4 border-b-slate-950 active:translate-y-[2px] active:border-b-2 transition-transform cursor-pointer"
             >
               <span>Explore</span>
               <ArrowRight size={14} />

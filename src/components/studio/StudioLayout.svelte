@@ -143,6 +143,7 @@
   let showSolutionModal = $state(false);
   let showShortcutsModal = $state(false);
   let showEditorFeaturesModal = $state(false);
+  let instructionsPaneEl = $state<HTMLDivElement | null>(null);
   let previewRefreshKey = $state(0);
   let studioContainer = $state<HTMLElement | null>(null);
 
@@ -190,6 +191,10 @@
       showHints = false;
       revealedHintCount = 1;
       manualChecklist = {};
+
+      if (instructionsPaneEl) {
+        instructionsPaneEl.scrollTop = 0;
+      }
 
       handleRefreshPreview();
       setCurrentLesson('', trackId, lessonId);
@@ -457,7 +462,10 @@
   <div class="flex-1 grid grid-cols-1 md:grid-cols-12 min-h-0 overflow-hidden divide-y md:divide-y-0 md:divide-x-2 divide-slate-200 dark:divide-slate-800">
     <!-- Left Pane: Lesson Theory & Task (4 cols) -->
     {#if !focusMode}
-      <div class="studio-pane md:col-span-4 h-full overflow-y-auto p-6 bg-surface flex flex-col justify-between scrollbar-themed">
+      <div
+        bind:this={instructionsPaneEl}
+        class="studio-pane md:col-span-4 h-full overflow-y-auto p-6 bg-surface flex flex-col justify-between scrollbar-themed"
+      >
       <div class="space-y-5">
         <div class="flex items-start justify-between gap-3">
           <h1 class="text-2xl font-black font-display text-ink tracking-tight">
