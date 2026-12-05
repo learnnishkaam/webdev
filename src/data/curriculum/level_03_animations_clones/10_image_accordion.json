@@ -54,7 +54,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\"></div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -96,7 +98,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n    </div>\n  </div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -164,7 +168,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\"></div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -233,7 +239,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\"></div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -289,7 +297,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -330,7 +340,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -451,7 +463,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -520,7 +535,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -615,7 +633,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -697,7 +718,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -792,7 +816,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}\n.row {\n  color: white;\n  display: flex;\n  flex-wrap: nowrap;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -848,7 +875,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}\n.row {\n  color: white;\n  display: flex;\n  flex-wrap: nowrap;\n}\n.icon {\n  height: 30px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 15px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -930,7 +960,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}\n.row {\n  color: white;\n  display: flex;\n  flex-wrap: nowrap;\n}\n.icon {\n  height: 30px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 15px;\n}\n.description {\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  overflow: hidden;\n  height: 80px;\n  font-size: 13px;\n  opacity: 0;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1038,7 +1071,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}\n.row {\n  color: white;\n  display: flex;\n  flex-wrap: nowrap;\n}\n.icon {\n  height: 30px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 15px;\n}\n.description {\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  overflow: hidden;\n  height: 80px;\n  font-size: 13px;\n  opacity: 0;\n}\np {\n  color: #e0e0e0;\n  padding-top: 5px;\n}\nh4 {\n  text-transform: uppercase;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1094,7 +1130,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}\n.row {\n  color: white;\n  display: flex;\n  flex-wrap: nowrap;\n}\n.icon {\n  height: 30px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 15px;\n}\n.description {\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  overflow: hidden;\n  height: 80px;\n  font-size: 13px;\n  opacity: 0;\n}\np {\n  color: #e0e0e0;\n  padding-top: 5px;\n}\nh4 {\n  text-transform: uppercase;\n}\ninput {\n  display: none;\n}\ninput:checked + label {\n  width: 600px;\n}\ninput:checked + label .description {\n  opacity: 1 !important;\n  transform: translateY(0) !important;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1124,7 +1163,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}\n.row {\n  color: white;\n  display: flex;\n  flex-wrap: nowrap;\n}\n.icon {\n  height: 30px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 15px;\n}\n.description {\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  overflow: hidden;\n  height: 80px;\n  font-size: 13px;\n  opacity: 0;\n}\np {\n  color: #e0e0e0;\n  padding-top: 5px;\n}\nh4 {\n  text-transform: uppercase;\n}\ninput {\n  display: none;\n}\ninput:checked + label {\n  width: 600px;\n}\ninput:checked + label .description {\n  opacity: 1 !important;\n  transform: translateY(0) !important;\n}\n#one {\n  background-image: url(\"/media/nature/beach.svg\");\n}\n#two {\n  background-image: url(\"/media/nature/forest.svg\");\n}\n#three {\n  background-image: url(\"/media/nature/mountain.svg\");\n}\n#four {\n  background-image: url(\"/media/nature/skyline.svg\");\n}"
+      },
       "tests": [
         {
           "expected": {

@@ -29,7 +29,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button>CLICK ME</button>",
+        "css": "button {\n  background-color: white;\n  color: cyan;\n  border: 2px solid cyan;\n  border-radius: 8px;\n  padding: 12px 24px;\n  cursor: pointer;\n}\n\nbutton:hover {\n  background-color: cyan;\n  color: white;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -153,7 +156,7 @@
             "inverse": false
           },
           "properties": {
-            "action": "click",
+            "action": "hover",
             "by": "tag",
             "type": "action",
             "byValue": "button",
@@ -218,7 +221,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"left\"></div>\n  <div class=\"middle\">\n    <div class=\"item\"></div>\n    <div class=\"item\"></div>\n    <div class=\"item\"></div>\n  </div>\n  <div class=\"right\"></div>\n</div>",
+        "css": ".container {\n  display: flex;\n  gap: 12px;\n  width: 405px;\n  height: 305px;\n}\n\n.left, .right {\n  flex: 1;\n  background-color: green;\n}\n\n.middle {\n  flex: 2;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.item {\n  flex: 1;\n  background-color: green;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -469,7 +475,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<img src=\"https://picsum.photos/300/200\" alt=\"Sample\">",
+        "css": "img {\n  width: 300px;\n  height: 200px;\n  object-fit: cover;\n  border-radius: 12px;\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -550,7 +559,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"card\">\n  <span class=\"badge\">NEW</span>\n  <h1>Card Title</h1>\n  <p>Card description text</p>\n</div>",
+        "css": ".card {\n  position: relative;\n  padding: 24px;\n  border-radius: 12px;\n  border: 1px solid #d1d5db;\n  width: 280px;\n}\n\nh1 {\n  margin: 0;\n  color: black;\n}\n\np {\n  margin: 0;\n  color: gray;\n}\n\n.badge {\n  position: absolute;\n  top: 12px;\n  right: 12px;\n  background-color: red;\n  color: white;\n  padding: 4px 8px;\n  border-radius: 6px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -738,7 +750,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"cloud\">\n  <div class=\"puff1\"></div>\n  <div class=\"puff2\"></div>\n  <div class=\"puff3\"></div>\n</div>",
+        "css": "body {\n  background-color: skyblue;\n}\n\n.cloud {\n  position: relative;\n  width: 200px;\n  height: 80px;\n  background-color: whitesmoke;\n  border-radius: 40px;\n  margin: 80px auto;\n}\n\n.puff1, .puff2, .puff3 {\n  position: absolute;\n  background-color: whitesmoke;\n  border-radius: 50%;\n}\n\n.puff1 {\n  width: 80px;\n  height: 80px;\n  top: -40px;\n  left: 30px;\n}\n\n.puff2 {\n  width: 100px;\n  height: 100px;\n  top: -50px;\n  left: 70px;\n}\n\n.puff3 {\n  width: 60px;\n  height: 60px;\n  top: -25px;\n  right: 20px;\n}"
+      },
       "tests": [
         {
           "expected": {

@@ -107,7 +107,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"tab-buttons\">\n  <button onclick=\"openTab('home')\">Home</button>\n  <button onclick=\"openTab('about')\">About</button>\n  <button onclick=\"openTab('contact')\">Contact</button>\n</div>\n<div id=\"home\" class=\"tab-panel\">Welcome home!</div>\n<div id=\"about\" class=\"tab-panel\" style=\"display:none;\">About us.</div>\n<div id=\"contact\" class=\"tab-panel\" style=\"display:none;\">Contact us.</div>",
+        "css": ".tab-buttons { display: flex; gap: 8px; margin-bottom: 12px; }\n.tab-panel { padding: 12px; border: 1px solid #ccc; }",
+        "js": "function openTab(tabId) {\n  document.querySelectorAll('.tab-panel').forEach((panel) => {\n    panel.style.display = panel.id === tabId ? 'block' : 'none';\n  });\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -163,7 +167,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button onclick=\"togglePanel('q1')\">What is espresso?</button>\n<div id=\"q1\" class=\"panel\">Espresso is a concentrated coffee brewed under high pressure.</div>\n<button onclick=\"togglePanel('q2')\">What is a latte?</button>\n<div id=\"q2\" class=\"panel\">A latte is espresso with steamed milk.</div>\n<button onclick=\"togglePanel('q3')\">What is cold brew?</button>\n<div id=\"q3\" class=\"panel\">Cold brew is coffee steeped in cold water for 12-24 hours.</div>\n<button onclick=\"togglePanel('q4')\">Should I add milk or drink it black?</button>\n<div id=\"q4\" class=\"panel\">It depends on your taste! Black coffee has stronger flavor, while milk softens the bitterness.</div>",
+        "css": ".panel { display: none; padding: 8px 12px; }\n.panel.open { display: block; }",
+        "js": "function togglePanel(id) {\n  const panel = document.getElementById(id);\n  if (panel) panel.classList.toggle('open');\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -247,7 +255,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button onclick=\"openModal()\">Show Space Fact</button>\n<div id=\"fact\" class=\"modal\" style=\"display: none;\">\n  <p>A day on Venus is longer than a year on Venus.</p>\n  <button onclick=\"closeModal()\">Close</button>\n</div>",
+        "css": ".modal { padding: 16px; border: 1px solid #333; background: #fff; }",
+        "js": "function openModal() {\n  document.getElementById(\"fact\").style.display = \"block\";\n}\nfunction closeModal() {\n  document.getElementById(\"fact\").style.display = \"none\";\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -291,7 +303,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"dropdown\">\n  <button id=\"dropdownBtn\">Menu</button>\n  <div class=\"dropdown-menu\">\n    <a href=\"#\">Profile</a>\n    <a href=\"#\">Settings</a>\n    <a class=\"logout\" href=\"#\">Logout</a>\n  </div>\n</div>",
+        "css": ".dropdown-menu { display: none; }\n.dropdown-menu.show { display: block; }",
+        "js": "const btn = document.getElementById(\"dropdownBtn\");\nconst menu = document.querySelector(\".dropdown-menu\");\nbtn.addEventListener(\"click\", () => {\n  menu.classList.toggle(\"show\");\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -360,7 +376,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<input id=\"email\" type=\"email\" placeholder=\"Enter your email\" />",
+        "css": "#email {\n  border: 2px solid rgb(204, 204, 204);\n  padding: 8px;\n  outline: none;\n}",
+        "js": "const emailInput = document.getElementById(\"email\");\nemailInput.addEventListener(\"input\", () => {\n  if (emailInput.value.includes(\"@\")) {\n    emailInput.style.border = \"2px solid rgb(0, 250, 0)\";\n  } else {\n    emailInput.style.border = \"2px solid rgb(204, 204, 204)\";\n  }\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -405,7 +425,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<input id=\"email\" type=\"email\" placeholder=\"Enter email\" />\n<p class=\"message\"></p>",
+        "css": ".message { font-size: 14px; margin-top: 6px; }",
+        "js": "const emailInput = document.getElementById(\"email\");\nconst message = document.querySelector(\".message\");\nemailInput.addEventListener(\"input\", () => {\n  if (emailInput.value.includes(\"@\")) {\n    message.textContent = \"Looks good!\";\n  } else {\n    message.textContent = \"Please enter a valid email address\";\n  }\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -452,7 +476,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<form id=\"signupForm\">\n  <input type=\"email\" placeholder=\"Email\" required />\n  <button type=\"submit\">Submit</button>\n</form>\n<p class=\"message\"></p>",
+        "css": ".message { color: green; }",
+        "js": "const form = document.getElementById(\"signupForm\");\nconst message = document.querySelector(\".message\");\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  message.textContent = \"Submitted successfully\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -497,7 +525,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"toast\">Saved!</div>",
+        "css": ".toast {\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%);\n  background-color: #333;\n  color: #fff;\n  padding: 12px 24px;\n  border-radius: 6px;\n  opacity: 0;\n  transition: opacity 0.3s ease;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -592,7 +624,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"banner\" class=\"banner\">\n  <span>Welcome to our site!</span>\n  <button id=\"closeBanner\">Close</button>\n</div>",
+        "css": ".banner { display: flex; justify-content: space-between; padding: 12px; background: #fef3c7; }",
+        "js": "const banner = document.getElementById(\"banner\");\nconst closeBanner = document.getElementById(\"closeBanner\");\ncloseBanner.addEventListener(\"click\", () => {\n  banner.style.display = \"none\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -636,7 +672,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"loadBtn\">Load Data</button>\n<div id=\"spinner\" class=\"spinner hidden\">Loading...</div>",
+        "css": ".spinner { display: block; margin-top: 10px; }\n.spinner.hidden { display: none; }",
+        "js": "const loadBtn = document.getElementById(\"loadBtn\");\nconst spinner = document.getElementById(\"spinner\");\nloadBtn.addEventListener(\"click\", () => {\n  spinner.classList.remove(\"hidden\");\n  setTimeout(() => {\n    spinner.classList.add(\"hidden\");\n  }, 2000);\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -680,7 +720,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<form id=\"contactForm\">\n  <input type=\"text\" placeholder=\"Your name\" />\n  <button type=\"submit\">Send</button>\n</form>\n<div id=\"toast\" class=\"toast hidden\">Message sent!</div>",
+        "css": ".toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 6px; opacity: 0; }\n.toast.show { opacity: 1; }",
+        "js": "const form = document.getElementById(\"contactForm\");\nconst toast = document.getElementById(\"toast\");\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  toast.classList.add(\"show\");\n  toast.classList.remove(\"hidden\");\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -724,7 +768,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<form id=\"contactForm\">\n  <input type=\"text\" placeholder=\"Your name\" />\n  <button type=\"submit\">Send</button>\n</form>\n<div id=\"toast\" class=\"toast hidden\">Message sent!</div>",
+        "css": ".toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 6px; opacity: 0; }\n.toast.show { opacity: 1; }",
+        "js": "const form = document.getElementById(\"contactForm\");\nconst toast = document.getElementById(\"toast\");\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  toast.classList.add(\"show\");\n  toast.classList.remove(\"hidden\");\n  setTimeout(() => {\n    toast.classList.add(\"hidden\");\n    toast.classList.remove(\"show\");\n  }, 3000);\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -783,7 +831,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"myButton\" class=\"burger\">\n  <span></span><span></span><span></span>\n</button>\n<nav id=\"myMenu\" class=\"menu\">\n  <a href=\"#\">Home</a>\n  <a href=\"#\">About</a>\n</nav>",
+        "css": ".menu { display: none; }\n.menu.active { display: block; }",
+        "js": "const myButton = document.getElementById(\"myButton\");\nconst myMenu = document.getElementById(\"myMenu\");\nmyButton.addEventListener(\"click\", () => {\n  myButton.classList.toggle(\"active\");\n  myMenu.classList.toggle(\"active\");\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -827,7 +879,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button class=\"open-btn\" onclick=\"openNav()\">Open Menu</button>\n<div id=\"sideNav\" class=\"sidenav\">\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Services</a>\n</div>",
+        "css": ".sidenav { width: 0; overflow-x: hidden; transition: width 0.3s; }",
+        "js": "function openNav() {\n  document.getElementById(\"sideNav\").style.width = \"250px\";\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -873,7 +929,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"dropdown\">\n  <button class=\"dropbtn\" onclick=\"toggleDropdown()\">Dropdown</button>\n  <div id=\"myDropdown\" class=\"dropdown-content\">\n    <a href=\"#\">Link 1</a>\n    <a href=\"#\">Link 2</a>\n  </div>\n</div>",
+        "css": ".dropdown-content { display: none; }\n.dropdown-content.show { display: block; }",
+        "js": "function toggleDropdown() {\n  document.getElementById(\"myDropdown\").classList.toggle(\"show\");\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -917,7 +977,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"themeToggle\">Toggle Theme</button>",
+        "css": "body { background-color: #ffffff; color: #222222; }\nbody.dark-mode { background-color: rgb(34, 34, 34); color: #ffffff; }",
+        "js": "const themeToggle = document.getElementById(\"themeToggle\");\nthemeToggle.addEventListener(\"click\", () => {\n  document.body.classList.toggle(\"dark-mode\");\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -961,7 +1025,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"themeToggle\">Toggle Theme</button>",
+        "css": "body { background-color: #ffffff; color: #222222; }\nbody.dark-mode { background-color: rgb(34, 34, 34); color: #ffffff; }",
+        "js": "const themeToggle = document.getElementById(\"themeToggle\");\nif (localStorage.getItem(\"theme\") === \"dark\") {\n  document.body.classList.add(\"dark-mode\");\n}\nthemeToggle.addEventListener(\"click\", () => {\n  document.body.classList.toggle(\"dark-mode\");\n  const theme = document.body.classList.contains(\"dark-mode\") ? \"dark\" : \"light\";\n  localStorage.setItem(\"theme\", theme);\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -984,10 +1052,9 @@
             "inverse": false
           },
           "properties": {
-            "byValue": "body",
-            "by": "tag",
+            "byValue": "//body",
+            "by": "xpath",
             "type": "attr",
-            "action": "click",
             "attr": "class"
           }
         }
@@ -1006,7 +1073,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"toggleBtn\">Toggle Fade</button>\n<div id=\"fadeBox\" class=\"box\">Fade me</div>",
+        "css": ".box { opacity: 1; transition: opacity 0.4s ease; }\n.box.hidden { opacity: 0; }",
+        "js": "const toggleBtn = document.getElementById(\"toggleBtn\");\nconst fadeBox = document.getElementById(\"fadeBox\");\ntoggleBtn.addEventListener(\"click\", () => {\n  fadeBox.classList.toggle(\"hidden\");\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -1050,7 +1121,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"fade-in card\">Card 1</div>\n  <div class=\"fade-in card\">Card 2</div>\n  <div class=\"fade-in card\">Card 3</div>\n</div>",
+        "css": ".fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s; }\n.fade-in.active { opacity: 1; transform: translateY(0); }",
+        "js": "const cards = document.querySelectorAll(\".fade-in\");\nfunction checkScroll() {\n  cards.forEach((card) => {\n    const top = card.getBoundingClientRect().top;\n    if (top < window.innerHeight - 50) {\n      card.classList.add(\"active\");\n    }\n  });\n}\nwindow.addEventListener(\"scroll\", checkScroll);\ncheckScroll();"
+      },
       "tests": [
         {
           "expected": {
@@ -1094,7 +1169,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"animatedButton\" class=\"btn\">Click Me</button>",
+        "css": ".btn { padding: 10px 20px; transition: transform 0.2s; }\n.btn.button-clicked { transform: scale(0.95); }",
+        "js": "const animatedButton = document.getElementById(\"animatedButton\");\nanimatedButton.addEventListener(\"click\", () => {\n  animatedButton.classList.add(\"button-clicked\");\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -1140,7 +1219,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"openBtn\">Open</button>\n<div id=\"sideNav\" class=\"sidenav\">\n  <button id=\"closeBtn\">Close</button>\n  <a href=\"#\">Home</a>\n</div>",
+        "css": ".sidenav {\n  width: 0;\n  overflow-x: hidden;\n  transition: width 0.4s;\n}",
+        "js": "const sideNav = document.getElementById(\"sideNav\");\nconst openBtn = document.getElementById(\"openBtn\");\nconst closeBtn = document.getElementById(\"closeBtn\");"
+      },
       "tests": [
         {
           "expected": {
@@ -1183,7 +1266,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"openBtn\">Open</button>\n<div id=\"sideNav\" class=\"sidenav\">\n  <button id=\"closeBtn\">Close</button>\n  <a href=\"#\">Home</a>\n</div>",
+        "css": ".sidenav {\n  width: 0;\n  overflow-x: hidden;\n  transition: width 0.4s;\n}",
+        "js": "const sideNav = document.getElementById(\"sideNav\");\nconst openBtn = document.getElementById(\"openBtn\");\nconst closeBtn = document.getElementById(\"closeBtn\");\n\nopenBtn.addEventListener(\"click\", () => {\n  sideNav.style.width = \"250px\";\n});\n\ncloseBtn.addEventListener(\"click\", () => {\n  sideNav.style.width = \"0\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -1257,7 +1344,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"faq-container\">\n  <div class=\"faq-item\">\n    <div class=\"faq-question\">What is JavaScript?</div>\n    <div class=\"faq-answer\">JavaScript is a programming language for the web.</div>\n  </div>\n</div>",
+        "css": ".faq-answer {\n  opacity: 0;\n  max-height: 0;\n  overflow: hidden;\n  transition: opacity 0.3s, max-height 0.3s;\n}\n.faq-answer.show {\n  opacity: 1;\n  max-height: 300px;\n}",
+        "js": "const question = document.querySelector(\".faq-question\");\nconst answer = document.querySelector(\".faq-answer\");\nquestion.addEventListener(\"click\", () => {\n  answer.classList.toggle(\"show\");\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -1329,7 +1420,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<input id=\"username\" type=\"text\" value=\"admin\" readonly />\n<input id=\"password\" type=\"password\" placeholder=\"Password\" />\n<button id=\"loginBtn\">Login</button>\n<p id=\"message\"></p>",
+        "css": ".success { color: green; }\n.error { color: red; }",
+        "js": "const passwordInput = document.getElementById(\"password\");\nconst loginBtn = document.getElementById(\"loginBtn\");\nconst message = document.getElementById(\"message\");\n\nloginBtn.addEventListener(\"click\", () => {\n  if (passwordInput.value === \"admin123\") {\n    message.textContent = \"Logged in successfully!\";\n    message.className = \"success\";\n  } else {\n    message.textContent = \"Invalid password\";\n    message.className = \"error\";\n  }\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -1359,8 +1454,25 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<input id=\"username\" type=\"text\" value=\"admin\" readonly />\n<input id=\"password\" type=\"password\" placeholder=\"Password\" />\n<button id=\"loginBtn\">Login</button>\n<p id=\"loginMsg\"></p>",
+        "css": ".success { color: green; }\n.error { color: red; }",
+        "js": "const passwordInput = document.getElementById(\"password\");\nconst loginBtn = document.getElementById(\"loginBtn\");\nconst loginMsg = document.getElementById(\"loginMsg\");\n\nloginBtn.addEventListener(\"click\", () => {\n  if (passwordInput.value === \"admin123\") {\n    loginMsg.textContent = \"Logged in successfully!\";\n    loginMsg.className = \"success\";\n  } else {\n    loginMsg.textContent = \"Invalid password\";\n    loginMsg.className = \"error\";\n  }\n});"
+      },
       "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "loginBtn",
+            "by": "id",
+            "type": "action",
+            "action": "click"
+          }
+        },
         {
           "expected": {
             "type": "string",
@@ -1370,8 +1482,7 @@
           "properties": {
             "byValue": "loginMsg",
             "by": "id",
-            "type": "text",
-            "action": "click"
+            "type": "text"
           }
         }
       ],
@@ -1389,7 +1500,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<nav class=\"navbar\">\n  <button id=\"burger\" class=\"burger\">Menu</button>\n  <ul id=\"navMenu\" class=\"nav-links\">\n    <li><a href=\"#\">Tikal</a></li>\n    <li><a href=\"#\">Chichen Itza</a></li>\n  </ul>\n</nav>",
+        "css": ".nav-links { display: none; list-style: none; }\n.nav-links.active { display: flex; gap: 16px; }",
+        "js": "const burger = document.getElementById(\"burger\");\nconst navMenu = document.getElementById(\"navMenu\");\nburger.addEventListener(\"click\", () => {\n  burger.classList.toggle(\"active\");\n  navMenu.classList.toggle(\"active\");\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -1433,7 +1548,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<header>\n  <h1>Lens &amp; Light</h1>\n  <button id=\"themeToggle\">Toggle Theme</button>\n</header>\n<main>\n  <section>\n    <form id=\"newsletterForm\">\n      <input type=\"email\" placeholder=\"Email\" />\n      <button type=\"submit\">Subscribe</button>\n    </form>\n  </section>\n</main>\n<div id=\"toast\" class=\"toast hidden\">Subscribed!</div>",
+        "css": "body { background-color: #ffffff; color: #222222; }\nbody.dark-mode { background-color: rgb(34, 34, 34); color: #ffffff; }\n.toast { opacity: 0; }\n.toast.show { opacity: 1; }",
+        "js": "const themeToggle = document.getElementById(\"themeToggle\");\nthemeToggle.addEventListener(\"click\", () => {\n  document.body.classList.toggle(\"dark-mode\");\n});\n\nconst form = document.getElementById(\"newsletterForm\");\nconst toast = document.getElementById(\"toast\");\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  toast.classList.remove(\"hidden\");\n  toast.classList.add(\"show\");\n});"
+      },
       "tests": [
         {
           "expected": {

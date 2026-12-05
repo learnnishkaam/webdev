@@ -106,7 +106,9 @@
             "value": "3.14\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "1"
+          }
         },
         {
           "expected": {
@@ -114,7 +116,9 @@
             "value": "78.54\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "5"
+          }
         },
         {
           "expected": {
@@ -122,7 +126,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "0"
+          }
         },
         {
           "expected": {
@@ -130,7 +136,9 @@
             "value": "314.16\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "10"
+          }
         },
         {
           "expected": {
@@ -138,7 +146,9 @@
             "value": "19.63\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "2.5"
+          }
         },
         {
           "expected": {
@@ -146,7 +156,9 @@
             "value": "0.03\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "0.1"
+          }
         },
         {
           "expected": {
@@ -154,7 +166,9 @@
             "value": "31415.93\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "100"
+          }
         },
         {
           "expected": {
@@ -162,7 +176,9 @@
             "value": "31.01\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "3.1416"
+          }
         },
         {
           "expected": {
@@ -170,7 +186,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "0"
+          }
         },
         {
           "expected": {
@@ -178,7 +196,9 @@
             "value": "3141592653589.79\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "1000000"
+          }
         }
       ],
       "questions": []
@@ -304,7 +324,9 @@
             "value": "8",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "add\n8\n0"
+          }
         },
         {
           "expected": {
@@ -312,7 +334,9 @@
             "value": "3",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "add\n3\n0"
+          }
         },
         {
           "expected": {
@@ -320,7 +344,9 @@
             "value": "24",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "add\n24\n0"
+          }
         },
         {
           "expected": {
@@ -328,7 +354,9 @@
             "value": "7.5",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "add\n7.5\n0"
+          }
         },
         {
           "expected": {
@@ -336,7 +364,9 @@
             "value": "-5",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "add\n-5\n0"
+          }
         },
         {
           "expected": {
@@ -344,7 +374,9 @@
             "value": "-5",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "add\n-5\n0"
+          }
         },
         {
           "expected": {
@@ -352,7 +384,9 @@
             "value": "10",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "add\n10\n0"
+          }
         },
         {
           "expected": {
@@ -360,7 +394,9 @@
             "value": "3.33",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "add\n3.33\n0"
+          }
         },
         {
           "expected": {
@@ -368,7 +404,9 @@
             "value": "300",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "add\n300\n0"
+          }
         },
         {
           "expected": {
@@ -376,7 +414,9 @@
             "value": "Infinity",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "add\nInfinity\n0"
+          }
         }
       ],
       "questions": []
@@ -403,7 +443,9 @@
             "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"low\",\"completed\":true},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"high\",\"completed\":false}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"low\",\"completed\":true},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"high\",\"completed\":false}]\n[]"
+          }
         },
         {
           "expected": {
@@ -411,7 +453,9 @@
             "value": "[{\"id\":1,\"title\":\"Buy groceries\",\"priority\":\"medium\",\"completed\":false},{\"id\":2,\"title\":\"Clean house\",\"priority\":\"high\",\"completed\":false},{\"id\":4,\"title\":\"Walk dog\",\"priority\":\"medium\",\"completed\":false}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"title\":\"Buy groceries\",\"priority\":\"medium\",\"completed\":false},{\"id\":2,\"title\":\"Clean house\",\"priority\":\"high\",\"completed\":false},{\"id\":4,\"title\":\"Walk dog\",\"priority\":\"medium\",\"completed\":false}]\n[]"
+          }
         },
         {
           "expected": {
@@ -419,7 +463,9 @@
             "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"high\",\"completed\":false}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"high\",\"completed\":false}]\n[]"
+          }
         },
         {
           "expected": {
@@ -427,7 +473,9 @@
             "value": "[{\"id\":1,\"title\":\"New Task\",\"priority\":\"medium\",\"completed\":false},{\"id\":2,\"title\":\"Another Task\",\"priority\":\"low\",\"completed\":false}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"title\":\"New Task\",\"priority\":\"medium\",\"completed\":false},{\"id\":2,\"title\":\"Another Task\",\"priority\":\"low\",\"completed\":false}]\n[]"
+          }
         },
         {
           "expected": {
@@ -435,7 +483,9 @@
             "value": "[{\"id\":3,\"title\":\"Task 3\",\"priority\":\"high\",\"completed\":false}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":3,\"title\":\"Task 3\",\"priority\":\"high\",\"completed\":false}]\n[]"
+          }
         },
         {
           "expected": {
@@ -443,7 +493,9 @@
             "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"low\",\"completed\":true},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"medium\",\"completed\":true}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"low\",\"completed\":true},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"medium\",\"completed\":true}]\n[]"
+          }
         },
         {
           "expected": {
@@ -451,7 +503,9 @@
             "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"high\",\"completed\":false},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"high\",\"completed\":false},{\"id\":3,\"title\":\"Task 3\",\"priority\":\"high\",\"completed\":false}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"high\",\"completed\":false},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"high\",\"completed\":false},{\"id\":3,\"title\":\"Task 3\",\"priority\":\"high\",\"completed\":false}]\n[]"
+          }
         },
         {
           "expected": {
@@ -459,7 +513,9 @@
             "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"low\",\"completed\":false},{\"id\":3,\"title\":\"Task 3\",\"priority\":\"high\",\"completed\":false}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"low\",\"completed\":false},{\"id\":3,\"title\":\"Task 3\",\"priority\":\"high\",\"completed\":false}]\n[]"
+          }
         },
         {
           "expected": {
@@ -467,7 +523,9 @@
             "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"high\",\"completed\":false},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"medium\",\"completed\":false},{\"id\":3,\"title\":\"Task 3\",\"priority\":\"low\",\"completed\":false}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"high\",\"completed\":false},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"medium\",\"completed\":false},{\"id\":3,\"title\":\"Task 3\",\"priority\":\"low\",\"completed\":false}]\n[]"
+          }
         },
         {
           "expected": {
@@ -475,7 +533,9 @@
             "value": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"low\",\"completed\":true},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"low\",\"completed\":false},{\"id\":4,\"title\":\"Task 4\",\"priority\":\"medium\",\"completed\":false}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"title\":\"Task 1\",\"priority\":\"low\",\"completed\":true},{\"id\":2,\"title\":\"Task 2\",\"priority\":\"low\",\"completed\":false},{\"id\":4,\"title\":\"Task 4\",\"priority\":\"medium\",\"completed\":false}]\n[]"
+          }
         }
       ],
       "questions": []
@@ -502,7 +562,9 @@
             "value": "[32,212,-40,98.6,70.7]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[0,100,-40,37,21.5]"
+          }
         },
         {
           "expected": {
@@ -510,7 +572,9 @@
             "value": "[-459.7]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[-273.17]"
+          }
         },
         {
           "expected": {
@@ -518,7 +582,9 @@
             "value": "[32,32.2,31.8,32.9,31.1]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[0,0.11,-0.11,0.5,-0.5]"
+          }
         },
         {
           "expected": {
@@ -526,7 +592,9 @@
             "value": "[212,392,572,752,932]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[100,200,300,400,500]"
+          }
         },
         {
           "expected": {
@@ -534,7 +602,9 @@
             "value": "[-148,-58,32,122,212]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[-100,-50,0,50,100]"
+          }
         },
         {
           "expected": {
@@ -542,7 +612,9 @@
             "value": "[71.6,72.5,73,73.4,73.8]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[22,22.5,22.78,23,23.22]"
+          }
         },
         {
           "expected": {
@@ -550,7 +622,9 @@
             "value": "[33.8,50,212,1832]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[1,10,100,1000]"
+          }
         },
         {
           "expected": {
@@ -558,7 +632,9 @@
             "value": "[-795.4,-459.7,32,523.7,703.7]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[-459.67,-273.17,0,273.17,373.17]"
+          }
         },
         {
           "expected": {
@@ -566,7 +642,9 @@
             "value": "[97.7,98.6,99.5,100.4,101.3,102.2]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[36.5,37,37.5,38,38.5,39]"
+          }
         },
         {
           "expected": {
@@ -574,7 +652,9 @@
             "value": "[-40,-22,-4,14,32,50,68,86,104]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[-40,-30,-20,-10,0,10,20,30,40]"
+          }
         }
       ],
       "questions": []
@@ -601,7 +681,9 @@
             "value": "[{\"title\":\"Book A\",\"author\":\"Author 1\",\"rating\":4.5},{\"title\":\"Book C\",\"author\":\"Author 3\",\"rating\":4.2}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"Book A\",\"author\":\"Author 1\",\"rating\":4.5},{\"title\":\"Book C\",\"author\":\"Author 3\",\"rating\":4.2}]\n4.2"
+          }
         },
         {
           "expected": {
@@ -609,7 +691,9 @@
             "value": "[{\"title\":\"Book X\",\"author\":\"Author X\",\"rating\":5},{\"title\":\"Book Z\",\"author\":\"Author Z\",\"rating\":3.7}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"Book X\",\"author\":\"Author X\",\"rating\":5},{\"title\":\"Book Z\",\"author\":\"Author Z\",\"rating\":3.7}]\n3.7"
+          }
         },
         {
           "expected": {
@@ -617,7 +701,9 @@
             "value": "[{\"title\":\"Book 2\",\"author\":\"Author 2\",\"rating\":4.2},{\"title\":\"Book 3\",\"author\":\"Author 3\",\"rating\":4.3}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"Book 2\",\"author\":\"Author 2\",\"rating\":4.2},{\"title\":\"Book 3\",\"author\":\"Author 3\",\"rating\":4.3}]\n4.2"
+          }
         },
         {
           "expected": {
@@ -625,7 +711,9 @@
             "value": "[{\"title\":\"Book Gamma\",\"author\":\"Author Gamma\",\"rating\":4}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"Book Gamma\",\"author\":\"Author Gamma\",\"rating\":4}]\n4"
+          }
         },
         {
           "expected": {
@@ -633,7 +721,9 @@
             "value": "[{\"title\":\"Book II\",\"author\":\"Author II\",\"rating\":4.9},{\"title\":\"Book III\",\"author\":\"Author III\",\"rating\":5}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"Book II\",\"author\":\"Author II\",\"rating\":4.9},{\"title\":\"Book III\",\"author\":\"Author III\",\"rating\":5}]\n4.9"
+          }
         },
         {
           "expected": {
@@ -641,7 +731,9 @@
             "value": "[{\"title\":\"Book Three\",\"author\":\"Author Three\",\"rating\":3}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"Book Three\",\"author\":\"Author Three\",\"rating\":3}]\n3"
+          }
         },
         {
           "expected": {
@@ -649,7 +741,9 @@
             "value": "[{\"title\":\"Book Blue\",\"author\":\"Author Blue\",\"rating\":3.6},{\"title\":\"Book Green\",\"author\":\"Author Green\",\"rating\":3.9}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"Book Blue\",\"author\":\"Author Blue\",\"rating\":3.6},{\"title\":\"Book Green\",\"author\":\"Author Green\",\"rating\":3.9}]\n3.6"
+          }
         },
         {
           "expected": {
@@ -657,7 +751,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]\n5"
+          }
         },
         {
           "expected": {
@@ -665,7 +761,9 @@
             "value": "[{\"title\":\"Single Book\",\"author\":\"Single Author\",\"rating\":4.5}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"Single Book\",\"author\":\"Single Author\",\"rating\":4.5}]\n4.5"
+          }
         },
         {
           "expected": {
@@ -673,7 +771,9 @@
             "value": "[{\"title\":\"High Book\",\"author\":\"High Author\",\"rating\":5}]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"High Book\",\"author\":\"High Author\",\"rating\":5}]\n5"
+          }
         }
       ],
       "questions": []
@@ -700,7 +800,9 @@
             "value": "{\"totalCost\":1109.96,\"mostExpensiveItem\":\"Laptop\",\"totalItems\":4}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Laptop\",\"price\":1109.96,\"quantity\":1},{\"name\":\"Other\",\"price\":0,\"quantity\":3}]"
+          }
         },
         {
           "expected": {
@@ -708,7 +810,9 @@
             "value": "{\"totalCost\":57.92,\"mostExpensiveItem\":\"Book\",\"totalItems\":8}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Book\",\"price\":57.92,\"quantity\":1},{\"name\":\"Other\",\"price\":0,\"quantity\":7}]"
+          }
         },
         {
           "expected": {
@@ -716,7 +820,9 @@
             "value": "{\"totalCost\":684.94,\"mostExpensiveItem\":\"Smartphone\",\"totalItems\":6}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Smartphone\",\"price\":684.94,\"quantity\":1},{\"name\":\"Other\",\"price\":0,\"quantity\":5}]"
+          }
         },
         {
           "expected": {
@@ -724,7 +830,9 @@
             "value": "{\"totalCost\":1844.95,\"mostExpensiveItem\":\"TV\",\"totalItems\":5}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"TV\",\"price\":1844.95,\"quantity\":1},{\"name\":\"Other\",\"price\":0,\"quantity\":4}]"
+          }
         },
         {
           "expected": {
@@ -732,7 +840,9 @@
             "value": "{\"totalCost\":147.93,\"mostExpensiveItem\":\"Coffee Maker\",\"totalItems\":7}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Coffee Maker\",\"price\":147.93,\"quantity\":1},{\"name\":\"Other\",\"price\":0,\"quantity\":6}]"
+          }
         },
         {
           "expected": {
@@ -740,7 +850,9 @@
             "value": "{\"totalCost\":9999.99,\"mostExpensiveItem\":\"Expensive Watch\",\"totalItems\":1}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Expensive Watch\",\"price\":9999.99,\"quantity\":1}]"
+          }
         },
         {
           "expected": {
@@ -748,7 +860,9 @@
             "value": "{\"totalCost\":99,\"mostExpensiveItem\":\"Cheap Pen\",\"totalItems\":100}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Cheap Pen\",\"price\":99,\"quantity\":1},{\"name\":\"Other\",\"price\":0,\"quantity\":99}]"
+          }
         },
         {
           "expected": {
@@ -756,7 +870,9 @@
             "value": "{\"totalCost\":165.92,\"mostExpensiveItem\":\"Pants\",\"totalItems\":8}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Pants\",\"price\":165.92,\"quantity\":1},{\"name\":\"Other\",\"price\":0,\"quantity\":7}]"
+          }
         },
         {
           "expected": {
@@ -764,7 +880,9 @@
             "value": "{\"totalCost\":799.94,\"mostExpensiveItem\":\"Gaming Console\",\"totalItems\":6}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Gaming Console\",\"price\":799.94,\"quantity\":1},{\"name\":\"Other\",\"price\":0,\"quantity\":5}]"
+          }
         },
         {
           "expected": {
@@ -772,7 +890,9 @@
             "value": "{\"totalCost\":0,\"mostExpensiveItem\":\"\",\"totalItems\":0}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]"
+          }
         }
       ],
       "questions": []
@@ -799,7 +919,9 @@
             "value": "{\"modernBooks\":[\"THE DA VINCI CODE\",\"HARRY POTTER AND THE GOBLET OF FIRE\"],\"averagePages\":545}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"the da vinci code\",\"year\":2005,\"pages\":545},{\"title\":\"harry potter and the goblet of fire\",\"year\":2005,\"pages\":545}]"
+          }
         },
         {
           "expected": {
@@ -807,7 +929,9 @@
             "value": "{\"modernBooks\":[\"THE HUNGER GAMES\",\"THE HELP\"],\"averagePages\":413}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"the hunger games\",\"year\":2005,\"pages\":413},{\"title\":\"the help\",\"year\":2005,\"pages\":413}]"
+          }
         },
         {
           "expected": {
@@ -815,7 +939,9 @@
             "value": "{\"modernBooks\":[\"THE GIRL WITH THE DRAGON TATTOO\",\"THE FAULT IN OUR STARS\"],\"averagePages\":493}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"the girl with the dragon tattoo\",\"year\":2005,\"pages\":493},{\"title\":\"the fault in our stars\",\"year\":2005,\"pages\":493}]"
+          }
         },
         {
           "expected": {
@@ -823,7 +949,9 @@
             "value": "{\"modernBooks\":[\"TWILIGHT\",\"THE KITE RUNNER\",\"THE BOOK THIEF\"],\"averagePages\":474}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"twilight\",\"year\":2005,\"pages\":474},{\"title\":\"the kite runner\",\"year\":2005,\"pages\":474},{\"title\":\"the book thief\",\"year\":2005,\"pages\":474}]"
+          }
         },
         {
           "expected": {
@@ -831,7 +959,9 @@
             "value": "{\"modernBooks\":[\"THE MARTIAN\",\"GONE GIRL\"],\"averagePages\":401}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"the martian\",\"year\":2005,\"pages\":401},{\"title\":\"gone girl\",\"year\":2005,\"pages\":401}]"
+          }
         },
         {
           "expected": {
@@ -839,7 +969,9 @@
             "value": "{\"modernBooks\":[\"DIVERGENT\",\"THE MAZE RUNNER\",\"THE CURIOUS INCIDENT OF THE DOG IN THE NIGHT-TIME\"],\"averagePages\":363}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"divergent\",\"year\":2005,\"pages\":363},{\"title\":\"the maze runner\",\"year\":2005,\"pages\":363},{\"title\":\"the curious incident of the dog in the night-time\",\"year\":2005,\"pages\":363}]"
+          }
         },
         {
           "expected": {
@@ -847,7 +979,9 @@
             "value": "{\"modernBooks\":[\"THE ROAD\",\"THE GIRL ON THE TRAIN\",\"THE LOVELY BONES\"],\"averagePages\":310}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"the road\",\"year\":2005,\"pages\":310},{\"title\":\"the girl on the train\",\"year\":2005,\"pages\":310},{\"title\":\"the lovely bones\",\"year\":2005,\"pages\":310}]"
+          }
         },
         {
           "expected": {
@@ -855,7 +989,9 @@
             "value": "{\"modernBooks\":[\"THE HUNGER GAMES\",\"CATCHING FIRE\",\"MOCKINGJAY\"],\"averagePages\":385}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"the hunger games\",\"year\":2005,\"pages\":385},{\"title\":\"catching fire\",\"year\":2005,\"pages\":385},{\"title\":\"mockingjay\",\"year\":2005,\"pages\":385}]"
+          }
         },
         {
           "expected": {
@@ -863,7 +999,9 @@
             "value": "{\"modernBooks\":[\"READY PLAYER ONE\"],\"averagePages\":374}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"ready player one\",\"year\":2005,\"pages\":374}]"
+          }
         },
         {
           "expected": {
@@ -871,7 +1009,9 @@
             "value": "{\"modernBooks\":[\"ERAGON\",\"THE LIGHTNING THIEF\",\"THE GRAVEYARD BOOK\",\"THE FAULT IN OUR STARS\"],\"averagePages\":378}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"title\":\"eragon\",\"year\":2005,\"pages\":378},{\"title\":\"the lightning thief\",\"year\":2005,\"pages\":378},{\"title\":\"the graveyard book\",\"year\":2005,\"pages\":378},{\"title\":\"the fault in our stars\",\"year\":2005,\"pages\":378}]"
+          }
         }
       ],
       "questions": []
@@ -898,7 +1038,9 @@
             "value": "dlrowolleh\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "helloworld"
+          }
         },
         {
           "expected": {
@@ -906,7 +1048,9 @@
             "value": "emosewasitpircsavaj\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "javascriptisawesome"
+          }
         },
         {
           "expected": {
@@ -914,7 +1058,9 @@
             "value": "tpgtahcianepo\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "openaichatgpt"
+          }
         },
         {
           "expected": {
@@ -922,7 +1068,9 @@
             "value": "egnellahcgnidoc\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "codingchallenge"
+          }
         },
         {
           "expected": {
@@ -930,7 +1078,9 @@
             "value": "gnimmargorpnohtyp\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "pythonprogramming"
+          }
         },
         {
           "expected": {
@@ -938,7 +1088,9 @@
             "value": "smhtirogladnaserutcurtsatad\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "datastructuresandalgorithms"
+          }
         },
         {
           "expected": {
@@ -946,7 +1098,9 @@
             "value": "gninraelenihcam\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "machinelearning"
+          }
         },
         {
           "expected": {
@@ -954,7 +1108,9 @@
             "value": "tnempolevedbew\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "webdevelopment"
+          }
         },
         {
           "expected": {
@@ -962,7 +1118,9 @@
             "value": "ecnegilletnilaicifitra\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "artificialintelligence"
+          }
         },
         {
           "expected": {
@@ -970,7 +1128,9 @@
             "value": "gnireenigneerawtfos\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "softwareengineering"
+          }
         }
       ],
       "questions": []
@@ -997,7 +1157,9 @@
             "value": "50\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]\n50"
+          }
         },
         {
           "expected": {
@@ -1005,7 +1167,9 @@
             "value": "15\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]\n15"
+          }
         },
         {
           "expected": {
@@ -1013,7 +1177,9 @@
             "value": "9\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]\n9"
+          }
         },
         {
           "expected": {
@@ -1021,7 +1187,9 @@
             "value": "25\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]\n25"
+          }
         },
         {
           "expected": {
@@ -1029,7 +1197,9 @@
             "value": "16\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]\n16"
+          }
         },
         {
           "expected": {
@@ -1037,7 +1207,9 @@
             "value": "16\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]\n16"
+          }
         },
         {
           "expected": {
@@ -1045,7 +1217,9 @@
             "value": "30\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]\n30"
+          }
         },
         {
           "expected": {
@@ -1053,7 +1227,9 @@
             "value": "4\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]\n4"
+          }
         },
         {
           "expected": {
@@ -1061,7 +1237,9 @@
             "value": "196\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]\n196"
+          }
         },
         {
           "expected": {
@@ -1069,7 +1247,9 @@
             "value": "44.5\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]\n44.5"
+          }
         }
       ],
       "questions": []
@@ -1096,7 +1276,9 @@
             "value": "{\"passingStudents\":[\"JOHN DOE\",\"JANE SMITH\"],\"averageGrade\":78.5}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"john doe\",\"grade\":78.5},{\"name\":\"jane smith\",\"grade\":78.5}]"
+          }
         },
         {
           "expected": {
@@ -1104,7 +1286,9 @@
             "value": "{\"passingStudents\":[\"ALICE BROWN\",\"CHARLIE DAVIS\",\"EVA WHITE\"],\"averageGrade\":78.33}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"alice brown\",\"grade\":78.33},{\"name\":\"charlie davis\",\"grade\":78.33},{\"name\":\"eva white\",\"grade\":78.33}]"
+          }
         },
         {
           "expected": {
@@ -1112,7 +1296,9 @@
             "value": "{\"passingStudents\":[\"FRANK MILLER\",\"GRACE LEE\",\"IVY CHEN\"],\"averageGrade\":84.33}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"frank miller\",\"grade\":84.33},{\"name\":\"grace lee\",\"grade\":84.33},{\"name\":\"ivy chen\",\"grade\":84.33}]"
+          }
         },
         {
           "expected": {
@@ -1120,7 +1306,9 @@
             "value": "{\"passingStudents\":[\"JACK TAYLOR\",\"KATE ANDERSON\",\"MIA GARCIA\"],\"averageGrade\":73.67}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"jack taylor\",\"grade\":73.67},{\"name\":\"kate anderson\",\"grade\":73.67},{\"name\":\"mia garcia\",\"grade\":73.67}]"
+          }
         },
         {
           "expected": {
@@ -1128,7 +1316,9 @@
             "value": "{\"passingStudents\":[\"NOAH MARTINEZ\",\"OLIVIA ROBINSON\",\"PETER KIM\",\"QUINN LEWIS\"],\"averageGrade\":78}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"noah martinez\",\"grade\":78},{\"name\":\"olivia robinson\",\"grade\":78},{\"name\":\"peter kim\",\"grade\":78},{\"name\":\"quinn lewis\",\"grade\":78}]"
+          }
         },
         {
           "expected": {
@@ -1136,7 +1326,9 @@
             "value": "{\"passingStudents\":[\"SAMUEL CLARK\",\"TINA NGUYEN\",\"UMA PATEL\",\"VICTOR RODRIGUEZ\",\"WENDY THOMPSON\"],\"averageGrade\":76.4}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"samuel clark\",\"grade\":76.4},{\"name\":\"tina nguyen\",\"grade\":76.4},{\"name\":\"uma patel\",\"grade\":76.4},{\"name\":\"victor rodriguez\",\"grade\":76.4},{\"name\":\"wendy thompson\",\"grade\":76.4}]"
+          }
         },
         {
           "expected": {
@@ -1144,7 +1336,9 @@
             "value": "{\"passingStudents\":[\"YARA HASSAN\",\"ZOE BAKER\",\"ADAM CHEN\",\"CALEB DAVIS\",\"DIANA WRIGHT\",\"ETHAN BROWN\"],\"averageGrade\":78.83}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"yara hassan\",\"grade\":78.83},{\"name\":\"zoe baker\",\"grade\":78.83},{\"name\":\"adam chen\",\"grade\":78.83},{\"name\":\"caleb davis\",\"grade\":78.83},{\"name\":\"diana wright\",\"grade\":78.83},{\"name\":\"ethan brown\",\"grade\":78.83}]"
+          }
         },
         {
           "expected": {
@@ -1152,7 +1346,9 @@
             "value": "{\"passingStudents\":[\"FIONA GARCIA\",\"GEORGE WILSON\",\"HANNAH LEE\",\"JULIA SMITH\",\"KEVIN JOHNSON\",\"LILY ANDERSON\",\"MASON DAVIS\"],\"averageGrade\":81.57}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"fiona garcia\",\"grade\":81.57},{\"name\":\"george wilson\",\"grade\":81.57},{\"name\":\"hannah lee\",\"grade\":81.57},{\"name\":\"julia smith\",\"grade\":81.57},{\"name\":\"kevin johnson\",\"grade\":81.57},{\"name\":\"lily anderson\",\"grade\":81.57},{\"name\":\"mason davis\",\"grade\":81.57}]"
+          }
         },
         {
           "expected": {
@@ -1160,7 +1356,9 @@
             "value": "{\"passingStudents\":[\"NORA ROBINSON\",\"OSCAR MARTINEZ\",\"PAIGE THOMPSON\",\"QUINCY WRIGHT\",\"RYAN CHEN\",\"SOPHIA KIM\",\"UMA PATEL\",\"VINCENT LEE\"],\"averageGrade\":78.63}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"nora robinson\",\"grade\":78.63},{\"name\":\"oscar martinez\",\"grade\":78.63},{\"name\":\"paige thompson\",\"grade\":78.63},{\"name\":\"quincy wright\",\"grade\":78.63},{\"name\":\"ryan chen\",\"grade\":78.63},{\"name\":\"sophia kim\",\"grade\":78.63},{\"name\":\"uma patel\",\"grade\":78.63},{\"name\":\"vincent lee\",\"grade\":78.63}]"
+          }
         },
         {
           "expected": {
@@ -1168,7 +1366,9 @@
             "value": "{\"passingStudents\":[\"WILLOW DAVIS\",\"XAVIER GARCIA\",\"YASMIN ALI\",\"ZACHARY BROWN\",\"ABIGAIL WILSON\",\"BENJAMIN TAYLOR\",\"CHLOE ANDERSON\",\"EMMA THOMPSON\",\"FINN JOHNSON\"],\"averageGrade\":79.56}",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"willow davis\",\"grade\":79.56},{\"name\":\"xavier garcia\",\"grade\":79.56},{\"name\":\"yasmin ali\",\"grade\":79.56},{\"name\":\"zachary brown\",\"grade\":79.56},{\"name\":\"abigail wilson\",\"grade\":79.56},{\"name\":\"benjamin taylor\",\"grade\":79.56},{\"name\":\"chloe anderson\",\"grade\":79.56},{\"name\":\"emma thompson\",\"grade\":79.56},{\"name\":\"finn johnson\",\"grade\":79.56}]"
+          }
         }
       ],
       "questions": []
@@ -1195,7 +1395,9 @@
             "value": "29.75\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Item\",\"price\":35}]"
+          }
         },
         {
           "expected": {
@@ -1203,7 +1405,9 @@
             "value": "85\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Item\",\"price\":100}]"
+          }
         },
         {
           "expected": {
@@ -1211,7 +1415,9 @@
             "value": "30.6\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Item\",\"price\":36}]"
+          }
         },
         {
           "expected": {
@@ -1219,7 +1425,9 @@
             "value": "68\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Item\",\"price\":80}]"
+          }
         },
         {
           "expected": {
@@ -1227,7 +1435,9 @@
             "value": "8.51\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Item\",\"price\":10.01}]"
+          }
         },
         {
           "expected": {
@@ -1235,7 +1445,9 @@
             "value": "850\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Item\",\"price\":1000}]"
+          }
         },
         {
           "expected": {
@@ -1243,7 +1455,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Item\",\"price\":0}]"
+          }
         },
         {
           "expected": {
@@ -1251,7 +1465,9 @@
             "value": "10\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Item\",\"price\":11.76}]"
+          }
         },
         {
           "expected": {
@@ -1259,7 +1475,9 @@
             "value": "1275\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Item\",\"price\":1500}]"
+          }
         },
         {
           "expected": {
@@ -1267,7 +1485,9 @@
             "value": "9.44\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"name\":\"Item\",\"price\":11.11}]"
+          }
         }
       ],
       "questions": []
@@ -1294,7 +1514,9 @@
             "value": "[\"Password added for example.com\",\"password123\",1]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addPassword\",\"website\":\"example.com\",\"password\":\"password123\"},{\"operation\":\"getPassword\",\"website\":\"example.com\"},{\"operation\":\"getWebsiteCount\"}]"
+          }
         },
         {
           "expected": {
@@ -1302,7 +1524,9 @@
             "value": "[\"Password added for example.com\",\"Password added for facebook.com\",2,\"Password not found for twitter.com\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addPassword\",\"website\":\"example.com\",\"password\":\"password123\"},{\"operation\":\"addPassword\",\"website\":\"facebook.com\",\"password\":\"password123\"},{\"operation\":\"getWebsiteCount\"},{\"operation\":\"getPassword\",\"website\":\"twitter.com\"}]"
+          }
         },
         {
           "expected": {
@@ -1310,7 +1534,9 @@
             "value": "[\"Password added for github.com\",\"Password updated for github.com\",\"newgitpass\",\"Password removed for github.com\",0]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addPassword\",\"website\":\"github.com\",\"password\":\"password123\"},{\"operation\":\"updatePassword\",\"website\":\"github.com\",\"password\":\"newgitpass\"},{\"operation\":\"getPassword\",\"website\":\"github.com\"},{\"operation\":\"removePassword\",\"website\":\"github.com\"},{\"operation\":\"getWebsiteCount\"}]"
+          }
         },
         {
           "expected": {
@@ -1318,7 +1544,9 @@
             "value": "[\"Password added for linkedin.com\",\"Website not found\",\"Website not found\",1]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addPassword\",\"website\":\"linkedin.com\",\"password\":\"password123\"},{\"operation\":\"updatePassword\",\"website\":\"missing.com\",\"password\":\"x\"},{\"operation\":\"updatePassword\",\"website\":\"missing.com\",\"password\":\"x\"},{\"operation\":\"getWebsiteCount\"}]"
+          }
         },
         {
           "expected": {
@@ -1326,7 +1554,9 @@
             "value": "[\"Password added for amazon.com\",\"Password added for netflix.com\",\"Password removed for amazon.com\",\"Password not found for amazon.com\",1]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addPassword\",\"website\":\"amazon.com\",\"password\":\"password123\"},{\"operation\":\"addPassword\",\"website\":\"netflix.com\",\"password\":\"password123\"},{\"operation\":\"removePassword\",\"website\":\"amazon.com\"},{\"operation\":\"getPassword\",\"website\":\"amazon.com\"},{\"operation\":\"getWebsiteCount\"}]"
+          }
         },
         {
           "expected": {
@@ -1334,7 +1564,9 @@
             "value": "[\"Password added for site1.com\",\"Password added for site2.com\",\"Password added for site3.com\",3,\"Password removed for site2.com\",2]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addPassword\",\"website\":\"site1.com\",\"password\":\"password123\"},{\"operation\":\"addPassword\",\"website\":\"site2.com\",\"password\":\"password123\"},{\"operation\":\"addPassword\",\"website\":\"site3.com\",\"password\":\"password123\"},{\"operation\":\"getWebsiteCount\"},{\"operation\":\"removePassword\",\"website\":\"site2.com\"},{\"operation\":\"getWebsiteCount\"}]"
+          }
         },
         {
           "expected": {
@@ -1342,7 +1574,9 @@
             "value": "[\"Password added for example.com\",\"Password added for example.com\",\"pass2\",1]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addPassword\",\"website\":\"example.com\",\"password\":\"pass1\"},{\"operation\":\"addPassword\",\"website\":\"example.com\",\"password\":\"pass2\"},{\"operation\":\"getPassword\",\"website\":\"example.com\"},{\"operation\":\"getWebsiteCount\"}]"
+          }
         },
         {
           "expected": {
@@ -1350,7 +1584,9 @@
             "value": "[\"Password added for site1.com\",\"Password updated for site1.com\",\"newpass1\",\"Password updated for site1.com\",\"newpass2\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addPassword\",\"website\":\"site1.com\",\"password\":\"init\"},{\"operation\":\"updatePassword\",\"website\":\"site1.com\",\"password\":\"newpass1\"},{\"operation\":\"getPassword\",\"website\":\"site1.com\"},{\"operation\":\"updatePassword\",\"website\":\"site1.com\",\"password\":\"newpass2\"},{\"operation\":\"getPassword\",\"website\":\"site1.com\"}]"
+          }
         },
         {
           "expected": {
@@ -1358,7 +1594,9 @@
             "value": "[\"Password added for site1.com\",\"Password added for site2.com\",\"Password removed for site1.com\",\"Password removed for site2.com\",0,\"Password not found for site1.com\",\"Password not found for site2.com\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addPassword\",\"website\":\"site1.com\",\"password\":\"password123\"},{\"operation\":\"addPassword\",\"website\":\"site2.com\",\"password\":\"password123\"},{\"operation\":\"removePassword\",\"website\":\"site1.com\"},{\"operation\":\"removePassword\",\"website\":\"site2.com\"},{\"operation\":\"getWebsiteCount\"},{\"operation\":\"getPassword\",\"website\":\"site1.com\"},{\"operation\":\"getPassword\",\"website\":\"site2.com\"}]"
+          }
         },
         {
           "expected": {
@@ -1366,7 +1604,9 @@
             "value": "[0,\"Password not found for nonexistent.com\",\"Website not found\",\"Website not found\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"getWebsiteCount\"},{\"operation\":\"getPassword\",\"website\":\"nonexistent.com\"},{\"operation\":\"updatePassword\",\"website\":\"missing.com\",\"password\":\"x\"},{\"operation\":\"updatePassword\",\"website\":\"missing.com\",\"password\":\"x\"}]"
+          }
         }
       ],
       "questions": []
@@ -1393,7 +1633,9 @@
             "value": "6\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[6,1,1]"
+          }
         },
         {
           "expected": {
@@ -1401,7 +1643,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[0,1,1]"
+          }
         },
         {
           "expected": {
@@ -1409,7 +1653,9 @@
             "value": "8\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[8,1,1]"
+          }
         },
         {
           "expected": {
@@ -1417,7 +1663,9 @@
             "value": "6\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[6,1,1]"
+          }
         },
         {
           "expected": {
@@ -1425,7 +1673,9 @@
             "value": "4\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[4,1,1]"
+          }
         },
         {
           "expected": {
@@ -1433,7 +1683,9 @@
             "value": "0.1\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[0.1,1,1]"
+          }
         },
         {
           "expected": {
@@ -1441,7 +1693,9 @@
             "value": "1\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[1,1,1]"
+          }
         },
         {
           "expected": {
@@ -1449,7 +1703,9 @@
             "value": "-30\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[-30,1,1]"
+          }
         },
         {
           "expected": {
@@ -1457,7 +1713,9 @@
             "value": "12.06781128\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[12.06781128,1,1]"
+          }
         },
         {
           "expected": {
@@ -1465,7 +1723,9 @@
             "value": "997.002999\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[997.002999,1,1]"
+          }
         }
       ],
       "questions": []
@@ -1492,7 +1752,9 @@
             "value": "15\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[15,\"add\",0]"
+          }
         },
         {
           "expected": {
@@ -1500,7 +1762,9 @@
             "value": "13\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[13,\"add\",0]"
+          }
         },
         {
           "expected": {
@@ -1508,7 +1772,9 @@
             "value": "20\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[20,\"add\",0]"
+          }
         },
         {
           "expected": {
@@ -1516,7 +1782,9 @@
             "value": "33.33\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[33.33,\"add\",0]"
+          }
         },
         {
           "expected": {
@@ -1524,7 +1792,9 @@
             "value": "7\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[7,\"add\",0]"
+          }
         },
         {
           "expected": {
@@ -1532,7 +1802,9 @@
             "value": "-25\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[-25,\"add\",0]"
+          }
         },
         {
           "expected": {
@@ -1540,7 +1812,9 @@
             "value": "1\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[1,\"add\",0]"
+          }
         },
         {
           "expected": {
@@ -1548,7 +1822,9 @@
             "value": "142.86\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[142.86,\"add\",0]"
+          }
         },
         {
           "expected": {
@@ -1556,7 +1832,9 @@
             "value": "Invalid operation\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[5,\"invalid\",2]"
+          }
         },
         {
           "expected": {
@@ -1564,7 +1842,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[0,\"add\",0]"
+          }
         }
       ],
       "questions": []
@@ -1591,7 +1871,9 @@
             "value": "[\"Added 50 to food\",\"Added 30 to transport\",80,50,[\"food\",\"transport\"]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addExpense\",\"amount\":50,\"category\":\"food\"},{\"operation\":\"addExpense\",\"amount\":30,\"category\":\"transport\"},{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getExpensesByCategory\",\"category\":\"food\"},{\"operation\":\"getCategories\"}]"
+          }
         },
         {
           "expected": {
@@ -1599,7 +1881,9 @@
             "value": "[\"Added 1000 to rent\",\"Added 200 to groceries\",\"Added 150 to utilities\",1350,200,[\"groceries\",\"rent\",\"utilities\"]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addExpense\",\"amount\":1000,\"category\":\"rent\"},{\"operation\":\"addExpense\",\"amount\":200,\"category\":\"groceries\"},{\"operation\":\"addExpense\",\"amount\":150,\"category\":\"utilities\"},{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getExpensesByCategory\",\"category\":\"groceries\"},{\"operation\":\"getCategories\"}]"
+          }
         },
         {
           "expected": {
@@ -1607,7 +1891,9 @@
             "value": "[\"Added 75.5 to entertainment\",\"Added 50 to entertainment\",125.5,125.5,[\"entertainment\"]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addExpense\",\"amount\":75.5,\"category\":\"entertainment\"},{\"operation\":\"addExpense\",\"amount\":50,\"category\":\"entertainment\"},{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getCategories\"}]"
+          }
         },
         {
           "expected": {
@@ -1615,7 +1901,9 @@
             "value": "[\"Added 500 to travel\",\"Added 100 to food\",\"Added 300 to travel\",800,900,[\"food\",\"travel\"]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addExpense\",\"amount\":500,\"category\":\"travel\"},{\"operation\":\"addExpense\",\"amount\":100,\"category\":\"food\"},{\"operation\":\"addExpense\",\"amount\":300,\"category\":\"travel\"},{\"operation\":\"getExpensesByCategory\",\"category\":\"travel\"},{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getCategories\"}]"
+          }
         },
         {
           "expected": {
@@ -1623,7 +1911,9 @@
             "value": "[\"Added 200 to health\",\"Added 1000 to education\",\"Added 50 to health\",250,1250,[\"education\",\"health\"]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addExpense\",\"amount\":200,\"category\":\"health\"},{\"operation\":\"addExpense\",\"amount\":1000,\"category\":\"education\"},{\"operation\":\"addExpense\",\"amount\":50,\"category\":\"health\"},{\"operation\":\"getExpensesByCategory\",\"category\":\"health\"},{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getCategories\"}]"
+          }
         },
         {
           "expected": {
@@ -1631,7 +1921,9 @@
             "value": "[\"Added 25.75 to misc\",\"Added 10.25 to misc\",\"Added 15 to misc\",51,51,[\"misc\"]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addExpense\",\"amount\":25.75,\"category\":\"misc\"},{\"operation\":\"addExpense\",\"amount\":10.25,\"category\":\"misc\"},{\"operation\":\"addExpense\",\"amount\":15,\"category\":\"misc\"},{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getCategories\"}]"
+          }
         },
         {
           "expected": {
@@ -1639,7 +1931,9 @@
             "value": "[\"Added 30 to food\",\"Added 20 to transport\",\"Added 45 to food\",75,20,95,[\"food\",\"transport\"]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addExpense\",\"amount\":30,\"category\":\"food\"},{\"operation\":\"addExpense\",\"amount\":20,\"category\":\"transport\"},{\"operation\":\"addExpense\",\"amount\":45,\"category\":\"food\"},{\"operation\":\"getExpensesByCategory\",\"category\":\"food\"},{\"operation\":\"getExpensesByCategory\",\"category\":\"transport\"},{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getCategories\"}]"
+          }
         },
         {
           "expected": {
@@ -1647,7 +1941,9 @@
             "value": "[0,[],\"Added 800 to rent\",800,[\"rent\"]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getCategories\"},{\"operation\":\"addExpense\",\"amount\":800,\"category\":\"rent\"},{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getCategories\"}]"
+          }
         },
         {
           "expected": {
@@ -1655,7 +1951,9 @@
             "value": "[\"Added 50 to gifts\",\"Added 30 to gifts\",\"Added 20 to gifts\",100,100,[\"gifts\"],\"Added 25 to food\",[\"food\",\"gifts\"]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addExpense\",\"amount\":50,\"category\":\"gifts\"},{\"operation\":\"addExpense\",\"amount\":30,\"category\":\"gifts\"},{\"operation\":\"addExpense\",\"amount\":20,\"category\":\"gifts\"},{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getCategories\"},{\"operation\":\"addExpense\",\"amount\":25,\"category\":\"food\"},{\"operation\":\"getCategories\"}]"
+          }
         },
         {
           "expected": {
@@ -1663,7 +1961,9 @@
             "value": "[\"Added 100 to bills\",\"Added 75 to groceries\",\"Added 50 to bills\",\"Added 30 to entertainment\",255,150,75,[\"bills\",\"entertainment\",\"groceries\"]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"operation\":\"addExpense\",\"amount\":100,\"category\":\"bills\"},{\"operation\":\"addExpense\",\"amount\":75,\"category\":\"groceries\"},{\"operation\":\"addExpense\",\"amount\":50,\"category\":\"bills\"},{\"operation\":\"addExpense\",\"amount\":30,\"category\":\"entertainment\"},{\"operation\":\"getTotalExpenses\"},{\"operation\":\"getExpensesByCategory\",\"category\":\"bills\"},{\"operation\":\"getExpensesByCategory\",\"category\":\"groceries\"},{\"operation\":\"getCategories\"}]"
+          }
         }
       ],
       "questions": []
@@ -1789,7 +2089,9 @@
             "value": "0",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "0"
+          }
         },
         {
           "expected": {
@@ -1797,7 +2099,9 @@
             "value": "1",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "1"
+          }
         },
         {
           "expected": {
@@ -1805,7 +2109,9 @@
             "value": "15",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "5"
+          }
         },
         {
           "expected": {
@@ -1813,7 +2119,9 @@
             "value": "55",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "10"
+          }
         },
         {
           "expected": {
@@ -1821,7 +2129,9 @@
             "value": "5050",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "100"
+          }
         },
         {
           "expected": {
@@ -1829,7 +2139,9 @@
             "value": "500500",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "1000"
+          }
         },
         {
           "expected": {
@@ -1837,7 +2149,9 @@
             "value": "3126250",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "2500"
+          }
         },
         {
           "expected": {
@@ -1845,7 +2159,9 @@
             "value": "12502500",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "5000"
+          }
         }
       ],
       "questions": []
@@ -1971,7 +2287,9 @@
             "value": "{\"a\":1,\"b\":{\"c\":2,\"d\":[3,4]},\"e\":{\"f\":{\"g\":5}}}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"a\":1,\"b\":{\"c\":2,\"d\":[3,4]},\"e\":{\"f\":{\"g\":5}}}"
+          }
         },
         {
           "expected": {
@@ -1979,7 +2297,9 @@
             "value": "{\"simple\":\"value\"}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"simple\":\"value\"}"
+          }
         },
         {
           "expected": {
@@ -1987,7 +2307,9 @@
             "value": "{\"array\":[1,2,3,4,5]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"array\":[1,2,3,4,5]}"
+          }
         },
         {
           "expected": {
@@ -1995,7 +2317,9 @@
             "value": "{\"nested\":{\"object\":{\"deep\":{\"value\":42}}}}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"nested\":{\"object\":{\"deep\":{\"value\":42}}}}"
+          }
         },
         {
           "expected": {
@@ -2003,7 +2327,9 @@
             "value": "{\"circular\":{\"ref\":{}}}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"circular\":{\"ref\":{}}}"
+          }
         },
         {
           "expected": {
@@ -2011,7 +2337,9 @@
             "value": "{\"mixed\":{\"number\":42,\"string\":\"hello\",\"boolean\":true,\"null\":null,\"array\":[1,\"two\",3.14]}}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"mixed\":{\"number\":42,\"string\":\"hello\",\"boolean\":true,\"null\":null,\"array\":[1,\"two\",3.14]}}"
+          }
         },
         {
           "expected": {
@@ -2019,7 +2347,9 @@
             "value": "{\"a\":1,\"b\":2,\"c\":{\"d\":3,\"e\":4,\"f\":{\"g\":5,\"h\":6}}}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"a\":1,\"b\":2,\"c\":{\"d\":3,\"e\":4,\"f\":{\"g\":5,\"h\":6}}}"
+          }
         },
         {
           "expected": {
@@ -2027,7 +2357,9 @@
             "value": "[1,{\"a\":2},[3,4,{\"b\":5}]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[1,{\"a\":2},[3,4,{\"b\":5}]]"
+          }
         },
         {
           "expected": {
@@ -2035,7 +2367,9 @@
             "value": "{\"complex\":{\"array\":[1,{\"nested\":{\"object\":[2,3]}},4],\"sibling\":{\"cousin\":5}}}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"complex\":{\"array\":[1,{\"nested\":{\"object\":[2,3]}},4],\"sibling\":{\"cousin\":5}}}"
+          }
         },
         {
           "expected": {
@@ -2043,7 +2377,9 @@
             "value": "{\"circular1\":{\"circular2\":{}},\"normal\":\"value\"}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"circular1\":{\"circular2\":{}},\"normal\":\"value\"}"
+          }
         }
       ],
       "questions": []
@@ -2070,7 +2406,9 @@
             "value": "Bob\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"name\":\"Bob\"}]\n1"
+          }
         },
         {
           "expected": {
@@ -2078,7 +2416,9 @@
             "value": "User not found\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]\n999"
+          }
         },
         {
           "expected": {
@@ -2086,7 +2426,9 @@
             "value": "Alice\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"name\":\"Alice\"}]\n1"
+          }
         },
         {
           "expected": {
@@ -2094,7 +2436,9 @@
             "value": "Eve\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"name\":\"Eve\"}]\n1"
+          }
         },
         {
           "expected": {
@@ -2102,7 +2446,9 @@
             "value": "User not found\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]\n999"
+          }
         },
         {
           "expected": {
@@ -2110,7 +2456,9 @@
             "value": "Grace\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"name\":\"Grace\"}]\n1"
+          }
         },
         {
           "expected": {
@@ -2118,7 +2466,9 @@
             "value": "Charlie\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"name\":\"Charlie\"}]\n1"
+          }
         },
         {
           "expected": {
@@ -2126,7 +2476,9 @@
             "value": "Alice\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"name\":\"Alice\"}]\n1"
+          }
         },
         {
           "expected": {
@@ -2134,7 +2486,9 @@
             "value": "Zero\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"name\":\"Zero\"}]\n1"
+          }
         },
         {
           "expected": {
@@ -2142,7 +2496,9 @@
             "value": "Negative\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"name\":\"Negative\"}]\n1"
+          }
         }
       ],
       "questions": []
@@ -2169,7 +2525,9 @@
             "value": "Result: 5\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "5\n1"
+          }
         },
         {
           "expected": {
@@ -2177,7 +2535,9 @@
             "value": "Result: 5\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "5\n1"
+          }
         },
         {
           "expected": {
@@ -2185,7 +2545,9 @@
             "value": "Result: 2\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "2\n1"
+          }
         },
         {
           "expected": {
@@ -2193,7 +2555,9 @@
             "value": "Result: 4\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "4\n1"
+          }
         },
         {
           "expected": {
@@ -2201,7 +2565,9 @@
             "value": "Error: Division by zero\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "10\n0"
+          }
         },
         {
           "expected": {
@@ -2209,7 +2575,9 @@
             "value": "Result: 0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "0\n1"
+          }
         },
         {
           "expected": {
@@ -2217,7 +2585,9 @@
             "value": "Result: -5\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-5\n1"
+          }
         },
         {
           "expected": {
@@ -2225,7 +2595,9 @@
             "value": "Result: 1.57\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "1.57\n1"
+          }
         },
         {
           "expected": {
@@ -2233,7 +2605,9 @@
             "value": "Result: 1000\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "1000\n1"
+          }
         },
         {
           "expected": {
@@ -2241,7 +2615,9 @@
             "value": "Result: 5\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "5\n1"
+          }
         }
       ],
       "questions": []
@@ -2268,7 +2644,9 @@
             "value": "Name: John Doe, Age: 34",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"John Doe\",\"birthYear\":1990}"
+          }
         },
         {
           "expected": {
@@ -2276,7 +2654,9 @@
             "value": "Name: Alice Smith, Age: 39",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Alice Smith\",\"birthYear\":1985}"
+          }
         },
         {
           "expected": {
@@ -2284,7 +2664,9 @@
             "value": "Name: Bob Johnson, Age: 24",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Bob Johnson\",\"birthYear\":2000}"
+          }
         },
         {
           "expected": {
@@ -2292,7 +2674,9 @@
             "value": "Name: Emma Wilson, Age: 49",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Emma Wilson\",\"birthYear\":1975}"
+          }
         },
         {
           "expected": {
@@ -2300,7 +2684,9 @@
             "value": "Name: Michael Brown, Age: 14",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Michael Brown\",\"birthYear\":2010}"
+          }
         },
         {
           "expected": {
@@ -2308,7 +2694,9 @@
             "value": "Name: Sarah Lee, Age: 29",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Sarah Lee\",\"birthYear\":1995}"
+          }
         },
         {
           "expected": {
@@ -2316,7 +2704,9 @@
             "value": "Error: Invalid birth year",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Bob\",\"birthYear\":\"abc\"}"
+          }
         },
         {
           "expected": {
@@ -2324,7 +2714,9 @@
             "value": "Error: Invalid birth year",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Bob\",\"birthYear\":\"abc\"}"
+          }
         },
         {
           "expected": {
@@ -2332,7 +2724,9 @@
             "value": "Error: Invalid name",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":123,\"birthYear\":1990}"
+          }
         },
         {
           "expected": {
@@ -2340,7 +2734,9 @@
             "value": "Name: Extremely Long Name That Might Cause Issues With Processing, Age: 1",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Extremely Long Name That Might Cause Issues With Processing\",\"birthYear\":2023}"
+          }
         }
       ],
       "questions": []
@@ -2367,7 +2763,9 @@
             "value": "Registration successful\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"username\":\"validuser\",\"email\":\"user@example.com\",\"password\":\"Password123!\"}"
+          }
         },
         {
           "expected": {
@@ -2375,7 +2773,9 @@
             "value": "Registration failed: Username must be at least 3 characters long\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"username\":\"ab\",\"email\":\"user@example.com\",\"password\":\"Password123!\"}"
+          }
         },
         {
           "expected": {
@@ -2383,7 +2783,9 @@
             "value": "Registration successful\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"username\":\"validuser\",\"email\":\"user@example.com\",\"password\":\"Password123!\"}"
+          }
         },
         {
           "expected": {
@@ -2391,7 +2793,9 @@
             "value": "Registration successful\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"username\":\"validuser\",\"email\":\"user@example.com\",\"password\":\"Password123!\"}"
+          }
         },
         {
           "expected": {
@@ -2399,7 +2803,9 @@
             "value": "Registration successful\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"username\":\"validuser\",\"email\":\"user@example.com\",\"password\":\"Password123!\"}"
+          }
         },
         {
           "expected": {
@@ -2407,7 +2813,9 @@
             "value": "Registration successful\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"username\":\"validuser\",\"email\":\"user@example.com\",\"password\":\"Password123!\"}"
+          }
         },
         {
           "expected": {
@@ -2415,7 +2823,9 @@
             "value": "Registration failed: Username must be at least 3 characters long\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"username\":\"ab\",\"email\":\"user@example.com\",\"password\":\"Password123!\"}"
+          }
         },
         {
           "expected": {
@@ -2423,7 +2833,9 @@
             "value": "Registration successful\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"username\":\"validuser\",\"email\":\"user@example.com\",\"password\":\"Password123!\"}"
+          }
         },
         {
           "expected": {
@@ -2431,7 +2843,9 @@
             "value": "Registration failed: Username must be at least 3 characters long\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"username\":\"ab\",\"email\":\"user@example.com\",\"password\":\"Password123!\"}"
+          }
         },
         {
           "expected": {
@@ -2439,7 +2853,9 @@
             "value": "Registration successful\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"username\":\"validuser\",\"email\":\"user@example.com\",\"password\":\"Password123!\"}"
+          }
         }
       ],
       "questions": []
@@ -2466,7 +2882,9 @@
             "value": "25\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "0"
+          }
         },
         {
           "expected": {
@@ -2474,7 +2892,9 @@
             "value": "49\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "1"
+          }
         },
         {
           "expected": {
@@ -2482,7 +2902,9 @@
             "value": "81\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "2"
+          }
         },
         {
           "expected": {
@@ -2490,7 +2912,9 @@
             "value": "225\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "5"
+          }
         },
         {
           "expected": {
@@ -2498,7 +2922,9 @@
             "value": "625\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "10"
+          }
         },
         {
           "expected": {
@@ -2506,7 +2932,9 @@
             "value": "9\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-1"
+          }
         },
         {
           "expected": {
@@ -2514,7 +2942,9 @@
             "value": "25\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "0"
+          }
         },
         {
           "expected": {
@@ -2522,7 +2952,9 @@
             "value": "127.23840000000003\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "3.1400000000000006"
+          }
         },
         {
           "expected": {
@@ -2530,7 +2962,9 @@
             "value": "42025\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "100"
+          }
         },
         {
           "expected": {
@@ -2538,7 +2972,9 @@
             "value": "4020025\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "1000"
+          }
         }
       ],
       "questions": []
@@ -2565,7 +3001,9 @@
             "value": "Full Name: John Doe",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"firstName\":\"John\",\"lastName\":\"Doe\"}"
+          }
         },
         {
           "expected": {
@@ -2573,7 +3011,9 @@
             "value": "Full Name: Alice Smith",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"firstName\":\"Alice\",\"lastName\":\"Smith\"}"
+          }
         },
         {
           "expected": {
@@ -2581,7 +3021,9 @@
             "value": "Full Name: Robert Johnson",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"firstName\":\"Robert\",\"lastName\":\"Johnson\"}"
+          }
         },
         {
           "expected": {
@@ -2589,7 +3031,9 @@
             "value": "Full Name: Emma Watson",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"firstName\":\"Emma\",\"lastName\":\"Watson\"}"
+          }
         },
         {
           "expected": {
@@ -2597,7 +3041,9 @@
             "value": "Full Name: Michael Jackson",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"firstName\":\"Michael\",\"lastName\":\"Jackson\"}"
+          }
         },
         {
           "expected": {
@@ -2605,7 +3051,9 @@
             "value": "Full Name: Sarah Connor",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"firstName\":\"Sarah\",\"lastName\":\"Connor\"}"
+          }
         },
         {
           "expected": {
@@ -2613,7 +3061,9 @@
             "value": "Full Name: Tony Stark",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"firstName\":\"Tony\",\"lastName\":\"Stark\"}"
+          }
         },
         {
           "expected": {
@@ -2621,7 +3071,9 @@
             "value": "Full Name: Hermione Granger",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"firstName\":\"Hermione\",\"lastName\":\"Granger\"}"
+          }
         },
         {
           "expected": {
@@ -2629,7 +3081,9 @@
             "value": "Full Name: Peter Parker",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"firstName\":\"Peter\",\"lastName\":\"Parker\"}"
+          }
         },
         {
           "expected": {
@@ -2637,7 +3091,9 @@
             "value": "Full Name: Daenerys Targaryen",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"firstName\":\"Daenerys\",\"lastName\":\"Targaryen\"}"
+          }
         }
       ],
       "questions": []
@@ -2664,7 +3120,9 @@
             "value": "in progress - Task 1\nin progress - Task 3\nin progress - Task 4\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"description\":\"Task 1\",\"status\":\"in progress\"},{\"id\":2,\"description\":\"Task 3\",\"status\":\"in progress\"},{\"id\":3,\"description\":\"Task 4\",\"status\":\"in progress\"}]"
+          }
         },
         {
           "expected": {
@@ -2672,7 +3130,9 @@
             "value": "in progress - Buy groceries\nin progress - Write report\nin progress - Schedule meeting\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"description\":\"Buy groceries\",\"status\":\"in progress\"},{\"id\":2,\"description\":\"Write report\",\"status\":\"in progress\"},{\"id\":3,\"description\":\"Schedule meeting\",\"status\":\"in progress\"}]"
+          }
         },
         {
           "expected": {
@@ -2680,7 +3140,9 @@
             "value": "\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]"
+          }
         },
         {
           "expected": {
@@ -2688,7 +3150,9 @@
             "value": "in progress - Start project\nin progress - Research topic\nin progress - Create outline\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"description\":\"Start project\",\"status\":\"in progress\"},{\"id\":2,\"description\":\"Research topic\",\"status\":\"in progress\"},{\"id\":3,\"description\":\"Create outline\",\"status\":\"in progress\"}]"
+          }
         },
         {
           "expected": {
@@ -2696,7 +3160,9 @@
             "value": "in progress - Develop feature\nin progress - Test functionality\nin progress - Review code\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"description\":\"Develop feature\",\"status\":\"in progress\"},{\"id\":2,\"description\":\"Test functionality\",\"status\":\"in progress\"},{\"id\":3,\"description\":\"Review code\",\"status\":\"in progress\"}]"
+          }
         },
         {
           "expected": {
@@ -2704,7 +3170,9 @@
             "value": "in progress - Task X\nin progress - Task Z\nin progress - Task W\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"description\":\"Task X\",\"status\":\"in progress\"},{\"id\":2,\"description\":\"Task Z\",\"status\":\"in progress\"},{\"id\":3,\"description\":\"Task W\",\"status\":\"in progress\"}]"
+          }
         },
         {
           "expected": {
@@ -2712,7 +3180,9 @@
             "value": "in progress - Learn JavaScript\nin progress - Practice coding\nin progress - Build portfolio project\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"description\":\"Learn JavaScript\",\"status\":\"in progress\"},{\"id\":2,\"description\":\"Practice coding\",\"status\":\"in progress\"},{\"id\":3,\"description\":\"Build portfolio project\",\"status\":\"in progress\"}]"
+          }
         },
         {
           "expected": {
@@ -2720,7 +3190,9 @@
             "value": "in progress - Design UI\nin progress - Implement backend\nin progress - Optimize performance\nin progress - Deploy application\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"description\":\"Design UI\",\"status\":\"in progress\"},{\"id\":2,\"description\":\"Implement backend\",\"status\":\"in progress\"},{\"id\":3,\"description\":\"Optimize performance\",\"status\":\"in progress\"},{\"id\":4,\"description\":\"Deploy application\",\"status\":\"in progress\"}]"
+          }
         },
         {
           "expected": {
@@ -2728,7 +3200,9 @@
             "value": "in progress - Task 1\nin progress - Task 2\nin progress - Task 3\nin progress - Task 4\nin progress - Task 5\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"description\":\"Task 1\",\"status\":\"in progress\"},{\"id\":2,\"description\":\"Task 2\",\"status\":\"in progress\"},{\"id\":3,\"description\":\"Task 3\",\"status\":\"in progress\"},{\"id\":4,\"description\":\"Task 4\",\"status\":\"in progress\"},{\"id\":5,\"description\":\"Task 5\",\"status\":\"in progress\"}]"
+          }
         },
         {
           "expected": {
@@ -2736,7 +3210,9 @@
             "value": "in progress - Task B\nin progress - Task C\nin progress - Task D\nin progress - Task F\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"id\":1,\"description\":\"Task B\",\"status\":\"in progress\"},{\"id\":2,\"description\":\"Task C\",\"status\":\"in progress\"},{\"id\":3,\"description\":\"Task D\",\"status\":\"in progress\"},{\"id\":4,\"description\":\"Task F\",\"status\":\"in progress\"}]"
+          }
         }
       ],
       "questions": []
@@ -2763,7 +3239,9 @@
             "value": "Combined Task: Complete project and Review code - Due: 2023-12-15 - Completed: true",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"description\":\"Complete project\",\"dueDate\":\"2023-12-15\",\"completed\":true},{\"description\":\"Review code\",\"dueDate\":\"2023-12-15\",\"completed\":true}]"
+          }
         },
         {
           "expected": {
@@ -2771,7 +3249,9 @@
             "value": "Combined Task: Task 1 and Task 2 - Due: 2023-11-30 - Completed: true",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"description\":\"Task 1\",\"dueDate\":\"2023-11-30\",\"completed\":true},{\"description\":\"Task 2\",\"dueDate\":\"2023-11-30\",\"completed\":true}]"
+          }
         },
         {
           "expected": {
@@ -2779,7 +3259,9 @@
             "value": "Combined Task: Urgent task and Long-term project - Due: 2023-10-01 - Completed: true",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"description\":\"Urgent task\",\"dueDate\":\"2023-10-01\",\"completed\":true},{\"description\":\"Long-term project\",\"dueDate\":\"2023-10-01\",\"completed\":true}]"
+          }
         },
         {
           "expected": {
@@ -2787,7 +3269,9 @@
             "value": "Insufficient tasks provided",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]"
+          }
         },
         {
           "expected": {
@@ -2795,7 +3279,9 @@
             "value": "Insufficient tasks provided",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]"
+          }
         },
         {
           "expected": {
@@ -2803,7 +3289,9 @@
             "value": "Combined Task: Task A and Task B - Due: 2023-12-01 - Completed: true",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"description\":\"Task A\",\"dueDate\":\"2023-12-01\",\"completed\":true},{\"description\":\"Task B\",\"dueDate\":\"2023-12-01\",\"completed\":true}]"
+          }
         },
         {
           "expected": {
@@ -2811,7 +3299,9 @@
             "value": "Combined Task: Very long task description that exceeds normal length and Another very long task description to test handling of lengthy inputs - Due: 2023-11-30 - Completed: true",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"description\":\"Very long task description that exceeds normal length\",\"dueDate\":\"2023-11-30\",\"completed\":true},{\"description\":\"Another very long task description to test handling of lengthy inputs\",\"dueDate\":\"2023-11-30\",\"completed\":true}]"
+          }
         },
         {
           "expected": {
@@ -2819,7 +3309,9 @@
             "value": "Combined Task: Task with special characters: @#$%^&*() and Another task with quotes: 'single' and \"double\" - Due: 2023-12-10 - Completed: true",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"description\":\"Task with special characters: @#$%^&*()\",\"dueDate\":\"2023-12-10\",\"completed\":true},{\"description\":\"Another task with quotes: 'single' and \\\"double\\\"\",\"dueDate\":\"2023-12-10\",\"completed\":true}]"
+          }
         },
         {
           "expected": {
@@ -2827,7 +3319,9 @@
             "value": "Combined Task: Past due task and Future task - Due: 2022-01-01 - Completed: true",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"description\":\"Past due task\",\"dueDate\":\"2022-01-01\",\"completed\":true},{\"description\":\"Future task\",\"dueDate\":\"2022-01-01\",\"completed\":true}]"
+          }
         },
         {
           "expected": {
@@ -2835,7 +3329,9 @@
             "value": "Combined Task: Task 1 and Task 2 - Due: 2023-12-01 - Completed: true",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"description\":\"Task 1\",\"dueDate\":\"2023-12-01\",\"completed\":true},{\"description\":\"Task 2\",\"dueDate\":\"2023-12-01\",\"completed\":true}]"
+          }
         }
       ],
       "questions": []

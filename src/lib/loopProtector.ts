@@ -41,6 +41,43 @@ export function protectLoops(
     );
   }
 
+  function injectLoopGuard(
+    loopHeaderStart: number,
+    singleStmtTerminator: string,
+    includeTerminator: boolean
+  ): void {
+    while (i < n && isWhitespace(code[i])) i++;
+    const guardVar = `_lp_${loopId++}`;
+    const guardInit = `var ${guardVar} = { c: 0, t: Date.now() }; `;
+    const guardCheck = `if ((++${guardVar}.c % 1024 === 0 && (Date.now() - ${guardVar}.t > ${timeoutMs})) || ${guardVar}.c > ${maxIterations}) { throw new Error("Infinite loop detected: loop exceeded execution threshold. Check your loop exit conditions."); } `;
+
+    if (code[i] === '{') {
+      i++;
+      result += guardInit + code.slice(loopHeaderStart, i) + ' ' + guardCheck;
+      return;
+    }
+
+    result += guardInit + code.slice(loopHeaderStart, i) + ' { ' + guardCheck;
+    let stmtEnd = code.indexOf(singleStmtTerminator, i);
+    if (stmtEnd === -1) stmtEnd = n;
+    else if (includeTerminator) stmtEnd += singleStmtTerminator.length;
+    result += code.slice(i, stmtEnd) + ' }';
+    i = stmtEnd;
+  }
+
+  function skipParenHeader(): boolean {
+    while (i < n && isWhitespace(code[i])) i++;
+    if (code[i] !== '(') return false;
+    let parenDepth = 1;
+    i++;
+    while (i < n && parenDepth > 0) {
+      if (code[i] === '(') parenDepth++;
+      else if (code[i] === ')') parenDepth--;
+      i++;
+    }
+    return true;
+  }
+
   while (i < n) {
     const ch = code[i];
 
@@ -105,105 +142,37 @@ export function protectLoops(
     if (isKeywordStart) {
       if (code.startsWith('while', i) && !isWordChar(code[i + 5] || '')) {
         let backIdx = i - 1;
-
         while (backIdx >= 0 && isWhitespace(code[backIdx])) backIdx--;
         const isDoWhileEnd = backIdx >= 0 && code[backIdx] === '}';
 
         if (!isDoWhileEnd) {
           const loopHeaderStart = i;
           i += 5;
-
-          while (i < n && isWhitespace(code[i])) i++;
-
-          if (code[i] === '(') {
-            let parenDepth = 1;
-            i++;
-
-            while (i < n && parenDepth > 0) {
-              if (code[i] === '(') parenDepth++;
-              else if (code[i] === ')') parenDepth--;
-              i++;
-            }
-
-            while (i < n && isWhitespace(code[i])) i++;
-            const guardVar = `_lp_${loopId++}`;
-            const guardInit = `var ${guardVar} = { c: 0, t: Date.now() }; `;
-            const guardCheck = `if ((++${guardVar}.c % 1024 === 0 && (Date.now() - ${guardVar}.t > ${timeoutMs})) || ${guardVar}.c > ${maxIterations}) { throw new Error("Infinite loop detected: loop exceeded execution threshold. Check your loop exit conditions."); } `;
-
-            if (code[i] === '{') {
-              i++;
-              result += guardInit + code.slice(loopHeaderStart, i) + ' ' + guardCheck;
-              continue;
-            } else {
-              result += guardInit + code.slice(loopHeaderStart, i) + ' { ' + guardCheck;
-              let stmtEnd = code.indexOf(';', i);
-
-              if (stmtEnd === -1) stmtEnd = n;
-              else stmtEnd += 1;
-              result += code.slice(i, stmtEnd) + ' }';
-              i = stmtEnd;
-              continue;
-            }
+          if (skipParenHeader()) {
+            injectLoopGuard(loopHeaderStart, ';', true);
+          } else {
+            result += code.slice(loopHeaderStart, i);
           }
+          continue;
         }
       } else if (code.startsWith('for', i) && !isWordChar(code[i + 3] || '')) {
         const loopHeaderStart = i;
         i += 3;
-
         while (i < n && isWhitespace(code[i])) i++;
-
-        if (code[i] === '(') {
-          let parenDepth = 1;
-          i++;
-
-          while (i < n && parenDepth > 0) {
-            if (code[i] === '(') parenDepth++;
-            else if (code[i] === ')') parenDepth--;
-            i++;
-          }
-
-          while (i < n && isWhitespace(code[i])) i++;
-          const guardVar = `_lp_${loopId++}`;
-          const guardInit = `var ${guardVar} = { c: 0, t: Date.now() }; `;
-          const guardCheck = `if ((++${guardVar}.c % 1024 === 0 && (Date.now() - ${guardVar}.t > ${timeoutMs})) || ${guardVar}.c > ${maxIterations}) { throw new Error("Infinite loop detected: loop exceeded execution threshold. Check your loop exit conditions."); } `;
-
-          if (code[i] === '{') {
-            i++;
-            result += guardInit + code.slice(loopHeaderStart, i) + ' ' + guardCheck;
-            continue;
-          } else {
-            result += guardInit + code.slice(loopHeaderStart, i) + ' { ' + guardCheck;
-            let stmtEnd = code.indexOf(';', i);
-
-            if (stmtEnd === -1) stmtEnd = n;
-            else stmtEnd += 1;
-            result += code.slice(i, stmtEnd) + ' }';
-            i = stmtEnd;
-            continue;
-          }
+        if (code.startsWith('await', i) && !isWordChar(code[i + 5] || '')) {
+          i += 5;
         }
+        if (skipParenHeader()) {
+          injectLoopGuard(loopHeaderStart, ';', true);
+        } else {
+          result += code.slice(loopHeaderStart, i);
+        }
+        continue;
       } else if (code.startsWith('do', i) && !isWordChar(code[i + 2] || '')) {
         const loopHeaderStart = i;
         i += 2;
-
-        while (i < n && isWhitespace(code[i])) i++;
-        const guardVar = `_lp_${loopId++}`;
-        const guardInit = `var ${guardVar} = { c: 0, t: Date.now() }; `;
-        const guardCheck = `if ((++${guardVar}.c % 1024 === 0 && (Date.now() - ${guardVar}.t > ${timeoutMs})) || ${guardVar}.c > ${maxIterations}) { throw new Error("Infinite loop detected: loop exceeded execution threshold. Check your loop exit conditions."); } `;
-
-        if (code[i] === '{') {
-          i++;
-          result += guardInit + code.slice(loopHeaderStart, i) + ' ' + guardCheck;
-          continue;
-        } else {
-          result += guardInit + code.slice(loopHeaderStart, i) + ' { ' + guardCheck;
-          let stmtEnd = code.indexOf('while', i);
-
-          if (stmtEnd === -1) stmtEnd = n;
-          result += code.slice(i, stmtEnd) + ' }';
-          i = stmtEnd;
-          continue;
-        }
+        injectLoopGuard(loopHeaderStart, 'while', false);
+        continue;
       }
     }
 

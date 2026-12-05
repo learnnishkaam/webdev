@@ -98,7 +98,7 @@
         "html": ""
       },
       "solutionCodes": {
-        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <iframe width=\"560\" height=\"315\" src=\"/embed/player.html?mute=1\">\n        </iframe>\n    </body>\n</html>"
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <iframe width=\"560\" height=\"315\" src=\"/embed/player.html?mute=1&autoplay=1\">\n        </iframe>\n    </body>\n</html>"
       },
       "tests": [
         {

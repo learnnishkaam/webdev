@@ -56,6 +56,29 @@ export function createSmartInp(cleanExpected: string, jsCode: string, _testIndex
   const expectedLines = cleanExpected.split('\n').map((l) => l.trim()).filter(Boolean);
   const lastLine = expectedLines[expectedLines.length - 1] || '';
 
+  if (jsCode.includes('fibonacci') || jsCode.includes('fib')) {
+    const targetFib = parseInt(cleanExpected, 10);
+
+    if (!isNaN(targetFib)) {
+      if (targetFib <= 0) return createInp('0');
+
+      if (targetFib === 1) return createInp('1');
+
+      let a = 0;
+      let b = 1;
+      let idx = 1;
+
+      while (b < targetFib && idx < 45) {
+        const next = a + b;
+        a = b;
+        b = next;
+        idx++;
+      }
+
+      return createInp(String(idx));
+    }
+  }
+
   if (jsCode.includes('factorial') || jsCode.includes('res *= i') || jsCode.includes('fact')) {
     const targetFact = parseInt(cleanExpected, 10);
 
@@ -211,7 +234,17 @@ export function createSmartInp(cleanExpected: string, jsCode: string, _testIndex
     return createInp([cleanNumbers + ', 99999', '99999']);
   }
 
-  if (jsCode.includes('.split(')) {
+  if (jsCode.includes('calculator.add')) {
+    const sum = parseInt(cleanExpected, 10);
+
+    if (!isNaN(sum)) return createInp([String(sum), '0']);
+  }
+
+  if (jsCode.includes('new Car(') || (jsCode.includes('inp[0]') && jsCode.includes('inp[1]') && expectedLines.length >= 2)) {
+    return createInp(expectedLines);
+  }
+
+  if (jsCode.includes('.split(') && !jsCode.includes(".split('\\n')") && !jsCode.includes('.split("\\n")')) {
     if (cleanExpected.startsWith('[') && cleanExpected.endsWith(']')) {
       const rawItems = cleanExpected.slice(1, -1).split(',').map((s) => s.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
 

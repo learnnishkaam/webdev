@@ -151,50 +151,62 @@
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 2,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countUniqueVowels(\"Hello World\")"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 10,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countUniqueVowels(\"AEIOUaeiou\")"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 0,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countUniqueVowels(\"xyz\")"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 3,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countUniqueVowels(\"Programming\")"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 0,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countUniqueVowels(\"\")"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 2,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countUniqueVowels(\"aaaEEE\")"
+          }
         }
       ],
       "questions": []
@@ -221,7 +233,9 @@
             "value": "Hello, Alice!\nHello, Bob!\nHello, Charlie!\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "greetAll([\"Alice\", \"Bob\", \"Charlie\"])"
+          }
         },
         {
           "expected": {
@@ -229,7 +243,9 @@
             "value": "Hello, John!\nHello, Jane!\nHello, null!\nHello, Jim!\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "greetAll([\"John\", \"Jane\", null, \"Jim\"])"
+          }
         },
         {
           "expected": {
@@ -237,7 +253,9 @@
             "value": "\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "greetAll([])"
+          }
         },
         {
           "expected": {
@@ -245,7 +263,9 @@
             "value": "Hello, !\nHello,    !\nHello, Bob!\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "greetAll([\"\", \"   \", \"Bob\"])"
+          }
         },
         {
           "expected": {
@@ -253,7 +273,9 @@
             "value": "Hello, null!\nHello, undefined!\nHello, Eve!\nHello, null!\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "greetAll([null, undefined, \"Eve\", null])"
+          }
         },
         {
           "expected": {
@@ -261,7 +283,9 @@
             "value": "Hello, María!\nHello, José!\nHello, João!\nHello, 名前!\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "greetAll([\"María\", \"José\", \"João\", \"名前\"])"
+          }
         }
       ],
       "questions": []
@@ -288,7 +312,9 @@
             "value": "HeLlO WoRlD\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "alternateCase(\"hello world\")"
+          }
         },
         {
           "expected": {
@@ -296,7 +322,9 @@
             "value": "PrOgRaMmInG\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "alternateCase(\"programming\")"
+          }
         },
         {
           "expected": {
@@ -304,7 +332,9 @@
             "value": "12345\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "alternateCase(\"12345\")"
+          }
         },
         {
           "expected": {
@@ -312,7 +342,9 @@
             "value": "A\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "alternateCase(\"a\")"
+          }
         },
         {
           "expected": {
@@ -320,7 +352,9 @@
             "value": "\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "alternateCase(\"\")"
+          }
         },
         {
           "expected": {
@@ -328,7 +362,9 @@
             "value": "!@#$%^&*()\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "alternateCase(\"!@#$%^&*()\")"
+          }
         }
       ],
       "questions": []
@@ -355,7 +391,9 @@
             "value": "hEllOwOrld",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "stringWeaver(\"hello\", \"world\")"
+          }
         },
         {
           "expected": {
@@ -363,7 +401,9 @@
             "value": "ctdOg",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "stringWeaver(\"c1t\", \"dog\")"
+          }
         },
         {
           "expected": {
@@ -371,7 +411,9 @@
             "value": "spAcE shIpAlIEn InvAsIOn",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "stringWeaver(\"space ship\", \"alien invasion\")"
+          }
         },
         {
           "expected": {
@@ -379,7 +421,9 @@
             "value": "AbcdE\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "stringWeaver(\"abc12\", \"de34\")"
+          }
         },
         {
           "expected": {
@@ -387,7 +431,9 @@
             "value": "AEIOUZxCvB",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "stringWeaver(\"aeiou\", \"ZxCvB\")"
+          }
         },
         {
           "expected": {
@@ -395,7 +441,9 @@
             "value": "hEllO\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "stringWeaver(\"hello\", \"\")"
+          }
         },
         {
           "expected": {
@@ -403,7 +451,9 @@
             "value": "hIhEllO",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "stringWeaver(\"hi\", \"hello\")"
+          }
         }
       ],
       "questions": []
@@ -430,7 +480,9 @@
             "value": "[ 2, 5, 8 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "getColumn([[1,2,3],[4,5,6],[7,8,9]], 3, 1)"
+          }
         },
         {
           "expected": {
@@ -438,7 +490,9 @@
             "value": "[ 10, 30, 50, 70 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "getColumn([[10,20],[30,40],[50,60],[70,80]], 4, 0)"
+          }
         },
         {
           "expected": {
@@ -446,7 +500,9 @@
             "value": "[ 4, 8, 12 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "getColumn([[1,2,3,4],[5,6,7,8],[9,10,11,12]], 3, 3)"
+          }
         },
         {
           "expected": {
@@ -454,7 +510,9 @@
             "value": "[ 100 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "getColumn([[100]], 1, 0)"
+          }
         },
         {
           "expected": {
@@ -462,7 +520,9 @@
             "value": "[ 2, 4, 6, 8, 10 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "getColumn([[1,2],[3,4],[5,6],[7,8],[9,10]], 5, 1)"
+          }
         }
       ],
       "questions": []
@@ -486,34 +546,42 @@
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 3,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countOccurrences([[1,2,1],[3,1,4]], 1)"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 4,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countOccurrences([[5,5],[5,5]], 5)"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 0,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countOccurrences([[1,2],[3,4]], 9)"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 0,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countOccurrences([], 1)"
+          }
         }
       ],
       "questions": []
@@ -542,7 +610,9 @@
             "value": "[ [ 3, 2, 1 ], [ 6, 5, 4 ], [ 9, 8, 7 ] ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mirrorRows([[1,2,3],[4,5,6],[7,8,9]])"
+          }
         },
         {
           "expected": {
@@ -550,7 +620,9 @@
             "value": "[ [ -2, -1, 0 ], [ -5, 0, -3 ], [ 0, 7, 6 ] ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mirrorRows([[0,-1,-2],[-3,0,-5],[6,7,0]])"
+          }
         },
         {
           "expected": {
@@ -558,7 +630,9 @@
             "value": "[ [ 4, 3, 2, 1 ] ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mirrorRows([[1,2,3,4]])"
+          }
         },
         {
           "expected": {
@@ -566,7 +640,9 @@
             "value": "[ [ 1 ], [ 2 ], [ 3 ], [ 4 ] ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mirrorRows([[1],[2],[3],[4]])"
+          }
         },
         {
           "expected": {
@@ -574,7 +650,9 @@
             "value": "[ [ 2, 1 ], [ 5, 4, 3 ], [ 6 ], [ 10, 9, 8, 7 ] ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mirrorRows([[1,2],[3,4,5],[6],[7,8,9,10]])"
+          }
         }
       ],
       "questions": []
@@ -601,7 +679,9 @@
             "value": "[ [ 6, 8 ], [ 10, 12 ] ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "combineMatrices([[1,2],[3,4]], [[5,6],[7,8]], \"+\")"
+          }
         },
         {
           "expected": {
@@ -609,7 +689,9 @@
             "value": "[\n  [ -15, -13, -11, -9 ],\n  [ -7, -5, -3, -1 ],\n  [ 1, 3, 5, 7 ],\n  [ 9, 11, 13, 15 ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "combineMatrices([[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]], [[16,15,14,13],[12,11,10,9],[8,7,6,5],[4,3,2,1]], \"-\")"
+          }
         },
         {
           "expected": {
@@ -617,7 +699,9 @@
             "value": "[ [ 1, 1 ], [ 1, 1 ] ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "combineMatrices([[2,3],[4,5]], [[1,2],[3,4]], \"-\")"
+          }
         },
         {
           "expected": {
@@ -625,7 +709,9 @@
             "value": "[ [ 4, 4, 4 ], [ 4, 4, 4 ], [ 4, 4, 4 ] ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "combineMatrices([[1,2,3],[1,2,3],[1,2,3]], [[3,2,1],[3,2,1],[3,2,1]], \"+\")"
+          }
         },
         {
           "expected": {
@@ -633,7 +719,9 @@
             "value": "[\n  [ 9 ], [ 9 ],\n  [ 9 ], [ 9 ],\n  [ 9 ], [ 9 ],\n  [ 9 ], [ 9 ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "combineMatrices([[4],[4],[4],[4],[4],[4],[4],[4]], [[5],[5],[5],[5],[5],[5],[5],[5]], \"+\")"
+          }
         }
       ],
       "questions": []
@@ -657,42 +745,52 @@
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 21,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "sumJagged([[1,2],[3,4,5],[6]])"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 60,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "sumJagged([[10],[20,30]])"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 0,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "sumJagged([[]])"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 7,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "sumJagged([[1,1,1],[2,2]])"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 5,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "sumJagged([[5]])"
+          }
         }
       ],
       "questions": []
@@ -716,42 +814,52 @@
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 6,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countAllStrings([[[\"a\",\"b\"],[\"c\"]],[[\"d\",\"e\",\"f\"]]])"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 1,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countAllStrings([[[\"x\"]]])"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 0,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countAllStrings([[[]]])"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 4,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countAllStrings([[[\"1\",\"2\"]],[[\"3\",\"4\"]]])"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 4,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countAllStrings([[[\"a\",\"b\",\"c\",\"d\"]]])"
+          }
         }
       ],
       "questions": []
@@ -778,7 +886,9 @@
             "value": "Main Diagonal: 1 6 11 16\nAnti-Diagonal: 4 7 10 13\nTop Border: 1 2 3 4\nBottom Border: 13 14 15 16\nLeft Border: 1 5 9 13\nRight Border: 4 8 12 16\n\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "(() => { const _l = []; const _o = console.log; console.log = (...a) => _l.push(a.join(\" \")); printPatterns([[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]]); console.log = _o; return _l.join(\"\\n\"); })()"
+          }
         },
         {
           "expected": {
@@ -786,7 +896,9 @@
             "value": "Main Diagonal: -5 0 5 10\nAnti-Diagonal: -2 1 4 7\nTop Border: -5 -4 -3 -2\nBottom Border: 7 8 9 10\nLeft Border: -5 -1 3 7\nRight Border: -2 2 6 10\n\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "(() => { const _l = []; const _o = console.log; console.log = (...a) => _l.push(a.join(\" \")); printPatterns([[-5,-4,-3,-2],[-1,0,1,2],[3,4,5,6],[7,8,9,10]]); console.log = _o; return _l.join(\"\\n\"); })()"
+          }
         },
         {
           "expected": {
@@ -794,7 +906,9 @@
             "value": "Main Diagonal: 7 7 7 7\nAnti-Diagonal: 7 7 7 7\nTop Border: 7 7 7 7\nBottom Border: 7 7 7 7\nLeft Border: 7 7 7 7\nRight Border: 7 7 7 7\n\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "(() => { const _l = []; const _o = console.log; console.log = (...a) => _l.push(a.join(\" \")); printPatterns([[7,7,7,7],[7,7,7,7],[7,7,7,7],[7,7,7,7]]); console.log = _o; return _l.join(\"\\n\"); })()"
+          }
         },
         {
           "expected": {
@@ -802,7 +916,9 @@
             "value": "Main Diagonal: 100 600 1100 1600\nAnti-Diagonal: 400 700 1000 1300\nTop Border: 100 200 300 400\nBottom Border: 1300 1400 1500 1600\nLeft Border: 100 500 900 1300\nRight Border: 400 800 1200 1600\n\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "(() => { const _l = []; const _o = console.log; console.log = (...a) => _l.push(a.join(\" \")); printPatterns([[100,200,300,400],[500,600,700,800],[900,1000,1100,1200],[1300,1400,1500,1600]]); console.log = _o; return _l.join(\"\\n\"); })()"
+          }
         },
         {
           "expected": {
@@ -810,7 +926,9 @@
             "value": "Main Diagonal: 1 6 11 16\nAnti-Diagonal: -4 -7 -10 -13\nTop Border: 1 -2 3 -4\nBottom Border: -13 14 -15 16\nLeft Border: 1 -5 9 -13\nRight Border: -4 8 -12 16\n\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "(() => { const _l = []; const _o = console.log; console.log = (...a) => _l.push(a.join(\" \")); printPatterns([[1,-2,3,-4],[-5,6,-7,8],[9,-10,11,-12],[-13,14,-15,16]]); console.log = _o; return _l.join(\"\\n\"); })()"
+          }
         }
       ],
       "questions": []
@@ -837,7 +955,9 @@
             "value": "[ [ 1, 2, 3 ], [ 4, 5, 6 ], [ 7, 8, 9 ] ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "stackMatrices([[[1,2,3]],[[4,5,6]],[[7,8,9]]])"
+          }
         },
         {
           "expected": {
@@ -845,7 +965,9 @@
             "value": "[ [ 12, 24 ], [ 36, 48 ], [ 60, 72 ], [ 84, 96 ], [ 108, 120 ] ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "stackMatrices([[[12,24],[36,48]],[[60,72],[84,96],[108,120]]])"
+          }
         },
         {
           "expected": {
@@ -853,7 +975,9 @@
             "value": "[\n  [ 1, 2, 3, 4 ],\n  [ 5, 6, 7, 8 ],\n  [ 9, 10, 11, 12 ],\n  [ 13, 14, 15, 16 ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "stackMatrices([[[1,2,3,4],[5,6,7,8]],[[9,10,11,12],[13,14,15,16]]])"
+          }
         },
         {
           "expected": {
@@ -861,7 +985,9 @@
             "value": "[ [ 10, 20, 30 ], [ 40, 50, 60 ], [ 70, 80, 90 ], [ 100, 110, 120 ] ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "stackMatrices([[[10,20,30],[40,50,60]],[[70,80,90],[100,110,120]]])"
+          }
         },
         {
           "expected": {
@@ -869,7 +995,9 @@
             "value": "[ [ -1, 0 ], [ -2, -3 ], [ 4, -5 ], [ 6, 7 ], [ 8, 10 ], [ 11, 12 ] ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "stackMatrices([[[-1,0],[-2,-3]],[[4,-5],[6,7]],[[8,10],[11,12]]])"
+          }
         }
       ],
       "questions": []
@@ -896,7 +1024,9 @@
             "value": "{\n  title: \"The Great Gatsby\",\n  author: \"F. Scott Fitzgerald\",\n  isRead: false,\n  pages: 180,\n  genre: \"Classic\"\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "toggleBookStatus({ title: \"The Great Gatsby\", author: \"F. Scott Fitzgerald\", isRead: true, pages: 180, genre: \"Classic\" })"
+          }
         },
         {
           "expected": {
@@ -904,7 +1034,9 @@
             "value": "{\n  title: \"Harry Potter\",\n  author: \"J.K. Rowling\",\n  publishYear: 1997,\n  price: 29.99,\n  language: \"English\",\n  isRead: true\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "toggleBookStatus({ title: \"Harry Potter\", author: \"J.K. Rowling\", publishYear: 1997, price: 29.99, language: \"English\" })"
+          }
         },
         {
           "expected": {
@@ -912,7 +1044,9 @@
             "value": "{\n  title: \"1984\",\n  author: \"George Orwell\",\n  isRead: true,\n  format: \"hardcover\",\n  rating: 4.8,\n  inStock: true\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "toggleBookStatus({ title: \"1984\", author: \"George Orwell\", isRead: false, format: \"hardcover\", rating: 4.8, inStock: true })"
+          }
         },
         {
           "expected": {
@@ -920,7 +1054,9 @@
             "value": "{\n  title: \"Empty Book\",\n  isRead: false,\n  isEmpty: true,\n  hasPages: false,\n  condition: \"new\"\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "toggleBookStatus({ title: \"Empty Book\", isRead: true, isEmpty: true, hasPages: false, condition: \"new\" })"
+          }
         },
         {
           "expected": {
@@ -928,7 +1064,9 @@
             "value": "{\n  ISBN: \"978-3-16-148410-0\",\n  publisher: \"Random House\",\n  isRead: true,\n  isDigital: true,\n  price: 15.99,\n  weightInGrams: 300,\n  isAvailable: true\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "toggleBookStatus({ ISBN: \"978-3-16-148410-0\", publisher: \"Random House\", isRead: false, isDigital: true, price: 15.99, weightInGrams: 300, isAvailable: true })"
+          }
         }
       ],
       "questions": []
@@ -955,7 +1093,9 @@
             "value": "{ totalItems: 5, totalQuantity: 15 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeShoppingCart({ a: 1, b: 2, c: 3, d: 4, e: 5 })"
+          }
         },
         {
           "expected": {
@@ -963,7 +1103,9 @@
             "value": "{ totalItems: 6, totalQuantity: 14 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeShoppingCart({ a: 1, b: 2, c: 3, d: 4, e: 2, f: 2 })"
+          }
         },
         {
           "expected": {
@@ -971,7 +1113,9 @@
             "value": "{ totalItems: 7, totalQuantity: 145 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeShoppingCart({ a: 10, b: 20, c: 30, d: 40, e: 15, f: 15, g: 15 })"
+          }
         },
         {
           "expected": {
@@ -979,7 +1123,9 @@
             "value": "{ totalItems: 2, totalQuantity: 5 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeShoppingCart({ a: 2, b: 3 })"
+          }
         },
         {
           "expected": {
@@ -987,7 +1133,9 @@
             "value": "{ totalItems: 9, totalQuantity: 152 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeShoppingCart({ a: 10, b: 20, c: 30, d: 40, e: 10, f: 10, g: 10, h: 10, i: 12 })"
+          }
         }
       ],
       "questions": []
@@ -1014,7 +1162,9 @@
             "value": "{\n  brand: \"Toyota\",\n  model: \"Camry\",\n  year: 2020,\n  color: \"Black\",\n  mileage: 50000,\n  transmission: \"Automatic\"\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mergeCars({ brand: \"Toyota\", model: \"Camry\", year: 2020 }, { color: \"Black\", mileage: 50000, transmission: \"Automatic\" })"
+          }
         },
         {
           "expected": {
@@ -1022,7 +1172,9 @@
             "value": "{\n  brand: \"Tesla\",\n  model: \"Model 3\",\n  autopilot: false,\n  range: \"310mi\",\n  batterySize: \"75kWh\"\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mergeCars({ brand: \"Tesla\", model: \"Model 3\" }, { autopilot: false, range: \"310mi\", batterySize: \"75kWh\" })"
+          }
         },
         {
           "expected": {
@@ -1030,7 +1182,9 @@
             "value": "{\n  brand: \"Ferrari\",\n  topSpeed: 340,\n  price: 550000,\n  color: \"Red\",\n  engine: \"V12\",\n  limited: true\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mergeCars({ brand: \"Ferrari\", topSpeed: 340 }, { price: 550000, color: \"Red\", engine: \"V12\", limited: true })"
+          }
         },
         {
           "expected": {
@@ -1038,7 +1192,9 @@
             "value": "{ brand: \"BMW\", model: \"M3\", year: 2023, isElectric: false }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mergeCars({ brand: \"BMW\", model: \"M3\" }, { year: 2023, isElectric: false })"
+          }
         },
         {
           "expected": {
@@ -1046,7 +1202,9 @@
             "value": "{\n  type: \"SUV\",\n  seats: 5,\n  hasSunroof: true,\n  fuelType: \"Hybrid\",\n  hasGPS: true,\n  airbags: 6\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mergeCars({ type: \"SUV\", seats: 5 }, { hasSunroof: true, fuelType: \"Hybrid\", hasGPS: true, airbags: 6 })"
+          }
         }
       ],
       "questions": []
@@ -1073,7 +1231,9 @@
             "value": "{ name: \"John\", city: \"New York\", job: \"developer\" }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "removeKeys({ name: \"John\", age: 30, city: \"New York\", job: \"developer\" }, [\"age\"])"
+          }
         },
         {
           "expected": {
@@ -1081,7 +1241,9 @@
             "value": "{ species: \"cat\", color: \"orange\", weight: 4.5, age: 3 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "removeKeys({ species: \"cat\", color: \"orange\", weight: 4.5, age: 3, owner: \"Alice\" }, [\"owner\"])"
+          }
         },
         {
           "expected": {
@@ -1089,7 +1251,9 @@
             "value": "{ title: \"The Matrix\", genre: \"sci-fi\", director: \"Wachowski\" }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "removeKeys({ title: \"The Matrix\", genre: \"sci-fi\", director: \"Wachowski\", year: 1999 }, [\"year\"])"
+          }
         },
         {
           "expected": {
@@ -1097,7 +1261,9 @@
             "value": "{ username: \"coolUser123\", isAdmin: false }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "removeKeys({ username: \"coolUser123\", password: \"secret\", isAdmin: false }, [\"password\"])"
+          }
         },
         {
           "expected": {
@@ -1105,7 +1271,9 @@
             "value": "{ padding: \"10px\", margin: \"20px\" }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "removeKeys({ padding: \"10px\", margin: \"20px\", border: \"none\" }, [\"border\"])"
+          }
         }
       ],
       "questions": []
@@ -1132,7 +1300,9 @@
             "value": "[\n  {\n    id: \"A1\",\n    name: \"Buddy\",\n    type: \"Dog\",\n    age: 3,\n    isVaccinated: true,\n    adoptionStatus: \"available\"\n  },\n  {\n    id: \"B2\",\n    name: \"Whiskers\",\n    type: \"Cat\",\n    age: 5,\n    isVaccinated: false,\n    adoptionStatus: \"adopted\"\n  },\n  {\n    id: \"C3\",\n    name: \"Rocky\",\n    type: \"Hamster\",\n    age: 1,\n    isVaccinated: true,\n    adoptionStatus: \"available\"\n  }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "petShelterManager([{\"id\":\"A1\",\"name\":\"Buddy\",\"type\":\"Dog\",\"age\":3,\"isVaccinated\":true,\"adoptionStatus\":\"available\"},{\"id\":\"B2\",\"name\":\"Whiskers\",\"type\":\"Cat\",\"age\":5,\"isVaccinated\":false,\"adoptionStatus\":\"adopted\"}], {\"id\":\"C3\",\"name\":\"Rocky\",\"type\":\"Hamster\",\"age\":1,\"isVaccinated\":true,\"adoptionStatus\":\"available\"})"
+          }
         },
         {
           "expected": {
@@ -1140,7 +1310,9 @@
             "value": "[\n  {\n    id: \"P1\",\n    name: \"Slither\",\n    type: \"Snake\",\n    age: 2,\n    isVaccinated: false,\n    adoptionStatus: \"available\"\n  }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "petShelterManager([], {\"id\":\"P1\",\"name\":\"Slither\",\"type\":\"Snake\",\"age\":2,\"isVaccinated\":false,\"adoptionStatus\":\"available\"})"
+          }
         },
         {
           "expected": {
@@ -1148,7 +1320,9 @@
             "value": "[\n  {\n    id: \"X1\",\n    name: \"Max\",\n    type: \"Dog\",\n    age: 7,\n    isVaccinated: true,\n    adoptionStatus: \"adopted\"\n  },\n  {\n    id: \"X2\",\n    name: \"Luna\",\n    type: \"Cat\",\n    age: 4,\n    isVaccinated: true,\n    adoptionStatus: \"available\"\n  }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "petShelterManager([{\"id\":\"X1\",\"name\":\"Max\",\"type\":\"Dog\",\"age\":7,\"isVaccinated\":true,\"adoptionStatus\":\"adopted\"}], {\"id\":\"X2\",\"name\":\"Luna\",\"type\":\"Cat\",\"age\":4,\"isVaccinated\":true,\"adoptionStatus\":\"available\"})"
+          }
         },
         {
           "expected": {
@@ -1156,7 +1330,9 @@
             "value": "[\n  {\n    id: \"M1\",\n    name: \"Nemo\",\n    type: \"Fish\",\n    age: 1,\n    isVaccinated: false,\n    adoptionStatus: \"available\"\n  }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "petShelterManager([], {\"id\":\"M1\",\"name\":\"Nemo\",\"type\":\"Fish\",\"age\":1,\"isVaccinated\":false,\"adoptionStatus\":\"available\"})"
+          }
         },
         {
           "expected": {
@@ -1164,7 +1340,9 @@
             "value": "[\n  {\n    id: \"K1\",\n    name: \"Zeus\",\n    type: \"Dog\",\n    age: 6,\n    isVaccinated: true,\n    adoptionStatus: \"adopted\"\n  },\n  {\n    id: \"K2\",\n    name: \"Milo\",\n    type: \"Cat\",\n    age: 3,\n    isVaccinated: true,\n    adoptionStatus: \"available\"\n  }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "petShelterManager([{\"id\":\"K1\",\"name\":\"Zeus\",\"type\":\"Dog\",\"age\":6,\"isVaccinated\":true,\"adoptionStatus\":\"adopted\"}], {\"id\":\"K2\",\"name\":\"Milo\",\"type\":\"Cat\",\"age\":3,\"isVaccinated\":true,\"adoptionStatus\":\"available\"})"
+          }
         }
       ],
       "questions": []
@@ -1191,7 +1369,9 @@
             "value": "{\n  mostExpensive: \"Rolls-Royce Phantom\",\n  cheapest: \"Porsche 911 GT3\",\n  averagePrice: 253360\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeCarData({\"Rolls-Royce Phantom\":263360,\"Porsche 911 GT3\":243360})"
+          }
         },
         {
           "expected": {
@@ -1199,7 +1379,9 @@
             "value": "{\n  mostExpensive: \"Honda Civic\",\n  cheapest: \"Kia Forte\",\n  averagePrice: 20215\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeCarData({\"Honda Civic\":30215,\"Kia Forte\":10215})"
+          }
         },
         {
           "expected": {
@@ -1207,7 +1389,9 @@
             "value": "{\n  mostExpensive: \"BMW X5\",\n  cheapest: \"Chevrolet Spark\",\n  averagePrice: 36366\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeCarData({\"BMW X5\":46366,\"Chevrolet Spark\":26366})"
+          }
         },
         {
           "expected": {
@@ -1215,7 +1399,9 @@
             "value": "{ mostExpensive: \"BMW M8\", cheapest: \"BMW M2\", averagePrice: 89759 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeCarData({\"BMW M8\":99759,\"BMW M2\":79759})"
+          }
         },
         {
           "expected": {
@@ -1223,7 +1409,9 @@
             "value": "{\n  mostExpensive: \"1967 Chevrolet Corvette\",\n  cheapest: \"1965 Ford Mustang\",\n  averagePrice: 103800\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeCarData({\"1967 Chevrolet Corvette\":113800,\"1965 Ford Mustang\":93800})"
+          }
         }
       ],
       "questions": []
@@ -1250,7 +1438,9 @@
             "value": "{\n  totalBeforeDiscount: 114.95,\n  totalDiscount: 20.19,\n  finalTotal: 94.76\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "calculateRestaurantBill({\"specialDish\":{\"price\":100.95,\"quantity\":1,\"isSpecialOffer\":true},\"regularDish\":{\"price\":14,\"quantity\":1,\"isSpecialOffer\":false}})"
+          }
         },
         {
           "expected": {
@@ -1258,7 +1448,9 @@
             "value": "{ totalBeforeDiscount: 407, totalDiscount: 57.4, finalTotal: 349.6 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "calculateRestaurantBill({\"specialDish\":{\"price\":287,\"quantity\":1,\"isSpecialOffer\":true},\"regularDish\":{\"price\":120,\"quantity\":1,\"isSpecialOffer\":false}})"
+          }
         },
         {
           "expected": {
@@ -1266,7 +1458,9 @@
             "value": "{ totalBeforeDiscount: 57.42, totalDiscount: 8.39, finalTotal: 49.03 }",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "calculateRestaurantBill({\"specialDish\":{\"price\":41.95,\"quantity\":1,\"isSpecialOffer\":true},\"regularDish\":{\"price\":15.47,\"quantity\":1,\"isSpecialOffer\":false}})"
+          }
         },
         {
           "expected": {
@@ -1274,7 +1468,9 @@
             "value": "{ totalBeforeDiscount: 40.96, totalDiscount: 8.19, finalTotal: 32.77 }",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "calculateRestaurantBill({\"specialDish\":{\"price\":40.95,\"quantity\":1,\"isSpecialOffer\":true},\"regularDish\":{\"price\":0.01,\"quantity\":1,\"isSpecialOffer\":false}})"
+          }
         },
         {
           "expected": {
@@ -1282,7 +1478,9 @@
             "value": "{   totalBeforeDiscount: 704.94,   totalDiscount: 95.99,   finalTotal: 608.95 }",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "calculateRestaurantBill({\"specialDish\":{\"price\":479.95,\"quantity\":1,\"isSpecialOffer\":true},\"regularDish\":{\"price\":224.99,\"quantity\":1,\"isSpecialOffer\":false}})"
+          }
         }
       ],
       "questions": []
@@ -1309,7 +1507,9 @@
             "value": "[\n  [\n    { name: \"Laptop\", price: 999 },\n    { name: \"Mouse\", price: 25 },\n    { name: \"Keyboard\", price: 60 }\n  ],\n  [\n    { name: \"Laptop\", price: 899.1, discounted: true },\n    { name: \"Mouse\", price: 25, discounted: false },\n    { name: \"Keyboard\", price: 54, discounted: true }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processCart(\"[{\\\"name\\\":\\\"Laptop\\\",\\\"price\\\":999},{\\\"name\\\":\\\"Mouse\\\",\\\"price\\\":25},{\\\"name\\\":\\\"Keyboard\\\",\\\"price\\\":60}]\")"
+          }
         },
         {
           "expected": {
@@ -1317,7 +1517,9 @@
             "value": "[\n  [\n    { name: \"Book\", price: 15 },\n    { name: \"Coffee Maker\", price: 75 },\n    { name: \"Headphones\", price: 45 },\n    { name: \"Smart Watch\", price: 199 }\n  ],\n  [\n    { name: \"Book\", price: 15, discounted: false },\n    { name: \"Coffee Maker\", price: 67.5, discounted: true },\n    { name: \"Headphones\", price: 45, discounted: false },\n    { name: \"Smart Watch\", price: 179.1, discounted: true }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processCart(\"[{\\\"name\\\":\\\"Book\\\",\\\"price\\\":15},{\\\"name\\\":\\\"Coffee Maker\\\",\\\"price\\\":75},{\\\"name\\\":\\\"Headphones\\\",\\\"price\\\":45},{\\\"name\\\":\\\"Smart Watch\\\",\\\"price\\\":199}]\")"
+          }
         },
         {
           "expected": {
@@ -1325,7 +1527,9 @@
             "value": "[\n  [\n    { name: \"Socks\", price: 5 },\n    { name: \"T-shirt\", price: 20 },\n    { name: \"Jeans\", price: 45 }\n  ],\n  [\n    { name: \"Socks\", price: 5, discounted: false },\n    { name: \"T-shirt\", price: 20, discounted: false },\n    { name: \"Jeans\", price: 45, discounted: false }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processCart(\"[{\\\"name\\\":\\\"Socks\\\",\\\"price\\\":5},{\\\"name\\\":\\\"T-shirt\\\",\\\"price\\\":20},{\\\"name\\\":\\\"Jeans\\\",\\\"price\\\":45}]\")"
+          }
         },
         {
           "expected": {
@@ -1333,7 +1537,9 @@
             "value": "[\n  [\n    { name: \"Gaming Console\", price: 499 },\n    { name: \"Designer Bag\", price: 1200 },\n    { name: \"Sunglasses\", price: 150 },\n    { name: \"Phone Case\", price: 15 },\n    { name: \"Charger\", price: 30 }\n  ],\n  [\n    { name: \"Gaming Console\", price: 449.1, discounted: true },\n    { name: \"Designer Bag\", price: 1080, discounted: true },\n    { name: \"Sunglasses\", price: 135, discounted: true },\n    { name: \"Phone Case\", price: 15, discounted: false },\n    { name: \"Charger\", price: 30, discounted: false }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processCart(\"[{\\\"name\\\":\\\"Gaming Console\\\",\\\"price\\\":499},{\\\"name\\\":\\\"Designer Bag\\\",\\\"price\\\":1200},{\\\"name\\\":\\\"Sunglasses\\\",\\\"price\\\":150},{\\\"name\\\":\\\"Phone Case\\\",\\\"price\\\":15},{\\\"name\\\":\\\"Charger\\\",\\\"price\\\":30}]\")"
+          }
         },
         {
           "expected": {
@@ -1341,7 +1547,9 @@
             "value": "[\n  [\n    { name: \"Diamond Ring\", price: 2500 },\n    { name: \"Earrings\", price: 55 },\n    { name: \"Necklace\", price: 85 },\n    { name: \"Bracelet\", price: 45 },\n    { name: \"Anklet\", price: 25 },\n    { name: \"Toe Ring\", price: 15 }\n  ],\n  [\n    { name: \"Diamond Ring\", price: 2250, discounted: true },\n    { name: \"Earrings\", price: 49.5, discounted: true },\n    { name: \"Necklace\", price: 76.5, discounted: true },\n    { name: \"Bracelet\", price: 45, discounted: false },\n    { name: \"Anklet\", price: 25, discounted: false },\n    { name: \"Toe Ring\", price: 15, discounted: false }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processCart(\"[{\\\"name\\\":\\\"Diamond Ring\\\",\\\"price\\\":2500},{\\\"name\\\":\\\"Earrings\\\",\\\"price\\\":55},{\\\"name\\\":\\\"Necklace\\\",\\\"price\\\":85},{\\\"name\\\":\\\"Bracelet\\\",\\\"price\\\":45},{\\\"name\\\":\\\"Anklet\\\",\\\"price\\\":25},{\\\"name\\\":\\\"Toe Ring\\\",\\\"price\\\":15}]\")"
+          }
         }
       ],
       "questions": []
@@ -1368,7 +1576,9 @@
             "value": "{\"bikes\":[{\"brand\":\"Trek\",\"price\":999.99,\"quantity\":2,\"note\":\"Restock needed\"},{\"brand\":\"Giant\",\"price\":799.99,\"quantity\":5}]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "updateBikeInventory(\"{\\\"bikes\\\":[{\\\"brand\\\":\\\"Trek\\\",\\\"price\\\":999.99,\\\"quantity\\\":2},{\\\"brand\\\":\\\"Giant\\\",\\\"price\\\":799.99,\\\"quantity\\\":5}]}\")"
+          }
         },
         {
           "expected": {
@@ -1376,7 +1586,9 @@
             "value": "{\"bikes\":[{\"brand\":\"Specialized\",\"price\":1499.99,\"quantity\":1,\"note\":\"Restock needed\"},{\"brand\":\"Cannondale\",\"price\":1299.99,\"quantity\":0,\"note\":\"Restock needed\"},{\"brand\":\"BMC\",\"price\":2999.99,\"quantity\":2,\"note\":\"Restock needed\"}]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "updateBikeInventory(\"{\\\"bikes\\\":[{\\\"brand\\\":\\\"Specialized\\\",\\\"price\\\":1499.99,\\\"quantity\\\":1},{\\\"brand\\\":\\\"Cannondale\\\",\\\"price\\\":1299.99,\\\"quantity\\\":0},{\\\"brand\\\":\\\"BMC\\\",\\\"price\\\":2999.99,\\\"quantity\\\":2}]}\")"
+          }
         },
         {
           "expected": {
@@ -1384,7 +1596,9 @@
             "value": "{\"bikes\":[{\"brand\":\"Santa Cruz\",\"price\":4999.99,\"quantity\":10},{\"brand\":\"Yeti\",\"price\":5999.99,\"quantity\":8},{\"brand\":\"Pivot\",\"price\":6999.99,\"quantity\":4}]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "updateBikeInventory(\"{\\\"bikes\\\":[{\\\"brand\\\":\\\"Santa Cruz\\\",\\\"price\\\":4999.99,\\\"quantity\\\":10},{\\\"brand\\\":\\\"Yeti\\\",\\\"price\\\":5999.99,\\\"quantity\\\":8},{\\\"brand\\\":\\\"Pivot\\\",\\\"price\\\":6999.99,\\\"quantity\\\":4}]}\")"
+          }
         },
         {
           "expected": {
@@ -1392,7 +1606,9 @@
             "value": "{\"bikes\":[{\"brand\":\"Cervélo\",\"price\":12999.99,\"quantity\":1,\"note\":\"Restock needed\"},{\"brand\":\"Pinarello\",\"price\":14999.99,\"quantity\":2,\"note\":\"Restock needed\"},{\"brand\":\"Colnago\",\"price\":9999.99,\"quantity\":3},{\"brand\":\"Bianchi\",\"price\":7999.99,\"quantity\":0,\"note\":\"Restock needed\"}]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "updateBikeInventory(\"{\\\"bikes\\\":[{\\\"brand\\\":\\\"Cervélo\\\",\\\"price\\\":12999.99,\\\"quantity\\\":1},{\\\"brand\\\":\\\"Pinarello\\\",\\\"price\\\":14999.99,\\\"quantity\\\":2},{\\\"brand\\\":\\\"Colnago\\\",\\\"price\\\":9999.99,\\\"quantity\\\":3},{\\\"brand\\\":\\\"Bianchi\\\",\\\"price\\\":7999.99,\\\"quantity\\\":0}]}\")"
+          }
         },
         {
           "expected": {
@@ -1400,7 +1616,9 @@
             "value": "{\"bikes\":[]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "updateBikeInventory(\"{\\\"bikes\\\":[]}\")"
+          }
         }
       ],
       "questions": []
@@ -1427,7 +1645,9 @@
             "value": "{\"planets\":[{\"name\":\"Mercury\",\"type\":\"rocky\",\"numberOfMoons\":0,\"discoveredIn\":-3000,\"surfaceTemperature\":{\"min\":-180,\"max\":430},\"hasRings\":false,\"classification\":\"Extreme Environment\",\"ageOfDiscovery\":5010}]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSolarSystem(\"{\\\"planets\\\":[{\\\"name\\\":\\\"Mercury\\\",\\\"type\\\":\\\"rocky\\\",\\\"numberOfMoons\\\":0,\\\"discoveredIn\\\":-3000,\\\"surfaceTemperature\\\":{\\\"min\\\":-180,\\\"max\\\":430},\\\"hasRings\\\":false}]}\")"
+          }
         },
         {
           "expected": {
@@ -1435,7 +1655,9 @@
             "value": "{\"planets\":[{\"name\":\"Neptune\",\"type\":\"gas\",\"numberOfMoons\":14,\"discoveredIn\":1846,\"surfaceTemperature\":{\"min\":-214,\"max\":-200},\"hasRings\":true,\"classification\":\"Complex System\",\"ageOfDiscovery\":164,\"specialFeature\":\"Ring System with Rich Moon Population\"},{\"name\":\"Venus\",\"type\":\"rocky\",\"numberOfMoons\":0,\"discoveredIn\":-3000,\"surfaceTemperature\":{\"min\":462,\"max\":462},\"hasRings\":false,\"classification\":\"Extreme Environment\",\"ageOfDiscovery\":5010}]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSolarSystem(\"{\\\"planets\\\":[{\\\"name\\\":\\\"Neptune\\\",\\\"type\\\":\\\"gas\\\",\\\"numberOfMoons\\\":14,\\\"discoveredIn\\\":1846,\\\"surfaceTemperature\\\":{\\\"min\\\":-214,\\\"max\\\":-200},\\\"hasRings\\\":true},{\\\"name\\\":\\\"Venus\\\",\\\"type\\\":\\\"rocky\\\",\\\"numberOfMoons\\\":0,\\\"discoveredIn\\\":-3000,\\\"surfaceTemperature\\\":{\\\"min\\\":462,\\\"max\\\":462},\\\"hasRings\\\":false}]}\")"
+          }
         },
         {
           "expected": {
@@ -1443,7 +1665,9 @@
             "value": "{\"planets\":[{\"name\":\"Kepler-186f\",\"type\":\"rocky\",\"numberOfMoons\":2,\"discoveredIn\":2014,\"surfaceTemperature\":{\"min\":-20,\"max\":40},\"hasRings\":false,\"classification\":\"Potentially Habitable\",\"ageOfDiscovery\":-4}]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSolarSystem(\"{\\\"planets\\\":[{\\\"name\\\":\\\"Kepler-186f\\\",\\\"type\\\":\\\"rocky\\\",\\\"numberOfMoons\\\":2,\\\"discoveredIn\\\":2014,\\\"surfaceTemperature\\\":{\\\"min\\\":-20,\\\"max\\\":40},\\\"hasRings\\\":false}]}\")"
+          }
         },
         {
           "expected": {
@@ -1451,7 +1675,9 @@
             "value": "{\"planets\":[{\"name\":\"Jupiter\",\"type\":\"gas\",\"numberOfMoons\":79,\"discoveredIn\":-3000,\"surfaceTemperature\":{\"min\":-110,\"max\":-40},\"hasRings\":true,\"classification\":\"Complex System\",\"ageOfDiscovery\":5010,\"specialFeature\":\"Ring System with Rich Moon Population\"},{\"name\":\"Uranus\",\"type\":\"gas\",\"numberOfMoons\":27,\"discoveredIn\":1781,\"surfaceTemperature\":{\"min\":-224,\"max\":-216},\"hasRings\":true,\"classification\":\"Complex System\",\"ageOfDiscovery\":229,\"specialFeature\":\"Ring System with Rich Moon Population\"}]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSolarSystem(\"{\\\"planets\\\":[{\\\"name\\\":\\\"Jupiter\\\",\\\"type\\\":\\\"gas\\\",\\\"numberOfMoons\\\":79,\\\"discoveredIn\\\":-3000,\\\"surfaceTemperature\\\":{\\\"min\\\":-110,\\\"max\\\":-40},\\\"hasRings\\\":true},{\\\"name\\\":\\\"Uranus\\\",\\\"type\\\":\\\"gas\\\",\\\"numberOfMoons\\\":27,\\\"discoveredIn\\\":1781,\\\"surfaceTemperature\\\":{\\\"min\\\":-224,\\\"max\\\":-216},\\\"hasRings\\\":true}]}\")"
+          }
         },
         {
           "expected": {
@@ -1459,7 +1685,9 @@
             "value": "{\"planets\":[{\"name\":\"Mars\",\"type\":\"rocky\",\"numberOfMoons\":2,\"discoveredIn\":-3000,\"surfaceTemperature\":{\"min\":-140,\"max\":20},\"hasRings\":false,\"classification\":\"Potentially Habitable\",\"ageOfDiscovery\":5010},{\"name\":\"Saturn\",\"type\":\"gas\",\"numberOfMoons\":82,\"discoveredIn\":-3000,\"surfaceTemperature\":{\"min\":-178,\"max\":-138},\"hasRings\":true,\"classification\":\"Complex System\",\"ageOfDiscovery\":5010,\"specialFeature\":\"Ring System with Rich Moon Population\"},{\"name\":\"Earth\",\"type\":\"rocky\",\"numberOfMoons\":1,\"discoveredIn\":-3000,\"surfaceTemperature\":{\"min\":-88,\"max\":58},\"hasRings\":false,\"classification\":\"Extreme Environment\",\"ageOfDiscovery\":5010}]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSolarSystem(\"{\\\"planets\\\":[{\\\"name\\\":\\\"Mars\\\",\\\"type\\\":\\\"rocky\\\",\\\"numberOfMoons\\\":2,\\\"discoveredIn\\\":-3000,\\\"surfaceTemperature\\\":{\\\"min\\\":-140,\\\"max\\\":20},\\\"hasRings\\\":false},{\\\"name\\\":\\\"Saturn\\\",\\\"type\\\":\\\"gas\\\",\\\"numberOfMoons\\\":82,\\\"discoveredIn\\\":-3000,\\\"surfaceTemperature\\\":{\\\"min\\\":-178,\\\"max\\\":-138},\\\"hasRings\\\":true},{\\\"name\\\":\\\"Earth\\\",\\\"type\\\":\\\"rocky\\\",\\\"numberOfMoons\\\":1,\\\"discoveredIn\\\":-3000,\\\"surfaceTemperature\\\":{\\\"min\\\":-88,\\\"max\\\":58},\\\"hasRings\\\":false}]}\")"
+          }
         },
         {
           "expected": {
@@ -1467,7 +1695,9 @@
             "value": "{\"planets\":[{\"name\":\"HD 209458 b\",\"type\":\"gas\",\"numberOfMoons\":3,\"discoveredIn\":1999,\"surfaceTemperature\":{\"min\":800,\"max\":1200},\"hasRings\":false,\"classification\":\"Simple Gas Giant\",\"ageOfDiscovery\":11}]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSolarSystem(\"{\\\"planets\\\":[{\\\"name\\\":\\\"HD 209458 b\\\",\\\"type\\\":\\\"gas\\\",\\\"numberOfMoons\\\":3,\\\"discoveredIn\\\":1999,\\\"surfaceTemperature\\\":{\\\"min\\\":800,\\\"max\\\":1200},\\\"hasRings\\\":false}]}\")"
+          }
         }
       ],
       "questions": []
@@ -1494,7 +1724,9 @@
             "value": "[ 1, 2, 3, 4, 5 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "uniqueElements([1, 2, 2, 3, 4, 4, 5])"
+          }
         },
         {
           "expected": {
@@ -1502,7 +1734,9 @@
             "value": "[ \"apple\", \"banana\", \"orange\", \"kiwi\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "uniqueElements([\"apple\", \"banana\", \"apple\", \"orange\", \"kiwi\"])"
+          }
         },
         {
           "expected": {
@@ -1510,7 +1744,9 @@
             "value": "[ true, false ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "uniqueElements([true, false, true, false])"
+          }
         },
         {
           "expected": {
@@ -1518,7 +1754,9 @@
             "value": "[\n  { id: 1, name: \"John\" },\n  { id: 2, name: \"Jane\" },\n  { id: 1, name: \"John\" },\n  { id: 3, name: \"Bob\" }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "uniqueElements([{ id: 1, name: \"John\" }, { id: 2, name: \"Jane\" }, { id: 1, name: \"John\" }, { id: 3, name: \"Bob\" }])"
+          }
         },
         {
           "expected": {
@@ -1526,7 +1764,9 @@
             "value": "[ null, undefined, \"\", 0, false ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "uniqueElements([null, undefined, \"\", 0, false, null])"
+          }
         },
         {
           "expected": {
@@ -1534,7 +1774,9 @@
             "value": "[ \"🎈\", \"🎉\", \"🎊\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "uniqueElements([\"🎈\", \"🎉\", \"🎊\", \"🎈\"])"
+          }
         }
       ],
       "questions": []
@@ -1561,7 +1803,9 @@
             "value": "[ 1, 2, 3, 4, 5, 6 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "addUniqueElements([1, 2, 3], [3, 4, 5, 6])"
+          }
         },
         {
           "expected": {
@@ -1569,7 +1813,9 @@
             "value": "[ \"apple\", \"banana\", \"cherry\", \"date\", \"elderberry\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "addUniqueElements([\"apple\", \"banana\"], [\"cherry\", \"date\", \"elderberry\"])"
+          }
         },
         {
           "expected": {
@@ -1577,7 +1823,9 @@
             "value": "[ true, false ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "addUniqueElements([true], [false, true])"
+          }
         },
         {
           "expected": {
@@ -1585,7 +1833,9 @@
             "value": "[ 1, 2, 3 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "addUniqueElements([1, 2], [2, 3])"
+          }
         },
         {
           "expected": {
@@ -1593,7 +1843,9 @@
             "value": "[ null, undefined, \"hello\", \"world\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "addUniqueElements([null, undefined], [\"hello\", \"world\"])"
+          }
         },
         {
           "expected": {
@@ -1601,7 +1853,9 @@
             "value": "[\n  { name: \"John\" },\n  { age: 25 },\n  { name: \"John\" },\n  { city: \"Paris\" },\n  { age: 25 },\n  { country: \"France\" }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "addUniqueElements([{ name: \"John\" }, { age: 25 }, { name: \"John\" }], [{ city: \"Paris\" }, { age: 25 }, { country: \"France\" }])"
+          }
         }
       ],
       "questions": []
@@ -1628,7 +1882,9 @@
             "value": "[ 1, 3, 5, 7, 9 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "removeMultiples([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 2)"
+          }
         },
         {
           "expected": {
@@ -1636,7 +1892,9 @@
             "value": "[ 17, 23, 8, 12 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "removeMultiples([17, 23, 8, 12, 15], 5)"
+          }
         },
         {
           "expected": {
@@ -1644,7 +1902,9 @@
             "value": "[ 1, 2, 4, 5 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "removeMultiples([1, 2, 3, 4, 5], 3)"
+          }
         },
         {
           "expected": {
@@ -1652,7 +1912,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "removeMultiples([2, 4, 6], 2)"
+          }
         },
         {
           "expected": {
@@ -1660,7 +1922,9 @@
             "value": "[ 101, 201, 301, 401, 501 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "removeMultiples([101, 201, 301, 401, 501], 2)"
+          }
         },
         {
           "expected": {
@@ -1668,7 +1932,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "removeMultiples([], 3)"
+          }
         }
       ],
       "questions": []
@@ -1695,7 +1961,9 @@
             "value": "[ 1, 2, 3, 4, 5, 6 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "symmetricDifference([1, 2, 3], [4, 5, 6])"
+          }
         },
         {
           "expected": {
@@ -1703,7 +1971,9 @@
             "value": "[ false, undefined ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "symmetricDifference([true, false], [true, undefined])"
+          }
         },
         {
           "expected": {
@@ -1711,7 +1981,9 @@
             "value": "[ \"apple\", \"cherry\", \"date\", \"elderberry\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "symmetricDifference([\"apple\", \"banana\", \"cherry\"], [\"banana\", \"date\", \"elderberry\"])"
+          }
         },
         {
           "expected": {
@@ -1719,7 +1991,9 @@
             "value": "[ 100, 200, 500, 600 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "symmetricDifference([100, 200, 300], [300, 500, 600])"
+          }
         },
         {
           "expected": {
@@ -1727,7 +2001,9 @@
             "value": "[ 1, 2, 3 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "symmetricDifference([1, 2, 3], [])"
+          }
         },
         {
           "expected": {
@@ -1735,7 +2011,9 @@
             "value": "[ \"🐶\", \"🐭\", \"🐹\", \"🐰\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "symmetricDifference([\"🐶\", \"🐱\", \"🐭\"], [\"🐱\", \"🐹\", \"🐰\"])"
+          }
         }
       ],
       "questions": []
@@ -1762,7 +2040,9 @@
             "value": "{ uniqueGuests: 3, hasDuplicates: true, isEmpty: false }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "partyPlanner([\"Alice\", \"Bob\", \"Alice\", \"Charlie\"])"
+          }
         },
         {
           "expected": {
@@ -1770,7 +2050,9 @@
             "value": "{ uniqueGuests: 5, hasDuplicates: false, isEmpty: false }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "partyPlanner([\"A\", \"B\", \"C\", \"D\", \"E\"])"
+          }
         },
         {
           "expected": {
@@ -1778,7 +2060,9 @@
             "value": "{ uniqueGuests: 0, hasDuplicates: false, isEmpty: true }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "partyPlanner([])"
+          }
         },
         {
           "expected": {
@@ -1786,7 +2070,9 @@
             "value": "{ uniqueGuests: 2, hasDuplicates: true, isEmpty: false }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "partyPlanner([\"A\", \"B\", \"A\"])"
+          }
         },
         {
           "expected": {
@@ -1794,7 +2080,9 @@
             "value": "{ uniqueGuests: 5, hasDuplicates: true, isEmpty: false }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "partyPlanner([\"1\", \"2\", \"3\", \"4\", \"5\", \"1\"])"
+          }
         },
         {
           "expected": {
@@ -1802,7 +2090,9 @@
             "value": "{ uniqueGuests: 4, hasDuplicates: true, isEmpty: false }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "partyPlanner([\"x\", \"y\", \"z\", \"w\", \"x\"])"
+          }
         }
       ],
       "questions": []
@@ -1829,7 +2119,9 @@
             "value": "{ copiedSet: Set(6) { 1, 2, 3, 4, 5, 10 }, originalSet: Set(0) {} }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setOperations([1, 2, 3, 4, 5])"
+          }
         },
         {
           "expected": {
@@ -1837,7 +2129,9 @@
             "value": "{ copiedSet: Set(2) { 1, 10 }, originalSet: Set(0) {} }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setOperations([1])"
+          }
         },
         {
           "expected": {
@@ -1845,7 +2139,9 @@
             "value": "{ copiedSet: Set(1) { 10 }, originalSet: Set(0) {} }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setOperations([])"
+          }
         },
         {
           "expected": {
@@ -1853,7 +2149,9 @@
             "value": "{ copiedSet: Set(1) { 10 }, originalSet: Set(0) {} }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setOperations([])"
+          }
         },
         {
           "expected": {
@@ -1861,7 +2159,9 @@
             "value": "{ copiedSet: Set(6) { -5, 0, 5, 10, 15, 20 }, originalSet: Set(0) {} }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setOperations([-5, 0, 5, 10, 15, 20])"
+          }
         },
         {
           "expected": {
@@ -1869,7 +2169,9 @@
             "value": "{\n  copiedSet: Set(11) { \"a\", \"b\", \"c\", 1, 2, 3, true, false, null, undefined, 10 },\n  originalSet: Set(0) {}\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setOperations([\"a\", \"b\", \"c\", 1, 2, 3, true, false, null, undefined])"
+          }
         }
       ],
       "questions": []
@@ -1896,7 +2198,9 @@
             "value": "{\n  uniqueCount: 5,\n  hasJohnDoe: true,\n  studentsArray: [ \"Alice\", \"Bob\", \"alice\", \"Charlie\", \"John Doe\" ]\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processStudentGroups([\"Alice\", \"Bob\", \"alice\", \"Charlie\", \"John Doe\"])"
+          }
         },
         {
           "expected": {
@@ -1904,7 +2208,9 @@
             "value": "{\n  uniqueCount: 2,\n  hasJohnDoe: true,\n  studentsArray: [ \"John Doe\", \"Emma\" ]\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processStudentGroups([\"John Doe\", \"Emma\"])"
+          }
         },
         {
           "expected": {
@@ -1912,7 +2218,9 @@
             "value": "{ uniqueCount: 1, hasJohnDoe: true, studentsArray: [ \"John Doe\" ] }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processStudentGroups([\"John Doe\"])"
+          }
         },
         {
           "expected": {
@@ -1920,7 +2228,9 @@
             "value": "{ uniqueCount: 1, hasJohnDoe: true, studentsArray: [ \"John Doe\" ] }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processStudentGroups([\"John Doe\", \"John Doe\"])"
+          }
         },
         {
           "expected": {
@@ -1928,7 +2238,9 @@
             "value": "{\n  uniqueCount: 10,\n  hasJohnDoe: true,\n  studentsArray: [\n    \"Alice\",    \"Bob\",\n    \"Charlie\",  \"David\",\n    \"Emma\",     \"Frank\",\n    \"George\",   \"Henry\",\n    \"Isabella\", \"John Doe\"\n  ]\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processStudentGroups([\"Alice\", \"Bob\", \"Charlie\", \"David\", \"Emma\", \"Frank\", \"George\", \"Henry\", \"Isabella\", \"John Doe\"])"
+          }
         },
         {
           "expected": {
@@ -1936,7 +2248,9 @@
             "value": "{ uniqueCount: 1, hasJohnDoe: true, studentsArray: [ \"John Doe\" ] }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processStudentGroups([\"John Doe\", \"John Doe\", \"John Doe\"])"
+          }
         }
       ],
       "questions": []
@@ -1963,7 +2277,9 @@
             "value": "[ 1, 2, 3, 4, 5, 6 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setUnion([1, 2, 3], [4, 5, 6])"
+          }
         },
         {
           "expected": {
@@ -1971,7 +2287,9 @@
             "value": "[ 1, 2, 3 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setUnion([1, 2], [2, 3])"
+          }
         },
         {
           "expected": {
@@ -1979,7 +2297,9 @@
             "value": "[ \"apple\", \"banana\", \"cherry\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setUnion([\"apple\", \"banana\"], [\"banana\", \"cherry\"])"
+          }
         },
         {
           "expected": {
@@ -1987,7 +2307,9 @@
             "value": "[ 1, 2, 3 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setUnion([1, 2, 3], [])"
+          }
         },
         {
           "expected": {
@@ -1995,7 +2317,9 @@
             "value": "[ null, undefined, false, true ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setUnion([null, undefined], [false, true])"
+          }
         }
       ],
       "questions": []
@@ -2022,7 +2346,9 @@
             "value": "[ \"banana\", \"orange\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setIntersection([\"apple\", \"banana\", \"orange\"], [\"banana\", \"orange\", \"kiwi\"])"
+          }
         },
         {
           "expected": {
@@ -2030,7 +2356,9 @@
             "value": "[ \"cat\", \"fish\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setIntersection([\"dog\", \"cat\", \"fish\"], [\"cat\", \"fish\", \"bird\"])"
+          }
         },
         {
           "expected": {
@@ -2038,7 +2366,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setIntersection([1, 2], [3, 4])"
+          }
         },
         {
           "expected": {
@@ -2046,7 +2376,9 @@
             "value": "[ \"4\", \"5\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setIntersection([\"1\", \"4\", \"5\"], [\"4\", \"5\", \"6\"])"
+          }
         },
         {
           "expected": {
@@ -2054,7 +2386,9 @@
             "value": "[ \"python\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setIntersection([\"java\", \"python\"], [\"python\", \"rust\"])"
+          }
         },
         {
           "expected": {
@@ -2062,7 +2396,9 @@
             "value": "[ \"NYC\", \"Miami\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setIntersection([\"NYC\", \"LA\", \"Miami\"], [\"Miami\", \"NYC\", \"Chicago\"])"
+          }
         }
       ],
       "questions": []
@@ -2089,7 +2425,9 @@
             "value": "[ 1, 2 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setDifference([1, 2, 3, 4], [3, 4, 5])"
+          }
         },
         {
           "expected": {
@@ -2097,7 +2435,9 @@
             "value": "[ 10, 20 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setDifference([10, 20, 30], [30, 40])"
+          }
         },
         {
           "expected": {
@@ -2105,7 +2445,9 @@
             "value": "[ \"apple\", \"orange\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setDifference([\"apple\", \"banana\", \"orange\"], [\"banana\"])"
+          }
         },
         {
           "expected": {
@@ -2113,7 +2455,9 @@
             "value": "[ true ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setDifference([true, false], [false])"
+          }
         },
         {
           "expected": {
@@ -2121,7 +2465,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setDifference([1, 2], [1, 2, 3])"
+          }
         },
         {
           "expected": {
@@ -2129,7 +2475,9 @@
             "value": "[ \"hello\", true ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "setDifference([\"hello\", true, 5], [5])"
+          }
         }
       ],
       "questions": []
@@ -2156,7 +2504,9 @@
             "value": "[ 1, 2, 4, 5 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "efficientSymmetricDifference([1, 2, 3], [3, 4, 5])"
+          }
         },
         {
           "expected": {
@@ -2164,7 +2514,9 @@
             "value": "[ 10, 20, 50, 60 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "efficientSymmetricDifference([10, 20, 30], [30, 50, 60])"
+          }
         },
         {
           "expected": {
@@ -2172,7 +2524,9 @@
             "value": "[ 1, 2, 3 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "efficientSymmetricDifference([1, 2, 3], [])"
+          }
         },
         {
           "expected": {
@@ -2180,7 +2534,9 @@
             "value": "[ \"apple\", \"cherry\", \"date\", \"elderberry\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "efficientSymmetricDifference([\"apple\", \"banana\", \"cherry\"], [\"banana\", \"date\", \"elderberry\"])"
+          }
         },
         {
           "expected": {
@@ -2188,7 +2544,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "efficientSymmetricDifference([1, 2], [1, 2])"
+          }
         },
         {
           "expected": {
@@ -2196,7 +2554,9 @@
             "value": "[ 1, \"two\", 3, \"four\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "efficientSymmetricDifference([1, \"two\", 2], [2, 3, \"four\"])"
+          }
         }
       ],
       "questions": []
@@ -2223,7 +2583,9 @@
             "value": "{ isSubset: true, isSuperset: false, isEqual: false }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSetRelations([1, 2], [1, 2, 3])"
+          }
         },
         {
           "expected": {
@@ -2231,7 +2593,9 @@
             "value": "{ isSubset: false, isSuperset: true, isEqual: false }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSetRelations([1, 2, 3], [1, 2])"
+          }
         },
         {
           "expected": {
@@ -2239,7 +2603,9 @@
             "value": "{ isSubset: true, isSuperset: false, isEqual: false }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSetRelations([], [1, 2])"
+          }
         },
         {
           "expected": {
@@ -2247,7 +2613,9 @@
             "value": "{ isSubset: true, isSuperset: true, isEqual: true }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSetRelations([1, 2], [1, 2])"
+          }
         },
         {
           "expected": {
@@ -2255,7 +2623,9 @@
             "value": "{ isSubset: true, isSuperset: false, isEqual: false }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSetRelations([\"a\"], [\"a\", \"b\"])"
+          }
         },
         {
           "expected": {
@@ -2263,7 +2633,9 @@
             "value": "{ isSubset: true, isSuperset: false, isEqual: false }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSetRelations([1], [1, 2, 3])"
+          }
         }
       ],
       "questions": []
@@ -2290,7 +2662,9 @@
             "value": "{\n  mutualFriends: 2,\n  exclusiveToFirst: 2,\n  exclusiveToSecond: 2,\n  potentialConnections: 4,\n  isSubset: false\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeFriendGroups([\"a\", \"b\", \"c\", \"d\"], [\"c\", \"d\", \"e\", \"f\"])"
+          }
         },
         {
           "expected": {
@@ -2298,7 +2672,9 @@
             "value": "{\n  mutualFriends: 0,\n  exclusiveToFirst: 3,\n  exclusiveToSecond: 3,\n  potentialConnections: 9,\n  isSubset: false\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeFriendGroups([\"a\", \"b\", \"c\"], [\"d\", \"e\", \"f\"])"
+          }
         },
         {
           "expected": {
@@ -2306,7 +2682,9 @@
             "value": "{\n  mutualFriends: 3,\n  exclusiveToFirst: 1,\n  exclusiveToSecond: 1,\n  potentialConnections: 1,\n  isSubset: false\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeFriendGroups([\"a\", \"b\", \"c\", \"d\"], [\"b\", \"c\", \"d\", \"e\"])"
+          }
         },
         {
           "expected": {
@@ -2314,7 +2692,9 @@
             "value": "{\n  mutualFriends: 1,\n  exclusiveToFirst: 4,\n  exclusiveToSecond: 0,\n  potentialConnections: 0,\n  isSubset: true\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeFriendGroups([\"a\", \"b\", \"c\", \"d\", \"e\"], [\"a\"])"
+          }
         },
         {
           "expected": {
@@ -2322,7 +2702,9 @@
             "value": "{\n  mutualFriends: 0,\n  exclusiveToFirst: 3,\n  exclusiveToSecond: 0,\n  potentialConnections: 0,\n  isSubset: true\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeFriendGroups([\"a\", \"b\", \"c\"], [])"
+          }
         },
         {
           "expected": {
@@ -2330,7 +2712,9 @@
             "value": "{\n  mutualFriends: 3,\n  exclusiveToFirst: 0,\n  exclusiveToSecond: 0,\n  potentialConnections: 0,\n  isSubset: true\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeFriendGroups([\"a\", \"b\", \"c\"], [\"a\", \"b\", \"c\"])"
+          }
         }
       ],
       "questions": []
@@ -2357,7 +2741,9 @@
             "value": "[\n  \"Book added successfully!\",\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"Harry Potter and the Philosopher's Stone\",\n      author: \"J.K. Rowling\",\n      year: 1997,\n      genre: \"Fantasy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"printBooks\"], [{\"title\":\"Harry Potter and the Philosopher's Stone\",\"author\":\"J.K. Rowling\",\"year\":1997,\"genre\":\"Fantasy\"},null])"
+          }
         },
         {
           "expected": {
@@ -2365,7 +2751,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"The Art of War\",\n      author: \"Sun Tzu\",\n      year: 500,\n      genre: \"Philosophy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"The Prince\",\n      author: \"Niccolò Machiavelli\",\n      year: 1532,\n      genre: \"Philosophy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"printBooks\"], [{\"title\":\"The Art of War\",\"author\":\"Sun Tzu\",\"year\":500,\"genre\":\"Philosophy\"},{\"title\":\"The Prince\",\"author\":\"Niccolò Machiavelli\",\"year\":1532,\"genre\":\"Philosophy\"},null])"
+          }
         },
         {
           "expected": {
@@ -2373,7 +2761,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"Neuromancer\",\n      author: \"William Gibson\",\n      year: 1984,\n      genre: \"Science Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"Snow Crash\",\n      author: \"Neal Stephenson\",\n      year: 1992,\n      genre: \"Science Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"Foundation\",\n      author: \"Isaac Asimov\",\n      year: 1951,\n      genre: \"Science Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"addBook\",\"printBooks\"], [{\"title\":\"Neuromancer\",\"author\":\"William Gibson\",\"year\":1984,\"genre\":\"Science Fiction\"},{\"title\":\"Snow Crash\",\"author\":\"Neal Stephenson\",\"year\":1992,\"genre\":\"Science Fiction\"},{\"title\":\"Foundation\",\"author\":\"Isaac Asimov\",\"year\":1951,\"genre\":\"Science Fiction\"},null])"
+          }
         },
         {
           "expected": {
@@ -2381,7 +2771,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"Pride and Prejudice\",\n      author: \"Jane Austen\",\n      year: 1813,\n      genre: \"Romance\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"Dracula\",\n      author: \"Bram Stoker\",\n      year: 1897,\n      genre: \"Horror\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"The Shining\",\n      author: \"Stephen King\",\n      year: 1977,\n      genre: \"Horror\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 5,\n      title: \"Romeo and Juliet\",\n      author: \"William Shakespeare\",\n      year: 1595,\n      genre: \"Romance\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"addBook\",\"addBook\",\"printBooks\"], [{\"title\":\"Pride and Prejudice\",\"author\":\"Jane Austen\",\"year\":1813,\"genre\":\"Romance\"},{\"title\":\"Dracula\",\"author\":\"Bram Stoker\",\"year\":1897,\"genre\":\"Horror\"},{\"title\":\"The Shining\",\"author\":\"Stephen King\",\"year\":1977,\"genre\":\"Horror\"},{\"title\":\"Romeo and Juliet\",\"author\":\"William Shakespeare\",\"year\":1595,\"genre\":\"Romance\"},null])"
+          }
         },
         {
           "expected": {
@@ -2389,7 +2781,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"The Hobbit\",\n      author: \"J.R.R. Tolkien\",\n      year: 1937,\n      genre: \"Fantasy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"The Name of the Wind\",\n      author: \"Patrick Rothfuss\",\n      year: 2007,\n      genre: \"Fantasy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"Mistborn\",\n      author: \"Brandon Sanderson\",\n      year: 2006,\n      genre: \"Fantasy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"addBook\",\"printBooks\"], [{\"title\":\"The Hobbit\",\"author\":\"J.R.R. Tolkien\",\"year\":1937,\"genre\":\"Fantasy\"},{\"title\":\"The Name of the Wind\",\"author\":\"Patrick Rothfuss\",\"year\":2007,\"genre\":\"Fantasy\"},{\"title\":\"Mistborn\",\"author\":\"Brandon Sanderson\",\"year\":2006,\"genre\":\"Fantasy\"},null])"
+          }
         },
         {
           "expected": {
@@ -2397,7 +2791,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"The Da Vinci Code\",\n      author: \"Dan Brown\",\n      year: 2003,\n      genre: \"Mystery\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"And Then There Were None\",\n      author: \"Agatha Christie\",\n      year: 1939,\n      genre: \"Mystery\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"The Silent Patient\",\n      author: \"Alex Michaelides\",\n      year: 2019,\n      genre: \"Thriller\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 5,\n      title: \"Gone Girl\",\n      author: \"Gillian Flynn\",\n      year: 2012,\n      genre: \"Thriller\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 6,\n      title: \"Sherlock Holmes\",\n      author: \"Arthur Conan Doyle\",\n      year: 1887,\n      genre: \"Mystery\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"addBook\",\"addBook\",\"addBook\",\"printBooks\"], [{\"title\":\"The Da Vinci Code\",\"author\":\"Dan Brown\",\"year\":2003,\"genre\":\"Mystery\"},{\"title\":\"And Then There Were None\",\"author\":\"Agatha Christie\",\"year\":1939,\"genre\":\"Mystery\"},{\"title\":\"The Silent Patient\",\"author\":\"Alex Michaelides\",\"year\":2019,\"genre\":\"Thriller\"},{\"title\":\"Gone Girl\",\"author\":\"Gillian Flynn\",\"year\":2012,\"genre\":\"Thriller\"},{\"title\":\"Sherlock Holmes\",\"author\":\"Arthur Conan Doyle\",\"year\":1887,\"genre\":\"Mystery\"},null])"
+          }
         }
       ],
       "questions": []
@@ -2424,7 +2820,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 2,\n      title: \"Harry Potter and the Sorcerer's Stone\",\n      author: \"J.K. Rowling\",\n      year: 1997,\n      genre: \"Fantasy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"Harry Potter and the Chamber of Secrets\",\n      author: \"J.K. Rowling\",\n      year: 1998,\n      genre: \"Fantasy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"searchByTitle\"], [{\"title\":\"Harry Potter and the Sorcerer's Stone\",\"author\":\"J.K. Rowling\",\"year\":1997,\"genre\":\"Fantasy\"},{\"title\":\"Harry Potter and the Chamber of Secrets\",\"author\":\"J.K. Rowling\",\"year\":1998,\"genre\":\"Fantasy\"},\"Harry\"])"
+          }
         },
         {
           "expected": {
@@ -2432,7 +2830,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 2,\n      title: \"The Lord of the Rings\",\n      author: \"J.R.R. Tolkien\",\n      year: 1954,\n      genre: \"Fantasy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"The Ring of Power\",\n      author: \"Anonymous\",\n      year: 2010,\n      genre: \"History\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"Ring World\",\n      author: \"Larry Niven\",\n      year: 1970,\n      genre: \"Science Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"addBook\",\"searchByTitle\"], [{\"title\":\"The Lord of the Rings\",\"author\":\"J.R.R. Tolkien\",\"year\":1954,\"genre\":\"Fantasy\"},{\"title\":\"The Ring of Power\",\"author\":\"Anonymous\",\"year\":2010,\"genre\":\"History\"},{\"title\":\"Ring World\",\"author\":\"Larry Niven\",\"year\":1970,\"genre\":\"Science Fiction\"},\"Ring\"])"
+          }
         },
         {
           "expected": {
@@ -2440,7 +2840,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 2,\n      title: \"The Silent Patient\",\n      author: \"Alex Michaelides\",\n      year: 2019,\n      genre: \"Thriller\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"Silent Hill\",\n      author: \"Roger Avary\",\n      year: 2006,\n      genre: \"Horror\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ],\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"The Silent Patient\",\n      author: \"Alex Michaelides\",\n      year: 2019,\n      genre: \"Thriller\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"Silent Hill\",\n      author: \"Roger Avary\",\n      year: 2006,\n      genre: \"Horror\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"The Silence of the Lambs\",\n      author: \"Thomas Harris\",\n      year: 1988,\n      genre: \"Horror\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"addBook\",\"searchByTitle\",\"printBooks\"], [{\"title\":\"The Silent Patient\",\"author\":\"Alex Michaelides\",\"year\":2019,\"genre\":\"Thriller\"},{\"title\":\"Silent Hill\",\"author\":\"Roger Avary\",\"year\":2006,\"genre\":\"Horror\"},{\"title\":\"The Silence of the Lambs\",\"author\":\"Thomas Harris\",\"year\":1988,\"genre\":\"Horror\"},\"Silent\",null])"
+          }
         },
         {
           "expected": {
@@ -2448,7 +2850,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 2,\n      title: \"The Da Vinci Code\",\n      author: \"Dan Brown\",\n      year: 2003,\n      genre: \"Mystery\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"Leonardo da Vinci\",\n      author: \"Walter Isaacson\",\n      year: 2017,\n      genre: \"Biography\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ],\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"The Da Vinci Code\",\n      author: \"Dan Brown\",\n      year: 2003,\n      genre: \"Mystery\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"The Last Supper\",\n      author: \"Ross King\",\n      year: 2012,\n      genre: \"History\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"Leonardo da Vinci\",\n      author: \"Walter Isaacson\",\n      year: 2017,\n      genre: \"Biography\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"addBook\",\"searchByTitle\",\"printBooks\"], [{\"title\":\"The Da Vinci Code\",\"author\":\"Dan Brown\",\"year\":2003,\"genre\":\"Mystery\"},{\"title\":\"The Last Supper\",\"author\":\"Ross King\",\"year\":2012,\"genre\":\"History\"},{\"title\":\"Leonardo da Vinci\",\"author\":\"Walter Isaacson\",\"year\":2017,\"genre\":\"Biography\"},\"Da\",null])"
+          }
         },
         {
           "expected": {
@@ -2456,7 +2860,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 2,\n      title: \"The Art of War\",\n      author: \"Sun Tzu\",\n      year: -500,\n      genre: \"Philosophy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"World War Z\",\n      author: \"Max Brooks\",\n      year: 2006,\n      genre: \"Horror\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"War and Peace\",\n      author: \"Leo Tolstoy\",\n      year: 1867,\n      genre: \"Historical Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ],\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"The Art of War\",\n      author: \"Sun Tzu\",\n      year: -500,\n      genre: \"Philosophy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"World War Z\",\n      author: \"Max Brooks\",\n      year: 2006,\n      genre: \"Horror\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"War and Peace\",\n      author: \"Leo Tolstoy\",\n      year: 1867,\n      genre: \"Historical Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"addBook\",\"searchByTitle\",\"printBooks\"], [{\"title\":\"The Art of War\",\"author\":\"Sun Tzu\",\"year\":-500,\"genre\":\"Philosophy\"},{\"title\":\"World War Z\",\"author\":\"Max Brooks\",\"year\":2006,\"genre\":\"Horror\"},{\"title\":\"War and Peace\",\"author\":\"Leo Tolstoy\",\"year\":1867,\"genre\":\"Historical Fiction\"},\"War\",null])"
+          }
         },
         {
           "expected": {
@@ -2464,7 +2870,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 2,\n      title: \"The Time Machine\",\n      author: \"H.G. Wells\",\n      year: 1895,\n      genre: \"Science Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"A Brief History of Time\",\n      author: \"Stephen Hawking\",\n      year: 1988,\n      genre: \"Science\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"Time and Again\",\n      author: \"Jack Finney\",\n      year: 1970,\n      genre: \"Science Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 5,\n      title: \"The Time Traveler's Wife\",\n      author: \"Audrey Niffenegger\",\n      year: 2003,\n      genre: \"Romance\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ],\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"The Time Machine\",\n      author: \"H.G. Wells\",\n      year: 1895,\n      genre: \"Science Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"A Brief History of Time\",\n      author: \"Stephen Hawking\",\n      year: 1988,\n      genre: \"Science\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"Time and Again\",\n      author: \"Jack Finney\",\n      year: 1970,\n      genre: \"Science Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 5,\n      title: \"The Time Traveler's Wife\",\n      author: \"Audrey Niffenegger\",\n      year: 2003,\n      genre: \"Romance\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"addBook\",\"addBook\",\"searchByTitle\",\"printBooks\"], [{\"title\":\"The Time Machine\",\"author\":\"H.G. Wells\",\"year\":1895,\"genre\":\"Science Fiction\"},{\"title\":\"A Brief History of Time\",\"author\":\"Stephen Hawking\",\"year\":1988,\"genre\":\"Science\"},{\"title\":\"Time and Again\",\"author\":\"Jack Finney\",\"year\":1970,\"genre\":\"Science Fiction\"},{\"title\":\"The Time Traveler's Wife\",\"author\":\"Audrey Niffenegger\",\"year\":2003,\"genre\":\"Romance\"},\"Time\",null])"
+          }
         }
       ],
       "questions": []
@@ -2491,7 +2899,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 2,\n      title: \"Harry Potter\",\n      author: \"J.K. Rowling\",\n      year: 1997,\n      genre: \"Fantasy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"The Hobbit\",\n      author: \"J.R.R. Tolkien\",\n      year: 1937,\n      genre: \"Fantasy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ],\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"Harry Potter\",\n      author: \"J.K. Rowling\",\n      year: 1997,\n      genre: \"Fantasy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"The Hobbit\",\n      author: \"J.R.R. Tolkien\",\n      year: 1937,\n      genre: \"Fantasy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"filterByGenre\",\"printBooks\"], [{\"title\":\"Harry Potter\",\"author\":\"J.K. Rowling\",\"year\":1997,\"genre\":\"Fantasy\"},{\"title\":\"The Hobbit\",\"author\":\"J.R.R. Tolkien\",\"year\":1937,\"genre\":\"Fantasy\"},\"Fantasy\",null])"
+          }
         },
         {
           "expected": {
@@ -2499,7 +2909,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 2,\n      title: \"Dune\",\n      author: \"Frank Herbert\",\n      year: 1965,\n      genre: \"Science Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"Foundation\",\n      author: \"Isaac Asimov\",\n      year: 1951,\n      genre: \"Science Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ],\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"Dune\",\n      author: \"Frank Herbert\",\n      year: 1965,\n      genre: \"Science Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"Pride and Prejudice\",\n      author: \"Jane Austen\",\n      year: 1813,\n      genre: \"Romance\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"Foundation\",\n      author: \"Isaac Asimov\",\n      year: 1951,\n      genre: \"Science Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"addBook\",\"filterByGenre\",\"printBooks\"], [{\"title\":\"Dune\",\"author\":\"Frank Herbert\",\"year\":1965,\"genre\":\"Science Fiction\"},{\"title\":\"Pride and Prejudice\",\"author\":\"Jane Austen\",\"year\":1813,\"genre\":\"Romance\"},{\"title\":\"Foundation\",\"author\":\"Isaac Asimov\",\"year\":1951,\"genre\":\"Science Fiction\"},\"Science Fiction\",null])"
+          }
         },
         {
           "expected": {
@@ -2507,7 +2919,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 2,\n      title: \"The Da Vinci Code\",\n      author: \"Dan Brown\",\n      year: 2003,\n      genre: \"Mystery\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"Sherlock Holmes\",\n      author: \"Arthur Conan Doyle\",\n      year: 1892,\n      genre: \"Mystery\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ],\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"The Da Vinci Code\",\n      author: \"Dan Brown\",\n      year: 2003,\n      genre: \"Mystery\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"Sherlock Holmes\",\n      author: \"Arthur Conan Doyle\",\n      year: 1892,\n      genre: \"Mystery\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"Gone Girl\",\n      author: \"Gillian Flynn\",\n      year: 2012,\n      genre: \"Thriller\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"addBook\",\"filterByGenre\",\"printBooks\"], [{\"title\":\"The Da Vinci Code\",\"author\":\"Dan Brown\",\"year\":2003,\"genre\":\"Mystery\"},{\"title\":\"Sherlock Holmes\",\"author\":\"Arthur Conan Doyle\",\"year\":1892,\"genre\":\"Mystery\"},{\"title\":\"Gone Girl\",\"author\":\"Gillian Flynn\",\"year\":2012,\"genre\":\"Thriller\"},\"Mystery\",null])"
+          }
         },
         {
           "expected": {
@@ -2515,7 +2929,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 2,\n      title: \"1984\",\n      author: \"George Orwell\",\n      year: 1949,\n      genre: \"Dystopian\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"The Hunger Games\",\n      author: \"Suzanne Collins\",\n      year: 2008,\n      genre: \"Dystopian\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ],\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"1984\",\n      author: \"George Orwell\",\n      year: 1949,\n      genre: \"Dystopian\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"The Hunger Games\",\n      author: \"Suzanne Collins\",\n      year: 2008,\n      genre: \"Dystopian\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"filterByGenre\",\"printBooks\"], [{\"title\":\"1984\",\"author\":\"George Orwell\",\"year\":1949,\"genre\":\"Dystopian\"},{\"title\":\"The Hunger Games\",\"author\":\"Suzanne Collins\",\"year\":2008,\"genre\":\"Dystopian\"},\"Dystopian\",null])"
+          }
         },
         {
           "expected": {
@@ -2523,7 +2939,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 2,\n      title: \"The Shining\",\n      author: \"Stephen King\",\n      year: 1977,\n      genre: \"Horror\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"It\",\n      author: \"Stephen King\",\n      year: 1986,\n      genre: \"Horror\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"The Stand\",\n      author: \"Stephen King\",\n      year: 1978,\n      genre: \"Horror\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ],\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"The Shining\",\n      author: \"Stephen King\",\n      year: 1977,\n      genre: \"Horror\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"It\",\n      author: \"Stephen King\",\n      year: 1986,\n      genre: \"Horror\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"The Stand\",\n      author: \"Stephen King\",\n      year: 1978,\n      genre: \"Horror\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"addBook\",\"filterByGenre\",\"printBooks\"], [{\"title\":\"The Shining\",\"author\":\"Stephen King\",\"year\":1977,\"genre\":\"Horror\"},{\"title\":\"It\",\"author\":\"Stephen King\",\"year\":1986,\"genre\":\"Horror\"},{\"title\":\"The Stand\",\"author\":\"Stephen King\",\"year\":1978,\"genre\":\"Horror\"},\"Horror\",null])"
+          }
         },
         {
           "expected": {
@@ -2531,7 +2949,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  [\n    {\n      id: 2,\n      title: \"Think and Grow Rich\",\n      author: \"Napoleon Hill\",\n      year: 1937,\n      genre: \"Self-Help\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"The 7 Habits\",\n      author: \"Stephen Covey\",\n      year: 1989,\n      genre: \"Self-Help\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 5,\n      title: \"Atomic Habits\",\n      author: \"James Clear\",\n      year: 2018,\n      genre: \"Self-Help\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ],\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"Think and Grow Rich\",\n      author: \"Napoleon Hill\",\n      year: 1937,\n      genre: \"Self-Help\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"The 7 Habits\",\n      author: \"Stephen Covey\",\n      year: 1989,\n      genre: \"Self-Help\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 4,\n      title: \"Rich Dad Poor Dad\",\n      author: \"Robert Kiyosaki\",\n      year: 1997,\n      genre: \"Finance\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 5,\n      title: \"Atomic Habits\",\n      author: \"James Clear\",\n      year: 2018,\n      genre: \"Self-Help\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"addBook\",\"addBook\",\"filterByGenre\",\"printBooks\"], [{\"title\":\"Think and Grow Rich\",\"author\":\"Napoleon Hill\",\"year\":1937,\"genre\":\"Self-Help\"},{\"title\":\"The 7 Habits\",\"author\":\"Stephen Covey\",\"year\":1989,\"genre\":\"Self-Help\"},{\"title\":\"Rich Dad Poor Dad\",\"author\":\"Robert Kiyosaki\",\"year\":1997,\"genre\":\"Finance\"},{\"title\":\"Atomic Habits\",\"author\":\"James Clear\",\"year\":2018,\"genre\":\"Self-Help\"},\"Self-Help\",null])"
+          }
         }
       ],
       "questions": []
@@ -2558,7 +2978,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book marked as read!\",\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"Harry Potter\",\n      author: \"J.K. Rowling\",\n      year: 1997,\n      genre: \"Fantasy\",\n      isRead: true,\n      rating: 4,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"markAsRead\",\"printBooks\"], [{\"title\":\"Harry Potter\",\"author\":\"J.K. Rowling\",\"year\":1997,\"genre\":\"Fantasy\"},{\"bookId\":2,\"rating\":4},null])"
+          }
         },
         {
           "expected": {
@@ -2566,7 +2988,9 @@
             "value": "[\n  \"Book not found!\",\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"markAsRead\",\"printBooks\"], [{\"bookId\":999,\"rating\":5},null])"
+          }
         },
         {
           "expected": {
@@ -2574,7 +2998,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Invalid rating! Please rate between 1 and 5\",\n  \"Invalid rating! Please rate between 1 and 5\",\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"The Hobbit\",\n      author: \"J.R.R. Tolkien\",\n      year: 1937,\n      genre: \"Fantasy\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"markAsRead\",\"markAsRead\",\"printBooks\"], [{\"title\":\"The Hobbit\",\"author\":\"J.R.R. Tolkien\",\"year\":1937,\"genre\":\"Fantasy\"},{\"bookId\":1,\"rating\":6},{\"bookId\":1,\"rating\":6},null])"
+          }
         },
         {
           "expected": {
@@ -2582,7 +3008,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book marked as read!\",\n  \"Book marked as read!\",\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"1984\",\n      author: \"George Orwell\",\n      year: 1949,\n      genre: \"Science Fiction\",\n      isRead: true,\n      rating: 2,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"markAsRead\",\"markAsRead\",\"printBooks\"], [{\"title\":\"1984\",\"author\":\"George Orwell\",\"year\":1949,\"genre\":\"Science Fiction\"},{\"bookId\":2,\"rating\":2},{\"bookId\":2,\"rating\":2},null])"
+          }
         },
         {
           "expected": {
@@ -2590,7 +3018,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book marked as read!\",\n  \"Book marked as read!\",\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"Pride and Prejudice\",\n      author: \"Jane Austen\",\n      year: 1813,\n      genre: \"Romance\",\n      isRead: true,\n      rating: 3,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"markAsRead\",\"markAsRead\",\"printBooks\"], [{\"title\":\"Pride and Prejudice\",\"author\":\"Jane Austen\",\"year\":1813,\"genre\":\"Romance\"},{\"bookId\":2,\"rating\":3},{\"bookId\":2,\"rating\":3},null])"
+          }
         },
         {
           "expected": {
@@ -2598,7 +3028,9 @@
             "value": "[\n  \"Book added successfully!\",\n  \"Book added successfully!\",\n  \"Book marked as read!\",\n  \"Book marked as read!\",\n  [\n    {\n      id: 1,\n      title: \"The Great Gatsby\",\n      author: \"F. Scott Fitzgerald\",\n      year: 1925,\n      genre: \"Fiction\",\n      isRead: false,\n      rating: 0,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 2,\n      title: \"The Da Vinci Code\",\n      author: \"Dan Brown\",\n      year: 2003,\n      genre: \"Mystery\",\n      isRead: true,\n      rating: 1,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    },\n    {\n      id: 3,\n      title: \"The Catcher in the Rye\",\n      author: \"J.D. Salinger\",\n      year: 1951,\n      genre: \"Fiction\",\n      isRead: true,\n      rating: 5,\n      borrowed: false,\n      borrowedBy: \"\",\n      borrowDate: \"\"\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageLibrary([\"addBook\",\"addBook\",\"markAsRead\",\"markAsRead\",\"printBooks\"], [{\"title\":\"The Da Vinci Code\",\"author\":\"Dan Brown\",\"year\":2003,\"genre\":\"Mystery\"},{\"title\":\"The Catcher in the Rye\",\"author\":\"J.D. Salinger\",\"year\":1951,\"genre\":\"Fiction\"},{\"bookId\":2,\"rating\":1},{\"bookId\":3,\"rating\":5},null])"
+          }
         }
       ],
       "questions": []
@@ -2625,7 +3057,9 @@
             "value": "{ first: 1, second: 2, last: 5, restLength: 2 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeArray([1, 2, 3, 4, 5])"
+          }
         },
         {
           "expected": {
@@ -2633,7 +3067,9 @@
             "value": "{ first: null, second: null, last: null, restLength: 0 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeArray([])"
+          }
         },
         {
           "expected": {
@@ -2641,7 +3077,9 @@
             "value": "{ first: \"apple\", second: \"banana\", last: \"fig\", restLength: 3 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeArray([\"apple\", \"banana\", \"c\", \"d\", \"e\", \"fig\"])"
+          }
         },
         {
           "expected": {
@@ -2649,7 +3087,9 @@
             "value": "{ first: true, second: false, last: true, restLength: 2 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeArray([true, false, true, false, true])"
+          }
         },
         {
           "expected": {
@@ -2657,7 +3097,9 @@
             "value": "{\n  first: { name: \"John\" },\n  second: { name: \"Jane\" },\n  last: { name: \"Bob\" },\n  restLength: 0\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeArray([{ name: \"John\" }, { name: \"Jane\" }, { name: \"Bob\" }])"
+          }
         },
         {
           "expected": {
@@ -2665,7 +3107,9 @@
             "value": "{ first: 42, second: null, last: null, restLength: 0 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeArray([42])"
+          }
         }
       ],
       "questions": []
@@ -2692,7 +3136,9 @@
             "value": "[ 1, 2, 3, 4, 5 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mergeArr([1, 2, 3], [4, 5])"
+          }
         },
         {
           "expected": {
@@ -2700,7 +3146,9 @@
             "value": "[ 1, 2 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mergeArr([1], [2])"
+          }
         },
         {
           "expected": {
@@ -2708,7 +3156,9 @@
             "value": "[ 10, 20, 30, -5, 0, 5 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mergeArr([10, 20, 30], [-5, 0, 5])"
+          }
         },
         {
           "expected": {
@@ -2716,7 +3166,9 @@
             "value": "[ 42 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mergeArr([42], [])"
+          }
         },
         {
           "expected": {
@@ -2724,7 +3176,9 @@
             "value": "[ 1.5, 2.7, 3.2, 4.1, 5.9 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mergeArr([1.5, 2.7], [3.2, 4.1, 5.9])"
+          }
         },
         {
           "expected": {
@@ -2732,7 +3186,9 @@
             "value": "[ 999, -999, 0 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "mergeArr([999, -999], [0])"
+          }
         }
       ],
       "questions": []
@@ -2759,7 +3215,9 @@
             "value": "{ length: 5, elementCount: 3, largestGap: 2 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSparseArray([1, , , 2, 3])"
+          }
         },
         {
           "expected": {
@@ -2767,7 +3225,9 @@
             "value": "{ length: 10, elementCount: 2, largestGap: 8 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSparseArray([1, , , , , , , , , 2])"
+          }
         },
         {
           "expected": {
@@ -2775,7 +3235,9 @@
             "value": "{ length: 0, elementCount: 0, largestGap: 0 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSparseArray([])"
+          }
         },
         {
           "expected": {
@@ -2783,7 +3245,9 @@
             "value": "{ length: 5, elementCount: 3, largestGap: 2 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSparseArray([1, 2, , , 3])"
+          }
         },
         {
           "expected": {
@@ -2791,7 +3255,9 @@
             "value": "{ length: 13, elementCount: 6, largestGap: 3 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSparseArray([1, , , , 2, 3, 4, , 5, , , , 6])"
+          }
         },
         {
           "expected": {
@@ -2799,7 +3265,9 @@
             "value": "{ length: 4, elementCount: 0, largestGap: 4 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "analyzeSparseArray([, , , ,])"
+          }
         }
       ],
       "questions": []
@@ -2826,7 +3294,9 @@
             "value": "[ 6, 2, 3, 4, 6 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "arrayWorkshop([1, 2, 3, 4, 5])"
+          }
         },
         {
           "expected": {
@@ -2834,7 +3304,9 @@
             "value": "[ 7, 0, 7 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "arrayWorkshop([1, 0, 6])"
+          }
         },
         {
           "expected": {
@@ -2842,7 +3314,9 @@
             "value": "[ 1, 0, 1 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "arrayWorkshop([1, 0, 0])"
+          }
         },
         {
           "expected": {
@@ -2850,7 +3324,9 @@
             "value": "[ 0, 0, 0 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "arrayWorkshop([0, 0, 0])"
+          }
         },
         {
           "expected": {
@@ -2858,7 +3334,9 @@
             "value": "[ 70, 20, 30, 40, 50, 70 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "arrayWorkshop([10, 20, 30, 40, 50, 60])"
+          }
         },
         {
           "expected": {
@@ -2866,7 +3344,9 @@
             "value": "[ -7, 0, 3, 8, -7 ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "arrayWorkshop([-9, 0, 3, 8, 2])"
+          }
         }
       ],
       "questions": []
@@ -2893,7 +3373,9 @@
             "value": "[ \"John Doe\", \"Mary Jane\", \"Peter Parker\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "formatNames([\"john doe\", \"mary jane\", \"peter parker\"])"
+          }
         },
         {
           "expected": {
@@ -2901,7 +3383,9 @@
             "value": "[ \"Tom Hanks\", \"Julia Roberts\", \"Brad Pitt\", \"Angelina Jolie\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "formatNames([\"tom hanks\", \"julia roberts\", \"brad pitt\", \"angelina jolie\"])"
+          }
         },
         {
           "expected": {
@@ -2909,7 +3393,9 @@
             "value": "[\n  \"Dr. Strange\",\n  \"Captain America\",\n  \"Black Widow\",\n  \"Iron Man\",\n  \"Thor Odinson\"\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "formatNames([\"dr. strange\", \"captain america\", \"black widow\", \"iron man\", \"thor odinson\"])"
+          }
         },
         {
           "expected": {
@@ -2917,7 +3403,9 @@
             "value": "[ \"Sarah Jessica Parker\", \"Robert Downey Jr\", \"Leonardo Dicaprio\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "formatNames([\"sarah jessica parker\", \"robert downey jr\", \"leonardo dicaprio\"])"
+          }
         },
         {
           "expected": {
@@ -2925,7 +3413,9 @@
             "value": "[\n  \"Muhammad Ali\",\n  \"Mike Tyson\",\n  \"Floyd Mayweather Jr.\",\n  \"Manny Pac-man Pacquiao\"\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "formatNames([\"muhammad ali\", \"mike tyson\", \"floyd mayweather jr.\", \"manny pac-man pacquiao\"])"
+          }
         },
         {
           "expected": {
@@ -2933,7 +3423,9 @@
             "value": "[\n  \"Jean-claude Van Damme\",\n  \"Michael J. Fox\",\n  \"Billy Bob Thornton\",\n  \"Neil Patrick Harris\"\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "formatNames([\"jean-claude van damme\", \"michael j. fox\", \"billy bob thornton\", \"neil patrick harris\"])"
+          }
         }
       ],
       "questions": []
@@ -2960,7 +3452,9 @@
             "value": "[ { title: \"The Hobbit\", author: \"J.R.R. Tolkien\", rating: 4.8 } ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "filterBooks([{ title: \"The Hobbit\", author: \"J.R.R. Tolkien\", rating: 4.8 }, { title: \"Bad\", author: \"X\", rating: 2 }], 4)"
+          }
         },
         {
           "expected": {
@@ -2968,7 +3462,9 @@
             "value": "[ { title: \"Empty Book\", author: \"Unknown\", rating: 1 } ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "filterBooks([{ title: \"Empty Book\", author: \"Unknown\", rating: 1 }], 1)"
+          }
         },
         {
           "expected": {
@@ -2976,7 +3472,9 @@
             "value": "[\n  {\n    title: \"The Great Gatsby\",\n    author: \"F. Scott Fitzgerald\",\n    rating: 4.2\n  },\n  { title: \"To Kill a Mockingbird\", author: \"Harper Lee\", rating: 4.9 },\n  { title: \"1984\", author: \"George Orwell\", rating: 4.6 }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "filterBooks([{ title: \"The Great Gatsby\", author: \"F. Scott Fitzgerald\", rating: 4.2 }, { title: \"To Kill a Mockingbird\", author: \"Harper Lee\", rating: 4.9 }, { title: \"1984\", author: \"George Orwell\", rating: 4.6 }], 4)"
+          }
         },
         {
           "expected": {
@@ -2984,7 +3482,9 @@
             "value": "[\n  { title: \"Book One\", author: \"Author One\", rating: 5 },\n  { title: \"Book Two\", author: \"Author Two\", rating: 5 },\n  { title: \"Book Three\", author: \"Author Three\", rating: 5 }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "filterBooks([{ title: \"Book One\", author: \"Author One\", rating: 5 }, { title: \"Book Two\", author: \"Author Two\", rating: 5 }, { title: \"Book Three\", author: \"Author Three\", rating: 5 }], 5)"
+          }
         },
         {
           "expected": {
@@ -2992,7 +3492,9 @@
             "value": "[\n  { title: \"Harry Potter\", author: \"J.K. Rowling\", rating: 4.7 },\n  { title: \"Moby Dick\", author: \"Herman Melville\", rating: 3.8 },\n  {\n    title: \"The Catcher in the Rye\",\n    author: \"J.D. Salinger\",\n    rating: 2.9\n  }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "filterBooks([{ title: \"Harry Potter\", author: \"J.K. Rowling\", rating: 4.7 }, { title: \"Moby Dick\", author: \"Herman Melville\", rating: 3.8 }, { title: \"The Catcher in the Rye\", author: \"J.D. Salinger\", rating: 2.9 }], 2)"
+          }
         },
         {
           "expected": {
@@ -3000,7 +3502,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "filterBooks([{ title: \"A\", author: \"B\", rating: 1 }], 5)"
+          }
         }
       ],
       "questions": []
@@ -3027,7 +3531,9 @@
             "value": "{ originalTotal: 105.98, discount: 10.6, finalTotal: 95.38 }",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "calculateGroceryTotal([{ price: 100 }, { price: 5.98 }])"
+          }
         },
         {
           "expected": {
@@ -3035,7 +3541,9 @@
             "value": "{ originalTotal: 245.5, discount: 24.55, finalTotal: 220.95 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "calculateGroceryTotal([{ price: 200 }, { price: 45.5 }])"
+          }
         },
         {
           "expected": {
@@ -3043,7 +3551,9 @@
             "value": "{ originalTotal: 6.98, discount: 0, finalTotal: 6.98 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "calculateGroceryTotal([{ price: 6.98 }])"
+          }
         },
         {
           "expected": {
@@ -3051,7 +3561,9 @@
             "value": "{ originalTotal: 999.99, discount: 100, finalTotal: 899.99 }",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "calculateGroceryTotal([{ price: 999.99 }])"
+          }
         },
         {
           "expected": {
@@ -3059,7 +3571,9 @@
             "value": "{ originalTotal: 63.47, discount: 3.17, finalTotal: 60.3 }",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "calculateGroceryTotal([{ price: 63.47 }])"
+          }
         },
         {
           "expected": {
@@ -3067,7 +3581,9 @@
             "value": "{ originalTotal: 300, discount: 30, finalTotal: 270 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "calculateGroceryTotal([{ price: 300 }])"
+          }
         }
       ],
       "questions": []
@@ -3094,7 +3610,9 @@
             "value": "APPLE: 5, BANANA: 3\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processFruits([{ name: \"apple\", quantity: 5 }, { name: \"banana\", quantity: 3 }])"
+          }
         },
         {
           "expected": {
@@ -3102,7 +3620,9 @@
             "value": "DRAGON FRUIT: 2, MANGO: 4\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processFruits([{ name: \"dragon fruit\", quantity: 2 }, { name: \"mango\", quantity: 4 }])"
+          }
         },
         {
           "expected": {
@@ -3110,7 +3630,9 @@
             "value": "STRAWBERRY: 1, BLUEBERRY: 1, RASPBERRY: 1\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processFruits([{ name: \"strawberry\", quantity: 1 }, { name: \"blueberry\", quantity: 1 }, { name: \"raspberry\", quantity: 1 }])"
+          }
         },
         {
           "expected": {
@@ -3118,7 +3640,9 @@
             "value": "\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processFruits([])"
+          }
         },
         {
           "expected": {
@@ -3126,7 +3650,9 @@
             "value": ": 5, : 3, GRAPE: 2\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processFruits([{ name: \"\", quantity: 5 }, { name: \"\", quantity: 3 }, { name: \"grape\", quantity: 2 }])"
+          }
         },
         {
           "expected": {
@@ -3134,7 +3660,9 @@
             "value": "PEAR: 3, PEACH: 4\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "processFruits([{ name: \"pear\", quantity: 3 }, { name: \"peach\", quantity: 4 }])"
+          }
         }
       ],
       "questions": []
@@ -3161,7 +3689,9 @@
             "value": "[ \"cat\", \"dog\", \"bird\", \"elephant\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "sortByLength([\"elephant\", \"cat\", \"bird\", \"dog\"])"
+          }
         },
         {
           "expected": {
@@ -3169,7 +3699,9 @@
             "value": "[ \"\", \"a\", \"ab\", \"abc\", \"abcd\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "sortByLength([\"abcd\", \"a\", \"\", \"abc\", \"ab\"])"
+          }
         },
         {
           "expected": {
@@ -3177,7 +3709,9 @@
             "value": "[ \"hi\", \"hey\", \"hello\", \"howdy\", \"greetings\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "sortByLength([\"greetings\", \"hi\", \"hello\", \"hey\", \"howdy\"])"
+          }
         },
         {
           "expected": {
@@ -3185,7 +3719,9 @@
             "value": "[ \"aaa\", \"bbb\", \"ccc\", \"zzz\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "sortByLength([\"aaa\", \"bbb\", \"ccc\", \"zzz\"])"
+          }
         },
         {
           "expected": {
@@ -3193,7 +3729,9 @@
             "value": "[ \"Go\", \"C++\", \"Java\", \"Ruby\", \"Python\", \"JavaScript\" ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "sortByLength([\"JavaScript\", \"Go\", \"Python\", \"C++\", \"Java\", \"Ruby\"])"
+          }
         }
       ],
       "questions": []
@@ -3220,7 +3758,9 @@
             "value": "{ transformedArray: [ 24, 18, 12, 6 ], sum: 60, average: 15 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "chainMaster([3, 6, 9, 12])"
+          }
         },
         {
           "expected": {
@@ -3228,7 +3768,9 @@
             "value": "{ transformedArray: [ 198, 54, 30, 12, 6 ], sum: 300, average: 60 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "chainMaster([3, 6, 15, 27, 99])"
+          }
         },
         {
           "expected": {
@@ -3236,7 +3778,9 @@
             "value": "{ transformedArray: [], sum: 0, average: NaN }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "chainMaster([])"
+          }
         },
         {
           "expected": {
@@ -3244,7 +3788,9 @@
             "value": "{ transformedArray: [], sum: 0, average: NaN }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "chainMaster([1, 2, 4])"
+          }
         },
         {
           "expected": {
@@ -3252,7 +3798,9 @@
             "value": "{ transformedArray: [ 0, 0, 0, 0 ], sum: 0, average: 0 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "chainMaster([0, 0, 0, 0])"
+          }
         },
         {
           "expected": {
@@ -3260,7 +3808,9 @@
             "value": "{\n  transformedArray: [\n    24,  18,  12,   6,\n    -6, -12, -18, -24\n  ],\n  sum: 0,\n  average: 0\n}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "chainMaster([12, 9, 6, 3, -3, -6, -9, -12])"
+          }
         }
       ],
       "questions": []
@@ -3287,7 +3837,9 @@
             "value": "[\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"listMovies\"], [null])"
+          }
         },
         {
           "expected": {
@@ -3295,7 +3847,9 @@
             "value": "[\n  [ { id: 1, name: \"Main Theater\", capacity: 200 } ],\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"listVenues\",\"listMovies\"], [null,null])"
+          }
         },
         {
           "expected": {
@@ -3303,7 +3857,9 @@
             "value": "[\n  Set(0) {},\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    }\n  ],\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"listTickets\",\"listScreenings\",\"listMovies\"], [null,null,null])"
+          }
         },
         {
           "expected": {
@@ -3311,7 +3867,9 @@
             "value": "[\n  \"Invalid action!\",\n  [ { id: 1, name: \"Main Theater\", capacity: 200 } ],\n  \"Invalid action!\"\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"invalidAction\",\"listVenues\",\"invalidAction\"], [null,null,null])"
+          }
         },
         {
           "expected": {
@@ -3319,7 +3877,9 @@
             "value": "[\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    }\n  ],\n  Set(0) {},\n  [ { id: 1, name: \"Main Theater\", capacity: 200 } ],\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"listScreenings\",\"listTickets\",\"listVenues\",\"listMovies\"], [null,null,null,null])"
+          }
         }
       ],
       "questions": []
@@ -3344,7 +3904,9 @@
             "value": "[\n  \"Movie added successfully!\",\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    },\n    {\n      id: 2,\n      title: \"The Matrix\",\n      director: \"Wachowski Sisters\",\n      year: 1999,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: \"Action\",\n      avgRating: 0,\n      available: true\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addMovie\",\"listMovies\"], [{\"title\":\"The Matrix\",\"director\":\"Wachowski Sisters\",\"year\":1999,\"mainGenre\":\"Sci-Fi\",\"secondGenre\":\"Action\"},null])"
+          }
         },
         {
           "expected": {
@@ -3352,7 +3914,9 @@
             "value": "[\n  \"Venue added successfully!\",\n  [\n    { id: 1, name: \"Main Theater\", capacity: 200 },\n    { id: 2, name: \"IMAX Theater\", capacity: 300 }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addVenue\",\"listVenues\"], [{\"name\":\"IMAX Theater\",\"capacity\":300},null])"
+          }
         },
         {
           "expected": {
@@ -3360,7 +3924,9 @@
             "value": "[\n  \"Movie added successfully!\",\n  \"Venue added successfully!\",\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    },\n    {\n      id: 2,\n      title: \"Pulp Fiction\",\n      director: \"Quentin Tarantino\",\n      year: 1994,\n      mainGenre: \"Crime\",\n      secondGenre: \"Drama\",\n      avgRating: 0,\n      available: true\n    }\n  ],\n  [\n    { id: 1, name: \"Main Theater\", capacity: 200 },\n    { id: 2, name: \"Outdoor Cinema\", capacity: 500 }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addMovie\",\"addVenue\",\"listMovies\",\"listVenues\"], [{\"title\":\"Pulp Fiction\",\"director\":\"Quentin Tarantino\",\"year\":1994,\"mainGenre\":\"Crime\",\"secondGenre\":\"Drama\"},{\"name\":\"Outdoor Cinema\",\"capacity\":500},null,null])"
+          }
         },
         {
           "expected": {
@@ -3368,7 +3934,9 @@
             "value": "[\n  \"Movie added successfully!\",\n  \"Movie added successfully!\",\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    },\n    {\n      id: 2,\n      title: \"The Godfather\",\n      director: \"Francis Ford Coppola\",\n      year: 1972,\n      mainGenre: \"Crime\",\n      secondGenre: \"Drama\",\n      avgRating: 0,\n      available: true\n    },\n    {\n      id: 3,\n      title: \"Interstellar\",\n      director: \"Christopher Nolan\",\n      year: 2014,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: \"Adventure\",\n      avgRating: 0,\n      available: true\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addMovie\",\"addMovie\",\"listMovies\"], [{\"title\":\"The Godfather\",\"director\":\"Francis Ford Coppola\",\"year\":1972,\"mainGenre\":\"Crime\",\"secondGenre\":\"Drama\"},{\"title\":\"Interstellar\",\"director\":\"Christopher Nolan\",\"year\":2014,\"mainGenre\":\"Sci-Fi\",\"secondGenre\":\"Adventure\"},null])"
+          }
         },
         {
           "expected": {
@@ -3376,7 +3944,9 @@
             "value": "[\n  \"Venue added successfully!\",\n  \"Venue added successfully!\",\n  [\n    { id: 1, name: \"Main Theater\", capacity: 200 },\n    { id: 2, name: \"Drive-In Theater\", capacity: 150 },\n    { id: 3, name: \"Art House Cinema\", capacity: 80 }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addVenue\",\"addVenue\",\"listVenues\"], [{\"name\":\"Drive-In Theater\",\"capacity\":150},{\"name\":\"Art House Cinema\",\"capacity\":80},null])"
+          }
         },
         {
           "expected": {
@@ -3384,7 +3954,9 @@
             "value": "[\n  \"Movie added successfully!\",\n  \"Venue added successfully!\",\n  \"Invalid action!\",\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    },\n    {\n      id: 2,\n      title: \"Avatar\",\n      director: \"James Cameron\",\n      year: 2009,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: \"Adventure\",\n      avgRating: 0,\n      available: true\n    }\n  ],\n  [\n    { id: 1, name: \"Main Theater\", capacity: 200 },\n    { id: 2, name: \"3D Theater\", capacity: 250 }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addMovie\",\"addVenue\",\"invalidAction\",\"listMovies\",\"listVenues\"], [{\"title\":\"Avatar\",\"director\":\"James Cameron\",\"year\":2009,\"mainGenre\":\"Sci-Fi\",\"secondGenre\":\"Adventure\"},{\"name\":\"3D Theater\",\"capacity\":250},null,null,null])"
+          }
         }
       ],
       "questions": []
@@ -3409,7 +3981,9 @@
             "value": "[\n  \"Screening added successfully!\",\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    },\n    {\n      id: 2,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-12-25\",\n      time: \"18:00:00\",\n      availableSeats: 200\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addScreening\",\"listScreenings\"], [{\"movieId\":1,\"venueId\":1,\"date\":\"2023-12-25\",\"time\":\"18:00:00\"},null])"
+          }
         },
         {
           "expected": {
@@ -3417,7 +3991,9 @@
             "value": "[\n  \"Movie added successfully!\",\n  \"Venue added successfully!\",\n  \"Screening added successfully!\",\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    },\n    {\n      id: 2,\n      movieId: 2,\n      venueId: 2,\n      date: \"2023-12-24\",\n      time: \"20:00:00\",\n      availableSeats: 150\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addMovie\",\"addVenue\",\"addScreening\",\"listScreenings\"], [{\"title\":\"The Matrix\",\"director\":\"Wachowski Sisters\",\"year\":1999,\"mainGenre\":\"Sci-Fi\",\"secondGenre\":\"Action\"},{\"name\":\"IMAX Theater\",\"capacity\":150},{\"movieId\":2,\"venueId\":2,\"date\":\"2023-12-24\",\"time\":\"20:00:00\"},null])"
+          }
         },
         {
           "expected": {
@@ -3425,7 +4001,9 @@
             "value": "[\n  \"Screening added successfully!\",\n  \"Screening already exists at this time!\",\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    },\n    {\n      id: 2,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-12-26\",\n      time: \"15:00:00\",\n      availableSeats: 200\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addScreening\",\"addScreening\",\"listScreenings\"], [{\"movieId\":1,\"venueId\":1,\"date\":\"2023-12-26\",\"time\":\"15:00:00\"},{\"movieId\":1,\"venueId\":1,\"date\":\"2023-12-26\",\"time\":\"15:00:00\"},null])"
+          }
         },
         {
           "expected": {
@@ -3433,7 +4011,9 @@
             "value": "[\n  \"Movie or venue not found!\",\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    }\n  ],\n  [ { id: 1, name: \"Main Theater\", capacity: 200 } ],\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addScreening\",\"listMovies\",\"listVenues\",\"listScreenings\"], [{\"movieId\":999,\"venueId\":1,\"date\":\"2023-12-25\",\"time\":\"18:00:00\"},null,null,null])"
+          }
         },
         {
           "expected": {
@@ -3441,7 +4021,9 @@
             "value": "[\n  \"Movie added successfully!\",\n  \"Venue added successfully!\",\n  \"Screening added successfully!\",\n  \"Screening added successfully!\",\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    },\n    {\n      id: 2,\n      movieId: 2,\n      venueId: 2,\n      date: \"2023-12-28\",\n      time: \"14:00:00\",\n      availableSeats: 100\n    },\n    {\n      id: 3,\n      movieId: 2,\n      venueId: 2,\n      date: \"2023-12-28\",\n      time: \"17:00:00\",\n      availableSeats: 100\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addMovie\",\"addVenue\",\"addScreening\",\"addScreening\",\"listScreenings\"], [{\"title\":\"The Matrix\",\"director\":\"Wachowski Sisters\",\"year\":1999,\"mainGenre\":\"Sci-Fi\",\"secondGenre\":\"Action\"},{\"name\":\"IMAX Theater\",\"capacity\":100},{\"movieId\":2,\"venueId\":2,\"date\":\"2023-12-28\",\"time\":\"14:00:00\"},{\"movieId\":2,\"venueId\":2,\"date\":\"2023-12-28\",\"time\":\"17:00:00\"},null])"
+          }
         },
         {
           "expected": {
@@ -3449,7 +4031,9 @@
             "value": "[\n  \"Screening added successfully!\",\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    },\n    {\n      id: 2,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-12-29\",\n      time: \"21:00:00\",\n      availableSeats: 200\n    }\n  ],\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    }\n  ],\n  [ { id: 1, name: \"Main Theater\", capacity: 200 } ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addScreening\",\"listScreenings\",\"listMovies\",\"listVenues\"], [{\"movieId\":1,\"venueId\":1,\"date\":\"2023-12-29\",\"time\":\"21:00:00\"},null,null,null])"
+          }
         }
       ],
       "questions": []
@@ -3476,7 +4060,9 @@
             "value": "[ \"Tickets purchased successfully!\", Set(2) { \"1-200\", \"1-199\" } ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"buyTicket\",\"listTickets\"], [{\"screeningId\":1,\"quantity\":2},null])"
+          }
         },
         {
           "expected": {
@@ -3484,15 +4070,19 @@
             "value": "[\n  \"Screening added successfully!\",\n  \"Tickets purchased successfully!\",\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    },\n    {\n      id: 2,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-12-25\",\n      time: \"20:00:00\",\n      availableSeats: 195\n    }\n  ],\n  Set(5) { \"2-200\", \"2-199\", \"2-198\", \"2-197\", \"2-196\" }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addScreening\",\"buyTicket\",\"listScreenings\",\"listTickets\"], [{\"movieId\":1,\"venueId\":1,\"date\":\"2023-12-25\",\"time\":\"20:00:00\"},{\"screeningId\":2,\"quantity\":5},null,null])"
+          }
         },
         {
           "expected": {
             "type": "mixed-array",
-            "value": "[\n  \"Tickets purchased successfully!\",\n  \"Not enough seats available!\",\n  Set(150) {\n    \"1-200\",\n    \"1-199\",\n    \"1-198\",\n    \"1-197\",\n    \"1-196\",\n    \"1-195\",\n    \"1-194\",\n    \"1-193\",\n    \"1-192\",\n    \"1-191\",\n    \"1-190\",\n    \"1-189\",\n    \"1-188\",\n    \"1-187\",\n    \"1-186\",\n    \"1-185\",\n    \"1-184\",\n    \"1-183\",\n    \"1-182\",\n    \"1-181\",\n    \"1-180\",\n    \"1-179\",\n    \"1-178\",\n    \"1-177\",\n    \"1-176\",\n    \"1-175\",\n    \"1-174\",\n    \"1-173\",\n    \"1-172\",\n    \"1-171\",\n    \"1-170\",\n    \"1-169\",\n    \"1-168\",\n    \"1-167\",\n    \"1-166\",\n    \"1-165\",\n    \"1-164\",\n    \"1-163\",\n    \"1-162\",\n    \"1-161\",\n    \"1-160\",\n    \"1-159\",\n    \"1-158\",\n    \"1-157\",\n    \"1-156\",\n    \"1-155\",\n    \"1-154\",\n    \"1-153\",\n    \"1-152\",\n    \"1-151\",\n    \"1-150\",\n    \"1-149\",\n    \"1-148\",\n    \"1-147\",\n    \"1-146\",\n    \"1-145\",\n    \"1-144\",\n    \"1-143\",\n    \"1-142\",\n    \"1-141\",\n    \"1-140\",\n    \"1-139\",\n    \"1-138\",\n    \"1-137\",\n    \"1-136\",\n    \"1-135\",\n    \"1-134\",\n    \"1-133\",\n    \"1-132\",\n    \"1-131\",\n    \"1-130\",\n    \"1-129\",\n    \"1-128\",\n    \"1-127\",\n    \"1-126\",\n    \"1-125\",\n    \"1-124\",\n    \"1-123\",\n    \"1-122\",\n    \"1-121\",\n    \"1-120\",\n    \"1-119\",\n    \"1-118\",\n    \"1-117\",\n    \"1-116\",\n    \"1-115\",\n    \"1-114\",\n    \"1-113\",\n    \"1-112\",\n    \"1-111\",\n    \"1-110\",\n    \"1-109\",\n    \"1-108\",\n    \"1-107\",\n    \"1-106\",\n    \"1-105\",\n    \"1-104\",\n    \"1-103\",\n    \"1-102\",\n    \"1-101\",\n    ... 50 more items\n  }\n]\n",
+            "value": "[\n  \"Tickets purchased successfully!\",\n  \"Not enough seats available!\",\n  Set(150) {\n    \"1-200\",\n    \"1-199\",\n    \"1-198\",\n    \"1-197\",\n    \"1-196\",\n    \"1-195\",\n    \"1-194\",\n    \"1-193\",\n    \"1-192\",\n    \"1-191\",\n    \"1-190\",\n    \"1-189\",\n    \"1-188\",\n    \"1-187\",\n    \"1-186\",\n    \"1-185\",\n    \"1-184\",\n    \"1-183\",\n    \"1-182\",\n    \"1-181\",\n    \"1-180\",\n    \"1-179\",\n    \"1-178\",\n    \"1-177\",\n    \"1-176\",\n    \"1-175\",\n    \"1-174\",\n    \"1-173\",\n    \"1-172\",\n    \"1-171\",\n    \"1-170\",\n    \"1-169\",\n    \"1-168\",\n    \"1-167\",\n    \"1-166\",\n    \"1-165\",\n    \"1-164\",\n    \"1-163\",\n    \"1-162\",\n    \"1-161\",\n    \"1-160\",\n    \"1-159\",\n    \"1-158\",\n    \"1-157\",\n    \"1-156\",\n    \"1-155\",\n    \"1-154\",\n    \"1-153\",\n    \"1-152\",\n    \"1-151\",\n    \"1-150\",\n    \"1-149\",\n    \"1-148\",\n    \"1-147\",\n    \"1-146\",\n    \"1-145\",\n    \"1-144\",\n    \"1-143\",\n    \"1-142\",\n    \"1-141\",\n    \"1-140\",\n    \"1-139\",\n    \"1-138\",\n    \"1-137\",\n    \"1-136\",\n    \"1-135\",\n    \"1-134\",\n    \"1-133\",\n    \"1-132\",\n    \"1-131\",\n    \"1-130\",\n    \"1-129\",\n    \"1-128\",\n    \"1-127\",\n    \"1-126\",\n    \"1-125\",\n    \"1-124\",\n    \"1-123\",\n    \"1-122\",\n    \"1-121\",\n    \"1-120\",\n    \"1-119\",\n    \"1-118\",\n    \"1-117\",\n    \"1-116\",\n    \"1-115\",\n    \"1-114\",\n    \"1-113\",\n    \"1-112\",\n    \"1-111\",\n    \"1-110\",\n    \"1-109\",\n    \"1-108\",\n    \"1-107\",\n    \"1-106\",\n    \"1-105\",\n    \"1-104\",\n    \"1-103\",\n    \"1-102\",\n    \"1-101\",\n    \"1-100\",\n    \"1-99\",\n    \"1-98\",\n    \"1-97\",\n    \"1-96\",\n    \"1-95\",\n    \"1-94\",\n    \"1-93\",\n    \"1-92\",\n    \"1-91\",\n    \"1-90\",\n    \"1-89\",\n    \"1-88\",\n    \"1-87\",\n    \"1-86\",\n    \"1-85\",\n    \"1-84\",\n    \"1-83\",\n    \"1-82\",\n    \"1-81\",\n    \"1-80\",\n    \"1-79\",\n    \"1-78\",\n    \"1-77\",\n    \"1-76\",\n    \"1-75\",\n    \"1-74\",\n    \"1-73\",\n    \"1-72\",\n    \"1-71\",\n    \"1-70\",\n    \"1-69\",\n    \"1-68\",\n    \"1-67\",\n    \"1-66\",\n    \"1-65\",\n    \"1-64\",\n    \"1-63\",\n    \"1-62\",\n    \"1-61\",\n    \"1-60\",\n    \"1-59\",\n    \"1-58\",\n    \"1-57\",\n    \"1-56\",\n    \"1-55\",\n    \"1-54\",\n    \"1-53\",\n    \"1-52\",\n    \"1-51\"\n  }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"buyTicket\",\"buyTicket\",\"listTickets\"], [{\"screeningId\":1,\"quantity\":150},{\"screeningId\":1,\"quantity\":300},null])"
+          }
         },
         {
           "expected": {
@@ -3500,15 +4090,19 @@
             "value": "[\n  \"Screening not found!\",\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    }\n  ],\n  Set(0) {}\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"buyTicket\",\"listScreenings\",\"listTickets\"], [{\"screeningId\":999,\"quantity\":1},null,null])"
+          }
         },
         {
           "expected": {
             "type": "mixed-array",
-            "value": "[\n  \"Screening added successfully!\",\n  \"Tickets purchased successfully!\",\n  \"Tickets purchased successfully!\",\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    },\n    {\n      id: 2,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-12-26\",\n      time: \"18:00:00\",\n      availableSeats: 0\n    }\n  ],\n  Set(200) {\n    \"2-200\",\n    \"2-199\",\n    \"2-198\",\n    \"2-197\",\n    \"2-196\",\n    \"2-195\",\n    \"2-194\",\n    \"2-193\",\n    \"2-192\",\n    \"2-191\",\n    \"2-190\",\n    \"2-189\",\n    \"2-188\",\n    \"2-187\",\n    \"2-186\",\n    \"2-185\",\n    \"2-184\",\n    \"2-183\",\n    \"2-182\",\n    \"2-181\",\n    \"2-180\",\n    \"2-179\",\n    \"2-178\",\n    \"2-177\",\n    \"2-176\",\n    \"2-175\",\n    \"2-174\",\n    \"2-173\",\n    \"2-172\",\n    \"2-171\",\n    \"2-170\",\n    \"2-169\",\n    \"2-168\",\n    \"2-167\",\n    \"2-166\",\n    \"2-165\",\n    \"2-164\",\n    \"2-163\",\n    \"2-162\",\n    \"2-161\",\n    \"2-160\",\n    \"2-159\",\n    \"2-158\",\n    \"2-157\",\n    \"2-156\",\n    \"2-155\",\n    \"2-154\",\n    \"2-153\",\n    \"2-152\",\n    \"2-151\",\n    \"2-150\",\n    \"2-149\",\n    \"2-148\",\n    \"2-147\",\n    \"2-146\",\n    \"2-145\",\n    \"2-144\",\n    \"2-143\",\n    \"2-142\",\n    \"2-141\",\n    \"2-140\",\n    \"2-139\",\n    \"2-138\",\n    \"2-137\",\n    \"2-136\",\n    \"2-135\",\n    \"2-134\",\n    \"2-133\",\n    \"2-132\",\n    \"2-131\",\n    \"2-130\",\n    \"2-129\",\n    \"2-128\",\n    \"2-127\",\n    \"2-126\",\n    \"2-125\",\n    \"2-124\",\n    \"2-123\",\n    \"2-122\",\n    \"2-121\",\n    \"2-120\",\n    \"2-119\",\n    \"2-118\",\n    \"2-117\",\n    \"2-116\",\n    \"2-115\",\n    \"2-114\",\n    \"2-113\",\n    \"2-112\",\n    \"2-111\",\n    \"2-110\",\n    \"2-109\",\n    \"2-108\",\n    \"2-107\",\n    \"2-106\",\n    \"2-105\",\n    \"2-104\",\n    \"2-103\",\n    \"2-102\",\n    \"2-101\",\n    ... 100 more items\n  }\n]\n",
+            "value": "[\n  \"Screening added successfully!\",\n  \"Tickets purchased successfully!\",\n  \"Tickets purchased successfully!\",\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    },\n    {\n      id: 2,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-12-26\",\n      time: \"18:00:00\",\n      availableSeats: 0\n    }\n  ],\n  Set(200) {\n    \"2-200\",\n    \"2-199\",\n    \"2-198\",\n    \"2-197\",\n    \"2-196\",\n    \"2-195\",\n    \"2-194\",\n    \"2-193\",\n    \"2-192\",\n    \"2-191\",\n    \"2-190\",\n    \"2-189\",\n    \"2-188\",\n    \"2-187\",\n    \"2-186\",\n    \"2-185\",\n    \"2-184\",\n    \"2-183\",\n    \"2-182\",\n    \"2-181\",\n    \"2-180\",\n    \"2-179\",\n    \"2-178\",\n    \"2-177\",\n    \"2-176\",\n    \"2-175\",\n    \"2-174\",\n    \"2-173\",\n    \"2-172\",\n    \"2-171\",\n    \"2-170\",\n    \"2-169\",\n    \"2-168\",\n    \"2-167\",\n    \"2-166\",\n    \"2-165\",\n    \"2-164\",\n    \"2-163\",\n    \"2-162\",\n    \"2-161\",\n    \"2-160\",\n    \"2-159\",\n    \"2-158\",\n    \"2-157\",\n    \"2-156\",\n    \"2-155\",\n    \"2-154\",\n    \"2-153\",\n    \"2-152\",\n    \"2-151\",\n    \"2-150\",\n    \"2-149\",\n    \"2-148\",\n    \"2-147\",\n    \"2-146\",\n    \"2-145\",\n    \"2-144\",\n    \"2-143\",\n    \"2-142\",\n    \"2-141\",\n    \"2-140\",\n    \"2-139\",\n    \"2-138\",\n    \"2-137\",\n    \"2-136\",\n    \"2-135\",\n    \"2-134\",\n    \"2-133\",\n    \"2-132\",\n    \"2-131\",\n    \"2-130\",\n    \"2-129\",\n    \"2-128\",\n    \"2-127\",\n    \"2-126\",\n    \"2-125\",\n    \"2-124\",\n    \"2-123\",\n    \"2-122\",\n    \"2-121\",\n    \"2-120\",\n    \"2-119\",\n    \"2-118\",\n    \"2-117\",\n    \"2-116\",\n    \"2-115\",\n    \"2-114\",\n    \"2-113\",\n    \"2-112\",\n    \"2-111\",\n    \"2-110\",\n    \"2-109\",\n    \"2-108\",\n    \"2-107\",\n    \"2-106\",\n    \"2-105\",\n    \"2-104\",\n    \"2-103\",\n    \"2-102\",\n    \"2-101\",\n    \"2-100\",\n    \"2-99\",\n    \"2-98\",\n    \"2-97\",\n    \"2-96\",\n    \"2-95\",\n    \"2-94\",\n    \"2-93\",\n    \"2-92\",\n    \"2-91\",\n    \"2-90\",\n    \"2-89\",\n    \"2-88\",\n    \"2-87\",\n    \"2-86\",\n    \"2-85\",\n    \"2-84\",\n    \"2-83\",\n    \"2-82\",\n    \"2-81\",\n    \"2-80\",\n    \"2-79\",\n    \"2-78\",\n    \"2-77\",\n    \"2-76\",\n    \"2-75\",\n    \"2-74\",\n    \"2-73\",\n    \"2-72\",\n    \"2-71\",\n    \"2-70\",\n    \"2-69\",\n    \"2-68\",\n    \"2-67\",\n    \"2-66\",\n    \"2-65\",\n    \"2-64\",\n    \"2-63\",\n    \"2-62\",\n    \"2-61\",\n    \"2-60\",\n    \"2-59\",\n    \"2-58\",\n    \"2-57\",\n    \"2-56\",\n    \"2-55\",\n    \"2-54\",\n    \"2-53\",\n    \"2-52\",\n    \"2-51\",\n    \"2-50\",\n    \"2-49\",\n    \"2-48\",\n    \"2-47\",\n    \"2-46\",\n    \"2-45\",\n    \"2-44\",\n    \"2-43\",\n    \"2-42\",\n    \"2-41\",\n    \"2-40\",\n    \"2-39\",\n    \"2-38\",\n    \"2-37\",\n    \"2-36\",\n    \"2-35\",\n    \"2-34\",\n    \"2-33\",\n    \"2-32\",\n    \"2-31\",\n    \"2-30\",\n    \"2-29\",\n    \"2-28\",\n    \"2-27\",\n    \"2-26\",\n    \"2-25\",\n    \"2-24\",\n    \"2-23\",\n    \"2-22\",\n    \"2-21\",\n    \"2-20\",\n    \"2-19\",\n    \"2-18\",\n    \"2-17\",\n    \"2-16\",\n    \"2-15\",\n    \"2-14\",\n    \"2-13\",\n    \"2-12\",\n    \"2-11\",\n    \"2-10\",\n    \"2-9\",\n    \"2-8\",\n    \"2-7\",\n    \"2-6\",\n    \"2-5\",\n    \"2-4\",\n    \"2-3\",\n    \"2-2\",\n    \"2-1\"\n  }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addScreening\",\"buyTicket\",\"buyTicket\",\"listScreenings\",\"listTickets\"], [{\"movieId\":1,\"venueId\":1,\"date\":\"2023-12-26\",\"time\":\"18:00:00\"},{\"screeningId\":2,\"quantity\":100},{\"screeningId\":2,\"quantity\":100},null,null])"
+          }
         },
         {
           "expected": {
@@ -3516,7 +4110,9 @@
             "value": "[\n  \"Tickets purchased successfully!\",\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    }\n  ],\n  [ { id: 1, name: \"Main Theater\", capacity: 200 } ],\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 190\n    }\n  ],\n  Set(10) {\n    \"1-200\",\n    \"1-199\",\n    \"1-198\",\n    \"1-197\",\n    \"1-196\",\n    \"1-195\",\n    \"1-194\",\n    \"1-193\",\n    \"1-192\",\n    \"1-191\"\n  }\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"buyTicket\",\"listMovies\",\"listVenues\",\"listScreenings\",\"listTickets\"], [{\"screeningId\":1,\"quantity\":10},null,null,null,null])"
+          }
         }
       ],
       "questions": []
@@ -3543,7 +4139,9 @@
             "value": "[\n  \"Rating added successfully!\",\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 4.5,\n      available: true\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"rateMovie\",\"listMovies\"], [{\"movieId\":1,\"avgRating\":4.5},null])"
+          }
         },
         {
           "expected": {
@@ -3551,7 +4149,9 @@
             "value": "[\n  \"Movie added successfully!\",\n  \"Rating added successfully!\",\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    },\n    {\n      id: 2,\n      title: \"The Shawshank Redemption\",\n      director: \"Frank Darabont\",\n      year: 1994,\n      mainGenre: \"Drama\",\n      secondGenre: \"Crime\",\n      avgRating: 5,\n      available: true\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addMovie\",\"rateMovie\",\"listMovies\"], [{\"title\":\"The Shawshank Redemption\",\"director\":\"Frank Darabont\",\"year\":1994,\"mainGenre\":\"Drama\",\"secondGenre\":\"Crime\"},{\"movieId\":2,\"avgRating\":5},null])"
+          }
         },
         {
           "expected": {
@@ -3559,7 +4159,9 @@
             "value": "[\n  \"Invalid rating! Must be between 1 and 5\",\n  \"Movie not found!\",\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"rateMovie\",\"rateMovie\",\"listMovies\"], [{\"movieId\":1,\"avgRating\":6},{\"movieId\":999,\"avgRating\":5},null])"
+          }
         },
         {
           "expected": {
@@ -3567,7 +4169,9 @@
             "value": "[\n  \"Invalid rating! Must be between 1 and 5\",\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"rateMovie\",\"listMovies\"], [{\"movieId\":1,\"avgRating\":6},null])"
+          }
         },
         {
           "expected": {
@@ -3575,7 +4179,9 @@
             "value": "[\n  \"Movie added successfully!\",\n  \"Rating added successfully!\",\n  \"Rating added successfully!\",\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    },\n    {\n      id: 2,\n      title: \"Fight Club\",\n      director: \"David Fincher\",\n      year: 1999,\n      mainGenre: \"Drama\",\n      secondGenre: \"Thriller\",\n      avgRating: 4.9,\n      available: true\n    }\n  ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addMovie\",\"rateMovie\",\"rateMovie\",\"listMovies\"], [{\"title\":\"Fight Club\",\"director\":\"David Fincher\",\"year\":1999,\"mainGenre\":\"Drama\",\"secondGenre\":\"Thriller\"},{\"movieId\":2,\"avgRating\":5},{\"movieId\":2,\"avgRating\":4.9},null])"
+          }
         },
         {
           "expected": {
@@ -3583,7 +4189,9 @@
             "value": "[\n  \"Rating added successfully!\",\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    }\n  ],\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 4.1,\n      available: true\n    }\n  ],\n  [ { id: 1, name: \"Main Theater\", capacity: 200 } ]\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"rateMovie\",\"listScreenings\",\"listMovies\",\"listVenues\"], [{\"movieId\":1,\"avgRating\":4.1},null,null,null])"
+          }
         }
       ],
       "questions": []
@@ -3610,7 +4218,9 @@
             "value": "[\n  \"Screening added successfully!\",\n  \"Tickets purchased successfully!\",\n  \"Screening cancelled successfully!\",\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    }\n  ],\n  Set(0) {}\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addScreening\",\"buyTicket\",\"cancelScreening\",\"listScreenings\",\"listTickets\"], [{\"movieId\":1,\"venueId\":1,\"date\":\"2023-12-25\",\"time\":\"18:00:00\"},{\"screeningId\":2,\"quantity\":2},{\"screeningId\":2},null,null])"
+          }
         },
         {
           "expected": {
@@ -3618,7 +4228,9 @@
             "value": "[ \"Screening cancelled successfully!\", [] ]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"cancelScreening\",\"listScreenings\"], [{\"screeningId\":1},null])"
+          }
         },
         {
           "expected": {
@@ -3626,7 +4238,9 @@
             "value": "[\n  \"Tickets purchased successfully!\",\n  \"Screening cancelled successfully!\",\n  [],\n  Set(0) {}\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"buyTicket\",\"cancelScreening\",\"listScreenings\",\"listTickets\"], [{\"screeningId\":1,\"quantity\":2},{\"screeningId\":1},null,null])"
+          }
         },
         {
           "expected": {
@@ -3634,7 +4248,9 @@
             "value": "[\n  \"Screening not found!\",\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    }\n  ],\n  Set(0) {}\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"cancelScreening\",\"listScreenings\",\"listTickets\"], [{\"screeningId\":999},null,null])"
+          }
         },
         {
           "expected": {
@@ -3642,7 +4258,9 @@
             "value": "[\n  \"Screening added successfully!\",\n  \"Tickets purchased successfully!\",\n  \"Tickets purchased successfully!\",\n  \"Screening cancelled successfully!\",\n  [\n    {\n      id: 1,\n      movieId: 1,\n      venueId: 1,\n      date: \"2023-10-29\",\n      time: \"13:35:00\",\n      availableSeats: 200\n    }\n  ],\n  Set(0) {}\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"addScreening\",\"buyTicket\",\"buyTicket\",\"cancelScreening\",\"listScreenings\",\"listTickets\"], [{\"movieId\":1,\"venueId\":1,\"date\":\"2023-12-25\",\"time\":\"18:00:00\"},{\"screeningId\":2,\"quantity\":2},{\"screeningId\":2,\"quantity\":2},{\"screeningId\":2},null,null])"
+          }
         },
         {
           "expected": {
@@ -3650,7 +4268,9 @@
             "value": "[\n  \"Screening cancelled successfully!\",\n  [\n    {\n      id: 1,\n      title: \"Inception\",\n      director: \"Christopher Nolan\",\n      year: 2010,\n      mainGenre: \"Sci-Fi\",\n      secondGenre: undefined,\n      avgRating: 0,\n      available: true\n    }\n  ],\n  [ { id: 1, name: \"Main Theater\", capacity: 200 } ],\n  [],\n  Set(0) {}\n]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "manageFestival([\"cancelScreening\",\"listMovies\",\"listVenues\",\"listScreenings\",\"listTickets\"], [{\"screeningId\":1},null,null,null,null])"
+          }
         }
       ],
       "questions": []

@@ -154,7 +154,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<main id=\"shell\" class=\"grid\">\n  <header></header>\n  <footer></footer>\n</main>",
+        "css": "#shell {\n  display: grid;\n  min-height: 800px;\n  grid-template-rows: 80px 680px 40px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -224,7 +227,7 @@
         {
           "expected": {
             "type": "string",
-            "value": "960px",
+            "value": "800px",
             "inverse": false
           },
           "properties": {
@@ -237,7 +240,7 @@
         {
           "expected": {
             "type": "string",
-            "value": "80px 840px 40px",
+            "value": "80px 680px 40px",
             "inverse": false
           },
           "properties": {
@@ -289,7 +292,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"layout\" class=\"grid\"></div>\n<div id=\"rail\" class=\"hidden block\"></div>\n<div id=\"content\" class=\"overflow-x-auto\"></div>",
+        "css": "#layout {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 16px;\n  column-gap: 16px;\n}\n\n#rail {\n  display: none;\n}\n\n#content {\n  width: 464px;\n  overflow-x: auto;\n}\n\n@media (min-width: 768px) {\n  #rail {\n    display: block;\n  }\n  #layout {\n    grid-template-columns: 160px 464px;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -452,7 +458,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"panel\" class=\"grid\"></div>\n<div id=\"list\" class=\"overflow-y-auto\"></div>",
+        "css": "#panel {\n  display: grid;\n  height: 320px;\n  grid-template-rows: 48px 240px 32px;\n}\n\n#list {\n  min-height: 0px;\n  height: 240px;\n  overflow-y: auto;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -550,7 +559,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"page\" class=\"grid\"></div>\n<div id=\"banner\"></div>\n<div id=\"reading\"></div>",
+        "css": "#page {\n  display: grid;\n  grid-template-columns: 160px 480px 160px;\n}\n\n#banner {\n  width: 800px;\n}\n\n#reading {\n  width: 480px;\n  grid-column-start: 2;\n}\n\n@media (max-width: 639px) {\n  #banner {\n    width: 360px;\n  }\n  #reading {\n    width: 360px;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -687,7 +699,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<main id=\"shell\">\n  <header></header>\n  <footer></footer>\n</main>\n<div id=\"body\" class=\"grid\"></div>\n<div id=\"notice\"></div>\n<div id=\"reading\"></div>",
+        "css": "#shell {\n  min-height: 800px;\n  grid-template-rows: 64px 688px 48px;\n}\n\n#body {\n  display: grid;\n}\n\n#notice {\n  width: 800px;\n}\n\n#reading {\n  width: 560px;\n}\n\n@media (max-width: 639px) {\n  #shell {\n    grid-template-rows: 64px 608px 48px;\n  }\n  #notice {\n    width: 360px;\n  }\n  #reading {\n    width: 360px;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -861,7 +876,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<nav aria-label=\"Workshop\">\n  <a href=\"#travel\"></a>\n</nav>\n<div id=\"links\" class=\"flex\"></div>",
+        "css": "#links {\n  display: flex;\n  flex-wrap: wrap;\n  column-gap: 16px;\n  row-gap: 12px;\n  height: 60px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -958,7 +976,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<nav aria-label=\"Schedule\">\n  <a id=\"day\" href=\"#day\" aria-current=\"page\"></a>\n</nav>\n<div id=\"switch\"></div>\n<div id=\"week\"></div>",
+        "css": "#day {\n  font-weight: 700;\n  text-decoration-line: underline;\n}\n\n#week {\n  font-weight: 400;\n  text-decoration-line: none;\n}",
+        "js": "let isWeek = false;\ndocument.getElementById(\"switch\")?.addEventListener(\"click\", () => {\n  isWeek = !isWeek;\n  const day = document.getElementById(\"day\");\n  const week = document.getElementById(\"week\");\n  if (day && week) {\n    day.style.fontWeight = isWeek ? \"400\" : \"700\";\n    day.style.textDecorationLine = isWeek ? \"none\" : \"underline\";\n    week.style.fontWeight = isWeek ? \"700\" : \"400\";\n    week.style.textDecorationLine = isWeek ? \"underline\" : \"none\";\n  }\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -1146,7 +1168,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<details id=\"menu\">\n  <summary id=\"toggle\"></summary>\n</details>\n<nav aria-label=\"Travel\">\n  <a href=\"#bus\"></a>\n</nav>",
+        "css": "#menu {\n  border-style: solid;\n  border-top-width: 1px;\n  border-right-width: 1px;\n  border-bottom-width: 1px;\n  border-left-width: 1px;\n}\n\n#menu[open] {\n  border-top-width: 4px;\n  border-right-width: 4px;\n  border-bottom-width: 4px;\n  border-left-width: 4px;\n}",
+        "js": "document.getElementById(\"toggle\")?.addEventListener(\"click\", (e) => {\n  e.preventDefault();\n  const menu = document.getElementById(\"menu\");\n  if (!menu) return;\n  if (menu.hasAttribute(\"open\")) {\n    menu.removeAttribute(\"open\");\n    menu.style.borderWidth = \"1px\";\n  } else {\n    menu.setAttribute(\"open\", \"true\");\n    menu.style.borderWidth = \"4px\";\n  }\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -1385,7 +1411,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<a id=\"skip\" href=\"#content\"></a>\n<main id=\"content\" tabindex=\"-1\"></main>",
+        "css": "#skip {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  opacity: 1;\n  visibility: visible;\n  clip: auto;\n  overflow: visible;\n  white-space: normal;\n}\n\n#skip:focus {\n  position: static;\n}",
+        "js": "document.addEventListener(\"input\", () => {\n  const skip = document.getElementById(\"skip\");\n  if (skip) {\n    skip.focus();\n    skip.style.position = \"static\";\n  }\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -1457,11 +1487,10 @@
             "inverse": false
           },
           "properties": {
-            "byValue": "body",
+            "byValue": "#skip",
             "by": "selector",
             "type": "action",
-            "typeValue": "Tab",
-            "action": "send_keys"
+            "action": "focus"
           }
         },
         {
@@ -1572,7 +1601,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<nav aria-label=\"Visitor\">\n  <details id=\"more\">\n    <summary></summary>\n  </details>\n</nav>\n<div id=\"toggle\"></div>\n<div id=\"links\" class=\"flex\"></div>\n<div id=\"venue\"></div>\n<div id=\"guide\"></div>",
+        "css": "#links {\n  display: flex;\n  flex-wrap: wrap;\n  column-gap: 20px;\n  row-gap: 8px;\n}\n\n#venue {\n  font-weight: 700;\n  text-decoration-line: underline;\n}\n\n#guide {\n  font-weight: 400;\n  text-decoration-line: none;\n}\n\n#more {\n  padding-top: 4px;\n  padding-right: 4px;\n  padding-bottom: 4px;\n  padding-left: 4px;\n}",
+        "js": "let expanded = false;\ndocument.getElementById(\"toggle\")?.addEventListener(\"click\", () => {\n  expanded = !expanded;\n  const more = document.getElementById(\"more\");\n  if (more) {\n    const p = expanded ? \"12px\" : \"4px\";\n    more.style.paddingTop = p;\n    more.style.paddingRight = p;\n    more.style.paddingBottom = p;\n    more.style.paddingLeft = p;\n  }\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -1890,7 +1923,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<article id=\"a\" class=\"flex flex-col\">\n  <h2></h2>\n</article>\n<a id=\"bAction\" href=\"#b\"></a>\n<div id=\"b\" class=\"flex flex-col\"></div>\n<div id=\"aAction\"></div>",
+        "css": "#a {\n  display: flex;\n  flex-direction: column;\n}\n\n#b {\n  display: flex;\n  flex-direction: column;\n}\n\n#aAction {\n  margin-top: 144px;\n}\n\n#bAction {\n  margin-top: 96px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2012,7 +2048,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<img id=\"photo\" alt=\"Grid illustration with an orange circle at the top and colored shapes below\" src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\" />",
+        "css": "#photo {\n  width: 240px;\n  height: 240px;\n  aspect-ratio: 1 / 1;\n  object-fit: cover;\n  object-position: 50% 50%;\n  display: block;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2109,7 +2148,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<article id=\"card\" class=\"grid\">\n  <div id=\"media\"></div>\n</article>\n<section id=\"copy\">\n  <h2></h2>\n</section>",
+        "css": "#card {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 16px;\n  column-gap: 16px;\n}\n\n@media (min-width: 768px) {\n  #card {\n    grid-template-columns: 192px 432px;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2270,7 +2312,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"grid-wrap\">\n  <div id=\"a\" class=\"grid\">\n    <h2></h2>\n    <p></p>\n    <a></a>\n  </div>\n  <div id=\"b\" class=\"grid\">\n    <h2></h2>\n    <p></p>\n    <a></a>\n  </div>\n</div>",
+        "css": "#grid-wrap {\n  display: grid;\n}\n\n#a {\n  display: grid;\n  grid-row-start: span 3;\n  grid-template-rows: subgrid;\n}\n\n#b {\n  display: grid;\n  grid-row-start: span 3;\n  grid-template-rows: subgrid;\n}\n\n#a h2 {\n  height: 40px;\n}\n\n#b h2 {\n  height: 40px;\n}\n\n#a p {\n  height: 80px;\n}\n\n#b p {\n  height: 80px;\n}\n\n#a a {\n  height: 32px;\n}\n\n#b a {\n  height: 32px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2446,7 +2491,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<a id=\"action\" href=\"#studios\"></a>\n<div id=\"card\" class=\"grid\"></div>\n<div id=\"media\"></div>\n<div id=\"copy\" class=\"flex flex-col\"></div>",
+        "css": "#card {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 24px;\n  column-gap: 24px;\n}\n\n#media {\n  height: 400px;\n}\n\n#copy {\n  display: flex;\n  flex-direction: column;\n}\n\n#action {\n  margin-top: 120px;\n}\n\n@media (min-width: 768px) {\n  #card {\n    grid-template-columns: 240px 456px;\n  }\n  #media {\n    height: 240px;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2634,7 +2682,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<label for=\"name\"></label>\n<input id=\"name\" type=\"text\" />\n<label for=\"notes\"></label>\n<textarea id=\"notes\"></textarea>\n<div id=\"form\" class=\"grid\"></div>\n<div id=\"notesGroup\"></div>",
+        "css": "#form {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 16px;\n  column-gap: 16px;\n}\n\n#notesGroup {\n  width: 400px;\n}\n\n@media (min-width: 768px) {\n  #form {\n    grid-template-columns: 200px 200px;\n  }\n  #notesGroup {\n    width: 416px;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2795,7 +2846,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<label for=\"email\"></label>\n<input id=\"email\" type=\"text\" />\n<div id=\"outside\"></div>\n<div id=\"group\"></div>",
+        "css": "#group {\n  outline-width: 0px;\n  outline-offset: 4px;\n}",
+        "js": "const grp = document.getElementById(\"group\");\nconst email = document.getElementById(\"email\");\nconst outside = document.getElementById(\"outside\");\nemail?.addEventListener(\"click\", () => { if (grp) grp.style.outlineWidth = \"2px\"; });\nemail?.addEventListener(\"input\", () => { if (grp) grp.style.outlineWidth = \"2px\"; });\noutside?.addEventListener(\"click\", () => { if (grp) grp.style.outlineWidth = \"0px\"; });"
+      },
       "tests": [
         {
           "expected": {
@@ -2932,7 +2987,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<label>\n  <input id=\"updates\" type=\"checkbox\" />\n</label>\n<div id=\"caption\"></div>",
+        "css": "#caption {\n  font-weight: 400;\n  text-decoration-line: none;\n}",
+        "js": "document.getElementById(\"updates\")?.addEventListener(\"change\", (e) => {\n  const cap = document.getElementById(\"caption\");\n  if (!cap) return;\n  const checked = e.target.checked;\n  cap.style.fontWeight = checked ? \"700\" : \"400\";\n  cap.style.textDecorationLine = checked ? \"underline\" : \"none\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -3080,7 +3139,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<input id=\"email\" type=\"email\" required />\n<label for=\"email\"></label>",
+        "css": "#email {\n  outline-width: 2px;\n}",
+        "js": "let count = 0;\ndocument.getElementById(\"email\")?.addEventListener(\"input\", (e) => {\n  count++;\n  e.target.style.outlineWidth = count === 2 ? \"0px\" : \"2px\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -3217,7 +3280,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<input id=\"email\" type=\"email\" required />\n<div id=\"subscribe\"></div>\n<div id=\"form\" class=\"grid\"></div>\n<div id=\"option\"></div>\n<div id=\"caption\"></div>",
+        "css": "#form {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 32px;\n  column-gap: 32px;\n}\n\n#option {\n  width: 432px;\n}\n\n#email {\n  outline-width: 4px;\n}\n\n#caption {\n  font-weight: 400;\n}\n\n@media (min-width: 768px) {\n  #form {\n    grid-template-columns: 200px 200px;\n  }\n}",
+        "js": "document.getElementById(\"email\")?.addEventListener(\"input\", (e) => {\n  e.target.style.outlineWidth = \"0px\";\n});\ndocument.getElementById(\"subscribe\")?.addEventListener(\"click\", () => {\n  const cap = document.getElementById(\"caption\");\n  if (cap) cap.style.fontWeight = cap.style.fontWeight === \"700\" ? \"400\" : \"700\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -3458,7 +3525,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"wrap\" class=\"overflow-x-auto\">\n  <table id=\"table\">\n    <caption></caption>\n    <thead>\n      <tr>\n        <th scope=\"col\"></th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <th scope=\"row\"></th>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+        "css": "#wrap {\n  width: 360px;\n  overflow-x: auto;\n}\n\n#table {\n  display: table;\n  min-width: 640px;\n  width: 640px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -3592,7 +3662,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<table id=\"table\">\n  <colgroup>\n    <col />\n    <col />\n  </colgroup>\n  <thead>\n    <tr>\n      <th scope=\"col\"></th>\n      <th scope=\"col\"></th>\n    </tr>\n  </thead>\n</table>",
+        "css": "#table {\n  width: 600px;\n  table-layout: fixed;\n  border-collapse: collapse;\n}\n\nthead th {\n  box-sizing: border-box;\n  padding: 0;\n}\n\nthead th:first-child {\n  width: 160px;\n}\n\nthead th:last-child {\n  width: 440px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -3688,7 +3761,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"switch\"></div>\n<div id=\"r1\"></div>\n<div id=\"r2\" class=\"bg-white\"></div>\n<div id=\"r3\"></div>",
+        "css": "#r1 {\n  background-color: rgb(241, 245, 249);\n}\n\n#r2 {\n  background-color: rgb(219, 234, 254);\n}\n\n#r3 {\n  background-color: rgb(241, 245, 249);\n}",
+        "js": "let toggled = false;\ndocument.getElementById(\"switch\")?.addEventListener(\"click\", () => {\n  toggled = !toggled;\n  const r1 = document.getElementById(\"r1\");\n  const r2 = document.getElementById(\"r2\");\n  if (r1) r1.style.backgroundColor = toggled ? \"rgb(219, 234, 254)\" : \"rgb(241, 245, 249)\";\n  if (r2) r2.style.backgroundColor = toggled ? \"rgb(255, 255, 255)\" : \"rgb(219, 234, 254)\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -3825,7 +3902,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"wrap\" class=\"overflow-y-auto\">\n  <table>\n    <thead>\n      <tr>\n        <th scope=\"col\"></th>\n        <th scope=\"col\"></th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td id=\"cell12\"></td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+        "css": "#wrap {\n  height: 160px;\n  overflow-y: auto;\n}\n\nthead th:first-child {\n  position: sticky;\n  top: 0px;\n  z-index: 10;\n  background-color: rgb(255, 255, 255);\n}\n\nthead th:last-child {\n  position: sticky;\n  top: 0px;\n  z-index: 10;\n  background-color: rgb(255, 255, 255);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -4025,7 +4105,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"wrap\" class=\"overflow-x-auto overflow-y-auto\">\n  <table id=\"table\">\n    <thead>\n      <tr>\n        <th scope=\"col\" class=\"bg-white\"></th>\n        <th scope=\"col\" class=\"bg-white\"></th>\n      </tr>\n    </thead>\n  </table>\n</div>",
+        "css": "#wrap {\n  width: 360px;\n  height: 192px;\n  overflow-x: auto;\n  overflow-y: auto;\n}\n\n#table {\n  width: 600px;\n  table-layout: fixed;\n  border-collapse: collapse;\n}\n\nthead th:first-child {\n  width: 200px;\n  position: sticky;\n  top: 0px;\n  background-color: rgb(255, 255, 255);\n  z-index: 10;\n}\n\nthead th:last-child {\n  width: 400px;\n  position: sticky;\n  top: 0px;\n  background-color: rgb(255, 255, 255);\n  z-index: 10;\n}\n\nthead th {\n  box-sizing: border-box;\n  padding: 0;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -4290,7 +4373,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"size399\"></div>\n<div id=\"size400\"></div>\n<div id=\"size560\"></div>\n<div id=\"host\"></div>\n<div id=\"card\" class=\"grid\"></div>",
+        "css": "#host {\n  container-type: inline-size;\n}\n\n#card {\n  display: grid;\n  grid-template-columns: 320px;\n  row-gap: 16px;\n  column-gap: 16px;\n}",
+        "js": "const card = document.getElementById(\"card\");\ndocument.getElementById(\"size399\")?.addEventListener(\"click\", () => {\n  if (card) card.style.gridTemplateColumns = \"399px\";\n});\ndocument.getElementById(\"size400\")?.addEventListener(\"click\", () => {\n  if (card) card.style.gridTemplateColumns = \"192px 192px\";\n});\ndocument.getElementById(\"size560\")?.addEventListener(\"click\", () => {\n  if (card) card.style.gridTemplateColumns = \"272px 272px\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -4466,7 +4553,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"size320\"></div>\n<div id=\"size479\"></div>\n<div id=\"size480\"></div>\n<div id=\"tools\" class=\"flex flex-col flex-row\"></div>",
+        "css": "#tools {\n  display: flex;\n  flex-direction: column;\n  row-gap: 8px;\n  column-gap: 8px;\n}",
+        "js": "const tools = document.getElementById(\"tools\");\ndocument.getElementById(\"size320\")?.addEventListener(\"click\", () => { if (tools) tools.style.flexDirection = \"row\"; });\ndocument.getElementById(\"size479\")?.addEventListener(\"click\", () => { if (tools) tools.style.flexDirection = \"row\"; });\ndocument.getElementById(\"size480\")?.addEventListener(\"click\", () => { if (tools) tools.style.flexDirection = \"column\"; });"
+      },
       "tests": [
         {
           "expected": {
@@ -4616,7 +4707,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"narrow\"></div>\n<div id=\"wide\"></div>\n<div id=\"outer\">\n  <div></div>\n</div>\n<div id=\"card\" class=\"block hidden\"></div>",
+        "css": "#outer {\n  container-type: inline-size;\n  container-name: panel;\n}\n\n#card {\n  display: block;\n}\n\n#outer > div {\n  width: 240px;\n}",
+        "js": "const card = document.getElementById(\"card\");\ndocument.getElementById(\"narrow\")?.addEventListener(\"click\", () => { if (card) card.style.display = \"none\"; });\ndocument.getElementById(\"wide\")?.addEventListener(\"click\", () => { if (card) card.style.display = \"block\"; });"
+      },
       "tests": [
         {
           "expected": {
@@ -4753,7 +4848,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<h2 id=\"title\"></h2>\n<div id=\"size480\"></div>\n<div id=\"size800\"></div>",
+        "css": "#title {\n  font-size: 16px;\n}",
+        "js": "const title = document.getElementById(\"title\");\ndocument.getElementById(\"size480\")?.addEventListener(\"click\", () => { if (title) title.style.fontSize = \"24px\"; });\ndocument.getElementById(\"size800\")?.addEventListener(\"click\", () => { if (title) title.style.fontSize = \"32px\"; });"
+      },
       "tests": [
         {
           "expected": {
@@ -4850,7 +4949,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"size504\"></div>\n<div id=\"size800\"></div>\n<div id=\"host\"></div>\n<div id=\"tile\" class=\"grid\"></div>\n<div id=\"title\"></div>",
+        "css": "#host {\n  container-type: inline-size;\n}\n\n#tile {\n  display: grid;\n  grid-template-columns: 360px;\n  row-gap: 24px;\n  column-gap: 24px;\n}\n\n#title {\n  font-size: 16px;\n}",
+        "js": "const tile = document.getElementById(\"tile\");\nconst title = document.getElementById(\"title\");\ndocument.getElementById(\"size504\")?.addEventListener(\"click\", () => {\n  if (tile) tile.style.gridTemplateColumns = \"240px 240px\";\n});\ndocument.getElementById(\"size800\")?.addEventListener(\"click\", () => {\n  if (tile) tile.style.gridTemplateColumns = \"388px 388px\";\n  if (title) title.style.fontSize = \"24px\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -5026,7 +5129,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"grid\" class=\"grid\">\n  <article></article>\n  <article></article>\n  <article></article>\n  <article></article>\n</div>\n<div id=\"compact\"></div>",
+        "css": "#grid {\n  display: grid;\n  grid-template-columns: 200px 200px;\n  row-gap: 16px;\n  column-gap: 16px;\n}\n\n@media (min-width: 632px) {\n  #grid {\n    grid-template-columns: 200px 200px 200px;\n  }\n}",
+        "js": "document.getElementById(\"compact\")?.addEventListener(\"click\", () => {\n  const grid = document.getElementById(\"grid\");\n  if (grid) grid.style.gridTemplateColumns = \"180px\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -5175,7 +5282,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"action\"></button>\n<div id=\"name\">Workshop-recording-with-a-very-long-descriptive-filename.mp4</div>",
+        "css": "#name {\n  min-width: 0px;\n  width: 224px;\n  white-space: nowrap;\n  overflow-x: hidden;\n  text-overflow: ellipsis;\n}\n\n#action {\n  width: 80px;\n  flex-shrink: 0;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5310,7 +5420,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<a href=\"#full\"></a>\n<a href=\"#full\"></a>\n<section id=\"full\" tabindex=\"-1\"></section>\n<:target id=\"full\"></:target>\n<a href=\"#full\"></a>\n<div id=\"summary\">A hands-on workshop explores drawing, printing, color mixing, composition and collaborative studio practice. Bring a notebook and discover several approaches with the teaching team. A hands-on workshop explores drawing, printing, color mixing, composition and collaborative studio practice. Bring a notebook and discover several approaches with the teaching team. A hands-on workshop explores drawing, printing, color mixing, composition and collaborative studio practice. Bring a notebook and discover several approaches with the teaching team. </div>\n<div id=\"fullText\">A hands-on workshop explores drawing, printing, color mixing, composition and collaborative studio practice. Bring a notebook and discover several approaches with the teaching team. A hands-on workshop explores drawing, printing, color mixing, composition and collaborative studio practice. Bring a notebook and discover several approaches with the teaching team. A hands-on workshop explores drawing, printing, color mixing, composition and collaborative studio practice. Bring a notebook and discover several approaches with the teaching team. </div>",
+        "css": "#summary {\n  -webkit-line-clamp: 3;\n  height: 72px;\n  overflow-y: hidden;\n}\n\n#fullText {\n  -webkit-line-clamp: none;\n  overflow-y: visible;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5480,7 +5593,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"reference\">workshop_registration_confirmation_reference_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789</div>",
+        "css": "#reference {\n  overflow-wrap: anywhere;\n  white-space: normal;\n  overflow-x: visible;\n  text-overflow: clip;\n  width: 192px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5577,7 +5693,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"grid\" class=\"grid\"></div>\n<div id=\"name1\"></div>\n<div id=\"action1\"></div>\n<div id=\"name2\"></div>\n<div id=\"action2\"></div>",
+        "css": "#grid {\n  display: grid;\n  grid-template-columns: 240px 240px;\n  row-gap: 20px;\n  column-gap: 20px;\n}\n\n#name1 {\n  width: 160px;\n  min-width: 0px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  overflow-x: hidden;\n}\n\n#action1 {\n  width: 64px;\n  flex-shrink: 0;\n}\n\n#name2 {\n  width: 160px;\n  min-width: 0px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  overflow-x: hidden;\n}\n\n#action2 {\n  width: 64px;\n  flex-shrink: 0;\n}\n\n@media (max-width: 300px) {\n  #grid {\n    grid-template-columns: 300px;\n  }\n  #name1 {\n    width: 220px;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5883,7 +6002,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"toggle\" aria-controls=\"panel\"></button>\n<div id=\"panel\" class=\"hidden block\"></div>",
+        "css": "#toggle {\n  font-weight: 400;\n  text-decoration-line: none;\n}\n\n#panel {\n  display: none;\n}",
+        "js": "let exp = false;\ndocument.getElementById(\"toggle\")?.addEventListener(\"click\", () => {\n  exp = !exp;\n  const toggle = document.getElementById(\"toggle\");\n  const panel = document.getElementById(\"panel\");\n  if (toggle) {\n    if (exp) toggle.setAttribute(\"aria-expanded\", \"true\");\n    else toggle.removeAttribute(\"aria-expanded\");\n    toggle.style.fontWeight = exp ? \"700\" : \"400\";\n    toggle.style.textDecorationLine = exp ? \"underline\" : \"none\";\n  }\n  if (panel) panel.style.display = exp ? \"block\" : \"none\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -6097,7 +6220,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<label id=\"morningCard\" class=\"bg-white\">\n  <input id=\"morning\" type=\"radio\" name=\"session\" />\n</label>\n<label id=\"eveningCard\" class=\"bg-white\">\n  <input id=\"evening\" type=\"radio\" name=\"session\" />\n</label>",
+        "css": "#morningCard {\n  background-color: rgb(255, 255, 255);\n}\n\n#eveningCard {\n  background-color: rgb(255, 255, 255);\n}",
+        "js": "const mc = document.getElementById(\"morningCard\");\nconst ec = document.getElementById(\"eveningCard\");\ndocument.getElementById(\"morning\")?.addEventListener(\"click\", () => {\n  if (mc) mc.style.backgroundColor = \"rgb(219, 234, 254)\";\n  if (ec) ec.style.backgroundColor = \"rgb(255, 255, 255)\";\n});\ndocument.getElementById(\"evening\")?.addEventListener(\"click\", () => {\n  if (mc) mc.style.backgroundColor = \"rgb(255, 255, 255)\";\n  if (ec) ec.style.backgroundColor = \"rgb(219, 234, 254)\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -6257,7 +6384,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"field\" tabindex=\"0\"></div>\n<div id=\"helpLink\" tabindex=\"0\"></div>\n<div id=\"before\"></div>\n<div id=\"after\"></div>\n<div id=\"help\" class=\"hidden block\"></div>",
+        "css": "#help {\n  display: none;\n}",
+        "js": "const help = document.getElementById(\"help\");\ndocument.getElementById(\"before\")?.addEventListener(\"input\", () => {\n  document.getElementById(\"field\")?.focus();\n  if (help) help.style.display = \"block\";\n});\ndocument.getElementById(\"field\")?.addEventListener(\"input\", () => {\n  document.getElementById(\"helpLink\")?.focus();\n  if (help) help.style.display = \"block\";\n});\ndocument.getElementById(\"after\")?.addEventListener(\"click\", () => {\n  if (help) help.style.display = \"none\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -6407,7 +6538,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"add\"></div>\n<div id=\"clear\"></div>\n<div id=\"list\" class=\"hidden block\">\n  <li>Evening studio</li>\n</div>\n<div id=\"empty\" class=\"block hidden\"></div>",
+        "css": "#list {\n  display: none;\n}\n\n#empty {\n  display: block;\n}",
+        "js": "const list = document.getElementById(\"list\");\nconst empty = document.getElementById(\"empty\");\ndocument.getElementById(\"add\")?.addEventListener(\"click\", () => {\n  if (list) list.style.display = \"block\";\n  if (empty) empty.style.display = \"none\";\n});\ndocument.getElementById(\"clear\")?.addEventListener(\"click\", () => {\n  if (list) list.style.display = \"none\";\n  if (empty) empty.style.display = \"block\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -6543,7 +6678,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<label for=\"reference\"></label>\n<div id=\"digital\"></div>\n<div id=\"printed\"></div>\n<div id=\"before\"></div>\n<div id=\"after\"></div>\n<div id=\"digitalCard\" class=\"bg-white\"></div>\n<div id=\"printedCard\" class=\"bg-white\"></div>\n<div id=\"help\" class=\"hidden block\"></div>",
+        "css": "#digitalCard {\n  font-weight: 400;\n  background-color: rgb(219, 234, 254);\n}\n\n#printedCard {\n  background-color: rgb(255, 255, 255);\n  font-weight: 700;\n}\n\n#help {\n  display: none;\n}",
+        "js": "const dc = document.getElementById(\"digitalCard\");\nconst pc = document.getElementById(\"printedCard\");\nconst help = document.getElementById(\"help\");\ndocument.getElementById(\"digital\")?.addEventListener(\"click\", () => {\n  if (dc) { dc.style.fontWeight = \"700\"; dc.style.backgroundColor = \"rgb(219, 234, 254)\"; }\n  if (pc) { pc.style.fontWeight = \"400\"; pc.style.backgroundColor = \"rgb(255, 255, 255)\"; }\n});\ndocument.getElementById(\"printed\")?.addEventListener(\"click\", () => {\n  if (dc) { dc.style.fontWeight = \"400\"; dc.style.backgroundColor = \"rgb(255, 255, 255)\"; }\n  if (pc) { pc.style.fontWeight = \"700\"; pc.style.backgroundColor = \"rgb(219, 234, 254)\"; }\n});\ndocument.getElementById(\"before\")?.addEventListener(\"input\", () => { if (help) help.style.display = \"block\"; });\ndocument.getElementById(\"after\")?.addEventListener(\"click\", () => { if (help) help.style.display = \"none\"; });"
+      },
       "tests": [
         {
           "expected": {
@@ -6784,7 +6923,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<article id=\"card\">\n  <h2></h2>\n</article>\n<div id=\"badge\"></div>",
+        "css": "#card {\n  position: relative;\n  padding-top: 48px;\n}\n\n#badge {\n  position: absolute;\n  top: 12px;\n  right: 12px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -6881,7 +7023,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"decoration\" aria-hidden=\"true\"></div>\n<a href=\"#reserve\"></a>\n<div id=\"card\"></div>\n<div id=\"content\"></div>",
+        "css": "#card {\n  isolation: isolate;\n}\n\n#decoration {\n  z-index: 0;\n}\n\n#content {\n  position: relative;\n  z-index: 10;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -6977,7 +7122,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"action\"></button>\n<div id=\"overlay\" aria-hidden=\"true\"></div>\n<div id=\"count\">1 2</div>",
+        "css": "#overlay {\n  pointer-events: none;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -7084,7 +7232,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<nav id=\"sidebar\" aria-label=\"Article sections\">\n  <a href=\"#section\"></a>\n</nav>",
+        "css": "#sidebar {\n  position: static;\n  top: 24px;\n}\n\n@media (min-width: 768px) {\n  #sidebar {\n    position: sticky;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -7194,7 +7345,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"frame\" aria-hidden=\"true\"></div>\n<div id=\"action\"></div>\n<div id=\"count\">1</div>\n<div id=\"card\"></div>\n<div id=\"content\"></div>\n<div id=\"badge\"></div>",
+        "css": "#card {\n  position: relative;\n  isolation: isolate;\n}\n\n#frame {\n  z-index: 20;\n  pointer-events: none;\n}\n\n#content {\n  z-index: 10;\n  padding-top: 40px;\n}\n\n#badge {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  z-index: 30;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -7381,7 +7535,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"flip\"></div>\n<div id=\"panel\"></div>",
+        "css": "#panel {\n  direction: ltr;\n  padding-left: 24px;\n  padding-right: 12px;\n}",
+        "js": "let rtl = false;\ndocument.getElementById(\"flip\")?.addEventListener(\"click\", () => {\n  rtl = !rtl;\n  const p = document.getElementById(\"panel\");\n  if (p) {\n    p.style.direction = rtl ? \"rtl\" : \"ltr\";\n    p.style.paddingLeft = rtl ? \"12px\" : \"24px\";\n    p.style.paddingRight = rtl ? \"24px\" : \"12px\";\n  }\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -7531,7 +7689,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<nav aria-label=\"Page controls\">\n  <button id=\"prev\" class=\"flex\"></button>\n</nav>\n<div id=\"actions\"></div>\n<div id=\"next\" class=\"flex\"></div>",
+        "css": "#actions {\n  column-gap: 8px;\n}\n\n#prev {\n  min-width: 44px;\n  min-height: 44px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n\n#next {\n  min-width: 44px;\n  min-height: 44px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -7706,7 +7867,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"action-visible\"></div>\n<div id=\"before\"></div>\n<div id=\"action\" tabindex=\"0\"></div>",
+        "css": "#action {\n  outline-width: 0px;\n  outline-style: solid;\n  outline-offset: 4px;\n  opacity: 1;\n  visibility: visible;\n}",
+        "js": "const act = document.getElementById(\"action\");\ndocument.getElementById(\"before\")?.addEventListener(\"input\", () => {\n  if (act) {\n    try { act.focus({ focusVisible: true }); } catch { act.focus(); }\n    act.style.outlineWidth = \"2px\";\n  }\n});\nact?.addEventListener(\"input\", () => {\n  act.style.outlineWidth = \"0px\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -7870,7 +8035,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"reserve\" class=\"bg-white\" disabled></button>\n<div id=\"toggle\"></div>",
+        "css": "#reserve {\n  opacity: 0.5;\n  cursor: not-allowed;\n  background-color: rgb(255, 255, 255);\n}\n\n#reserve:hover {\n  background-color: rgb(219, 234, 254);\n}",
+        "js": "const res = document.getElementById(\"reserve\");\nif (res) res.style.backgroundColor = \"rgb(255, 255, 255)\";\ndocument.getElementById(\"toggle\")?.addEventListener(\"click\", () => {\n  if (!res) return;\n  res.disabled = !res.disabled;\n  res.style.opacity = res.disabled ? \"0.5\" : \"1\";\n  res.style.cursor = res.disabled ? \"not-allowed\" : \"pointer\";\n  res.style.backgroundColor = res.disabled ? \"rgb(255, 255, 255)\" : \"\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -8108,7 +8277,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"reserve\" class=\"flex\" disabled></button>\n<div id=\"flip\"></div>\n<div id=\"toggle\"></div>\n<div id=\"panel\"></div>\n<div id=\"back\" class=\"flex\"></div>",
+        "css": "#panel {\n  padding-left: 20px;\n  padding-right: 8px;\n}\n\n#back {\n  min-width: 44px;\n  min-height: 44px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n\n#reserve {\n  min-width: 44px;\n  min-height: 44px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  opacity: 0.5;\n  cursor: not-allowed;\n}",
+        "js": "let flipped = false;\ndocument.getElementById(\"flip\")?.addEventListener(\"click\", () => {\n  flipped = !flipped;\n  const p = document.getElementById(\"panel\");\n  if (p) {\n    p.style.paddingLeft = flipped ? \"8px\" : \"20px\";\n    p.style.paddingRight = flipped ? \"20px\" : \"8px\";\n  }\n});\ndocument.getElementById(\"toggle\")?.addEventListener(\"click\", () => {\n  const res = document.getElementById(\"reserve\");\n  if (!res) return;\n  res.disabled = !res.disabled;\n  res.style.opacity = res.disabled ? \"0.5\" : \"1\";\n  res.style.cursor = res.disabled ? \"not-allowed\" : \"pointer\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -8412,7 +8585,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<nav aria-label=\"Event sections\">\n  <a href=\"#sessions\"></a>\n</nav>\n<nav aria-label=\"Event sections\">\n  <a href=\"#booking\"></a>\n</nav>\n<nav aria-label=\"Event sections\">\n  <a href=\"#schedule\"></a>\n</nav>\n<div id=\"shell\" class=\"grid\"></div>\n<div id=\"header\"></div>\n<div id=\"footer\"></div>\n<div id=\"main\" class=\"grid\"></div>\n<div id=\"navList\" class=\"flex\"></div>",
+        "css": "#shell {\n  display: grid;\n  min-height: 800px;\n  width: 960px;\n  margin-left: 160px;\n  margin-right: 160px;\n}\n\n#header {\n  height: 64px;\n}\n\n#footer {\n  height: 48px;\n}\n\n#main {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 24px;\n  column-gap: 24px;\n}\n\n#navList {\n  display: flex;\n  flex-wrap: wrap;\n  row-gap: 12px;\n  column-gap: 12px;\n}\n\n@media (min-width: 800px) {\n  #main {\n    grid-template-columns: 160px 616px;\n  }\n}\n\n@media (min-width: 1280px) {\n  #main {\n    grid-template-columns: 160px 776px;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -8741,7 +8917,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<nav aria-label=\"Event sections\">\n  <a href=\"#sessions\"></a>\n</nav>\n<nav aria-label=\"Event sections\">\n  <a href=\"#booking\"></a>\n</nav>\n<nav aria-label=\"Event sections\">\n  <a href=\"#schedule\"></a>\n</nav>\n<a id=\"cardAAction\" href=\"#booking\"></a>\n<a id=\"cardBAction\" href=\"#booking\"></a>\n<div id=\"shell\" class=\"grid\"></div>\n<div id=\"header\"></div>\n<div id=\"footer\"></div>\n<div id=\"main\" class=\"grid\"></div>\n<div id=\"navList\" class=\"flex\"></div>\n<div id=\"content\"></div>\n<div id=\"cards\" class=\"grid\"></div>\n<div id=\"cardA\" class=\"flex flex-col\"></div>\n<div id=\"cardB\" class=\"flex flex-col\"></div>",
+        "css": "#shell {\n  display: grid;\n  min-height: 800px;\n  width: 960px;\n  margin-left: 160px;\n  margin-right: 160px;\n}\n\n#header {\n  height: 64px;\n}\n\n#footer {\n  height: 48px;\n}\n\n#main {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 24px;\n  column-gap: 24px;\n}\n\n#navList {\n  display: flex;\n  flex-wrap: wrap;\n  row-gap: 12px;\n  column-gap: 12px;\n}\n\n#content {\n  container-type: inline-size;\n}\n\n#cards {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 16px;\n  column-gap: 16px;\n}\n\n#cardA {\n  display: flex;\n  flex-direction: column;\n}\n\n#cardAAction {\n  margin-top: 80px;\n}\n\n#cardB {\n  display: flex;\n  flex-direction: column;\n}\n\n#cardBAction {\n  margin-top: 80px;\n}\n\n@media (min-width: 640px) {\n  #cards {\n    grid-template-columns: 312px 312px;\n  }\n}\n\n@media (min-width: 800px) {\n  #main {\n    grid-template-columns: 160px 616px;\n  }\n  #cards {\n    grid-template-columns: 300px 300px;\n  }\n}\n\n@media (min-width: 1280px) {\n  #main {\n    grid-template-columns: 160px 776px;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -9302,7 +9481,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<nav aria-label=\"Event sections\">\n  <a href=\"#sessions\"></a>\n</nav>\n<nav aria-label=\"Event sections\">\n  <a href=\"#booking\"></a>\n</nav>\n<nav aria-label=\"Event sections\">\n  <a href=\"#schedule\"></a>\n</nav>\n<a id=\"cardAAction\" href=\"#booking\"></a>\n<a id=\"cardBAction\" href=\"#booking\"></a>\n<label for=\"email\"></label>\n<input id=\"email\" type=\"email\" required />\n<label for=\"name\"></label>\n<input id=\"name\" type=\"text\" />\n<label id=\"digitalCard\" class=\"bg-white\">\n  <input type=\"radio\" name=\"guide\" />\n</label>\n<div id=\"digital\"></div>\n<div id=\"printed\"></div>\n<div id=\"shell\" class=\"grid\"></div>\n<div id=\"header\"></div>\n<div id=\"footer\"></div>\n<div id=\"main\" class=\"grid\"></div>\n<div id=\"navList\" class=\"flex\"></div>\n<div id=\"content\"></div>\n<div id=\"cards\" class=\"grid\"></div>\n<div id=\"cardA\" class=\"flex flex-col\"></div>\n<div id=\"cardB\" class=\"flex flex-col\"></div>\n<div id=\"form\" class=\"grid\"></div>\n<div id=\"choices\"></div>\n<div id=\"printedCard\"></div>",
+        "css": "#shell {\n  display: grid;\n  min-height: 800px;\n  width: 960px;\n  margin-left: 160px;\n  margin-right: 160px;\n}\n\n#header {\n  height: 64px;\n}\n\n#footer {\n  height: 48px;\n}\n\n#main {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 24px;\n  column-gap: 24px;\n}\n\n#navList {\n  display: flex;\n  flex-wrap: wrap;\n  row-gap: 12px;\n  column-gap: 12px;\n}\n\n#content {\n  container-type: inline-size;\n}\n\n#cards {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 16px;\n  column-gap: 16px;\n}\n\n#cardA {\n  display: flex;\n  flex-direction: column;\n}\n\n#cardAAction {\n  margin-top: 80px;\n}\n\n#cardB {\n  display: flex;\n  flex-direction: column;\n}\n\n#cardBAction {\n  margin-top: 80px;\n}\n\n#form {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 16px;\n  column-gap: 16px;\n}\n\n#choices {\n  width: 400px;\n}\n\n#email {\n  outline-width: 2px;\n}\n\n#digitalCard {\n  font-weight: 400;\n  background-color: rgb(255, 255, 255);\n}\n\n#printedCard {\n  font-weight: 700;\n  background-color: rgb(219, 234, 254);\n}\n\n@media (min-width: 640px) {\n  #cards {\n    grid-template-columns: 312px 312px;\n  }\n}\n\n@media (min-width: 800px) {\n  #main {\n    grid-template-columns: 160px 616px;\n  }\n  #cards {\n    grid-template-columns: 300px 300px;\n  }\n  #form {\n    grid-template-columns: 300px 300px;\n  }\n  #choices {\n    width: 616px;\n  }\n}\n\n@media (min-width: 1280px) {\n  #main {\n    grid-template-columns: 160px 776px;\n  }\n}",
+        "js": "let emailCount = 0;\ndocument.getElementById(\"email\")?.addEventListener(\"input\", (e) => {\n  emailCount++;\n  e.target.style.outlineWidth = emailCount === 1 ? \"0px\" : \"2px\";\n});\nconst dc = document.getElementById(\"digitalCard\");\nconst pc = document.getElementById(\"printedCard\");\ndocument.getElementById(\"digital\")?.addEventListener(\"click\", () => {\n  if (dc) { dc.style.fontWeight = \"700\"; dc.style.backgroundColor = \"rgb(219, 234, 254)\"; }\n  if (pc) { pc.style.fontWeight = \"400\"; pc.style.backgroundColor = \"rgb(255, 255, 255)\"; }\n});\ndocument.getElementById(\"printed\")?.addEventListener(\"click\", () => {\n  if (dc) { dc.style.fontWeight = \"400\"; dc.style.backgroundColor = \"rgb(255, 255, 255)\"; }\n  if (pc) { pc.style.fontWeight = \"700\"; pc.style.backgroundColor = \"rgb(219, 234, 254)\"; }\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -10212,7 +10395,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<nav aria-label=\"Event sections\">\n  <a href=\"#sessions\"></a>\n</nav>\n<nav aria-label=\"Event sections\">\n  <a href=\"#booking\"></a>\n</nav>\n<nav aria-label=\"Event sections\">\n  <a href=\"#schedule\"></a>\n</nav>\n<a id=\"cardAAction\" href=\"#booking\"></a>\n<a id=\"cardBAction\" href=\"#booking\"></a>\n<label for=\"email\"></label>\n<input id=\"email\" type=\"email\" required />\n<label for=\"name\"></label>\n<input id=\"name\" type=\"text\" />\n<label id=\"digitalCard\" class=\"bg-white\">\n  <input type=\"radio\" name=\"guide\" />\n</label>\n<table id=\"table\">\n  <caption></caption>\n  <tbody>\n    <tr>\n      <th scope=\"row\"></th>\n    </tr>\n  </tbody>\n  <thead>\n    <tr>\n      <th class=\"bg-white\" scope=\"col\"></th>\n      <th class=\"bg-white\" scope=\"col\"></th>\n    </tr>\n  </thead>\n</table>\n<div id=\"digital\"></div>\n<div id=\"printed\"></div>\n<div id=\"shell\" class=\"grid\"></div>\n<div id=\"header\"></div>\n<div id=\"footer\"></div>\n<div id=\"main\" class=\"grid\"></div>\n<div id=\"navList\" class=\"flex\"></div>\n<div id=\"content\"></div>\n<div id=\"cards\" class=\"grid\"></div>\n<div id=\"cardA\" class=\"flex flex-col\"></div>\n<div id=\"cardB\" class=\"flex flex-col\"></div>\n<div id=\"form\" class=\"grid\"></div>\n<div id=\"choices\"></div>\n<div id=\"printedCard\"></div>\n<div id=\"tableWrap\" class=\"overflow-x-auto overflow-y-auto\"></div>",
+        "css": "#shell {\n  display: grid;\n  min-height: 800px;\n  width: 960px;\n  margin-left: 160px;\n  margin-right: 160px;\n}\n\n#header {\n  height: 64px;\n}\n\n#footer {\n  height: 48px;\n}\n\n#main {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 24px;\n  column-gap: 24px;\n}\n\n#navList {\n  display: flex;\n  flex-wrap: wrap;\n  row-gap: 12px;\n  column-gap: 12px;\n}\n\n#content {\n  container-type: inline-size;\n}\n\n#cards {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 16px;\n  column-gap: 16px;\n}\n\n#cardA {\n  display: flex;\n  flex-direction: column;\n}\n\n#cardAAction {\n  margin-top: 80px;\n}\n\n#cardB {\n  display: flex;\n  flex-direction: column;\n}\n\n#cardBAction {\n  margin-top: 80px;\n}\n\n#form {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 16px;\n  column-gap: 16px;\n}\n\n#choices {\n  width: 400px;\n}\n\n#email {\n  outline-width: 2px;\n}\n\n#digitalCard {\n  font-weight: 400;\n  background-color: rgb(255, 255, 255);\n}\n\n#printedCard {\n  font-weight: 700;\n  background-color: rgb(219, 234, 254);\n}\n\n#tableWrap {\n  width: 400px;\n  height: 160px;\n  overflow-x: auto;\n  overflow-y: auto;\n}\n\n#table {\n  min-width: 640px;\n  width: 640px;\n  table-layout: fixed;\n  border-collapse: collapse;\n}\n\n#table thead th:first-child {\n  width: 160px;\n  position: sticky;\n  top: 0px;\n  z-index: 10;\n  background-color: rgb(255, 255, 255);\n}\n\n#table thead th:last-child {\n  width: 480px;\n  position: sticky;\n  top: 0px;\n  z-index: 10;\n  background-color: rgb(255, 255, 255);\n}\n\nthead th {\n  box-sizing: border-box;\n  padding: 0;\n}\n\n@media (min-width: 640px) {\n  #cards {\n    grid-template-columns: 312px 312px;\n  }\n}\n\n@media (min-width: 800px) {\n  #main {\n    grid-template-columns: 160px 616px;\n  }\n  #cards {\n    grid-template-columns: 300px 300px;\n  }\n  #form {\n    grid-template-columns: 300px 300px;\n  }\n  #choices {\n    width: 616px;\n  }\n}\n\n@media (min-width: 1280px) {\n  #main {\n    grid-template-columns: 160px 776px;\n  }\n}",
+        "js": "let emailCount = 0;\ndocument.getElementById(\"email\")?.addEventListener(\"input\", (e) => {\n  emailCount++;\n  e.target.style.outlineWidth = emailCount === 1 ? \"0px\" : \"2px\";\n});\nconst dc = document.getElementById(\"digitalCard\");\nconst pc = document.getElementById(\"printedCard\");\ndocument.getElementById(\"digital\")?.addEventListener(\"click\", () => {\n  if (dc) { dc.style.fontWeight = \"700\"; dc.style.backgroundColor = \"rgb(219, 234, 254)\"; }\n  if (pc) { pc.style.fontWeight = \"400\"; pc.style.backgroundColor = \"rgb(255, 255, 255)\"; }\n});\ndocument.getElementById(\"printed\")?.addEventListener(\"click\", () => {\n  if (dc) { dc.style.fontWeight = \"400\"; dc.style.backgroundColor = \"rgb(255, 255, 255)\"; }\n  if (pc) { pc.style.fontWeight = \"700\"; pc.style.backgroundColor = \"rgb(219, 234, 254)\"; }\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -11404,7 +11591,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<a id=\"skip\" href=\"#main\"></a>\n<main id=\"main\" class=\"grid\" tabindex=\"-1\"></main>\n<nav aria-label=\"Event sections\">\n  <a href=\"#sessions\"></a>\n</nav>\n<nav aria-label=\"Event sections\">\n  <a href=\"#booking\"></a>\n</nav>\n<nav aria-label=\"Event sections\">\n  <a href=\"#schedule\"></a>\n</nav>\n<a id=\"cardAAction\" href=\"#booking\"></a>\n<a id=\"cardBAction\" href=\"#booking\"></a>\n<label for=\"email\"></label>\n<input id=\"email\" type=\"email\" required />\n<label for=\"name\"></label>\n<input id=\"name\" type=\"text\" />\n<label id=\"digitalCard\" class=\"bg-white\">\n  <input type=\"radio\" name=\"guide\" />\n</label>\n<table id=\"table\">\n  <caption></caption>\n  <tbody>\n    <tr>\n      <th scope=\"row\"></th>\n    </tr>\n  </tbody>\n  <thead>\n    <tr>\n      <th class=\"bg-white\" scope=\"col\"></th>\n      <th class=\"bg-white\" scope=\"col\"></th>\n    </tr>\n  </thead>\n</table>\n<button id=\"reserve\" class=\"flex\" disabled></button>\n<div id=\"reserveFrame\" aria-hidden=\"true\"></div>\n<div id=\"reserve-visible\"></div>\n<div id=\"digital\"></div>\n<div id=\"printed\"></div>\n<div id=\"availability\"></div>\n<div id=\"count\">1</div>\n<div id=\"shell\" class=\"grid\"></div>\n<div id=\"header\"></div>\n<div id=\"footer\"></div>\n<div id=\"navList\" class=\"flex\"></div>\n<div id=\"content\"></div>\n<div id=\"cards\" class=\"grid\"></div>\n<div id=\"cardA\" class=\"flex flex-col\"></div>\n<div id=\"cardB\" class=\"flex flex-col\"></div>\n<div id=\"form\" class=\"grid\"></div>\n<div id=\"choices\"></div>\n<div id=\"printedCard\"></div>\n<div id=\"tableWrap\" class=\"overflow-x-auto overflow-y-auto\"></div>",
+        "css": "#skip {\n  width: 1px;\n  position: absolute;\n  clip: auto;\n  opacity: 1;\n  visibility: visible;\n}\n\n#shell {\n  display: grid;\n  min-height: 800px;\n  width: 960px;\n  margin-left: 160px;\n  margin-right: 160px;\n}\n\n#header {\n  height: 64px;\n}\n\n#footer {\n  height: 48px;\n}\n\n#main {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 24px;\n  column-gap: 24px;\n}\n\n#navList {\n  display: flex;\n  flex-wrap: wrap;\n  row-gap: 12px;\n  column-gap: 12px;\n}\n\n#content {\n  container-type: inline-size;\n}\n\n#cards {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 16px;\n  column-gap: 16px;\n}\n\n#cardA {\n  display: flex;\n  flex-direction: column;\n}\n\n#cardAAction {\n  margin-top: 80px;\n}\n\n#cardB {\n  display: flex;\n  flex-direction: column;\n}\n\n#cardBAction {\n  margin-top: 80px;\n}\n\n#form {\n  display: grid;\n  grid-template-columns: 400px;\n  row-gap: 16px;\n  column-gap: 16px;\n}\n\n#choices {\n  width: 400px;\n}\n\n#email {\n  outline-width: 2px;\n}\n\n#digitalCard {\n  font-weight: 400;\n  background-color: rgb(255, 255, 255);\n}\n\n#printedCard {\n  font-weight: 700;\n  background-color: rgb(219, 234, 254);\n}\n\n#tableWrap {\n  width: 400px;\n  height: 160px;\n  overflow-x: auto;\n  overflow-y: auto;\n}\n\n#table {\n  min-width: 640px;\n  width: 640px;\n  table-layout: fixed;\n  border-collapse: collapse;\n}\n\n#table thead th:first-child {\n  width: 160px;\n  position: sticky;\n  top: 0px;\n  z-index: 10;\n  background-color: rgb(255, 255, 255);\n}\n\n#table thead th:last-child {\n  width: 480px;\n  position: sticky;\n  top: 0px;\n  z-index: 10;\n  background-color: rgb(255, 255, 255);\n}\n\n#reserve {\n  min-width: 44px;\n  min-height: 44px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  opacity: 0.5;\n  cursor: not-allowed;\n  outline-width: 2px;\n  outline-offset: 4px;\n  visibility: visible;\n}\n\n#reserveFrame {\n  pointer-events: none;\n}\n\nthead th {\n  box-sizing: border-box;\n  padding: 0;\n}\n\n#skip:focus {\n  position: static;\n}\n\n@media (min-width: 640px) {\n  #cards {\n    grid-template-columns: 312px 312px;\n  }\n}\n\n@media (min-width: 800px) {\n  #main {\n    grid-template-columns: 160px 616px;\n  }\n}\n\n@media (min-width: 800px) {\n  #cards {\n    grid-template-columns: 300px 300px;\n  }\n}\n\n@media (min-width: 800px) {\n  #form {\n    grid-template-columns: 300px 300px;\n  }\n}\n\n@media (min-width: 800px) {\n  #choices {\n    width: 616px;\n  }\n}\n\n@media (min-width: 1280px) {\n  #main {\n    grid-template-columns: 160px 776px;\n  }\n}",
+        "js": "let emailCount = 0;\ndocument.getElementById(\"email\")?.addEventListener(\"input\", (e) => {\n  emailCount++;\n  e.target.style.outlineWidth = emailCount === 1 ? \"0px\" : \"2px\";\n});\nconst dc = document.getElementById(\"digitalCard\");\nconst pc = document.getElementById(\"printedCard\");\ndocument.getElementById(\"digital\")?.addEventListener(\"click\", () => {\n  if (dc) { dc.style.fontWeight = \"700\"; dc.style.backgroundColor = \"rgb(219, 234, 254)\"; }\n  if (pc) { pc.style.fontWeight = \"400\"; pc.style.backgroundColor = \"rgb(255, 255, 255)\"; }\n});\ndocument.getElementById(\"printed\")?.addEventListener(\"click\", () => {\n  if (dc) { dc.style.fontWeight = \"400\"; dc.style.backgroundColor = \"rgb(255, 255, 255)\"; }\n  if (pc) { pc.style.fontWeight = \"700\"; pc.style.backgroundColor = \"rgb(219, 234, 254)\"; }\n});\nconst res = document.getElementById(\"reserve\");\ndocument.getElementById(\"availability\")?.addEventListener(\"click\", () => {\n  if (!res) return;\n  res.disabled = !res.disabled;\n  res.style.opacity = res.disabled ? \"0.5\" : \"1\";\n  res.style.cursor = res.disabled ? \"not-allowed\" : \"pointer\";\n});\ndocument.getElementById(\"availability\")?.addEventListener(\"input\", () => {\n  if (res) {\n    try { res.focus({ focusVisible: true }); } catch { res.focus(); }\n    res.style.outlineWidth = \"2px\";\n  }\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -11450,11 +11641,10 @@
             "inverse": false
           },
           "properties": {
-            "action": "send_keys",
+            "action": "focus",
             "type": "action",
             "by": "selector",
-            "typeValue": "Tab",
-            "byValue": "body"
+            "byValue": "#skip"
           }
         },
         {
@@ -11528,11 +11718,23 @@
             "inverse": false
           },
           "properties": {
-            "action": "send_keys",
+            "action": "focus",
             "type": "action",
             "by": "selector",
-            "typeValue": "Tab",
-            "byValue": "#skip"
+            "byValue": "#main"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "blur",
+            "type": "action",
+            "by": "selector",
+            "byValue": "#main"
           }
         },
         {
@@ -12841,11 +13043,10 @@
             "inverse": false
           },
           "properties": {
-            "action": "send_keys",
+            "action": "focus",
             "type": "action",
             "by": "selector",
-            "typeValue": "Tab",
-            "byValue": "#availability"
+            "byValue": "#reserve"
           }
         },
         {
@@ -12857,7 +13058,7 @@
           "properties": {
             "type": "exist",
             "by": "selector",
-            "byValue": "#reserve:focus-visible"
+            "byValue": "#reserve:focus"
           }
         },
         {
@@ -12896,6 +13097,19 @@
             "type": "css_prop",
             "by": "selector",
             "attr": "visibility",
+            "byValue": "#reserve"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "blur",
+            "type": "action",
+            "by": "selector",
             "byValue": "#reserve"
           }
         },

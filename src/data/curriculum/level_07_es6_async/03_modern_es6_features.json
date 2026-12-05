@@ -44,7 +44,9 @@
             "value": "Alex 25",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "(() => { const _l = []; const _o = console.log; console.log = (...a) => _l.push(a.join(\" \")); getInfo(); console.log = _o; return _l.join(\"\\n\"); })()"
+          }
         }
       ],
       "questions": []
@@ -69,27 +71,33 @@
       "tests": [
         {
           "expected": {
-            "type": "float",
-            "value": null,
+            "type": "string",
+            "value": "0.00",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "toCelsius(32)"
+          }
         },
         {
           "expected": {
-            "type": "float",
-            "value": null,
+            "type": "string",
+            "value": "100.00",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "toCelsius(212)"
+          }
         },
         {
           "expected": {
-            "type": "float",
-            "value": null,
+            "type": "string",
+            "value": "37.00",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "toCelsius(98.6)"
+          }
         }
       ],
       "questions": []
@@ -118,7 +126,9 @@
             "value": "{ name: \"Shubham\", rank: 123 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "combineObjects({ name: \"Shubham\" }, { rank: 123 })"
+          }
         },
         {
           "expected": {
@@ -126,7 +136,9 @@
             "value": "{ color: \"red\", price: 300, isSold: true }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "combineObjects({ color: \"red\" }, { price: 300, isSold: true })"
+          }
         },
         {
           "expected": {
@@ -134,7 +146,9 @@
             "value": "{ hobbies: [ \"running\", \"reading\" ], age: 25 }\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "combineObjects({ hobbies: [\"running\", \"reading\"] }, { age: 25 })"
+          }
         }
       ],
       "questions": []
@@ -163,7 +177,9 @@
             "value": "C,o,d,d,y,.,T,e,c,h",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "getCharArray(\"Coddy.Tech\")"
+          }
         },
         {
           "expected": {
@@ -171,7 +187,9 @@
             "value": "I, ,a,m, ,l,e,a,r,n,i,n,g, ,J,a,v,a,s,c,r,i,p,t",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "getCharArray(\"I am learning Javascript\")"
+          }
         },
         {
           "expected": {
@@ -179,7 +197,9 @@
             "value": "J,S, ,i,s, ,e,a,s,y,!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "getCharArray(\"JS is easy!\")"
+          }
         }
       ],
       "questions": []
@@ -208,7 +228,9 @@
             "value": "Bob\n17\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "(() => { const p = new Person(\"Bob\", 17); return p.name + \"\\n\" + p.age; })()"
+          }
         },
         {
           "expected": {
@@ -216,7 +238,9 @@
             "value": "Person name: Jake, age: 25",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "(() => { const _l = []; const _o = console.log; console.log = (...a) => _l.push(a.join(\" \")); const p = new Person(\"Jake\", 25); p.print(); console.log = _o; return _l.join(\"\\n\"); })()"
+          }
         },
         {
           "expected": {
@@ -224,7 +248,9 @@
             "value": "17\n42\nPerson name: Luis the 2nd, age: 42",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "(() => { const _l = []; const _o = console.log; console.log = (...a) => _l.push(a.join(\" \")); const p = new Person(\"Luis\", 17); _l.push(String(p.age)); p.update(\"Luis the 2nd\", 42); _l.push(String(p.age)); p.print(); console.log = _o; return _l.join(\"\\n\"); })()"
+          }
         }
       ],
       "questions": []
@@ -253,7 +279,9 @@
             "value": "Rejected",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "getPromise(\"Blocked\").catch(e => e)"
+          }
         },
         {
           "expected": {
@@ -261,7 +289,9 @@
             "value": "Alex and friends",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "getPromise(\"Alex and friends\")"
+          }
         },
         {
           "expected": {
@@ -269,7 +299,9 @@
             "value": "Another test",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "getPromise(\"Another test\")"
+          }
         }
       ],
       "questions": []
@@ -299,7 +331,9 @@
             "value": "7",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "sum(foo(3), foo(4))"
+          }
         },
         {
           "expected": {
@@ -307,7 +341,9 @@
             "value": "46",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "sum(foo(20), foo(26))"
+          }
         },
         {
           "expected": {
@@ -315,7 +351,9 @@
             "value": "14",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "sum(foo(6), foo(8))"
+          }
         }
       ],
       "questions": []

@@ -41,7 +41,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>"
+      },
       "tests": [
         {
           "expected": {
@@ -96,7 +98,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>",
+        "css": ".fancyButton {\n  font-size: 18px;\n  padding: 8px 16px;\n  margin: 12px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -141,7 +146,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>",
+        "css": ".fancyButton {\n  font-size: 18px;\n  padding: 8px 16px;\n  margin: 12px;\n  color: #ffffff;\n  background-color: #1e3a8a;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -184,7 +192,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>",
+        "css": ".fancyButton {\n  font-size: 18px;\n  padding: 8px 16px;\n  margin: 12px;\n  color: #ffffff;\n  background-color: #1e3a8a;\n  border-radius: 8px;\n  border: 2px solid #3b82f6;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -227,7 +238,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>",
+        "css": ".fancyButton {\n  font-size: 18px;\n  padding: 8px 16px;\n  margin: 12px;\n  color: #ffffff;\n  background-color: #1e3a8a;\n  border-radius: 8px;\n  border: 2px solid #3b82f6;\n  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -257,7 +271,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>",
+        "css": ".fancyButton {\n  font-size: 18px;\n  padding: 8px 16px;\n  margin: 12px;\n  color: #ffffff;\n  background-color: #1e3a8a;\n  border-radius: 8px;\n  border: 2px solid #3b82f6;\n  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);\n  transition: opacity 0.3s ease, box-shadow 0.3s ease;\n  opacity: 1;\n}\n.fancyButton:hover {\n  opacity: 0.8;\n  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -292,7 +309,7 @@
             "inverse": false
           },
           "properties": {
-            "action": "click",
+            "action": "hover",
             "by": "class",
             "type": "action",
             "byValue": "fancyButton",
@@ -342,7 +359,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>",
+        "css": ".fancyButton {\n  font-size: 18px;\n  padding: 8px 16px;\n  margin: 12px;\n  color: #ffffff;\n  background-color: #1e3a8a;\n  border-radius: 8px;\n  border: 2px solid #3b82f6;\n  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);\n  transition: opacity 0.3s ease, box-shadow 0.3s ease;\n  cursor: pointer;\n}\n.fancyButton:hover {\n  opacity: 0.8;\n  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);\n}"
+      },
       "tests": [
         {
           "expected": {

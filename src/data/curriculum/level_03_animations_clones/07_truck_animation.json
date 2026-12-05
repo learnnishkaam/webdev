@@ -69,7 +69,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body></body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -135,7 +137,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\"></div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -177,7 +181,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n  </div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -244,7 +250,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n  </div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -336,7 +344,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -428,7 +438,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -496,7 +509,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 600px;\n  box-sizing: border-box;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -577,7 +593,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background: rgb(0, 150, 136) none repeat scroll 0% 0% / auto padding-box border-box;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -645,7 +664,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px 100px;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -778,7 +800,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -911,7 +936,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1044,7 +1072,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}\n.tree {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree-animation 3s 0.000s linear infinite;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1151,7 +1182,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}\n.tree {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree-animation 3s 0.000s linear infinite;\n}\n.rock {\n  margin-top: -17%;\n  height: 2%;\n  width: 2%;\n  bottom: -2px;\n  border-radius: 20px;\n  position: absolute;\n  background: #ddd;\n  animation: rock-animation 3s -0.530s linear infinite;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1284,7 +1318,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}\n.tree {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree-animation 3s 0.000s linear infinite;\n}\n.rock {\n  margin-top: -17%;\n  height: 2%;\n  width: 2%;\n  bottom: -2px;\n  border-radius: 20px;\n  position: absolute;\n  background: #ddd;\n  animation: rock-animation 3s -0.530s linear infinite;\n}\n.truck {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: #eee;\n  animation: truck-animation 3s 0.080s ease infinite;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1417,7 +1454,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}\n.tree {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree-animation 3s 0.000s linear infinite;\n}\n.rock {\n  margin-top: -17%;\n  height: 2%;\n  width: 2%;\n  bottom: -2px;\n  border-radius: 20px;\n  position: absolute;\n  background: #ddd;\n  animation: rock-animation 3s -0.530s linear infinite;\n}\n.truck {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: #eee;\n  animation: truck-animation 3s 0.080s ease infinite;\n}\n.truck {\n  background: url(/assets/truck/truck.svg) no-repeat;\n  background-size: contain;\n  height: 60px;\n}\n.truck:before {\n  content: \" \";\n  position: absolute;\n  width: 25px;\n  box-shadow: -30px 28px 0 1.5px #fff, -35px 18px 0 1.5px #fff;\n  animation: wind-animation 1.5s 0.000s ease infinite;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1485,7 +1525,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}\n.tree {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree-animation 3s 0.000s linear infinite;\n}\n.rock {\n  margin-top: -17%;\n  height: 2%;\n  width: 2%;\n  bottom: -2px;\n  border-radius: 20px;\n  position: absolute;\n  background: #ddd;\n  animation: rock-animation 3s -0.530s linear infinite;\n}\n.truck {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: #eee;\n  animation: truck-animation 3s 0.080s ease infinite;\n}\n.truck {\n  background: url(/assets/truck/truck.svg) no-repeat;\n  background-size: contain;\n  height: 60px;\n}\n.truck:before {\n  content: \" \";\n  position: absolute;\n  width: 25px;\n  box-shadow: -30px 28px 0 1.5px #fff, -35px 18px 0 1.5px #fff;\n  animation: wind-animation 1.5s 0.000s ease infinite;\n}\n.wheels {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: url(/assets/truck/wheels.svg) no-repeat;\n  height: 15px;\n  margin-bottom: 0px;\n  animation: truck-animation 3s 0.001s ease infinite;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1631,7 +1674,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}\n.tree {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree-animation 3s 0.000s linear infinite;\n}\n.rock {\n  margin-top: -17%;\n  height: 2%;\n  width: 2%;\n  bottom: -2px;\n  border-radius: 20px;\n  position: absolute;\n  background: #ddd;\n  animation: rock-animation 3s -0.530s linear infinite;\n}\n.truck {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: #eee;\n  animation: truck-animation 3s 0.080s ease infinite;\n}\n.truck {\n  background: url(/assets/truck/truck.svg) no-repeat;\n  background-size: contain;\n  height: 60px;\n}\n.truck:before {\n  content: \" \";\n  position: absolute;\n  width: 25px;\n  box-shadow: -30px 28px 0 1.5px #fff, -35px 18px 0 1.5px #fff;\n  animation: wind-animation 1.5s 0.000s ease infinite;\n}\n.wheels {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: url(/assets/truck/wheels.svg) no-repeat;\n  height: 15px;\n  margin-bottom: 0px;\n  animation: truck-animation 3s 0.001s ease infinite;\n}\n.tree:nth-child(2) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree2-animation 2s 0.150s linear infinite;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1738,7 +1784,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}\n.tree {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree-animation 3s 0.000s linear infinite;\n}\n.rock {\n  margin-top: -17%;\n  height: 2%;\n  width: 2%;\n  bottom: -2px;\n  border-radius: 20px;\n  position: absolute;\n  background: #ddd;\n  animation: rock-animation 3s -0.530s linear infinite;\n}\n.truck {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: #eee;\n  animation: truck-animation 3s 0.080s ease infinite;\n}\n.truck {\n  background: url(/assets/truck/truck.svg) no-repeat;\n  background-size: contain;\n  height: 60px;\n}\n.truck:before {\n  content: \" \";\n  position: absolute;\n  width: 25px;\n  box-shadow: -30px 28px 0 1.5px #fff, -35px 18px 0 1.5px #fff;\n  animation: wind-animation 1.5s 0.000s ease infinite;\n}\n.wheels {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: url(/assets/truck/wheels.svg) no-repeat;\n  height: 15px;\n  margin-bottom: 0px;\n  animation: truck-animation 3s 0.001s ease infinite;\n}\n.tree:nth-child(2) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree2-animation 2s 0.150s linear infinite;\n}\n.tree:nth-child(3) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree3-animation 8s 0.050s linear infinite;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1848,7 +1897,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}\n.tree {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree-animation 3s 0.000s linear infinite;\n}\n.rock {\n  margin-top: -17%;\n  height: 2%;\n  width: 2%;\n  bottom: -2px;\n  border-radius: 20px;\n  position: absolute;\n  background: #ddd;\n  animation: rock-animation 3s -0.530s linear infinite;\n}\n.truck {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: #eee;\n  animation: truck-animation 3s 0.080s ease infinite;\n}\n.truck {\n  background: url(/assets/truck/truck.svg) no-repeat;\n  background-size: contain;\n  height: 60px;\n}\n.truck:before {\n  content: \" \";\n  position: absolute;\n  width: 25px;\n  box-shadow: -30px 28px 0 1.5px #fff, -35px 18px 0 1.5px #fff;\n  animation: wind-animation 1.5s 0.000s ease infinite;\n}\n.wheels {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: url(/assets/truck/wheels.svg) no-repeat;\n  height: 15px;\n  margin-bottom: 0px;\n  animation: truck-animation 3s 0.001s ease infinite;\n}\n.tree:nth-child(2) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree2-animation 2s 0.150s linear infinite;\n}\n.tree:nth-child(3) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree3-animation 8s 0.050s linear infinite;\n}\n@keyframes mountain-animation {\n  100% {\n    transform: translateX(-2000px) rotate(130deg);\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1879,7 +1931,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}\n.tree {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree-animation 3s 0.000s linear infinite;\n}\n.rock {\n  margin-top: -17%;\n  height: 2%;\n  width: 2%;\n  bottom: -2px;\n  border-radius: 20px;\n  position: absolute;\n  background: #ddd;\n  animation: rock-animation 3s -0.530s linear infinite;\n}\n.truck {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: #eee;\n  animation: truck-animation 3s 0.080s ease infinite;\n}\n.truck {\n  background: url(/assets/truck/truck.svg) no-repeat;\n  background-size: contain;\n  height: 60px;\n}\n.truck:before {\n  content: \" \";\n  position: absolute;\n  width: 25px;\n  box-shadow: -30px 28px 0 1.5px #fff, -35px 18px 0 1.5px #fff;\n  animation: wind-animation 1.5s 0.000s ease infinite;\n}\n.wheels {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: url(/assets/truck/wheels.svg) no-repeat;\n  height: 15px;\n  margin-bottom: 0px;\n  animation: truck-animation 3s 0.001s ease infinite;\n}\n.tree:nth-child(2) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree2-animation 2s 0.150s linear infinite;\n}\n.tree:nth-child(3) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree3-animation 8s 0.050s linear infinite;\n}\n@keyframes mountain-animation {\n  100% {\n    transform: translateX(-2000px) rotate(130deg);\n  }\n}\n@keyframes hills-animation {\n  100% {\n    transform: translateX(-2000px);\n  }\n}\n@keyframes rock-animation {\n  0% {\n    right: -200px;\n  }\n  100% {\n    right: 2000px;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1922,7 +1977,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}\n.tree {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree-animation 3s 0.000s linear infinite;\n}\n.rock {\n  margin-top: -17%;\n  height: 2%;\n  width: 2%;\n  bottom: -2px;\n  border-radius: 20px;\n  position: absolute;\n  background: #ddd;\n  animation: rock-animation 3s -0.530s linear infinite;\n}\n.truck {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: #eee;\n  animation: truck-animation 3s 0.080s ease infinite;\n}\n.truck {\n  background: url(/assets/truck/truck.svg) no-repeat;\n  background-size: contain;\n  height: 60px;\n}\n.truck:before {\n  content: \" \";\n  position: absolute;\n  width: 25px;\n  box-shadow: -30px 28px 0 1.5px #fff, -35px 18px 0 1.5px #fff;\n  animation: wind-animation 1.5s 0.000s ease infinite;\n}\n.wheels {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: url(/assets/truck/wheels.svg) no-repeat;\n  height: 15px;\n  margin-bottom: 0px;\n  animation: truck-animation 3s 0.001s ease infinite;\n}\n.tree:nth-child(2) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree2-animation 2s 0.150s linear infinite;\n}\n.tree:nth-child(3) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree3-animation 8s 0.050s linear infinite;\n}\n@keyframes mountain-animation {\n  100% {\n    transform: translateX(-2000px) rotate(130deg);\n  }\n}\n@keyframes hills-animation {\n  100% {\n    transform: translateX(-2000px);\n  }\n}\n@keyframes rock-animation {\n  0% {\n    right: -200px;\n  }\n  100% {\n    right: 2000px;\n  }\n}\n@keyframes tree-animation {\n  0% {\n    transform: translate(1350px);\n  }\n  100% {\n    transform: translate(-50px);\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1953,7 +2011,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}\n.tree {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree-animation 3s 0.000s linear infinite;\n}\n.rock {\n  margin-top: -17%;\n  height: 2%;\n  width: 2%;\n  bottom: -2px;\n  border-radius: 20px;\n  position: absolute;\n  background: #ddd;\n  animation: rock-animation 3s -0.530s linear infinite;\n}\n.truck {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: #eee;\n  animation: truck-animation 3s 0.080s ease infinite;\n}\n.truck {\n  background: url(/assets/truck/truck.svg) no-repeat;\n  background-size: contain;\n  height: 60px;\n}\n.truck:before {\n  content: \" \";\n  position: absolute;\n  width: 25px;\n  box-shadow: -30px 28px 0 1.5px #fff, -35px 18px 0 1.5px #fff;\n  animation: wind-animation 1.5s 0.000s ease infinite;\n}\n.wheels {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: url(/assets/truck/wheels.svg) no-repeat;\n  height: 15px;\n  margin-bottom: 0px;\n  animation: truck-animation 3s 0.001s ease infinite;\n}\n.tree:nth-child(2) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree2-animation 2s 0.150s linear infinite;\n}\n.tree:nth-child(3) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree3-animation 8s 0.050s linear infinite;\n}\n@keyframes mountain-animation {\n  100% {\n    transform: translateX(-2000px) rotate(130deg);\n  }\n}\n@keyframes hills-animation {\n  100% {\n    transform: translateX(-2000px);\n  }\n}\n@keyframes rock-animation {\n  0% {\n    right: -200px;\n  }\n  100% {\n    right: 2000px;\n  }\n}\n@keyframes tree-animation {\n  0% {\n    transform: translate(1350px);\n  }\n  100% {\n    transform: translate(-50px);\n  }\n}\n@keyframes truck-animation {\n  0% {\n  }\n  6% {\n    transform: translateY(0px);\n  }\n  7% {\n    transform: translateY(-6px);\n  }\n  9% {\n    transform: translateY(0px);\n  }\n  10% {\n    transform: translateY(-1px);\n  }\n  11% {\n    transform: translateY(0px);\n  }\n  100% {\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1984,7 +2045,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}\n.tree {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree-animation 3s 0.000s linear infinite;\n}\n.rock {\n  margin-top: -17%;\n  height: 2%;\n  width: 2%;\n  bottom: -2px;\n  border-radius: 20px;\n  position: absolute;\n  background: #ddd;\n  animation: rock-animation 3s -0.530s linear infinite;\n}\n.truck {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: #eee;\n  animation: truck-animation 3s 0.080s ease infinite;\n}\n.truck {\n  background: url(/assets/truck/truck.svg) no-repeat;\n  background-size: contain;\n  height: 60px;\n}\n.truck:before {\n  content: \" \";\n  position: absolute;\n  width: 25px;\n  box-shadow: -30px 28px 0 1.5px #fff, -35px 18px 0 1.5px #fff;\n  animation: wind-animation 1.5s 0.000s ease infinite;\n}\n.wheels {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: url(/assets/truck/wheels.svg) no-repeat;\n  height: 15px;\n  margin-bottom: 0px;\n  animation: truck-animation 3s 0.001s ease infinite;\n}\n.tree:nth-child(2) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree2-animation 2s 0.150s linear infinite;\n}\n.tree:nth-child(3) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree3-animation 8s 0.050s linear infinite;\n}\n@keyframes mountain-animation {\n  100% {\n    transform: translateX(-2000px) rotate(130deg);\n  }\n}\n@keyframes hills-animation {\n  100% {\n    transform: translateX(-2000px);\n  }\n}\n@keyframes rock-animation {\n  0% {\n    right: -200px;\n  }\n  100% {\n    right: 2000px;\n  }\n}\n@keyframes tree-animation {\n  0% {\n    transform: translate(1350px);\n  }\n  100% {\n    transform: translate(-50px);\n  }\n}\n@keyframes truck-animation {\n  0% {\n  }\n  6% {\n    transform: translateY(0px);\n  }\n  7% {\n    transform: translateY(-6px);\n  }\n  9% {\n    transform: translateY(0px);\n  }\n  10% {\n    transform: translateY(-1px);\n  }\n  11% {\n    transform: translateY(0px);\n  }\n  100% {\n  }\n}\n@keyframes wind-animation {\n  50% {\n    transform: translateY(3px);\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2015,7 +2079,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Speedy Truck Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loop-wrapper\">\n    <div class=\"mountain\"></div>\n    <div class=\"hill\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"tree\"></div>\n    <div class=\"truck\"></div>\n    <div class=\"wheels\"></div>\n    <div class=\"rock\"></div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #009688;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loop-wrapper {\n  margin: 0px auto;\n  position: relative;\n  display: block;\n  width: 600px;\n  height: 250px;\n  overflow: hidden;\n  border-bottom: 3px solid #fff;\n  color: #fff;\n}\n.mountain {\n  position: absolute;\n  right: -900px;\n  bottom: -20px;\n  width: 2px;\n  height: 2px;\n  box-shadow: 0 0 0 50px #4DB6AC, 60px 50px 0 70px #4DB6AC, 90px 90px 0 50px #4DB6AC, 250px 250px 0 50px #4DB6AC, 290px 320px 0 50px #4DB6AC, 320px 400px 0 50px #4DB6AC;\n  transform: rotate(130deg);\n  animation: mountain-animation 20s linear infinite;\n}\n.hill {\n  position: absolute;\n  right: -900px;\n  bottom: -50px;\n  width: 400px;\n  height: 20px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 50px #4DB6AC, -20px 0 0 20px #4DB6AC, -90px 0 0 50px #4DB6AC, 250px 0 0 50px #4DB6AC, 290px 0 0 50px #4DB6AC, 620px 0 0 50px #4DB6AC;\n  animation: hills-animation 4s 2s linear infinite;\n}\n.tree {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree-animation 3s 0.000s linear infinite;\n}\n.rock {\n  margin-top: -17%;\n  height: 2%;\n  width: 2%;\n  bottom: -2px;\n  border-radius: 20px;\n  position: absolute;\n  background: #ddd;\n  animation: rock-animation 3s -0.530s linear infinite;\n}\n.truck {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: #eee;\n  animation: truck-animation 3s 0.080s ease infinite;\n}\n.truck {\n  background: url(/assets/truck/truck.svg) no-repeat;\n  background-size: contain;\n  height: 60px;\n}\n.truck:before {\n  content: \" \";\n  position: absolute;\n  width: 25px;\n  box-shadow: -30px 28px 0 1.5px #fff, -35px 18px 0 1.5px #fff;\n  animation: wind-animation 1.5s 0.000s ease infinite;\n}\n.wheels {\n  transition: all ease;\n  width: 85px;\n  margin-right: 90px;\n  bottom: 0px;\n  right: 50%;\n  position: absolute;\n  background: url(/assets/truck/wheels.svg) no-repeat;\n  height: 15px;\n  margin-bottom: 0px;\n  animation: truck-animation 3s 0.001s ease infinite;\n}\n.tree:nth-child(2) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree2-animation 2s 0.150s linear infinite;\n}\n.tree:nth-child(3) {\n  position: absolute;\n  height: 100px;\n  width: 35px;\n  bottom: 0px;\n  background: url(/assets/truck/tree.svg) no-repeat;\n  animation: tree3-animation 8s 0.050s linear infinite;\n}\n@keyframes mountain-animation {\n  100% {\n    transform: translateX(-2000px) rotate(130deg);\n  }\n}\n@keyframes hills-animation {\n  100% {\n    transform: translateX(-2000px);\n  }\n}\n@keyframes rock-animation {\n  0% {\n    right: -200px;\n  }\n  100% {\n    right: 2000px;\n  }\n}\n@keyframes tree-animation {\n  0% {\n    transform: translate(1350px);\n  }\n  100% {\n    transform: translate(-50px);\n  }\n}\n@keyframes truck-animation {\n  0% {\n  }\n  6% {\n    transform: translateY(0px);\n  }\n  7% {\n    transform: translateY(-6px);\n  }\n  9% {\n    transform: translateY(0px);\n  }\n  10% {\n    transform: translateY(-1px);\n  }\n  11% {\n    transform: translateY(0px);\n  }\n  100% {\n  }\n}\n@keyframes wind-animation {\n  50% {\n    transform: translateY(3px);\n  }\n}\n@keyframes tree2-animation {\n  0% {\n    transform: translate(650px);\n  }\n  100% {\n    transform: translate(-50px);\n  }\n}\n@keyframes tree3-animation {\n  0% {\n    transform: translate(2750px);\n  }\n  100% {\n    transform: translate(-50px);\n  }\n}"
+      },
       "tests": [
         {
           "expected": {

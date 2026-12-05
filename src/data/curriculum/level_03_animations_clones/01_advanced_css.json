@@ -537,7 +537,7 @@
           "properties": {
             "by": "tag",
             "byValue": "input",
-            "action": "mouse_down",
+            "action": "focus",
             "type": "action"
           }
         },
@@ -551,7 +551,7 @@
             "attr": "border-color",
             "by": "tag",
             "byValue": "input",
-            "action": "mouse_down",
+            "action": "focus",
             "type": "css_prop"
           }
         },
@@ -565,7 +565,7 @@
             "attr": "background-color",
             "by": "tag",
             "byValue": "input",
-            "action": "mouse_down",
+            "action": "focus",
             "type": "css_prop"
           }
         }
@@ -585,7 +585,7 @@
         "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Active Pseudo-class</title>\n    <style>\n        /* Write your CSS here */\n        \n    </style>\n</head>\n<body>\n    <a href=\"#\" class=\"special-link\">Interactive Link</a>\n</body>\n</html>"
       },
       "solutionCodes": {
-        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Active Pseudo-class Challenge</title>\n    <style>\n        /* Write your CSS here */\n        .special-link:active {\n            color: #e74c3c;\n            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);\n        }\n    </style>\n</head>\n<body>\n    <a href=\"#\" class=\"special-link\">Interactive Link</a>\n</body>\n</html>"
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Active Pseudo-class Challenge</title>\n    <style>\n        /* Write your CSS here */\n        .special-link:active {\n            color: #e74c3c;\n            text-shadow: rgba(0, 0, 0, 0.3) 1px 1px 2px;\n        }\n    </style>\n</head>\n<body>\n    <a href=\"#\" class=\"special-link\">Interactive Link</a>\n</body>\n</html>"
       },
       "tests": [
         {
@@ -597,7 +597,7 @@
           "properties": {
             "by": "class",
             "byValue": "special-link",
-            "action": "mouse_down",
+            "action": "active",
             "type": "action"
           }
         },
@@ -611,7 +611,7 @@
             "attr": "color",
             "by": "class",
             "byValue": "special-link",
-            "action": "mouse_down",
+            "action": "active",
             "type": "css_prop"
           }
         },
@@ -625,7 +625,7 @@
             "attr": "text-shadow",
             "by": "class",
             "byValue": "special-link",
-            "action": "mouse_down",
+            "action": "active",
             "type": "css_prop"
           }
         }
@@ -698,7 +698,7 @@
           "properties": {
             "by": "tag",
             "byValue": "input",
-            "action": "mouse_down",
+            "action": "focus",
             "type": "action"
           }
         },
@@ -712,7 +712,7 @@
             "attr": "background-color",
             "by": "tag",
             "byValue": "input",
-            "action": "mouse_down",
+            "action": "focus",
             "type": "css_prop"
           }
         },
@@ -726,7 +726,7 @@
             "attr": "border-color",
             "by": "tag",
             "byValue": "input",
-            "action": "mouse_down",
+            "action": "focus",
             "type": "css_prop"
           }
         }
@@ -1081,7 +1081,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<nav>\n  <ul>\n    <li>Home</li>\n    <li>About</li>\n    <li class=\"has-submenu\">Games\n      <ul class=\"submenu\">\n        <li>Board Games</li>\n        <li>Card Games</li>\n        <li>Video Games</li>\n      </ul>\n    </li>\n    <li>Contact</li>\n  </ul>\n</nav>"
+      },
       "tests": [
         {
           "expected": {
@@ -1146,7 +1148,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<nav>\n  <ul>\n    <li>Home</li>\n    <li>About</li>\n    <li class=\"has-submenu\">Games\n      <ul class=\"submenu\">\n        <li>Board Games</li>\n        <li>Card Games</li>\n        <li>Video Games</li>\n      </ul>\n    </li>\n    <li>Contact</li>\n  </ul>\n</nav>",
+        "css": ".has-submenu {\n  position: relative;\n}\n.submenu {\n  display: none;\n  position: absolute;\n  background-color: #ffffff;\n  list-style: none;\n  width: 165px;\n  padding: 0;\n  margin: 0;\n}\n.submenu li {\n  padding: 10px;\n}\n.has-submenu:hover .submenu {\n  display: block;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1242,7 +1247,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<nav>\n  <ul>\n    <li>Home</li>\n    <li>About</li>\n    <li class=\"has-submenu\">Games\n      <ul class=\"submenu\">\n        <li>Board Games</li>\n        <li>Card Games</li>\n        <li>Video Games</li>\n      </ul>\n    </li>\n    <li>Contact</li>\n  </ul>\n</nav>\n<section class=\"info-section\">\n  <div><h2>Info</h2></div>\n  <div>\n    <p class=\"intro\">Welcome to our info section.</p>\n    <p>Second paragraph with extra details.</p>\n    <p>Third paragraph with more information.</p>\n  </div>\n</section>",
+        "css": ".info-section p:first-child {\n  font-size: 20px;\n  font-weight: bold;\n}\n.intro ~ p {\n  padding: 12px;\n}\nnav ul li:nth-child(odd) {\n  color: #2c3e50;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1350,7 +1358,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<form>\n  <input type=\"text\" placeholder=\"Search...\" />\n  <button type=\"submit\" class=\"cta-button\">Search</button>\n</form>",
+        "css": "input {\n  border: 2px solid rgb(204, 204, 204);\n  padding: 8px;\n}\ninput:focus {\n  border-color: rgb(52, 152, 219);\n  outline: none;\n}\n.cta-button {\n  background-color: rgb(255, 153, 0);\n  color: #ffffff;\n  padding: 8px 16px;\n  border: none;\n  cursor: pointer;\n}\n.cta-button:hover {\n  background-color: rgb(230, 126, 34);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1361,7 +1372,7 @@
           "properties": {
             "by": "tag",
             "byValue": "input",
-            "action": "mouse_down",
+            "action": "focus",
             "type": "action"
           }
         },
@@ -1375,7 +1386,7 @@
             "attr": "border-color",
             "by": "tag",
             "byValue": "input",
-            "action": "mouse_down",
+            "action": "focus",
             "type": "css_prop"
           }
         },
@@ -1389,7 +1400,7 @@
             "attr": "outline-style",
             "by": "tag",
             "byValue": "input",
-            "action": "mouse_down",
+            "action": "focus",
             "type": "css_prop"
           }
         },
@@ -1637,7 +1648,8 @@
             "attr": "transform",
             "by": "class",
             "byValue": "img4",
-            "type": "css_prop"
+            "type": "css_prop",
+            "action": "unhover"
           }
         },
         {
@@ -1869,7 +1881,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<header class=\"hero\">\n  <div>\n    <h1>Explore Hobbies</h1>\n    <p>Discover creative activities and new passions.</p>\n    <a href=\"#\" class=\"btn\">Get Started</a>\n  </div>\n</header>\n<section class=\"features\">\n  <h2 class=\"section-title\">Popular Hobbies</h2>\n  <div class=\"cards\">\n    <div class=\"feature\">\n      <div class=\"icon\">🎨</div>\n      <h3>Painting</h3>\n      <p>Express your creativity with colors.</p>\n    </div>\n    <div class=\"feature\">\n      <div class=\"icon\">🎸</div>\n      <h3>Music</h3>\n      <p>Learn to play your favorite songs.</p>\n    </div>\n  </div>\n</section>",
+        "css": "body {\n  margin: 0px;\n  background-color: #f4f4f9;\n}\n.hero {\n  background-color: rgb(30, 207, 104);\n  padding: 50px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  text-align: center;\n  color: #ffffff;\n}\n.hero h1 {\n  font-size: 2.5rem;\n  margin-bottom: 10px;\n}\n.hero p {\n  font-size: 1.2rem;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1979,7 +1994,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<header class=\"hero\">\n  <div>\n    <h1>Explore Hobbies</h1>\n    <p>Discover creative activities and new passions.</p>\n    <a href=\"#\" class=\"btn\">Get Started</a>\n  </div>\n</header>\n<section class=\"features\">\n  <h2 class=\"section-title\">Popular Hobbies</h2>\n  <div class=\"cards\">\n    <div class=\"feature\">\n      <div class=\"icon\">🎨</div>\n      <h3>Painting</h3>\n      <p>Express your creativity with colors.</p>\n    </div>\n    <div class=\"feature\">\n      <div class=\"icon\">🎸</div>\n      <h3>Music</h3>\n      <p>Learn to play your favorite songs.</p>\n    </div>\n  </div>\n</section>",
+        "css": ".hero p {\n  margin-bottom: 16px;\n}\n.btn {\n  display: inline-block;\n  background-color: #ff9933;\n  color: #ffffff;\n  padding: 12px 24px;\n  text-decoration: none;\n  border-radius: 6px;\n  transition: background-color 0.3s ease;\n}\n.btn:hover {\n  background-color: #e67e22;\n}\n.btn:active {\n  background-color: #d35400;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2091,7 +2109,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<header class=\"hero\">\n  <div>\n    <h1>Explore Hobbies</h1>\n    <p>Discover creative activities and new passions.</p>\n    <a href=\"#\" class=\"btn\">Get Started</a>\n  </div>\n</header>\n<section class=\"features\">\n  <h2 class=\"section-title\">Popular Hobbies</h2>\n  <div class=\"cards\">\n    <div class=\"feature\">\n      <div class=\"icon\">🎨</div>\n      <h3>Painting</h3>\n      <p>Express your creativity with colors.</p>\n    </div>\n    <div class=\"feature\">\n      <div class=\"icon\">🎸</div>\n      <h3>Music</h3>\n      <p>Learn to play your favorite songs.</p>\n    </div>\n  </div>\n</section>",
+        "css": ".features {\n  padding: 24px 16px;\n  text-align: center;\n}\n.section-title {\n  font-size: 2rem;\n  color: #333333;\n  margin-bottom: 30px;\n}\n.cards {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: 20px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2175,7 +2196,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<header class=\"hero\">\n  <div>\n    <h1>Explore Hobbies</h1>\n    <p>Discover creative activities and new passions.</p>\n    <a href=\"#\" class=\"btn\">Get Started</a>\n  </div>\n</header>\n<section class=\"features\">\n  <h2 class=\"section-title\">Popular Hobbies</h2>\n  <div class=\"cards\">\n    <div class=\"feature\">\n      <div class=\"icon\">🎨</div>\n      <h3>Painting</h3>\n      <p>Express your creativity with colors.</p>\n    </div>\n    <div class=\"feature\">\n      <div class=\"icon\">🎸</div>\n      <h3>Music</h3>\n      <p>Learn to play your favorite songs.</p>\n    </div>\n  </div>\n</section>",
+        "css": ".feature {\n  background-color: #ffffff;\n  padding: 16px;\n  border-radius: 8px;\n  border: 1px solid #dddddd;\n  width: 250px;\n}\n.feature .icon {\n  font-size: 2.5rem;\n  margin-bottom: 10px;\n}\n.feature h3 {\n  color: #2c3e50;\n  margin-bottom: 10px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2244,7 +2268,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<header class=\"hero\">\n  <div>\n    <h1>Explore Hobbies</h1>\n    <p>Discover creative activities and new passions.</p>\n    <a href=\"#\" class=\"btn\">Get Started</a>\n  </div>\n</header>\n<section class=\"features\">\n  <h2 class=\"section-title\">Popular Hobbies</h2>\n  <div class=\"cards\">\n    <div class=\"feature\">\n      <div class=\"icon\">🎨</div>\n      <h3>Painting</h3>\n      <p>Express your creativity with colors.</p>\n    </div>\n    <div class=\"feature\">\n      <div class=\"icon\">🎸</div>\n      <h3>Music</h3>\n      <p>Learn to play your favorite songs.</p>\n    </div>\n  </div>\n</section>",
+        "css": ".feature {\n  background-color: #ffffff;\n  padding: 20px;\n  border-radius: 10px;\n  border: 1px solid #dddddd;\n  width: 250px;\n  transition: transform 0.3s ease, box-shadow 0.3s ease;\n}\n.feature:hover {\n  transform: translateY(-5px);\n  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2506,7 +2533,7 @@
         "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body{\n        margin: 0;\n        padding: 0;\n    }\n    img{\n        width: 100%;\n    }\n    .header{\n        text-align: center;\n        padding: 10px;\n        background-color: #afe1e3; \n    }\n    /* Add you CSS code here */\n\n  </style>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"header\">My Gallery</div>\n    <div class=\"img1\"><img src=\"/media/animals/zebra.svg\"></div>\n    <div class=\"img2\"><img src=\"/media/animals/zebra.svg\"></div>\n    <div class=\"img3\"><img src=\"/media/animals/zebra.svg\"></div>\n</div>\n</body>\n</html>\n"
       },
       "solutionCodes": {
-        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body{\n        margin: 0;\n        padding: 0;\n    }\n    img{\n        width: 100%;\n    }\n    .header{\n        text-align: center;\n        padding: 10px;\n        background-color: #afe1e3; \n    }\n    .container{\n        display: grid;\n        gap: 10px;\n        grid-template-columns: 1fr 1fr 1fr;\n        grid-template-rows: auto auto;\n        grid-template-areas:  \"header header header\"  \"img1 img2 img3\";\n    }\n    .header { grid-area: header; }\n    .img1 { grid-area: img1; }\n    .img2 { grid-area: img2; }\n    .img3 { grid-area: img3; }\n  </style>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"header\">My Gallery</div>\n    <div class=\"img1\"><img src=\"/media/animals/zebra.svg\"></div>\n    <div class=\"img2\"><img src=\"/media/animals/zebra.svg\"></div>\n    <div class=\"img3\"><img src=\"/media/animals/zebra.svg\"></div>\n</div>\n</body>\n</html>\n"
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body{\n        margin: 0;\n        padding: 0;\n    }\n    img{\n        width: 100%;\n    }\n    .header{\n        text-align: center;\n        padding: 10px;\n        background-color: #afe1e3; \n    }\n    .container{\n        display: grid;\n        gap: 12px;\n        grid-template-columns: 1fr 1fr 1fr;\n        grid-template-rows: auto auto;\n        grid-template-areas:  \"header header header\"  \"img1 img2 img3\";\n    }\n    .header { grid-area: header; }\n    .img1 { grid-area: img1; }\n    .img2 { grid-area: img2; }\n    .img3 { grid-area: img3; }\n  </style>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"header\">My Gallery</div>\n    <div class=\"img1\"><img src=\"/media/animals/zebra.svg\"></div>\n    <div class=\"img2\"><img src=\"/media/animals/zebra.svg\"></div>\n    <div class=\"img3\"><img src=\"/media/animals/zebra.svg\"></div>\n</div>\n</body>\n</html>\n"
       },
       "tests": [
         {
@@ -2525,7 +2552,7 @@
         {
           "expected": {
             "type": "string",
-            "value": "px",
+            "value": "0px",
             "inverse": true
           },
           "properties": {
@@ -2617,7 +2644,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <header class=\"header\"><h1>My Website</h1></header>\n  <section class=\"hero\"><h2>Welcome</h2><p>Main hero content</p></section>\n  <section class=\"featured\"><h2>Featured</h2><p>Highlighted content</p></section>\n  <footer class=\"footer\"><p>&copy; 2025 My Website</p></footer>\n</div>",
+        "css": ".container {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  grid-template-rows: auto 1fr auto;\n  grid-template-areas:\n    \"header header header\"\n    \"hero featured featured\"\n    \"footer footer footer\";\n  gap: 20px;\n  padding: 20px;\n}\n.header {\n  grid-area: header;\n}\n.hero {\n  grid-area: hero;\n}\n.featured {\n  grid-area: featured;\n}\n.footer {\n  grid-area: footer;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2738,7 +2768,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <header class=\"header\"><h1>My Website</h1></header>\n  <section class=\"hero\"><h2>Welcome</h2><p>Main hero content</p></section>\n  <section class=\"featured\"><h2>Featured</h2><p>Highlighted content</p></section>\n  <footer class=\"footer\"><p>&copy; 2025 My Website</p></footer>\n</div>",
+        "css": ".header {\n  background-color: #2c3e50;\n  color: #ffffff;\n  text-align: center;\n  padding: 16px;\n  border-radius: 8px;\n  margin-bottom: 12px;\n}\n.header h1 {\n  font-size: 2rem;\n  margin: 0;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2807,7 +2840,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <header class=\"header\"><h1>My Website</h1></header>\n  <section class=\"hero\"><h2>Welcome</h2><p>Main hero content</p></section>\n  <section class=\"featured\"><h2>Featured</h2><p>Highlighted content</p></section>\n  <footer class=\"footer\"><p>&copy; 2025 My Website</p></footer>\n</div>",
+        "css": ".hero {\n  background-color: #ffffff;\n  padding: 24px;\n  border-radius: 8px;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);\n}\n.featured {\n  background-color: #34495e;\n  color: #ffffff;\n  padding: 16px;\n  border-radius: 6px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2889,7 +2925,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <header class=\"header\"><h1>My Website</h1></header>\n  <section class=\"hero\"><h2>Welcome</h2><p>Main hero content</p></section>\n  <section class=\"featured\"><h2>Featured</h2><p>Highlighted content</p></section>\n  <footer class=\"footer\"><p>&copy; 2025 My Website</p></footer>\n</div>",
+        "css": ".footer {\n  background-color: #2c3e50;\n  color: #ffffff;\n  text-align: center;\n  padding: 12px;\n  border-radius: 8px;\n  font-size: 0.9rem;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2972,7 +3011,7 @@
         "html": "<html>\n<head>\n  <title>Highlight Active Menu</title>\n  <style> \n    nav a {\n      padding: 10px;\n      text-decoration: none;\n      color: black;\n    }\n    /* Add your styles here */\n\n  </style>\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#\">About</a>\n    <a href=\"#\" class=\"active\">Blog</a>\n    <a href=\"#\">Contact</a>\n  </nav>\n</body>\n</html>\n"
       },
       "solutionCodes": {
-        "html": "<html>\n<head>\n  <title>Highlight Active Menu</title>\n  <style> \n  /* Add your styles here */\n    nav a {\n      padding: 10px;\n      text-decoration: none;\n      color: black;\n    }\n    \n    nav a:hover {\n      background-color: #32a852;\n    }\n    \n    nav a:active {\n      color: white;\n    }\n  </style>\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#\">About</a>\n    <a href=\"#\" class=\"active\">Blog</a>\n    <a href=\"#\">Contact</a>\n  </nav>\n</body>\n</html>\n"
+        "html": "<html>\n<head>\n  <title>Highlight Active Menu</title>\n  <style> \n  /* Add your styles here */\n    nav a {\n      padding: 10px;\n      text-decoration: none;\n      color: black;\n    }\n    \n    nav a:hover, .active:hover {\n      background-color: #32a852;\n    }\n    \n    nav a:active {\n      color: white;\n    }\n  </style>\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#\">About</a>\n    <a href=\"#\" class=\"active\">Blog</a>\n    <a href=\"#\">Contact</a>\n  </nav>\n</body>\n</html>\n"
       },
       "tests": [
         {
@@ -3096,7 +3135,7 @@
           "properties": {
             "by": "xpath",
             "byValue": "//nav/a[1]",
-            "action": "mouse_down",
+            "action": "active",
             "type": "action"
           }
         },
@@ -3110,7 +3149,7 @@
             "attr": "color",
             "by": "xpath",
             "byValue": "//nav/a[1]",
-            "action": "mouse_down",
+            "action": "active",
             "type": "css_prop"
           }
         }

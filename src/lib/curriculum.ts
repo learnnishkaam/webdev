@@ -33,6 +33,7 @@ export interface LessonTest {
     attr?: string;
     operator?: string;
     code?: string;
+    stdin?: string;
     regex?: string;
     flags?: string;
     property?: string;

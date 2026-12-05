@@ -50,7 +50,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body></body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -116,7 +118,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\"></div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -158,7 +162,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading</div>\n  </div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -212,7 +218,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -340,7 +348,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\"></div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -382,7 +392,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\"></div>\n    </div>\n  </div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -449,7 +461,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -716,7 +730,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -784,7 +801,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 720px;\n  box-sizing: border-box;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -865,7 +885,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background: rgb(33, 33, 33) none repeat scroll 0% 0% / auto padding-box border-box;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -933,7 +956,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1040,7 +1066,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1121,7 +1150,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1176,7 +1208,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}\n.dot:nth-child(2) {\n  animation-delay: 0.3s;\n}\n.dot:nth-child(3) {\n  animation-delay: 0.6s;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1243,7 +1278,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}\n.dot:nth-child(2) {\n  animation-delay: 0.3s;\n}\n.dot:nth-child(3) {\n  animation-delay: 0.6s;\n}\n.loading-bar-background {\n  height: 30px;\n  width: 200px;\n  margin-left: 80px;\n  padding: 5px;\n  border-radius: 20px;\n  display: flex;\n  align-items: center;\n  box-sizing: border-box;\n  background-color: #212121;\n  box-shadow: #0c0c0c -2px 2px 4px 0px inset;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1402,7 +1440,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}\n.dot:nth-child(2) {\n  animation-delay: 0.3s;\n}\n.dot:nth-child(3) {\n  animation-delay: 0.6s;\n}\n.loading-bar-background {\n  height: 30px;\n  width: 200px;\n  margin-left: 80px;\n  padding: 5px;\n  border-radius: 20px;\n  display: flex;\n  align-items: center;\n  box-sizing: border-box;\n  background-color: #212121;\n  box-shadow: #0c0c0c -2px 2px 4px 0px inset;\n}\n.loading-bar {\n  position: relative;\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  height: 20px;\n  width: 0%;\n  border-radius: 20px;\n  overflow: hidden;\n  background-color: rgb(222, 74, 15);\n  background: linear-gradient(0deg, rgba(222, 74, 15, 1) 0%, rgba(249, 199, 79, 1) 100%);\n  animation: 4s ease-out 0s infinite normal none running loading-animation;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1561,7 +1602,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}\n.dot:nth-child(2) {\n  animation-delay: 0.3s;\n}\n.dot:nth-child(3) {\n  animation-delay: 0.6s;\n}\n.loading-bar-background {\n  height: 30px;\n  width: 200px;\n  margin-left: 80px;\n  padding: 5px;\n  border-radius: 20px;\n  display: flex;\n  align-items: center;\n  box-sizing: border-box;\n  background-color: #212121;\n  box-shadow: #0c0c0c -2px 2px 4px 0px inset;\n}\n.loading-bar {\n  position: relative;\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  height: 20px;\n  width: 0%;\n  border-radius: 20px;\n  overflow: hidden;\n  background-color: rgb(222, 74, 15);\n  background: linear-gradient(0deg, rgba(222, 74, 15, 1) 0%, rgba(249, 199, 79, 1) 100%);\n  animation: 4s ease-out 0s infinite normal none running loading-animation;\n}\n@keyframes loading-animation {\n  0% {\n    width: 0;\n  }\n  80% {\n    width: 100%;\n  }\n  100% {\n    width: 100%;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1590,7 +1634,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}\n.dot:nth-child(2) {\n  animation-delay: 0.3s;\n}\n.dot:nth-child(3) {\n  animation-delay: 0.6s;\n}\n.loading-bar-background {\n  height: 30px;\n  width: 200px;\n  margin-left: 80px;\n  padding: 5px;\n  border-radius: 20px;\n  display: flex;\n  align-items: center;\n  box-sizing: border-box;\n  background-color: #212121;\n  box-shadow: #0c0c0c -2px 2px 4px 0px inset;\n}\n.loading-bar {\n  position: relative;\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  height: 20px;\n  width: 0%;\n  border-radius: 20px;\n  overflow: hidden;\n  background-color: rgb(222, 74, 15);\n  background: linear-gradient(0deg, rgba(222, 74, 15, 1) 0%, rgba(249, 199, 79, 1) 100%);\n  animation: 4s ease-out 0s infinite normal none running loading-animation;\n}\n@keyframes loading-animation {\n  0% {\n    width: 0;\n  }\n  80% {\n    width: 100%;\n  }\n  100% {\n    width: 100%;\n  }\n}\n.white-bars-container {\n  position: absolute;\n  display: flex;\n  align-items: center;\n  gap: 18px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1671,7 +1718,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}\n.dot:nth-child(2) {\n  animation-delay: 0.3s;\n}\n.dot:nth-child(3) {\n  animation-delay: 0.6s;\n}\n.loading-bar-background {\n  height: 30px;\n  width: 200px;\n  margin-left: 80px;\n  padding: 5px;\n  border-radius: 20px;\n  display: flex;\n  align-items: center;\n  box-sizing: border-box;\n  background-color: #212121;\n  box-shadow: #0c0c0c -2px 2px 4px 0px inset;\n}\n.loading-bar {\n  position: relative;\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  height: 20px;\n  width: 0%;\n  border-radius: 20px;\n  overflow: hidden;\n  background-color: rgb(222, 74, 15);\n  background: linear-gradient(0deg, rgba(222, 74, 15, 1) 0%, rgba(249, 199, 79, 1) 100%);\n  animation: 4s ease-out 0s infinite normal none running loading-animation;\n}\n@keyframes loading-animation {\n  0% {\n    width: 0;\n  }\n  80% {\n    width: 100%;\n  }\n  100% {\n    width: 100%;\n  }\n}\n.white-bars-container {\n  position: absolute;\n  display: flex;\n  align-items: center;\n  gap: 18px;\n}\n.white-bar {\n  width: 10px;\n  height: 45px;\n  opacity: 0.5;\n  rotate: 45deg;\n  background-color: rgb(255, 255, 255);\n  background: linear-gradient(-45deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 70%);\n}"
+      },
       "tests": [
         {
           "expected": {

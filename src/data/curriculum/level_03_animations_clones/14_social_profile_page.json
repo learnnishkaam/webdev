@@ -67,7 +67,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -136,7 +139,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\"></div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -203,7 +209,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\">\n    <section id=\"profileInfo\">\n      <div id=\"left\"></div>\n      <div id=\"right\"></div>\n    </section>\n    <section id=\"posts\"></section>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}\n#profileInfo {\n  width: 80%;\n  margin: 1em auto;\n  display: flex;\n  justify-content: center;\n  gap: 2em;\n  flex-wrap: wrap;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -344,7 +353,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\">\n    <section id=\"profileInfo\">\n      <div id=\"left\">\n        <img src=\"/icons/user.svg\" alt=\"Profile\" />\n      </div>\n      <div id=\"right\">\n        <div id=\"userTop\"></div>\n        <div id=\"infoMid\"></div>\n        <div id=\"bioBot\"></div>\n      </div>\n    </section>\n    <section id=\"posts\"></section>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}\n#profileInfo {\n  width: 80%;\n  margin: 1em auto;\n  display: flex;\n  justify-content: center;\n  gap: 2em;\n  flex-wrap: wrap;\n}\n#left {\n  width: 90%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n#left img {\n  width: 30%;\n  border-radius: 50%;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -461,7 +473,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\">\n    <section id=\"profileInfo\">\n      <div id=\"left\">\n        <img src=\"/icons/user.svg\" alt=\"Profile\" />\n        <h2 id=\"username\">learnnishkaam</h2>\n      </div>\n      <div id=\"right\">\n        <div id=\"userTop\">\n          <div class=\"button\" id=\"follow\">Follow</div>\n          <div class=\"button\">Message</div>\n          <div class=\"button\"><img src=\"/assets/icons/chevron-down.svg\" alt=\"More\" /></div>\n          <img id=\"more\" src=\"/assets/icons/more-horizontal.svg\" alt=\"Options\" />\n        </div>\n        <div id=\"infoMid\"></div>\n        <div id=\"bioBot\"></div>\n      </div>\n    </section>\n    <section id=\"posts\"></section>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}\n#profileInfo {\n  width: 80%;\n  margin: 1em auto;\n  display: flex;\n  justify-content: center;\n  gap: 2em;\n  flex-wrap: wrap;\n}\n#left {\n  width: 90%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n#left img {\n  width: 30%;\n  border-radius: 50%;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -538,7 +553,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\">\n    <section id=\"profileInfo\">\n      <div id=\"left\">\n        <img src=\"/icons/user.svg\" alt=\"Profile\" />\n        <h2 id=\"username\">learnnishkaam</h2>\n      </div>\n      <div id=\"right\">\n        <div id=\"userTop\">\n          <div class=\"button\" id=\"follow\">Follow</div>\n          <div class=\"button\">Message</div>\n          <div class=\"button\"><img src=\"/assets/icons/chevron-down.svg\" alt=\"More\" /></div>\n          <img id=\"more\" src=\"/assets/icons/more-horizontal.svg\" alt=\"Options\" />\n        </div>\n        <div id=\"infoMid\"></div>\n        <div id=\"bioBot\"></div>\n      </div>\n    </section>\n    <section id=\"posts\"></section>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}\n#profileInfo {\n  width: 80%;\n  margin: 1em auto;\n  display: flex;\n  justify-content: center;\n  gap: 2em;\n  flex-wrap: wrap;\n}\n#left {\n  width: 90%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n#left img {\n  width: 30%;\n  border-radius: 50%;\n}\n#right {\n  width: 90%;\n}\n#userTop {\n  display: flex;\n  align-items: center;\n  justify-content: space-around;\n}\n.button {\n  padding: 0.5em 1.5em;\n  margin: 0 0.5em;\n  height: 20px;\n  background: #EFEFEF;\n  border-radius: 8px;\n  font-weight: bold;\n  cursor: pointer;\n}\n.button:hover {\n  background: #DFDFDF;\n}\n#follow {\n  background: #4193EF;\n  color: white;\n}\n#follow:hover {\n  background: #4D9DF7;\n}\n.button img {\n  display: block;\n  height: 20px;\n  width: 20px;\n}\n#more {\n  width: 25px;\n  height: 25px;\n  margin-left: 10px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -711,7 +729,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\">\n    <section id=\"profileInfo\">\n      <div id=\"left\">\n        <img src=\"/icons/user.svg\" alt=\"Profile\" />\n        <h2 id=\"username\">learnnishkaam</h2>\n      </div>\n      <div id=\"right\">\n        <div id=\"userTop\">\n          <div class=\"button\" id=\"follow\">Follow</div>\n          <div class=\"button\">Message</div>\n          <div class=\"button\"><img src=\"/assets/icons/chevron-down.svg\" alt=\"More\" /></div>\n          <img id=\"more\" src=\"/assets/icons/more-horizontal.svg\" alt=\"Options\" />\n        </div>\n        <div id=\"infoMid\">\n          <p><b>3</b> posts</p>\n          <p><b>110</b> followers</p>\n          <p><b>35</b> following</p>\n        </div>\n        <div id=\"bioBot\"></div>\n      </div>\n    </section>\n    <section id=\"posts\"></section>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}\n#profileInfo {\n  width: 80%;\n  margin: 1em auto;\n  display: flex;\n  justify-content: center;\n  gap: 2em;\n  flex-wrap: wrap;\n}\n#left {\n  width: 90%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n#left img {\n  width: 30%;\n  border-radius: 50%;\n}\n#right {\n  width: 90%;\n}\n#userTop {\n  display: flex;\n  align-items: center;\n  justify-content: space-around;\n}\n.button {\n  padding: 0.5em 1.5em;\n  margin: 0 0.5em;\n  height: 20px;\n  background: #EFEFEF;\n  border-radius: 8px;\n  font-weight: bold;\n  cursor: pointer;\n}\n.button:hover {\n  background: #DFDFDF;\n}\n#follow {\n  background: #4193EF;\n  color: white;\n}\n#follow:hover {\n  background: #4D9DF7;\n}\n.button img {\n  display: block;\n  height: 20px;\n  width: 20px;\n}\n#more {\n  width: 25px;\n  height: 25px;\n  margin-left: 10px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -776,7 +797,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\">\n    <section id=\"profileInfo\">\n      <div id=\"left\">\n        <img src=\"/icons/user.svg\" alt=\"Profile\" />\n        <h2 id=\"username\">learnnishkaam</h2>\n      </div>\n      <div id=\"right\">\n        <div id=\"userTop\">\n          <div class=\"button\" id=\"follow\">Follow</div>\n          <div class=\"button\">Message</div>\n          <div class=\"button\"><img src=\"/assets/icons/chevron-down.svg\" alt=\"More\" /></div>\n          <img id=\"more\" src=\"/assets/icons/more-horizontal.svg\" alt=\"Options\" />\n        </div>\n        <div id=\"infoMid\">\n          <p><b>3</b> posts</p>\n          <p><b>110</b> followers</p>\n          <p><b>35</b> following</p>\n        </div>\n        <div id=\"bioBot\">\n          <p><b>LearnNishkaam</b><br /><span style=\"color: grey;\">Lead Instructor</span><br />Freelancer, course creator and coding tutor<br />💻 Coding | Courses | Websites | Apps<br />Offline Tech Academy</p>\n        </div>\n      </div>\n    </section>\n    <section id=\"posts\"></section>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}\n#profileInfo {\n  width: 80%;\n  margin: 1em auto;\n  display: flex;\n  justify-content: center;\n  gap: 2em;\n  flex-wrap: wrap;\n}\n#left {\n  width: 90%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n#left img {\n  width: 30%;\n  border-radius: 50%;\n}\n#right {\n  width: 90%;\n}\n#userTop {\n  display: flex;\n  align-items: center;\n  justify-content: space-around;\n}\n.button {\n  padding: 0.5em 1.5em;\n  margin: 0 0.5em;\n  height: 20px;\n  background: #EFEFEF;\n  border-radius: 8px;\n  font-weight: bold;\n  cursor: pointer;\n}\n.button:hover {\n  background: #DFDFDF;\n}\n#follow {\n  background: #4193EF;\n  color: white;\n}\n#follow:hover {\n  background: #4D9DF7;\n}\n.button img {\n  display: block;\n  height: 20px;\n  width: 20px;\n}\n#more {\n  width: 25px;\n  height: 25px;\n  margin-left: 10px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -843,7 +867,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\">\n    <section id=\"profileInfo\">\n      <div id=\"left\">\n        <img src=\"/icons/user.svg\" alt=\"Profile\" />\n        <h2 id=\"username\">learnnishkaam</h2>\n      </div>\n      <div id=\"right\">\n        <div id=\"userTop\">\n          <div class=\"button\" id=\"follow\">Follow</div>\n          <div class=\"button\">Message</div>\n          <div class=\"button\"><img src=\"/assets/icons/chevron-down.svg\" alt=\"More\" /></div>\n          <img id=\"more\" src=\"/assets/icons/more-horizontal.svg\" alt=\"Options\" />\n        </div>\n        <div id=\"infoMid\">\n          <p><b>3</b> posts</p>\n          <p><b>110</b> followers</p>\n          <p><b>35</b> following</p>\n        </div>\n        <div id=\"bioBot\">\n          <p><b>LearnNishkaam</b><br /><span style=\"color: grey;\">Lead Instructor</span><br />Freelancer, course creator and coding tutor<br />💻 Coding | Courses | Websites | Apps<br />Offline Tech Academy</p>\n        </div>\n      </div>\n    </section>\n    <section id=\"posts\"></section>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}\n#profileInfo {\n  width: 80%;\n  margin: 1em auto;\n  display: flex;\n  justify-content: center;\n  gap: 2em;\n  flex-wrap: wrap;\n}\n#left {\n  width: 90%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n#left img {\n  width: 30%;\n  border-radius: 50%;\n}\n#right {\n  width: 90%;\n}\n#userTop {\n  display: flex;\n  align-items: center;\n  justify-content: space-around;\n}\n.button {\n  padding: 0.5em 1.5em;\n  margin: 0 0.5em;\n  height: 20px;\n  background: #EFEFEF;\n  border-radius: 8px;\n  font-weight: bold;\n  cursor: pointer;\n}\n.button:hover {\n  background: #DFDFDF;\n}\n#follow {\n  background: #4193EF;\n  color: white;\n}\n#follow:hover {\n  background: #4D9DF7;\n}\n.button img {\n  display: block;\n  height: 20px;\n  width: 20px;\n}\n#more {\n  width: 25px;\n  height: 25px;\n  margin-left: 10px;\n}\n#infoMid {\n  display: flex;\n  justify-content: space-evenly;\n}\n#bioBot {\n  margin-left: 0.5em;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -886,7 +913,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\">\n    <section id=\"profileInfo\">\n      <div id=\"left\">\n        <img src=\"/icons/user.svg\" alt=\"Profile\" />\n        <h2 id=\"username\">learnnishkaam</h2>\n      </div>\n      <div id=\"right\">\n        <div id=\"userTop\">\n          <div class=\"button\" id=\"follow\">Follow</div>\n          <div class=\"button\">Message</div>\n          <div class=\"button\"><img src=\"/assets/icons/chevron-down.svg\" alt=\"More\" /></div>\n          <img id=\"more\" src=\"/assets/icons/more-horizontal.svg\" alt=\"Options\" />\n        </div>\n        <div id=\"infoMid\">\n          <p><b>3</b> posts</p>\n          <p><b>110</b> followers</p>\n          <p><b>35</b> following</p>\n        </div>\n        <div id=\"bioBot\">\n          <p><b>LearnNishkaam</b><br /><span style=\"color: grey;\">Lead Instructor</span><br />Freelancer, course creator and coding tutor<br />💻 Coding | Courses | Websites | Apps<br />Offline Tech Academy</p>\n        </div>\n      </div>\n    </section>\n    <hr />\n    <section id=\"posts\"></section>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}\n#profileInfo {\n  width: 80%;\n  margin: 1em auto;\n  display: flex;\n  justify-content: center;\n  gap: 2em;\n  flex-wrap: wrap;\n}\n#left {\n  width: 90%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n#left img {\n  width: 30%;\n  border-radius: 50%;\n}\n#right {\n  width: 90%;\n}\n#userTop {\n  display: flex;\n  align-items: center;\n  justify-content: space-around;\n}\n.button {\n  padding: 0.5em 1.5em;\n  margin: 0 0.5em;\n  height: 20px;\n  background: #EFEFEF;\n  border-radius: 8px;\n  font-weight: bold;\n  cursor: pointer;\n}\n.button:hover {\n  background: #DFDFDF;\n}\n#follow {\n  background: #4193EF;\n  color: white;\n}\n#follow:hover {\n  background: #4D9DF7;\n}\n.button img {\n  display: block;\n  height: 20px;\n  width: 20px;\n}\n#more {\n  width: 25px;\n  height: 25px;\n  margin-left: 10px;\n}\n#infoMid {\n  display: flex;\n  justify-content: space-evenly;\n}\n#bioBot {\n  margin-left: 0.5em;\n}\nhr {\n  height: 1px;\n  background: lightgrey;\n  border: none;\n  width: 80%;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -929,7 +959,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\">\n    <section id=\"profileInfo\">\n      <div id=\"left\">\n        <img src=\"/icons/user.svg\" alt=\"Profile\" />\n        <h2 id=\"username\">learnnishkaam</h2>\n      </div>\n      <div id=\"right\">\n        <div id=\"userTop\">\n          <div class=\"button\" id=\"follow\">Follow</div>\n          <div class=\"button\">Message</div>\n          <div class=\"button\"><img src=\"/assets/icons/chevron-down.svg\" alt=\"More\" /></div>\n          <img id=\"more\" src=\"/assets/icons/more-horizontal.svg\" alt=\"Options\" />\n        </div>\n        <div id=\"infoMid\">\n          <p><b>3</b> posts</p>\n          <p><b>110</b> followers</p>\n          <p><b>35</b> following</p>\n        </div>\n        <div id=\"bioBot\">\n          <p><b>LearnNishkaam</b><br /><span style=\"color: grey;\">Lead Instructor</span><br />Freelancer, course creator and coding tutor<br />💻 Coding | Courses | Websites | Apps<br />Offline Tech Academy</p>\n        </div>\n      </div>\n    </section>\n    <hr />\n    <section id=\"posts\">\n      <div id=\"bar\">\n        <div class=\"option\" id=\"active\"><img src=\"/assets/icons/grid.svg\" alt=\"Posts\" /><p>POSTS</p></div>\n        <div class=\"option\"><img src=\"/assets/icons/film.svg\" alt=\"Reels\" /><p>REELS</p></div>\n        <div class=\"option\"><img src=\"/assets/icons/user-check.svg\" alt=\"Tagged\" /><p>TAGGED</p></div>\n      </div>\n      <div id=\"feed\"></div>\n    </section>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}\n#profileInfo {\n  width: 80%;\n  margin: 1em auto;\n  display: flex;\n  justify-content: center;\n  gap: 2em;\n  flex-wrap: wrap;\n}\n#left {\n  width: 90%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n#left img {\n  width: 30%;\n  border-radius: 50%;\n}\n#right {\n  width: 90%;\n}\n#userTop {\n  display: flex;\n  align-items: center;\n  justify-content: space-around;\n}\n.button {\n  padding: 0.5em 1.5em;\n  margin: 0 0.5em;\n  height: 20px;\n  background: #EFEFEF;\n  border-radius: 8px;\n  font-weight: bold;\n  cursor: pointer;\n}\n.button:hover {\n  background: #DFDFDF;\n}\n#follow {\n  background: #4193EF;\n  color: white;\n}\n#follow:hover {\n  background: #4D9DF7;\n}\n.button img {\n  display: block;\n  height: 20px;\n  width: 20px;\n}\n#more {\n  width: 25px;\n  height: 25px;\n  margin-left: 10px;\n}\n#infoMid {\n  display: flex;\n  justify-content: space-evenly;\n}\n#bioBot {\n  margin-left: 0.5em;\n}\nhr {\n  height: 1px;\n  background: lightgrey;\n  border: none;\n  width: 80%;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1018,7 +1051,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\">\n    <section id=\"profileInfo\">\n      <div id=\"left\">\n        <img src=\"/icons/user.svg\" alt=\"Profile\" />\n        <h2 id=\"username\">learnnishkaam</h2>\n      </div>\n      <div id=\"right\">\n        <div id=\"userTop\">\n          <div class=\"button\" id=\"follow\">Follow</div>\n          <div class=\"button\">Message</div>\n          <div class=\"button\"><img src=\"/assets/icons/chevron-down.svg\" alt=\"More\" /></div>\n          <img id=\"more\" src=\"/assets/icons/more-horizontal.svg\" alt=\"Options\" />\n        </div>\n        <div id=\"infoMid\">\n          <p><b>3</b> posts</p>\n          <p><b>110</b> followers</p>\n          <p><b>35</b> following</p>\n        </div>\n        <div id=\"bioBot\">\n          <p><b>LearnNishkaam</b><br /><span style=\"color: grey;\">Lead Instructor</span><br />Freelancer, course creator and coding tutor<br />💻 Coding | Courses | Websites | Apps<br />Offline Tech Academy</p>\n        </div>\n      </div>\n    </section>\n    <hr />\n    <section id=\"posts\">\n      <div id=\"bar\">\n        <div class=\"option\" id=\"active\"><img src=\"/assets/icons/grid.svg\" alt=\"Posts\" /><p>POSTS</p></div>\n        <div class=\"option\"><img src=\"/assets/icons/film.svg\" alt=\"Reels\" /><p>REELS</p></div>\n        <div class=\"option\"><img src=\"/assets/icons/user-check.svg\" alt=\"Tagged\" /><p>TAGGED</p></div>\n      </div>\n      <div id=\"feed\"></div>\n    </section>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}\n#profileInfo {\n  width: 80%;\n  margin: 1em auto;\n  display: flex;\n  justify-content: center;\n  gap: 2em;\n  flex-wrap: wrap;\n}\n#left {\n  width: 90%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n#left img {\n  width: 30%;\n  border-radius: 50%;\n}\n#right {\n  width: 90%;\n}\n#userTop {\n  display: flex;\n  align-items: center;\n  justify-content: space-around;\n}\n.button {\n  padding: 0.5em 1.5em;\n  margin: 0 0.5em;\n  height: 20px;\n  background: #EFEFEF;\n  border-radius: 8px;\n  font-weight: bold;\n  cursor: pointer;\n}\n.button:hover {\n  background: #DFDFDF;\n}\n#follow {\n  background: #4193EF;\n  color: white;\n}\n#follow:hover {\n  background: #4D9DF7;\n}\n.button img {\n  display: block;\n  height: 20px;\n  width: 20px;\n}\n#more {\n  width: 25px;\n  height: 25px;\n  margin-left: 10px;\n}\n#infoMid {\n  display: flex;\n  justify-content: space-evenly;\n}\n#bioBot {\n  margin-left: 0.5em;\n}\nhr {\n  height: 1px;\n  background: lightgrey;\n  border: none;\n  width: 80%;\n}\n#bar {\n  display: flex;\n  justify-content: space-around;\n  margin: auto;\n  width: 75%;\n}\n.option img {\n  width: 20px;\n  height: 20px;\n  margin-right: 5px;\n}\n.option {\n  display: flex;\n  align-items: center;\n  font-weight: bold;\n  color: grey;\n  cursor: pointer;\n}\n.option:hover {\n  color: #AAAAAA;\n}\n#active {\n  color: black;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1139,7 +1175,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\">\n    <section id=\"profileInfo\">\n      <div id=\"left\">\n        <img src=\"/icons/user.svg\" alt=\"Profile\" />\n        <h2 id=\"username\">learnnishkaam</h2>\n      </div>\n      <div id=\"right\">\n        <div id=\"userTop\">\n          <div class=\"button\" id=\"follow\">Follow</div>\n          <div class=\"button\">Message</div>\n          <div class=\"button\"><img src=\"/assets/icons/chevron-down.svg\" alt=\"More\" /></div>\n          <img id=\"more\" src=\"/assets/icons/more-horizontal.svg\" alt=\"Options\" />\n        </div>\n        <div id=\"infoMid\">\n          <p><b>3</b> posts</p>\n          <p><b>110</b> followers</p>\n          <p><b>35</b> following</p>\n        </div>\n        <div id=\"bioBot\">\n          <p><b>LearnNishkaam</b><br /><span style=\"color: grey;\">Lead Instructor</span><br />Freelancer, course creator and coding tutor<br />💻 Coding | Courses | Websites | Apps<br />Offline Tech Academy</p>\n        </div>\n      </div>\n    </section>\n    <hr />\n    <section id=\"posts\">\n      <div id=\"bar\">\n        <div class=\"option\" id=\"active\"><img src=\"/assets/icons/grid.svg\" alt=\"Posts\" /><p>POSTS</p></div>\n        <div class=\"option\"><img src=\"/assets/icons/film.svg\" alt=\"Reels\" /><p>REELS</p></div>\n        <div class=\"option\"><img src=\"/assets/icons/user-check.svg\" alt=\"Tagged\" /><p>TAGGED</p></div>\n      </div>\n      <div id=\"feed\">\n        <img class=\"post\" src=\"/media/nature/mountain.webp\" alt=\"Post 1\" />\n        <img class=\"post\" src=\"/media/animals/dog.webp\" alt=\"Post 2\" />\n        <img class=\"post\" src=\"/media/travel/city.webp\" alt=\"Post 3\" />\n      </div>\n    </section>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}\n#profileInfo {\n  width: 80%;\n  margin: 1em auto;\n  display: flex;\n  justify-content: center;\n  gap: 2em;\n  flex-wrap: wrap;\n}\n#left {\n  width: 90%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n#left img {\n  width: 30%;\n  border-radius: 50%;\n}\n#right {\n  width: 90%;\n}\n#userTop {\n  display: flex;\n  align-items: center;\n  justify-content: space-around;\n}\n.button {\n  padding: 0.5em 1.5em;\n  margin: 0 0.5em;\n  height: 20px;\n  background: #EFEFEF;\n  border-radius: 8px;\n  font-weight: bold;\n  cursor: pointer;\n}\n.button:hover {\n  background: #DFDFDF;\n}\n#follow {\n  background: #4193EF;\n  color: white;\n}\n#follow:hover {\n  background: #4D9DF7;\n}\n.button img {\n  display: block;\n  height: 20px;\n  width: 20px;\n}\n#more {\n  width: 25px;\n  height: 25px;\n  margin-left: 10px;\n}\n#infoMid {\n  display: flex;\n  justify-content: space-evenly;\n}\n#bioBot {\n  margin-left: 0.5em;\n}\nhr {\n  height: 1px;\n  background: lightgrey;\n  border: none;\n  width: 80%;\n}\n#bar {\n  display: flex;\n  justify-content: space-around;\n  margin: auto;\n  width: 75%;\n}\n.option img {\n  width: 20px;\n  height: 20px;\n  margin-right: 5px;\n}\n.option {\n  display: flex;\n  align-items: center;\n  font-weight: bold;\n  color: grey;\n  cursor: pointer;\n}\n.option:hover {\n  color: #AAAAAA;\n}\n#active {\n  color: black;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1204,7 +1243,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\">\n    <section id=\"profileInfo\">\n      <div id=\"left\">\n        <img src=\"/icons/user.svg\" alt=\"Profile\" />\n        <h2 id=\"username\">learnnishkaam</h2>\n      </div>\n      <div id=\"right\">\n        <div id=\"userTop\">\n          <div class=\"button\" id=\"follow\">Follow</div>\n          <div class=\"button\">Message</div>\n          <div class=\"button\"><img src=\"/assets/icons/chevron-down.svg\" alt=\"More\" /></div>\n          <img id=\"more\" src=\"/assets/icons/more-horizontal.svg\" alt=\"Options\" />\n        </div>\n        <div id=\"infoMid\">\n          <p><b>3</b> posts</p>\n          <p><b>110</b> followers</p>\n          <p><b>35</b> following</p>\n        </div>\n        <div id=\"bioBot\">\n          <p><b>LearnNishkaam</b><br /><span style=\"color: grey;\">Lead Instructor</span><br />Freelancer, course creator and coding tutor<br />💻 Coding | Courses | Websites | Apps<br />Offline Tech Academy</p>\n        </div>\n      </div>\n    </section>\n    <hr />\n    <section id=\"posts\">\n      <div id=\"bar\">\n        <div class=\"option\" id=\"active\"><img src=\"/assets/icons/grid.svg\" alt=\"Posts\" /><p>POSTS</p></div>\n        <div class=\"option\"><img src=\"/assets/icons/film.svg\" alt=\"Reels\" /><p>REELS</p></div>\n        <div class=\"option\"><img src=\"/assets/icons/user-check.svg\" alt=\"Tagged\" /><p>TAGGED</p></div>\n      </div>\n      <div id=\"feed\">\n        <img class=\"post\" src=\"/media/nature/mountain.webp\" alt=\"Post 1\" />\n        <img class=\"post\" src=\"/media/animals/dog.webp\" alt=\"Post 2\" />\n        <img class=\"post\" src=\"/media/travel/city.webp\" alt=\"Post 3\" />\n      </div>\n    </section>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}\n#profileInfo {\n  width: 80%;\n  margin: 1em auto;\n  display: flex;\n  justify-content: center;\n  gap: 2em;\n  flex-wrap: wrap;\n}\n#left {\n  width: 90%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n#left img {\n  width: 30%;\n  border-radius: 50%;\n}\n#right {\n  width: 90%;\n}\n#userTop {\n  display: flex;\n  align-items: center;\n  justify-content: space-around;\n}\n.button {\n  padding: 0.5em 1.5em;\n  margin: 0 0.5em;\n  height: 20px;\n  background: #EFEFEF;\n  border-radius: 8px;\n  font-weight: bold;\n  cursor: pointer;\n}\n.button:hover {\n  background: #DFDFDF;\n}\n#follow {\n  background: #4193EF;\n  color: white;\n}\n#follow:hover {\n  background: #4D9DF7;\n}\n.button img {\n  display: block;\n  height: 20px;\n  width: 20px;\n}\n#more {\n  width: 25px;\n  height: 25px;\n  margin-left: 10px;\n}\n#infoMid {\n  display: flex;\n  justify-content: space-evenly;\n}\n#bioBot {\n  margin-left: 0.5em;\n}\nhr {\n  height: 1px;\n  background: lightgrey;\n  border: none;\n  width: 80%;\n}\n#bar {\n  display: flex;\n  justify-content: space-around;\n  margin: auto;\n  width: 75%;\n}\n.option img {\n  width: 20px;\n  height: 20px;\n  margin-right: 5px;\n}\n.option {\n  display: flex;\n  align-items: center;\n  font-weight: bold;\n  color: grey;\n  cursor: pointer;\n}\n.option:hover {\n  color: #AAAAAA;\n}\n#active {\n  color: black;\n}\n#feed {\n  display: flex;\n  justify-content: space-evenly;\n}\n.post {\n  width: 30%;\n  margin: 0.3em;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1251,7 +1293,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Social Profile</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div id=\"background\">\n    <section id=\"profileInfo\">\n      <div id=\"left\">\n        <img src=\"/icons/user.svg\" alt=\"Profile\" />\n        <h2 id=\"username\">learnnishkaam</h2>\n      </div>\n      <div id=\"right\">\n        <div id=\"userTop\">\n          <div class=\"button\" id=\"follow\">Follow</div>\n          <div class=\"button\">Message</div>\n          <div class=\"button\"><img src=\"/assets/icons/chevron-down.svg\" alt=\"More\" /></div>\n          <img id=\"more\" src=\"/assets/icons/more-horizontal.svg\" alt=\"Options\" />\n        </div>\n        <div id=\"infoMid\">\n          <p><b>3</b> posts</p>\n          <p><b>110</b> followers</p>\n          <p><b>35</b> following</p>\n        </div>\n        <div id=\"bioBot\">\n          <p><b>LearnNishkaam</b><br /><span style=\"color: grey;\">Lead Instructor</span><br />Freelancer, course creator and coding tutor<br />💻 Coding | Courses | Websites | Apps<br />Offline Tech Academy</p>\n        </div>\n      </div>\n    </section>\n    <hr />\n    <section id=\"posts\">\n      <div id=\"bar\">\n        <div class=\"option\" id=\"active\"><img src=\"/assets/icons/grid.svg\" alt=\"Posts\" /><p>POSTS</p></div>\n        <div class=\"option\"><img src=\"/assets/icons/film.svg\" alt=\"Reels\" /><p>REELS</p></div>\n        <div class=\"option\"><img src=\"/assets/icons/user-check.svg\" alt=\"Tagged\" /><p>TAGGED</p></div>\n      </div>\n      <div id=\"feed\">\n        <img class=\"post\" src=\"/media/nature/mountain.webp\" alt=\"Post 1\" />\n        <img class=\"post\" src=\"/media/animals/dog.webp\" alt=\"Post 2\" />\n        <img class=\"post\" src=\"/media/travel/city.webp\" alt=\"Post 3\" />\n      </div>\n    </section>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  padding: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: lightgray;\n  font-family: sans-serif;\n}\n#background {\n  width: 935px;\n  margin: 0 auto;\n  background: rgb(255, 255, 255);\n  border-radius: 15px;\n}\n#profileInfo {\n  width: 80%;\n  margin: 1em auto;\n  display: flex;\n  justify-content: center;\n  gap: 2em;\n  flex-wrap: wrap;\n}\n#left {\n  width: 90%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n#left img {\n  width: 30%;\n  border-radius: 50%;\n}\n#right {\n  width: 90%;\n}\n#userTop {\n  display: flex;\n  align-items: center;\n  justify-content: space-around;\n}\n.button {\n  padding: 0.5em 1.5em;\n  margin: 0 0.5em;\n  height: 20px;\n  background: #EFEFEF;\n  border-radius: 8px;\n  font-weight: bold;\n  cursor: pointer;\n}\n.button:hover {\n  background: #DFDFDF;\n}\n#follow {\n  background: #4193EF;\n  color: white;\n}\n#follow:hover {\n  background: #4D9DF7;\n}\n.button img {\n  display: block;\n  height: 20px;\n  width: 20px;\n}\n#more {\n  width: 25px;\n  height: 25px;\n  margin-left: 10px;\n}\n#infoMid {\n  display: flex;\n  justify-content: space-evenly;\n}\n#bioBot {\n  margin-left: 0.5em;\n}\nhr {\n  height: 1px;\n  background: lightgrey;\n  border: none;\n  width: 80%;\n}\n#bar {\n  display: flex;\n  justify-content: space-around;\n  margin: auto;\n  width: 75%;\n}\n.option img {\n  width: 20px;\n  height: 20px;\n  margin-right: 5px;\n}\n.option {\n  display: flex;\n  align-items: center;\n  font-weight: bold;\n  color: grey;\n  cursor: pointer;\n}\n.option:hover {\n  color: #AAAAAA;\n}\n#active {\n  color: black;\n}\n#feed {\n  display: flex;\n  justify-content: space-evenly;\n}\n.post {\n  width: 30%;\n  margin: 0.3em;\n}"
+      },
       "tests": [
         {
           "expected": {

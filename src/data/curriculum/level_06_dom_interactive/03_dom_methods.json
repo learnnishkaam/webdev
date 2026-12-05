@@ -121,7 +121,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<p class=\"item\">Banana</p>\n<p class=\"item\">Apple</p>\n<p class=\"item\">Pear</p>\n<p class=\"item\">Water</p>\n<p class=\"item\">Milk</p>",
+        "css": "",
+        "js": "const items = document.querySelectorAll(\".item\");\nitems.forEach((item, index) => {\n  item.textContent = `${index + 1}. ${item.textContent}`;\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -198,7 +202,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button>Click Me</button>",
+        "css": "",
+        "js": "const btn = document.querySelector(\"button\");\nbtn.style.backgroundColor = \"red\";\nbtn.style.color = \"white\";"
+      },
       "tests": [
         {
           "expected": {
@@ -241,7 +249,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<span>First</span>\n<span>Second</span>",
+        "css": "",
+        "js": "const spans = document.querySelectorAll(\"span\");\nspans.forEach((span) => {\n  span.style.backgroundColor = \"pink\";\n  span.style.border = \"1px solid red\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -317,7 +329,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button>Click Me</button>\n<p id=\"message\">Not Clicked Yet !!</p>",
+        "css": "",
+        "js": "const button = document.querySelector(\"button\");\nconst message = document.getElementById(\"message\");\nbutton.addEventListener(\"click\", () => {\n  message.textContent = \"Button Clicked!\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -440,7 +456,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"content\">Original Content</div>",
+        "css": "",
+        "js": "const content = document.getElementById(\"content\");\ncontent.innerHTML = \"<b>Updated Content</b>\";"
+      },
       "tests": [
         {
           "expected": {
@@ -483,7 +503,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<ul id=\"myList\">\n  <li>Cat</li>\n  <li>Bird</li>\n  <li>Fish</li>\n  <li>Rabbit</li>\n</ul>",
+        "css": "",
+        "js": "const list = document.getElementById(\"myList\");\nconst li = document.createElement(\"li\");\nli.textContent = \"Dog\";\nlist.appendChild(li);"
+      },
       "tests": [
         {
           "expected": {
@@ -526,7 +550,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"toggleButton\">Toggle Dark Mode</button>\n<div id=\"content\">Hello World</div>",
+        "css": "#content {\n  background-color: rgba(0, 0, 0, 0);\n  color: rgb(0, 0, 0);\n}\n#content.dark-mode {\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}",
+        "js": "const toggleButton = document.getElementById(\"toggleButton\");\nconst content = document.getElementById(\"content\");\ntoggleButton.addEventListener(\"click\", () => {\n  content.classList.toggle(\"dark-mode\");\n});"
+      },
       "tests": [
         {
           "expected": {

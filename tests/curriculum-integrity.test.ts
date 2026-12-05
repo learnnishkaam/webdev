@@ -42,6 +42,17 @@ describe('Curriculum Structure & Integrity Suite', () => {
           expect(lesson.body, `Lesson ${lesson.id} body must be string`).toEqual(expect.any(String));
           expect(Array.isArray(lesson.tests), `Lesson ${lesson.id} tests must be an array`).toBe(true);
 
+          const sols = lesson.solutionCodes || {};
+
+          const hasSolution = Boolean(
+            (sols.html || '').trim() ||
+            (sols.css || '').trim() ||
+            (sols.js || '').trim() ||
+            (sols.ts || '').trim()
+          );
+
+          expect(hasSolution, `Lesson ${lesson.id} in ${track.id} must have non-empty solutionCodes`).toBe(true);
+
           if (!lesson.tests || lesson.tests.length === 0) {
             readingLessonsCount++;
           } else {
@@ -70,9 +81,18 @@ describe('Curriculum Structure & Integrity Suite', () => {
       'html_fundamentals',
       'cool_tags',
       'contact_form',
+      'video_player_project',
       'css_flexbox',
       'css_selectors',
       'js_fundamentals',
+      'js_30_days_logic',
+      'js_practice_problems',
+      'array_methods',
+      'tricky_parts_es6',
+      'async_javascript',
+      'intro_typescript',
+      'intermediate_typescript',
+      'oop_js',
       'ajax_post',
       'frontend_security',
       'offline_first',

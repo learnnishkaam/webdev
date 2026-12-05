@@ -226,4 +226,84 @@ describe('Test Validator Engine', () => {
     expect(results.logs).toEqual([]);
     expect(results.error).toBeUndefined();
   });
+
+  it('scopes XPath queries to sandbox container even when host document has matching elements (Level 1 Lesson 12)', async () => {
+    const hostNav = document.createElement('ul');
+    hostNav.innerHTML = '<li>Host Nav 1</li><li>Host Nav 2</li>';
+    document.body.appendChild(hostNav);
+
+    try {
+      const compactHtml =
+        '<html><body><ul><li>Electronics<ol><li>Phone</li><li>Tablet</li><li>Laptop</li></ol></li><li>Books<ul><li>Fiction</li><li>Non-Fiction</li><li>Reference</li></ul></li></ul></body></html>';
+
+      const tests: LessonTest[] = [
+        {
+          expected: { type: 'base64', value: 'RWxlY3Ryb25pY3MgUGhvbmUgVGFibGV0IExhcHRvcA==', inverse: false },
+          properties: { by: 'xpath', byValue: '//ul/li[1]', type: 'text' }
+        },
+        {
+          expected: { type: 'base64', value: 'Qm9va3MgRmljdGlvbiBOb24tRmljdGlvbiBSZWZlcmVuY2U=', inverse: false },
+          properties: { by: 'xpath', byValue: '//ul/li[2]', type: 'text' }
+        }
+      ];
+
+      const results = await evaluateCode(compactHtml, '', '', tests);
+      expect(results.every((r) => r.passed)).toBe(true);
+    } finally {
+      hostNav.remove();
+    }
+  });
+
+  it('evaluates CSS regex assertions', async () => {
+    const test: LessonTest = {
+      description: 'Uses ::before or ::after pseudo-element with content',
+      expected: { type: 'boolean', value: true },
+      properties: { by: 'css', type: 'regex', regex: '::(before|after)\\s*\\{[^}]*content\\s*:' }
+    };
+
+    const pass = await evaluateCode('<div>Hi</div>', '.box::before { content: "*"; }', '', [test]);
+    expect(pass[0].passed).toBe(true);
+
+    const fail = await evaluateCode('<div>Hi</div>', '.box { color: red; }', '', [test]);
+    expect(fail[0].passed).toBe(false);
+  });
+
+  it('allows user code to declare inp, input, and require("fs") without Identifier collision', async () => {
+    const js = `
+      const fs = require("fs");
+      const stdinBuffer = fs.readFileSync(0);
+      const inp = stdinBuffer.toString().split('\\n');
+      const input = inp[0];
+      console.log('val:' + input);
+    `;
+
+    const test: LessonTest = {
+      expected: { type: 'string', value: 'val:20', inverse: false },
+      properties: {}
+    };
+
+    const results = await evaluateCode('', '', js, [test]);
+    expect(results[0].passed).toBe(true);
+  });
+
+  it('strips TypeScript uninitialized annotations, tuple params, and type imports', async () => {
+    const ts = `
+      import type { Foo } from './foo';
+      let totalScore: number;
+      totalScore = 95;
+      function firstItem(pair: [string, number]): string {
+        return pair[0];
+      }
+      console.log(totalScore);
+      console.log(firstItem(["ok", 1]));
+    `;
+
+    const test: LessonTest = {
+      expected: { type: 'string', value: '95\nok', inverse: false },
+      properties: {}
+    };
+
+    const results = await evaluateCode('', '', ts, [test]);
+    expect(results[0].passed).toBe(true);
+  });
 });

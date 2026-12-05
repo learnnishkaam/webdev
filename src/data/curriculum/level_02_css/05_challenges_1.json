@@ -48,7 +48,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"box\"></div>",
+        "css": "div {\n  background-color: red;\n  border: 2px solid black;\n  width: 105px;\n  height: 105px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -155,7 +158,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button>CONTINUE</button>",
+        "css": "button {\n  background-color: blue;\n  color: white;\n  border: none;\n  border-radius: 8px;\n  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\n  padding: 12px 24px;\n  cursor: pointer;\n}\n\nbutton:hover {\n  opacity: 0.9;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -276,7 +282,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<p>This is a <b>paragraph</b></p>",
+        "css": "p {\n  font-family: Arial, sans-serif;\n  font-size: 18px;\n  color: black;\n}\n\np > b {\n  color: brown;\n  text-decoration: underline rgb(165, 42, 42);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -396,7 +405,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<h1>Code = <span>Hapiness</span></h1>",
+        "css": "h1 {\n  color: red;\n}\n\nh1 > span {\n  font-size: 36px;\n  color: purple;\n  font-style: italic;\n  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -516,7 +528,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<a href=\"https://example.com\">Click here</a>",
+        "css": "a {\n  color: blue;\n  text-decoration: underline dashed red;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -610,7 +625,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div></div>",
+        "css": "div {\n  border: 2px dotted black;\n  border-radius: 12px;\n  width: 125px;\n  height: 125px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -730,7 +748,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<input type=\"password\" placeholder=\"Password\">",
+        "css": "input {\n  border: 1px solid gray;\n  border-radius: 8px;\n  outline: none;\n  padding: 8px 12px;\n  letter-spacing: 2px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -863,7 +884,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"outer\">\n  <div class=\"middle\">\n    <div class=\"inner\"></div>\n  </div>\n</div>",
+        "css": ".outer {\n  width: 305px;\n  height: 305px;\n  background-color: green;\n  border-radius: 12px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.middle {\n  width: 205px;\n  height: 205px;\n  background-color: red;\n  border-radius: 12px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.inner {\n  width: 105px;\n  height: 105px;\n  background-color: blue;\n  border-radius: 12px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1114,7 +1138,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div>\n  <p>This</p>\n  <p class=\"mid\">is</p>\n  <p>Cool</p>\n</div>",
+        "css": "p {\n  color: black;\n}\n\n.mid {\n  text-align: center;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1221,7 +1248,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div>\n  <button>Home</button>\n  <button>About</button>\n  <button>Pricing</button>\n</div>",
+        "css": "div {\n  display: flex;\n  justify-content: space-around;\n  background-color: aliceblue;\n  padding: 12px;\n}\n\nbutton {\n  background-color: rgba(0, 0, 0, 0);\n  border-style: none none solid;\n  border-bottom-width: 2px;\n  border-bottom-color: gray;\n  padding: 8px 16px;\n}"
+      },
       "tests": [
         {
           "expected": {

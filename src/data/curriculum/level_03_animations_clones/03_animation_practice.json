@@ -470,7 +470,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"main\"></div>",
+        "css": "@keyframes scaleUpDown {\n  0%, 100% {\n    transform: scale(1);\n  }\n  50% {\n    transform: scale(1.2);\n  }\n}\n#main {\n  width: 100px;\n  height: 100px;\n  background-color: #3498db;\n  animation-name: scaleUpDown;\n  animation-duration: 2s;\n  animation-timing-function: ease-in-out;\n  animation-iteration-count: infinite;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -610,7 +613,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"loader\">\n  <div class=\"dot\" id=\"dot1\"></div>\n  <div class=\"dot\" id=\"dot2\"></div>\n  <div class=\"dot\" id=\"dot3\"></div>\n</div>"
+      },
       "tests": [
         {
           "expected": {
@@ -687,7 +692,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"loader\">\n  <div class=\"dot\" id=\"dot1\"></div>\n  <div class=\"dot\" id=\"dot2\"></div>\n  <div class=\"dot\" id=\"dot3\"></div>\n</div>",
+        "css": ".dot {\n  width: 16px;\n  height: 16px;\n  background-color: #3498db;\n  border-radius: 50%;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -756,7 +764,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"loader\">\n  <div class=\"dot\" id=\"dot1\"></div>\n  <div class=\"dot\" id=\"dot2\"></div>\n  <div class=\"dot\" id=\"dot3\"></div>\n</div>",
+        "css": ".loader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  width: 80px;\n}\n.dot {\n  width: 16px;\n  height: 16px;\n  background-color: #3498db;\n  border-radius: 50%;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -825,7 +836,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"loader\">\n  <div class=\"dot\" id=\"dot1\"></div>\n  <div class=\"dot\" id=\"dot2\"></div>\n  <div class=\"dot\" id=\"dot3\"></div>\n</div>",
+        "css": ".loader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  width: 80px;\n}\n.dot {\n  width: 16px;\n  height: 16px;\n  background-color: #3498db;\n  border-radius: 50%;\n}\n@keyframes bounce {\n  0%, 20%, 50%, 80%, 100% {\n    transform: translateY(0);\n  }\n  40% {\n    transform: translateY(-20px);\n  }\n  60% {\n    transform: translateY(-10px);\n  }\n}\n.dot {\n  animation-name: bounce;\n  animation-duration: 1.5s;\n  animation-iteration-count: infinite;\n  animation-timing-function: ease-in-out;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -894,7 +908,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"loader\">\n  <div class=\"dot\" id=\"dot1\"></div>\n  <div class=\"dot\" id=\"dot2\"></div>\n  <div class=\"dot\" id=\"dot3\"></div>\n</div>",
+        "css": ".loader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  width: 80px;\n}\n.dot {\n  width: 16px;\n  height: 16px;\n  background-color: #3498db;\n  border-radius: 50%;\n}\n@keyframes bounce {\n  0%, 20%, 50%, 80%, 100% {\n    transform: translateY(0);\n  }\n  40% {\n    transform: translateY(-20px);\n  }\n  60% {\n    transform: translateY(-10px);\n  }\n}\n.dot {\n  animation-name: bounce;\n  animation-duration: 1.5s;\n  animation-iteration-count: infinite;\n  animation-timing-function: ease-in-out;\n}\n#dot1 {\n  animation-delay: 0s;\n}\n#dot2 {\n  animation-delay: 0.3s;\n}\n#dot3 {\n  animation-delay: 0.6s;\n}"
+      },
       "tests": [
         {
           "expected": {

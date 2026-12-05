@@ -223,7 +223,7 @@
         "html": "<!DOCTYPE html>\n<html>\n<head>\n    \n</head>\n<body>\n    <h1>Welcome!</h1>\n</body>\n</html>"
       },
       "solutionCodes": {
-        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>My Cool CSS Page</title>\n    <style>\n        body {\n            background-color: lightblue;\n        }\n    </style>\n</head>\n<body>\n    <h1>Welcome to My Page</h1>\n    <p>This is a paragraph of text.</p>\n</body>\n</html>"
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n    <title>My Cool CSS Page</title>\n    <style>\n        body {\n            background-color: lightgreen;\n        }\n    </style>\n</head>\n<body>\n    <h1>Welcome to My Page</h1>\n    <p>This is a paragraph of text.</p>\n</body>\n</html>"
       },
       "tests": [
         {
@@ -369,7 +369,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <h1>Welcome</h1>\n  <p>This paragraph is styled with external CSS.</p>\n</body>\n</html>",
+        "css": "body {\n  background-color: lightblue;\n}\n\np {\n  color: blue;\n  font-size: 16px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -425,7 +428,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body {\n      background-color: rgb(211, 211, 211);\n    }\n    p {\n      font-size: 16px;\n    }\n  </style>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <h1 style=\"color: blue;\">Basic Styling Challenge</h1>\n  <p>Styled with internal and external CSS.</p>\n</body>\n</html>",
+        "css": "p {\n  color: red;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2217,7 +2223,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <h1>Café Menu</h1>\n  <p class=\"welcome\">Welcome to our café!</p>\n</body>\n</html>",
+        "css": "body {\n  font-family: Tahoma, Geneva, sans-serif;\n}\n\nh1 {\n  text-align: center;\n}\n\n.welcome {\n  text-align: center;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2273,7 +2282,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <h1>Café Menu</h1>\n  <p class=\"welcome\">Welcome!</p>\n  <h2>Coffee</h2>\n  <p class=\"dish-name\">Espresso</p>\n</body>\n</html>",
+        "css": "h1 {\n  font-size: 36px;\n  text-decoration: underline;\n}\n\n.welcome {\n  font-weight: 700;\n}\n\nh2 {\n  font-size: 24px;\n  color: #6f4e37;\n}\n\n.dish-name {\n  color: #4a3728;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2368,7 +2380,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <h1>Café Menu</h1>\n  <footer>Visit us daily!</footer>\n</body>\n</html>",
+        "css": "body {\n  background-color: #f5ebe0;\n}\n\nfooter {\n  background-color: #3d2b1f;\n  color: #ffffff;\n  padding: 12px;\n  text-align: center;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2670,7 +2685,7 @@
         {
           "expected": {
             "type": "string",
-            "value": "300px",
+            "value": "200px",
             "inverse": false
           },
           "properties": {
@@ -3692,7 +3707,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <form class=\"login-form\">\n    <h2>Login</h2>\n  </form>\n</body>\n</html>",
+        "css": "body {\n  background-color: #f0f4f8;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  margin: 0;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -3776,7 +3794,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <form class=\"login-form\">\n    <h2>Login</h2>\n    <input type=\"text\" placeholder=\"Username\">\n    <button type=\"submit\">Sign In</button>\n  </form>\n</body>\n</html>",
+        "css": ".login-form {\n  background-color: #f8f9fa;\n  padding: 24px;\n  border-radius: 8px;\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);\n  border: 1px solid #d1d5db;\n  text-align: center;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -3871,7 +3892,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <form class=\"login-form\">\n    <input type=\"text\" placeholder=\"Username\">\n    <input type=\"password\" placeholder=\"Password\">\n  </form>\n</body>\n</html>",
+        "css": "input {\n  width: 100%;\n  padding: 12px;\n  border: 1px solid #cbd5e1;\n  border-radius: 6px;\n  margin: 8px 4px;\n  box-sizing: border-box;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -3953,7 +3977,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <form class=\"login-form\">\n    <button type=\"submit\">Login</button>\n  </form>\n</body>\n</html>",
+        "css": "button {\n  width: 100%;\n  background-color: #2563eb;\n  color: #ffffff;\n  font-size: 16px;\n  padding: 12px;\n  border: none;\n  border-radius: 6px;\n  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -4929,7 +4956,7 @@
         {
           "expected": {
             "type": "string",
-            "value": "704px",
+            "value": "187.5px",
             "inverse": false
           },
           "properties": {
@@ -5207,7 +5234,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <nav class=\"menu\">\n    <a href=\"#home\">Home</a>\n    <a href=\"#about\">About</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n</body>\n</html>",
+        "css": ".menu {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  z-index: 100;\n  background-color: #0f4c81;\n  padding: 15px;\n}\n\n.menu a {\n  text-decoration: none;\n  font-weight: bold;\n  margin: 4px 12px;\n  color: #ffffff;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5328,7 +5358,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <nav class=\"menu\"><a href=\"#home\">Home</a></nav>\n  <header class=\"welcome\">\n    <h1>Welcome to Tonga</h1>\n  </header>\n</body>\n</html>",
+        "css": ".welcome {\n  padding-top: 10vh;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5360,7 +5393,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <section class=\"about\">\n    <h2>About Tonga</h2>\n    <img src=\"tonga.jpg\" alt=\"Tonga\">\n    <p>Tonga is a Polynesian kingdom of more than 170 South Pacific islands.</p>\n  </section>\n</body>\n</html>",
+        "css": ".about {\n  padding: 24px;\n  max-width: 855px;\n}\n\n.about h2 {\n  color: #0f4c81;\n}\n\n.about p {\n  color: #333333;\n}\n\nimg {\n  width: 40vw;\n  float: right;\n  margin: 10px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5429,7 +5465,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <section class=\"contact\">\n    <h2>Contact</h2>\n    <table><tr><td>Email</td><td>info@tonga.to</td></tr></table>\n  </section>\n</body>\n</html>",
+        "css": ".contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  min-height: 30vh;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5485,7 +5524,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <nav class=\"menu\"><a href=\"#home\">Home</a></nav>\n  <section class=\"about\">\n    <img src=\"tonga.jpg\" alt=\"Tonga\">\n    <p>Tonga</p>\n  </section>\n  <section class=\"contact\"></section>\n</body>\n</html>",
+        "css": ".menu {\n  padding: 15px;\n}\n\n@media (max-width: 400px) {\n  .menu {\n    padding: 10px;\n  }\n  img {\n    float: none;\n  }\n  .about img {\n    width: 80vw;\n  }\n  .contact {\n    height: auto;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5518,7 +5560,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <nav class=\"navbar\">\n    <a href=\"#home\">Home</a>\n    <a href=\"#news\">News</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n</body>\n</html>",
+        "css": ".navbar {\n  display: flex;\n  justify-content: space-around;\n  background-color: darkblue;\n  padding: 12px;\n}\n\na {\n  color: white;\n  text-decoration: none;\n  font-size: 18px;\n  padding: 8px 15px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5641,7 +5686,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <div class=\"movies\">\n    <div class=\"movie\"><h3>Inception</h3><p>Sci-Fi thriller</p></div>\n    <div class=\"movie\"><h3>Interstellar</h3><p>Space exploration</p></div>\n    <div class=\"movie\"><h3>The Matrix</h3><p>Cyberpunk action</p></div>\n    <div class=\"movie\"><h3>Spirited Away</h3><p>Animated fantasy</p></div>\n  </div>\n</body>\n</html>",
+        "css": ".movies {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n}\n\n.movie {\n  width: 300px;\n  height: 120px;\n  background-color: #f3f4f6;\n  margin-bottom: 16px;\n  padding: 16px;\n  box-sizing: border-box;\n  overflow: auto;\n  border-radius: 8px;\n  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5778,7 +5826,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <div class=\"invitation\">\n    <h2>You Are Invited</h2>\n    <p class=\"names\">Alice & Bob</p>\n    <p>Join us on Saturday, June 15th</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  font-family: \"Times New Roman\", serif;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  margin: 0;\n  background-color: #f8f5f0;\n}\n\n.invitation {\n  background-color: #fff;\n  border: 2px solid gold;\n  padding: 20px;\n  width: 350px;\n  text-align: center;\n  border-radius: 10px;\n  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);\n}\n\nh2 {\n  color: goldenrod;\n  font-size: 22px;\n}\n\n.names {\n  font-family: \"Dancing Script\", cursive;\n  font-size: 26px;\n}\n\np {\n  font-size: 18px;\n  color: #5a4d3f;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -6006,7 +6057,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <div class=\"notification\">\n    <span>New notification message!</span>\n    <button class=\"close-btn\">&times;</button>\n  </div>\n</body>\n</html>",
+        "css": ".notification {\n  position: absolute;\n  top: 24px;\n  left: 50%;\n  transform: translateX(-50%);\n  width: 320px;\n  padding: 16px;\n  background-color: #f8d7da;\n  color: #721c24;\n  border: 1px solid #f5c6cb;\n  border-radius: 8px;\n  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);\n}\n\n.close-btn {\n  position: absolute;\n  top: 8px;\n  right: 12px;\n  background-color: transparent;\n  border: none;\n  font-size: 18px;\n  cursor: pointer;\n}"
+      },
       "tests": [
         {
           "expected": {

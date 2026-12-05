@@ -51,7 +51,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Calculator</title>\n</head>\n<body>\n  <div class=\"calculator\"></div>\n</body>\n</html>",
+        "css": "",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -93,7 +97,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\"></div>\n</div>",
+        "css": "",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -174,7 +182,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\"></div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -258,7 +270,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\">/</button>\n    <button class=\"btn\">*</button>\n    <button class=\"btn\">7</button>\n    <button class=\"btn\">8</button>\n    <button class=\"btn\">9</button>\n    <button class=\"btn\">-</button>\n    <button class=\"btn\">4</button>\n    <button class=\"btn\">5</button>\n    <button class=\"btn\">6</button>\n    <button class=\"btn\">+</button>\n    <button class=\"btn\">1</button>\n    <button class=\"btn\">2</button>\n    <button class=\"btn\">3</button>\n    <button class=\"btn\">0</button>\n    <button class=\"btn\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -546,7 +562,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\">/</button>\n    <button class=\"btn\">*</button>\n    <button class=\"btn\">7</button>\n    <button class=\"btn\">8</button>\n    <button class=\"btn\">9</button>\n    <button class=\"btn\">-</button>\n    <button class=\"btn\">4</button>\n    <button class=\"btn\">5</button>\n    <button class=\"btn\">6</button>\n    <button class=\"btn\">+</button>\n    <button class=\"btn\">1</button>\n    <button class=\"btn\">2</button>\n    <button class=\"btn\">3</button>\n    <button class=\"btn\">0</button>\n    <button class=\"btn\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -589,7 +609,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\">/</button>\n    <button class=\"btn\">*</button>\n    <button class=\"btn\">7</button>\n    <button class=\"btn\">8</button>\n    <button class=\"btn\">9</button>\n    <button class=\"btn\">-</button>\n    <button class=\"btn\">4</button>\n    <button class=\"btn\">5</button>\n    <button class=\"btn\">6</button>\n    <button class=\"btn\">+</button>\n    <button class=\"btn\">1</button>\n    <button class=\"btn\">2</button>\n    <button class=\"btn\">3</button>\n    <button class=\"btn\">0</button>\n    <button class=\"btn\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -671,7 +695,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\">/</button>\n    <button class=\"btn\">*</button>\n    <button class=\"btn\">7</button>\n    <button class=\"btn\">8</button>\n    <button class=\"btn\">9</button>\n    <button class=\"btn\">-</button>\n    <button class=\"btn\">4</button>\n    <button class=\"btn\">5</button>\n    <button class=\"btn\">6</button>\n    <button class=\"btn\">+</button>\n    <button class=\"btn\">1</button>\n    <button class=\"btn\">2</button>\n    <button class=\"btn\">3</button>\n    <button class=\"btn\">0</button>\n    <button class=\"btn\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -714,7 +742,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\">/</button>\n    <button class=\"btn\">*</button>\n    <button class=\"btn\">7</button>\n    <button class=\"btn\">8</button>\n    <button class=\"btn\">9</button>\n    <button class=\"btn\">-</button>\n    <button class=\"btn\">4</button>\n    <button class=\"btn\">5</button>\n    <button class=\"btn\">6</button>\n    <button class=\"btn\">+</button>\n    <button class=\"btn\">1</button>\n    <button class=\"btn\">2</button>\n    <button class=\"btn\">3</button>\n    <button class=\"btn\">0</button>\n    <button class=\"btn\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}\n.btn {\n  padding: 20px;\n  font-size: 20px;\n  border: 1px solid #dddddd;\n  background-color: #ffffff;\n  color: #333333;\n  cursor: pointer;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -796,7 +828,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\">/</button>\n    <button class=\"btn\">*</button>\n    <button class=\"btn\">7</button>\n    <button class=\"btn\">8</button>\n    <button class=\"btn\">9</button>\n    <button class=\"btn\">-</button>\n    <button class=\"btn\">4</button>\n    <button class=\"btn\">5</button>\n    <button class=\"btn\">6</button>\n    <button class=\"btn\">+</button>\n    <button class=\"btn\">1</button>\n    <button class=\"btn\">2</button>\n    <button class=\"btn\">3</button>\n    <button class=\"btn\">0</button>\n    <button class=\"btn\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  width: 100%;\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}\n.btn {\n  padding: 20px;\n  font-size: 20px;\n  border: 1px solid #dddddd;\n  background-color: #ffffff;\n  color: #333333;\n  cursor: pointer;\n}\n.btn:hover {\n  opacity: 0.8;\n}\n.equal {\n  grid-column: span 3;\n  background-color: #ff9500;\n  color: #ffffff;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -842,7 +878,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('/')\">/</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('*')\">*</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('7')\">7</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('8')\">8</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('9')\">9</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('-')\">-</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('4')\">4</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('5')\">5</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('6')\">6</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('+')\">+</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('1')\">1</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('2')\">2</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('3')\">3</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('0')\">0</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('.')\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  width: 100%;\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}\n.btn {\n  padding: 20px;\n  font-size: 20px;\n  border: 1px solid #dddddd;\n  background-color: #ffffff;\n  color: #333333;\n  cursor: pointer;\n}\n.btn:hover {\n  opacity: 0.8;\n}\n.equal {\n  grid-column: span 3;\n  background-color: #ff9500;\n  color: #ffffff;\n}",
+        "js": "function appendToDisplay(value) {\n  document.getElementById(\"display\").value += value;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -901,7 +941,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\" onclick=\"clearDisplay()\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('/')\">/</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('*')\">*</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('7')\">7</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('8')\">8</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('9')\">9</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('-')\">-</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('4')\">4</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('5')\">5</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('6')\">6</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('+')\">+</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('1')\">1</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('2')\">2</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('3')\">3</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('0')\">0</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('.')\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  width: 100%;\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}\n.btn {\n  padding: 20px;\n  font-size: 20px;\n  border: 1px solid #dddddd;\n  background-color: #ffffff;\n  color: #333333;\n  cursor: pointer;\n}\n.btn:hover {\n  opacity: 0.8;\n}\n.equal {\n  grid-column: span 3;\n  background-color: #ff9500;\n  color: #ffffff;\n}",
+        "js": "function appendToDisplay(value) {\n  document.getElementById(\"display\").value += value;\n}\nfunction clearDisplay() {\n  document.getElementById(\"display\").value = \"\";\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -988,7 +1032,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\" onclick=\"clearDisplay()\">C</button>\n    <button class=\"btn\" onclick=\"deleteLast()\">←</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('/')\">/</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('*')\">*</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('7')\">7</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('8')\">8</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('9')\">9</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('-')\">-</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('4')\">4</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('5')\">5</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('6')\">6</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('+')\">+</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('1')\">1</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('2')\">2</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('3')\">3</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('0')\">0</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('.')\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  width: 100%;\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}\n.btn {\n  padding: 20px;\n  font-size: 20px;\n  border: 1px solid #dddddd;\n  background-color: #ffffff;\n  color: #333333;\n  cursor: pointer;\n}\n.btn:hover {\n  opacity: 0.8;\n}\n.equal {\n  grid-column: span 3;\n  background-color: #ff9500;\n  color: #ffffff;\n}",
+        "js": "function appendToDisplay(value) {\n  document.getElementById(\"display\").value += value;\n}\nfunction clearDisplay() {\n  document.getElementById(\"display\").value = \"\";\n}\nfunction deleteLast() {\n  const display = document.getElementById(\"display\");\n  display.value = display.value.slice(0, -1);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1103,7 +1151,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\" onclick=\"clearDisplay()\">C</button>\n    <button class=\"btn\" onclick=\"deleteLast()\">←</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('/')\">/</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('*')\">*</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('7')\">7</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('8')\">8</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('9')\">9</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('-')\">-</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('4')\">4</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('5')\">5</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('6')\">6</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('+')\">+</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('1')\">1</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('2')\">2</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('3')\">3</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('0')\">0</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('.')\">.</button>\n    <button class=\"btn equal\" onclick=\"calculateResult()\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  width: 100%;\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}\n.btn {\n  padding: 20px;\n  font-size: 20px;\n  border: 1px solid #dddddd;\n  background-color: #ffffff;\n  color: #333333;\n  cursor: pointer;\n}\n.btn:hover {\n  opacity: 0.8;\n}\n.equal {\n  grid-column: span 3;\n  background-color: #ff9500;\n  color: #ffffff;\n}",
+        "js": "function appendToDisplay(value) {\n  document.getElementById(\"display\").value += value;\n}\nfunction clearDisplay() {\n  document.getElementById(\"display\").value = \"\";\n}\nfunction deleteLast() {\n  const display = document.getElementById(\"display\");\n  display.value = display.value.slice(0, -1);\n}\nfunction calculateResult() {\n  const display = document.getElementById(\"display\");\n  try {\n    display.value = eval(display.value);\n  } catch {\n    display.value = \"Error\";\n  }\n}"
+      },
       "tests": [
         {
           "expected": {

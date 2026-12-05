@@ -47,7 +47,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\"></div>",
+        "css": "",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -88,7 +92,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n</div>",
+        "css": "",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -153,7 +161,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -244,7 +256,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  background-color: #f4f4f9;\n  height: 100vh;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -326,7 +342,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  background-color: #f4f4f9;\n  height: 100vh;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n.stopwatch-container {\n  text-align: center;\n}\n#stopwatch {\n  font-size: 48px;\n  margin-bottom: 20px;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -382,7 +402,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  background-color: #f4f4f9;\n  height: 100vh;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n.stopwatch-container {\n  text-align: center;\n}\n#stopwatch {\n  font-size: 48px;\n  margin-bottom: 20px;\n}\nbutton {\n  cursor: pointer;\n  padding: 10px 20px;\n  background-color: #007bff;\n  color: #ffffff;\n  border: none;\n  border-radius: 5px;\n}\nbutton:hover {\n  background-color: #0056b3;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -443,7 +467,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  background-color: #f4f4f9;\n  height: 100vh;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n.stopwatch-container {\n  text-align: center;\n}\n#stopwatch {\n  font-size: 48px;\n  margin-bottom: 20px;\n}\nbutton {\n  cursor: pointer;\n  padding: 10px 20px;\n  background-color: #007bff;\n  color: #ffffff;\n  border: none;\n  border-radius: 5px;\n}\nbutton:hover {\n  background-color: #0056b3;\n}",
+        "js": "const startStopBtn = document.getElementById(\"startStop\");\nlet isRunning = false;\n\nstartStopBtn.addEventListener(\"click\", () => {\n  isRunning = !isRunning;\n  startStopBtn.textContent = isRunning ? \"Stop\" : \"Start\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -527,7 +555,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  background-color: #f4f4f9;\n  height: 100vh;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n.stopwatch-container {\n  text-align: center;\n}\n#stopwatch {\n  font-size: 48px;\n  margin-bottom: 20px;\n}\nbutton {\n  cursor: pointer;\n  padding: 10px 20px;\n  background-color: #007bff;\n  color: #ffffff;\n  border: none;\n  border-radius: 5px;\n}\nbutton:hover {\n  background-color: #0056b3;\n}",
+        "js": "const stopwatch = document.getElementById(\"stopwatch\");\nconst startStopBtn = document.getElementById(\"startStop\");\nlet isRunning = false;\nlet seconds = 0;\nlet intervalId = null;\n\nfunction formatTime(totalSeconds) {\n  const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, \"0\");\n  const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, \"0\");\n  const secs = String(totalSeconds % 60).padStart(2, \"0\");\n  return `${hrs}:${mins}:${secs}`;\n}\n\nstartStopBtn.addEventListener(\"click\", () => {\n  if (!isRunning) {\n    isRunning = true;\n    startStopBtn.textContent = \"Stop\";\n    intervalId = setInterval(() => {\n      seconds++;\n      stopwatch.textContent = formatTime(seconds);\n    }, 1000);\n  } else {\n    isRunning = false;\n    startStopBtn.textContent = \"Start\";\n    clearInterval(intervalId);\n  }\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -683,7 +715,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  background-color: #f4f4f9;\n  height: 100vh;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n.stopwatch-container {\n  text-align: center;\n}\n#stopwatch {\n  font-size: 48px;\n  margin-bottom: 20px;\n}\nbutton {\n  cursor: pointer;\n  padding: 10px 20px;\n  background-color: #007bff;\n  color: #ffffff;\n  border: none;\n  border-radius: 5px;\n}\nbutton:hover {\n  background-color: #0056b3;\n}",
+        "js": "const stopwatch = document.getElementById(\"stopwatch\");\nconst startStopBtn = document.getElementById(\"startStop\");\nconst resetBtn = document.getElementById(\"reset\");\nlet isRunning = false;\nlet seconds = 0;\nlet intervalId = null;\n\nfunction formatTime(totalSeconds) {\n  const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, \"0\");\n  const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, \"0\");\n  const secs = String(totalSeconds % 60).padStart(2, \"0\");\n  return `${hrs}:${mins}:${secs}`;\n}\n\nstartStopBtn.addEventListener(\"click\", () => {\n  if (!isRunning) {\n    isRunning = true;\n    startStopBtn.textContent = \"Stop\";\n    intervalId = setInterval(() => {\n      seconds++;\n      stopwatch.textContent = formatTime(seconds);\n    }, 1000);\n  } else {\n    isRunning = false;\n    startStopBtn.textContent = \"Start\";\n    clearInterval(intervalId);\n  }\n});\n\nresetBtn.addEventListener(\"click\", () => {\n  clearInterval(intervalId);\n  isRunning = false;\n  seconds = 0;\n  stopwatch.textContent = \"00:00:00\";\n  startStopBtn.textContent = \"Start\";\n});"
+      },
       "tests": [
         {
           "expected": {

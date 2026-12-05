@@ -80,7 +80,9 @@
             "value": "olleH",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "reverseString(\"Hello\")"
+          }
         },
         {
           "expected": {
@@ -88,7 +90,9 @@
             "value": "level",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "reverseString(\"level\")"
+          }
         },
         {
           "expected": {
@@ -96,7 +100,9 @@
             "value": "Be the change",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "reverseString(\"egnahc eht eB\")"
+          }
         },
         {
           "expected": {
@@ -104,7 +110,9 @@
             "value": "I am batman",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "reverseString(\"namtab ma I\")"
+          }
         }
       ],
       "questions": []
@@ -133,7 +141,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "isPalindrome(\"racecar\")"
+          }
         },
         {
           "expected": {
@@ -141,7 +151,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "isPalindrome(\"level\")"
+          }
         },
         {
           "expected": {
@@ -149,7 +161,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "isPalindrome(\"noon\")"
+          }
         },
         {
           "expected": {
@@ -157,7 +171,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "isPalindrome(\"madam\")"
+          }
         }
       ],
       "questions": []
@@ -186,7 +202,9 @@
             "value": "quick",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "longestWord(\"The quick brown fox\")"
+          }
         },
         {
           "expected": {
@@ -194,7 +212,9 @@
             "value": "sentence",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "longestWord(\"This is a sentence\")"
+          }
         },
         {
           "expected": {
@@ -202,7 +222,9 @@
             "value": "right!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "longestWord(\"You are right!\")"
+          }
         },
         {
           "expected": {
@@ -210,7 +232,9 @@
             "value": "passed!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "longestWord(\"Test passed!\")"
+          }
         }
       ],
       "questions": []
@@ -496,7 +520,9 @@
             "value": "Change Your Thoughts, And You Change Your World.",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "titleCase(\"change your thoughts, and you change your world.\")"
+          }
         },
         {
           "expected": {
@@ -504,7 +530,9 @@
             "value": "Believe You Can And You're Halfway There!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "titleCase(\"believe you can and you're halfway there!\")"
+          }
         },
         {
           "expected": {
@@ -512,7 +540,9 @@
             "value": "This Is Title.",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "titleCase(\"this is title.\")"
+          }
         }
       ],
       "questions": []
@@ -542,7 +572,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "areAnagrams(\"listen\", \"silent\")"
+          }
         },
         {
           "expected": {
@@ -550,7 +582,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "areAnagrams(\"rail safety\", \"fairy tales\")"
+          }
         },
         {
           "expected": {
@@ -558,7 +592,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "areAnagrams(\"evil\", \"vile\")"
+          }
         },
         {
           "expected": {
@@ -566,7 +602,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "areAnagrams(\"the eyes\", \"they see\")"
+          }
         }
       ],
       "questions": []
@@ -595,7 +633,9 @@
             "value": "World Hello",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "reverseWords(\"Hello World\")"
+          }
         },
         {
           "expected": {
@@ -603,7 +643,9 @@
             "value": "NASA at Santa A",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "reverseWords(\"A Santa at NASA\")"
+          }
         },
         {
           "expected": {
@@ -611,7 +653,9 @@
             "value": "saw I cat a or car a it Was",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "reverseWords(\"Was it a car or a cat I saw\")"
+          }
         }
       ],
       "questions": []
@@ -684,7 +728,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "isPrime(2)"
+          }
         },
         {
           "expected": {
@@ -692,7 +738,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "isPrime(7)"
+          }
         },
         {
           "expected": {
@@ -700,7 +748,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "isPrime(13)"
+          }
         },
         {
           "expected": {
@@ -708,7 +758,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "isPrime(29)"
+          }
         }
       ],
       "questions": []
@@ -1109,7 +1161,9 @@
             "value": "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "fizzBuzz(15).trim()"
+          }
         },
         {
           "expected": {
@@ -1117,7 +1171,9 @@
             "value": "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz 16 17 Fizz 19 Buzz",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "fizzBuzz(20).trim()"
+          }
         },
         {
           "expected": {
@@ -1125,7 +1181,9 @@
             "value": "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz 16 17 Fizz 19 Buzz Fizz 22 23 Fizz Buzz 26 Fizz 28 29 FizzBuzz",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "fizzBuzz(30).trim()"
+          }
         }
       ],
       "questions": []
@@ -1198,7 +1256,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "isValidEmail(\"user@example.com\")"
+          }
         },
         {
           "expected": {
@@ -1206,7 +1266,9 @@
             "value": false,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "isValidEmail(\"invalid-email\")"
+          }
         },
         {
           "expected": {
@@ -1214,7 +1276,9 @@
             "value": true,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "isValidEmail(\"test.name@domain.org\")"
+          }
         }
       ],
       "questions": []
@@ -1241,7 +1305,9 @@
             "value": "{ h: 1, e: 1, l: 2, o: 1 }",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countCharacters(\"hello\")"
+          }
         },
         {
           "expected": {
@@ -1249,7 +1315,9 @@
             "value": "{ p: 1, r: 2, o: 1, g: 2, a: 1, m: 2, i: 1, n: 1 }",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countCharacters(\"programming\")"
+          }
         },
         {
           "expected": {
@@ -1257,7 +1325,9 @@
             "value": "{ g: 3, i: 1, l: 1, e: 1 }",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countCharacters(\"giggle\")"
+          }
         }
       ],
       "questions": []
@@ -1283,26 +1353,32 @@
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 2,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countWords(\"Hello world\")"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 4,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countWords(\"One two three four\")"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 3,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "countWords(\"JavaScript is fun\")"
+          }
         }
       ],
       "questions": []

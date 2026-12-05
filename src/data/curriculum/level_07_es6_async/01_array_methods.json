@@ -70,7 +70,9 @@
             "value": "green",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "arrayFunction(['red', 'green', 'blue'])"
+          }
         },
         {
           "expected": {
@@ -78,7 +80,9 @@
             "value": "apple",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "arrayFunction(['banana', 'apple', 'cherry'])"
+          }
         },
         {
           "expected": {
@@ -86,7 +90,9 @@
             "value": "b",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "arrayFunction(['a', 'b', 'c'])"
+          }
         }
       ],
       "questions": []
@@ -104,24 +110,28 @@
         "js": "// Write code here"
       },
       "solutionCodes": {
-        "js": "// five candy basket array\nconst rainbowCandies = [\"red\", \"orange\", \"yellow\", \"green\", \"blue\"];\n\n// Get the third candy (index 2) - color is yellow\nconst middleCandy = rainbowCandies[2];\n\n// Display the third candy color\nconsole.log(middleCandy);"
+        "js": "function numbersArray(arr) {\n  return arr[6];\n}\n\nconst candyBasket = [\"red\", \"orange\", \"yellow\", \"green\", \"blue\"];\nconst middleCandy = candyBasket[2];\nconsole.log(middleCandy);"
       },
       "tests": [
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 7,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "numbersArray([1, 2, 3, 4, 5, 6, 7])"
+          }
         },
         {
           "expected": {
             "type": "float",
-            "value": null,
+            "value": 70,
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "numbersArray([10, 20, 30, 40, 50, 60, 70, 80])"
+          }
         },
         {
           "expected": {
@@ -174,7 +184,7 @@
         "js": "let playlist = ['Uptown Funk', 'Happy', 'Downtown'];\n\n// Write code here"
       },
       "solutionCodes": {
-        "js": "let tasks = ['Read a book', 'Play sports', 'Wash dishes'];\n\n// removing the first task (\"Read a book\")\ntasks.shift();\n\n// Adding \"Feed the cat\" on the place of removed task.\ntasks.unshift('Feed the cat');\n\nconsole.log(tasks);\n"
+        "js": "let playlist = [\"Uptown Funk\", \"Happy\", \"Downtown\"];\nplaylist.pop();\nplaylist.push(\"Dynamite\");\nconsole.log(playlist);\n\nlet tasks = ['Read a book', 'Play sports', 'Wash dishes'];\ntasks.shift();\ntasks.unshift('Feed the cat');\nconsole.log(tasks);\n"
       },
       "tests": [
         {
@@ -235,10 +245,10 @@
         "<p>Use an empty string separator:</p><pre><code class=\"language-javascript\">myArray.join(\"\");</code></pre>"
       ],
       "starterCodes": {
-        "js": "let secretWord = ['h', 'c', 'e', 't', 'y', 'd', 'd', 'o', 'c'];\n// Write code here"
+        "js": "let secretWord = ['m', 'a', 'a', 'k', 'h', 's', 'i', 'n'];\n// Write code here"
       },
       "solutionCodes": {
-        "js": "let secretWord = ['h', 'c', 'e', 't', 'y', 'd', 'd', 'o', 'c'];\n\nsecretWord.reverse();\n\nconsole.log(secretWord.join(\"\"));\n\n"
+        "js": "let secretWord = ['m', 'a', 'a', 'k', 'h', 's', 'i', 'n'];\n\nsecretWord.reverse();\n\nconsole.log(secretWord.join(\"\"));\n\n"
       },
       "tests": [
         {

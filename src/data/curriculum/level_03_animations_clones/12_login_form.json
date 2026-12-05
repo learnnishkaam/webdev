@@ -37,7 +37,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<form></form>"
+      },
       "tests": [
         {
           "expected": {
@@ -66,7 +68,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<form>\n  <label for=\"username\">Username:</label><br />\n  <input type=\"text\" id=\"username\" name=\"username\" /><br />\n  <label for=\"password\">Password:</label><br />\n  <input type=\"password\" id=\"password\" name=\"password\" /><br />\n  <input type=\"submit\" value=\"Login\" />\n</form>"
+      },
       "tests": [
         {
           "expected": {
@@ -148,7 +152,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<form>\n  <label for=\"username\">Username:</label><br />\n  <input type=\"text\" id=\"username\" name=\"username\" /><br />\n  <label for=\"password\">Password:</label><br />\n  <input type=\"password\" id=\"password\" name=\"password\" /><br />\n  <input type=\"submit\" value=\"Login\" />\n</form>",
+        "css": "body {\n  background-color: #f4f6f9;\n  padding: 24px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -193,7 +200,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<form>\n  <label for=\"username\">Username:</label><br />\n  <input type=\"text\" id=\"username\" name=\"username\" /><br />\n  <label for=\"password\">Password:</label><br />\n  <input type=\"password\" id=\"password\" name=\"password\" /><br />\n  <input type=\"submit\" value=\"Login\" />\n</form>",
+        "css": "body {\n  background-color: #f4f6f9;\n  padding: 24px;\n}\nlabel {\n  font-size: 14px;\n  color: #333333;\n  margin-bottom: 6px;\n}\ninput[type=\"text\"],\ninput[type=\"password\"] {\n  outline: none;\n  border: 1px solid #cccccc;\n  border-radius: 4px;\n  padding: 8px 12px;\n  font-size: 14px;\n  background-color: #ffffff;\n  color: #222222;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -264,7 +274,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<form>\n  <label for=\"username\">Username:</label><br />\n  <input type=\"text\" id=\"username\" name=\"username\" /><br />\n  <label for=\"password\">Password:</label><br />\n  <input type=\"password\" id=\"password\" name=\"password\" /><br />\n  <input type=\"submit\" value=\"Login\" />\n</form>",
+        "css": "body {\n  background-color: #f4f6f9;\n  padding: 24px;\n}\nlabel {\n  font-size: 14px;\n  color: #333333;\n  margin-bottom: 6px;\n}\ninput[type=\"text\"],\ninput[type=\"password\"] {\n  outline: none;\n  border: 1px solid #cccccc;\n  border-radius: 4px;\n  padding: 8px 12px;\n  font-size: 14px;\n  background-color: #ffffff;\n  color: #222222;\n}\ninput[type=\"submit\"] {\n  background-color: #2563eb;\n  color: #ffffff;\n  padding: 10px 20px;\n  border: none;\n  border-radius: 4px;\n  cursor: pointer;\n  margin-top: 12px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -320,7 +333,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<form>\n  <label for=\"username\">Username:</label><br />\n  <input type=\"text\" id=\"username\" name=\"username\" /><br />\n  <label for=\"password\">Password:</label><br />\n  <input type=\"password\" id=\"password\" name=\"password\" /><br />\n  <input type=\"submit\" value=\"Login\" />\n</form>",
+        "css": "body {\n  background-color: #f4f6f9;\n  padding: 24px;\n  font-family: sans-serif;\n}\nform {\n  max-width: 320px;\n  background-color: #ffffff;\n  padding: 24px;\n  border-radius: 8px;\n}\nlabel {\n  display: inline-block;\n  font-size: 14px;\n  color: #333333;\n  margin-bottom: 6px;\n}\ninput[type=\"text\"],\ninput[type=\"password\"] {\n  width: 100%;\n  outline: none;\n  border: 1px solid #cccccc;\n  border-radius: 4px;\n  padding: 8px 12px;\n  font-size: 14px;\n  background-color: #ffffff;\n  color: #222222;\n  margin-bottom: 12px;\n}\ninput[type=\"text\"]:focus,\ninput[type=\"password\"]:focus {\n  border-color: #2563eb;\n}\ninput[type=\"submit\"] {\n  background-color: #2563eb;\n  color: #ffffff;\n  padding: 10px 20px;\n  border: none;\n  border-radius: 4px;\n  cursor: pointer;\n}\ninput[type=\"submit\"]:hover {\n  background-color: #1d4ed8;\n}"
+      },
       "tests": [
         {
           "expected": {

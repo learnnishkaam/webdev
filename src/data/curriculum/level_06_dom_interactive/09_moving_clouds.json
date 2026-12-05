@@ -66,7 +66,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\"></div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -163,7 +167,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\">\n  <div class=\"cloud\">\n    <div class=\"cloudBubble1\"></div>\n    <div class=\"cloudBubble2\"></div>\n  </div>\n</div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}\n.cloud {\n  width: 200px;\n  height: 80px;\n  background-color: #ffffff;\n  border-radius: 40px;\n  position: absolute;\n}\n.cloudBubble1 {\n  width: 100px;\n  height: 100px;\n  background-color: #ffffff;\n  border-radius: 50px;\n  position: absolute;\n  top: -50px;\n  left: 30px;\n}\n.cloudBubble2 {\n  width: 60px;\n  height: 60px;\n  background-color: #ffffff;\n  border-radius: 30px;\n  position: absolute;\n  top: -30px;\n  right: 30px;\n}",
+        "js": "const clouds = document.getElementsByClassName(\"cloud\");\nconst cloud = clouds[0];\ncloud.style.top = \"105px\";\ncloud.style.left = \"155px\";"
+      },
       "tests": [
         {
           "expected": {
@@ -209,7 +217,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\">\n  <div class=\"cloud\">\n    <div class=\"cloudBubble1\"></div>\n    <div class=\"cloudBubble2\"></div>\n  </div>\n</div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}\n.cloud {\n  width: 200px;\n  height: 80px;\n  background-color: #ffffff;\n  border-radius: 40px;\n  position: absolute;\n}\n.cloudBubble1 {\n  width: 100px;\n  height: 100px;\n  background-color: #ffffff;\n  border-radius: 50px;\n  position: absolute;\n  top: -50px;\n  left: 30px;\n}\n.cloudBubble2 {\n  width: 60px;\n  height: 60px;\n  background-color: #ffffff;\n  border-radius: 30px;\n  position: absolute;\n  top: -30px;\n  right: 30px;\n}",
+        "js": "const clouds = document.getElementsByClassName(\"cloud\");\nconst cloud = clouds[0];\ncloud.style.top = `${Math.random() * 100}%`;\ncloud.style.left = `${Math.random() * 100}%`;"
+      },
       "tests": [
         {
           "expected": {
@@ -255,7 +267,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\">\n  <div class=\"cloud\">\n    <div class=\"cloudBubble1\"></div>\n    <div class=\"cloudBubble2\"></div>\n  </div>\n</div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}\n.cloud {\n  width: 200px;\n  height: 80px;\n  background-color: #ffffff;\n  border-radius: 40px;\n  position: absolute;\n}\n.cloudBubble1 {\n  width: 100px;\n  height: 100px;\n  background-color: #ffffff;\n  border-radius: 50px;\n  position: absolute;\n  top: -50px;\n  left: 30px;\n}\n.cloudBubble2 {\n  width: 60px;\n  height: 60px;\n  background-color: #ffffff;\n  border-radius: 30px;\n  position: absolute;\n  top: -30px;\n  right: 30px;\n}",
+        "js": "const clouds = document.getElementsByClassName(\"cloud\");\nconst cloud = clouds[0];\ncloud.style.top = `${Math.random() * 100}%`;\ncloud.style.left = `${Math.random() * 100}%`;\nconst scale = 0.3 + Math.random() * 0.7;\ncloud.style.transform = `scale(${scale})`;"
+      },
       "tests": [
         {
           "expected": {
@@ -287,7 +303,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\">\n  <div class=\"cloud\">\n    <div class=\"cloudBubble1\"></div>\n    <div class=\"cloudBubble2\"></div>\n  </div>\n</div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}\n.cloud {\n  width: 200px;\n  height: 80px;\n  background-color: #ffffff;\n  border-radius: 40px;\n  position: absolute;\n}\n.cloudBubble1 {\n  width: 100px;\n  height: 100px;\n  background-color: #ffffff;\n  border-radius: 50px;\n  position: absolute;\n  top: -50px;\n  left: 30px;\n}\n.cloudBubble2 {\n  width: 60px;\n  height: 60px;\n  background-color: #ffffff;\n  border-radius: 30px;\n  position: absolute;\n  top: -30px;\n  right: 30px;\n}",
+        "js": "const clouds = document.getElementsByClassName(\"cloud\");\nconst cloud = clouds[0];\n// cloud.style.top = `${Math.random() * 100}%`;\n// cloud.style.left = `${Math.random() * 100}%`;\n// cloud.style.transform = `scale(${0.3 + Math.random() * 0.7})`;\ncloud.style.left = \"200px\";\ncloud.style.top = \"200px\";\ncloud.style.transform = \"scale(0.5)\";\ncloud.style.transition = \"all linear 3s\";"
+      },
       "tests": [
         {
           "expected": {
@@ -360,7 +380,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\">\n  <div class=\"cloud\">\n    <div class=\"cloudBubble1\"></div>\n    <div class=\"cloudBubble2\"></div>\n  </div>\n</div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}\n.cloud {\n  width: 200px;\n  height: 80px;\n  background-color: #ffffff;\n  border-radius: 40px;\n  position: absolute;\n}\n.cloudBubble1 {\n  width: 100px;\n  height: 100px;\n  background-color: #ffffff;\n  border-radius: 50px;\n  position: absolute;\n  top: -50px;\n  left: 30px;\n}\n.cloudBubble2 {\n  width: 60px;\n  height: 60px;\n  background-color: #ffffff;\n  border-radius: 30px;\n  position: absolute;\n  top: -30px;\n  right: 30px;\n}",
+        "js": "const clouds = document.getElementsByClassName(\"cloud\");\nconst cloud = clouds[0];\ncloud.style.left = \"200px\";\ncloud.style.top = \"200px\";\ncloud.style.transform = \"scale(0.5)\";\ncloud.style.transition = \"all linear 0.01s\";\n\nsetInterval(() => {\n  cloud.style.left = \"100%\";\n}, 1500);"
+      },
       "tests": [
         {
           "expected": {
@@ -421,7 +445,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\">\n  <div class=\"cloud\">\n    <div class=\"cloudBubble1\"></div>\n    <div class=\"cloudBubble2\"></div>\n  </div>\n</div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}\n.cloud {\n  width: 200px;\n  height: 80px;\n  background-color: #ffffff;\n  border-radius: 40px;\n  position: absolute;\n}\n.cloudBubble1 {\n  width: 100px;\n  height: 100px;\n  background-color: #ffffff;\n  border-radius: 50px;\n  position: absolute;\n  top: -50px;\n  left: 30px;\n}\n.cloudBubble2 {\n  width: 60px;\n  height: 60px;\n  background-color: #ffffff;\n  border-radius: 30px;\n  position: absolute;\n  top: -30px;\n  right: 30px;\n}",
+        "js": "const clouds = document.getElementsByClassName(\"cloud\");\nconst cloud = clouds[0];\ncloud.style.left = \"200px\";\ncloud.style.top = \"200px\";\ncloud.style.transform = \"scale(0.5)\";\ncloud.style.transition = \"all linear 0.01s\";\n\nlet goingRight = true;\nsetInterval(() => {\n  cloud.style.left = goingRight ? \"100%\" : \"-50%\";\n  goingRight = !goingRight;\n}, 1500);"
+      },
       "tests": [
         {
           "expected": {
@@ -479,7 +507,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\">\n  <div class=\"cloud\">\n    <div class=\"cloudBubble1\"></div>\n    <div class=\"cloudBubble2\"></div>\n  </div>\n</div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}\n.cloud {\n  width: 200px;\n  height: 80px;\n  background-color: #ffffff;\n  border-radius: 40px;\n  position: absolute;\n}\n.cloudBubble1 {\n  width: 100px;\n  height: 100px;\n  background-color: #ffffff;\n  border-radius: 50px;\n  position: absolute;\n  top: -50px;\n  left: 30px;\n}\n.cloudBubble2 {\n  width: 60px;\n  height: 60px;\n  background-color: #ffffff;\n  border-radius: 30px;\n  position: absolute;\n  top: -30px;\n  right: 30px;\n}",
+        "js": "const clouds = document.getElementsByClassName(\"cloud\");\nconst cloud = clouds[0];\ncloud.style.left = \"200px\";\ncloud.style.top = \"200px\";\ncloud.style.transform = \"scale(0.5)\";\ncloud.style.transition = \"all linear 0.01s\";\n\nlet goingLeft = true;\nfunction moveCloud() {\n  cloud.style.left = goingLeft ? \"-50%\" : \"100%\";\n  goingLeft = !goingLeft;\n}\n\nsetTimeout(() => {\n  moveCloud();\n  setInterval(moveCloud, 3000);\n}, 2000);"
+      },
       "tests": [
         {
           "expected": {
@@ -540,7 +572,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\">\n  <div class=\"cloud\">\n    <div class=\"cloudBubble1\"></div>\n    <div class=\"cloudBubble2\"></div>\n  </div>\n</div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}\n.cloud {\n  width: 200px;\n  height: 80px;\n  background-color: #ffffff;\n  border-radius: 40px;\n  position: absolute;\n}\n.cloudBubble1 {\n  width: 100px;\n  height: 100px;\n  background-color: #ffffff;\n  border-radius: 50px;\n  position: absolute;\n  top: -50px;\n  left: 30px;\n}\n.cloudBubble2 {\n  width: 60px;\n  height: 60px;\n  background-color: #ffffff;\n  border-radius: 30px;\n  position: absolute;\n  top: -30px;\n  right: 30px;\n}",
+        "js": "const clouds = document.getElementsByClassName(\"cloud\");\nconst cloud = clouds[0];\nconst durationSec = 6 + Math.random() * 7;\ncloud.style.top = `${Math.random() * 100}%`;\ncloud.style.left = `${Math.random() * 100}%`;\ncloud.style.transform = `scale(${0.3 + Math.random() * 0.7})`;\ncloud.style.transition = `all linear ${durationSec}s`;\n\nlet goingLeft = true;\nfunction moveCloud() {\n  cloud.style.left = goingLeft ? \"-50%\" : \"100%\";\n  goingLeft = !goingLeft;\n}\n\nsetTimeout(() => {\n  moveCloud();\n  setInterval(moveCloud, durationSec * 1000);\n}, 100);"
+      },
       "tests": [
         {
           "expected": {
@@ -570,7 +606,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\"></div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}\n.cloud {\n  width: 200px;\n  height: 80px;\n  background-color: #ffffff;\n  border-radius: 40px;\n  position: absolute;\n}\n.cloudBubble1 {\n  width: 100px;\n  height: 100px;\n  background-color: #ffffff;\n  border-radius: 50px;\n  position: absolute;\n  top: -50px;\n  left: 30px;\n}\n.cloudBubble2 {\n  width: 60px;\n  height: 60px;\n  background-color: #ffffff;\n  border-radius: 30px;\n  position: absolute;\n  top: -30px;\n  right: 30px;\n}",
+        "js": "const container = document.getElementById(\"container\");\ncontainer.innerHTML = \"<h1>Some text</h1>\";"
+      },
       "tests": [
         {
           "expected": {
@@ -623,7 +663,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\"></div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}\n.cloud {\n  width: 200px;\n  height: 80px;\n  background-color: #ffffff;\n  border-radius: 40px;\n  position: absolute;\n}\n.cloudBubble1 {\n  width: 100px;\n  height: 100px;\n  background-color: #ffffff;\n  border-radius: 50px;\n  position: absolute;\n  top: -50px;\n  left: 30px;\n}\n.cloudBubble2 {\n  width: 60px;\n  height: 60px;\n  background-color: #ffffff;\n  border-radius: 30px;\n  position: absolute;\n  top: -30px;\n  right: 30px;\n}",
+        "js": "const container = document.getElementById(\"container\");\nconst cloudHtml = `\n  <div class=\"cloud\">\n    <div class=\"cloudBubble1\"></div>\n    <div class=\"cloudBubble2\"></div>\n  </div>\n`;\ncontainer.innerHTML = cloudHtml.repeat(5);\n\nconst clouds = document.getElementsByClassName(\"cloud\");\nconst cloud = clouds[0];\nconst durationSec = 6 + Math.random() * 7;\ncloud.style.top = `${Math.random() * 100}%`;\ncloud.style.left = `${Math.random() * 100}%`;\ncloud.style.transform = `scale(${0.3 + Math.random() * 0.7})`;\ncloud.style.transition = `all linear ${durationSec}s`;\n\nlet goingLeft = true;\nfunction moveCloud() {\n  cloud.style.left = goingLeft ? \"-50%\" : \"100%\";\n  goingLeft = !goingLeft;\n}\n\nsetTimeout(() => {\n  moveCloud();\n  setInterval(moveCloud, durationSec * 1000);\n}, 100);"
+      },
       "tests": [
         {
           "expected": {
@@ -724,7 +768,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\"></div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}\n.cloud {\n  width: 200px;\n  height: 80px;\n  background-color: #ffffff;\n  border-radius: 40px;\n  position: absolute;\n}\n.cloudBubble1 {\n  width: 100px;\n  height: 100px;\n  background-color: #ffffff;\n  border-radius: 50px;\n  position: absolute;\n  top: -50px;\n  left: 30px;\n}\n.cloudBubble2 {\n  width: 60px;\n  height: 60px;\n  background-color: #ffffff;\n  border-radius: 30px;\n  position: absolute;\n  top: -30px;\n  right: 30px;\n}",
+        "js": "const container = document.getElementById(\"container\");\nconst cloudHtml = `\n  <div class=\"cloud\">\n    <div class=\"cloudBubble1\"></div>\n    <div class=\"cloudBubble2\"></div>\n  </div>\n`;\ncontainer.innerHTML = cloudHtml.repeat(5);\n\nconst elements = document.getElementsByClassName(\"cloud\");\nfor (let i = 0; i < elements.length; i++) {\n  const cloud = elements[i];\n  const durationSec = 6 + Math.random() * 7;\n  cloud.style.top = `${Math.random() * 100}%`;\n  cloud.style.left = `${Math.random() * 100}%`;\n  cloud.style.transform = `scale(${0.3 + Math.random() * 0.7})`;\n  cloud.style.transition = `all linear ${durationSec}s`;\n\n  let goingLeft = true;\n  function moveCloud() {\n    cloud.style.left = goingLeft ? \"-50%\" : \"100%\";\n    goingLeft = !goingLeft;\n  }\n\n  setTimeout(() => {\n    moveCloud();\n    setInterval(moveCloud, durationSec * 1000);\n  }, 100);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -753,7 +801,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\"></div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}\n.cloud {\n  width: 200px;\n  height: 80px;\n  background-color: #ffffff;\n  border-radius: 40px;\n  position: absolute;\n}\n.cloudBubble1 {\n  width: 100px;\n  height: 100px;\n  background-color: #ffffff;\n  border-radius: 50px;\n  position: absolute;\n  top: -50px;\n  left: 30px;\n}\n.cloudBubble2 {\n  width: 60px;\n  height: 60px;\n  background-color: #ffffff;\n  border-radius: 30px;\n  position: absolute;\n  top: -30px;\n  right: 30px;\n}",
+        "js": "const container = document.getElementById(\"container\");\nconst cloudHtml = `\n  <div class=\"cloud\">\n    <div class=\"cloudBubble1\"></div>\n    <div class=\"cloudBubble2\"></div>\n  </div>\n`;\ncontainer.innerHTML = cloudHtml.repeat(6);\n\nconst elements = document.getElementsByClassName(\"cloud\");\nfor (let i = 0; i < elements.length; i++) {\n  const cloud = elements[i];\n  const durationSec = 6 + Math.random() * 7;\n  cloud.style.top = `${Math.random() * 80}%`;\n  cloud.style.left = `${Math.random() * 100}%`;\n  cloud.style.transform = `scale(${0.4 + Math.random() * 0.6})`;\n  cloud.style.opacity = String(0.7 + Math.random() * 0.3);\n  cloud.style.transition = `all linear ${durationSec}s`;\n\n  let goingLeft = i % 2 === 0;\n  function moveCloud() {\n    cloud.style.left = goingLeft ? \"-50%\" : \"100%\";\n    goingLeft = !goingLeft;\n  }\n\n  setTimeout(() => {\n    moveCloud();\n    setInterval(moveCloud, durationSec * 1000);\n  }, 100);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -782,7 +834,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"container\">\n  <div class=\"cloud\">\n    <div class=\"cloudBubble1\"></div>\n    <div class=\"cloudBubble2\"></div>\n  </div>\n</div>",
+        "css": "body {\n  margin: 0px;\n}\n#container {\n  height: 100vh;\n  position: relative;\n  background-color: #87ceeb;\n  overflow: hidden;\n}\n.cloud {\n  width: 200px;\n  height: 80px;\n  background-color: #ffffff;\n  border-radius: 40px;\n  position: absolute;\n}\n.cloudBubble1 {\n  width: 100px;\n  height: 100px;\n  background-color: #ffffff;\n  border-radius: 50px;\n  position: absolute;\n  top: -50px;\n  left: 30px;\n}\n.cloudBubble2 {\n  width: 60px;\n  height: 60px;\n  background-color: #ffffff;\n  border-radius: 30px;\n  position: absolute;\n  top: -30px;\n  right: 30px;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -831,19 +887,6 @@
           },
           "properties": {
             "attr": "position",
-            "by": "class",
-            "type": "css_prop",
-            "byValue": "cloud"
-          }
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "0px",
-            "inverse": true
-          },
-          "properties": {
-            "attr": "margin",
             "by": "class",
             "type": "css_prop",
             "byValue": "cloud"

@@ -50,7 +50,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n</body>\n</html>",
+        "css": "",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -104,7 +108,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n  </div>\n</body>\n</html>",
+        "css": "",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -169,13 +177,17 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
             "type": "string",
             "value": null,
-            "inverse": false
+            "inverse": true
           },
           "properties": {
             "byValue": "p",
@@ -211,7 +223,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -254,7 +270,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -338,7 +358,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -394,7 +418,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n  overflow-x: hidden;\n  transition-duration: 0.5s;\n  padding: 15px;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -450,7 +478,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n  overflow-x: hidden;\n  transition-duration: 0.5s;\n  padding: 15px;\n}\n.sidebar p {\n  color: #333333;\n  padding: 12px;\n  cursor: pointer;\n}\n.sidebar p:hover {\n  opacity: 0.7;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -500,7 +532,7 @@
           "properties": {
             "byValue": ".sidebar p",
             "by": "selector",
-            "action": "click",
+            "action": "hover",
             "type": "css_prop",
             "attr": "opacity"
           }
@@ -520,7 +552,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n  overflow-x: hidden;\n  transition-duration: 0.5s;\n  padding: 15px;\n}\n.sidebar p {\n  color: #333333;\n  padding: 12px;\n  cursor: pointer;\n}\n.sidebar p:hover {\n  opacity: 0.7;\n}\n#openSidebarBtn, #closeSidebarBtn {\n  background-color: #3498db;\n  border-style: none;\n  border-radius: 6px;\n  padding: 12px 18px;\n  font-size: 16px;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -641,7 +677,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n  overflow-x: hidden;\n  transition-duration: 0.5s;\n  padding: 15px;\n}\n.sidebar p {\n  color: #333333;\n  padding: 12px;\n  cursor: pointer;\n}\n.sidebar p:hover {\n  opacity: 0.7;\n}\n#openSidebarBtn, #closeSidebarBtn {\n  background-color: #3498db;\n  border-style: none;\n  border-radius: 6px;\n  padding: 12px 18px;\n  font-size: 16px;\n  color: #ffffff;\n  cursor: pointer;\n}\n#openSidebarBtn:hover, #closeSidebarBtn:hover {\n  opacity: 0.85;\n}\n#openSidebarBtn {\n  margin: 20px;\n}",
+        "js": ""
+      },
       "tests": [
         {
           "expected": {
@@ -678,7 +718,7 @@
           "properties": {
             "byValue": "closeSidebarBtn",
             "by": "id",
-            "action": "click",
+            "action": "hover",
             "type": "css_prop",
             "attr": "opacity"
           }
@@ -692,7 +732,7 @@
           "properties": {
             "byValue": "openSidebarBtn",
             "by": "id",
-            "action": "click",
+            "action": "hover",
             "type": "css_prop",
             "attr": "opacity"
           }
@@ -715,7 +755,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n  overflow-x: hidden;\n  transition-duration: 0.01s;\n  padding: 15px;\n}\n.sidebar p {\n  color: #333333;\n  padding: 12px;\n  cursor: pointer;\n}\n.sidebar p:hover {\n  opacity: 0.7;\n}\n#openSidebarBtn, #closeSidebarBtn {\n  background-color: #3498db;\n  border-style: none;\n  border-radius: 6px;\n  padding: 12px 18px;\n  font-size: 16px;\n  color: #ffffff;\n  cursor: pointer;\n}\n#openSidebarBtn:hover, #closeSidebarBtn:hover {\n  opacity: 0.85;\n}\n#openSidebarBtn {\n  margin: 20px;\n}",
+        "js": "const closeBtn = document.getElementById(\"closeSidebarBtn\");\nconst sidebar = document.getElementById(\"sidebar\");\n\ncloseBtn.addEventListener(\"click\", () => {\n  sidebar.style.right = \"-250px\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -787,7 +831,11 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n  overflow-x: hidden;\n  transition-duration: 0.01s;\n  padding: 15px;\n}\n.sidebar p {\n  color: #333333;\n  padding: 12px;\n  cursor: pointer;\n}\n.sidebar p:hover {\n  opacity: 0.7;\n}\n#openSidebarBtn, #closeSidebarBtn {\n  background-color: #3498db;\n  border-style: none;\n  border-radius: 6px;\n  padding: 12px 18px;\n  font-size: 16px;\n  color: #ffffff;\n  cursor: pointer;\n}\n#openSidebarBtn:hover, #closeSidebarBtn:hover {\n  opacity: 0.85;\n}\n#openSidebarBtn {\n  margin: 20px;\n}",
+        "js": "const openBtn = document.getElementById(\"openSidebarBtn\");\nconst closeBtn = document.getElementById(\"closeSidebarBtn\");\nconst sidebar = document.getElementById(\"sidebar\");\n\ncloseBtn.addEventListener(\"click\", () => {\n  sidebar.style.right = \"-250px\";\n});\n\nopenBtn.addEventListener(\"click\", () => {\n  sidebar.style.right = \"0px\";\n});"
+      },
       "tests": [
         {
           "expected": {

@@ -38,7 +38,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"spinner\"></div>"
+      },
       "tests": [
         {
           "expected": {
@@ -83,7 +85,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"spinner\"></div>",
+        "css": "#spinner {\n  width: 64px;\n  height: 64px;\n  background-color: #3498db;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -141,7 +146,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"spinner\"></div>",
+        "css": "@keyframes spin {\n  from {\n    transform: rotate(0deg);\n  }\n  to {\n    transform: rotate(360deg);\n  }\n}\n#spinner {\n  width: 64px;\n  height: 64px;\n  background-color: #3498db;\n  animation: spin 1.5s linear infinite;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -187,7 +195,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"spinner\"></div>",
+        "css": "@keyframes spin {\n  from {\n    transform: rotate(0deg);\n  }\n  to {\n    transform: rotate(360deg);\n  }\n}\n#spinner {\n  width: 64px;\n  height: 64px;\n  border-width: 6px;\n  border-style: solid;\n  border-color: #3498db transparent #3498db transparent;\n  border-radius: 50%;\n  animation: spin 1.5s linear infinite;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -308,7 +319,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"spinner\"></div>",
+        "css": "@keyframes spin {\n  from {\n    transform: rotate(0deg);\n  }\n  to {\n    transform: rotate(360deg);\n  }\n}\n#spinner {\n  width: 64px;\n  height: 64px;\n  border-width: 6px;\n  border-style: solid;\n  border-color: #3498db transparent #e74c3c transparent;\n  border-radius: 50%;\n  animation: spin 1.2s ease-in-out infinite;\n}"
+      },
       "tests": [
         {
           "expected": {

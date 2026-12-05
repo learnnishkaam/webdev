@@ -147,7 +147,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"flex\">\n  <span>SketchBuild</span>\n  <span></span>\n</div>",
+        "css": "#target {\n  display: flex;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -216,7 +219,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"bg-black text-white\">Open studio</div>",
+        "css": "#target {\n  padding-left: 24px;\n  padding-right: 24px;\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -312,7 +318,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\">Schedule</div>",
+        "css": "#target {\n  padding-bottom: 24px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -369,7 +378,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"part1\" class=\"bg-black text-white\">Trail Club</div>\n<div id=\"part2\" class=\"inline-flex\">\n  <span>SketchBuild</span>\n  <span></span>\n</div>\n<div id=\"part3\" class=\"bg-black text-white\">Open studio</div>\n<div id=\"part4\">Schedule</div>",
+        "css": "#part1 {\n  padding-top: 36px;\n  padding-left: 36px;\n  padding-right: 36px;\n  padding-bottom: 36px;\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}\n\n#part2 {\n  display: inline-flex;\n}\n\n#part3 {\n  padding-left: 36px;\n  padding-right: 36px;\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}\n\n#part4 {\n  padding-bottom: 36px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -653,7 +665,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"flex\">\n  <span>ArtScienceMusic</span>\n  <span></span>\n  <span></span>\n</div>",
+        "css": "#target {\n  column-gap: 28px;\n  row-gap: 28px;\n  display: flex;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -748,7 +763,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"part1\">Reservation</div>\n<div id=\"part2\">Route 12</div>\n<div id=\"part3\">Registration closes Friday</div>\n<div id=\"part4\" class=\"flex\">\n  <span>ArtScienceMusic</span>\n  <span></span>\n  <span></span>\n</div>",
+        "css": "#part1 {\n  padding-top: 52px;\n  padding-left: 52px;\n  padding-right: 52px;\n  padding-bottom: 52px;\n}\n\n#part2 {\n  padding-left: 52px;\n  padding-right: 52px;\n  padding-top: 24px;\n  padding-bottom: 24px;\n}\n\n#part3 {\n  margin-top: 52px;\n}\n\n#part4 {\n  column-gap: 52px;\n  row-gap: 52px;\n  display: flex;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1045,7 +1063,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"bg-white\">Open</div>",
+        "css": "#target {\n  color: oklch(0.527 0.154 150.069);\n  background-color: rgb(255, 255, 255);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1115,7 +1136,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<h2 id=\"part1\">Watercolor Workshop</h2>\n<div id=\"part2\">Evening Lecture</div>\n<div id=\"part3\">Doors open at six.Bring your ticket.</div>\n<div id=\"part4\" class=\"bg-white\">Open</div>",
+        "css": "#part1 {\n  font-size: 30px;\n}\n\n#part2 {\n  font-weight: 800;\n}\n\n#part3 {\n  line-height: 36px;\n}\n\n#part4 {\n  color: oklch(0.488 0.243 264.376);\n  background-color: rgb(255, 255, 255);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1296,7 +1320,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\">Guest pass</div>",
+        "css": "#target {\n  border-top-width: 3px;\n  border-left-width: 3px;\n  border-right-width: 3px;\n  border-bottom-width: 3px;\n  border-top-color: rgb(0, 0, 0);\n  border-top-style: solid;\n  border-right-style: solid;\n  border-bottom-style: solid;\n  border-left-style: solid;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1457,7 +1484,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"bg-black text-white\">Member</div>",
+        "css": "#target {\n  border-top-left-radius: 16px;\n  border-top-right-radius: 16px;\n  border-bottom-left-radius: 16px;\n  border-bottom-right-radius: 16px;\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1579,7 +1609,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"bg-white\">Admit one</div>",
+        "css": "#target {\n  box-shadow: rgb(0, 0, 0) 0px 6px 0px 0px;\n  background-color: rgb(255, 255, 255);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1649,7 +1682,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"bg-black text-white\">Archived preview</div>",
+        "css": "#target {\n  opacity: 0.75;\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -1732,7 +1768,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"part1\">Guest pass</div>\n<div id=\"part2\" class=\"bg-black text-white\">Member</div>\n<div id=\"part3\" class=\"bg-white\">Admit one</div>\n<div id=\"part4\" class=\"bg-black text-white\">Archived preview</div>",
+        "css": "#part1 {\n  border-top-width: 6px;\n  border-left-width: 6px;\n  border-right-width: 6px;\n  border-bottom-width: 6px;\n  border-top-color: rgb(0, 0, 0);\n  border-top-style: solid;\n  border-right-style: solid;\n  border-bottom-style: solid;\n  border-left-style: solid;\n}\n\n#part2 {\n  border-top-left-radius: 18px;\n  border-top-right-radius: 18px;\n  border-bottom-left-radius: 18px;\n  border-bottom-right-radius: 18px;\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}\n\n#part3 {\n  box-shadow: rgb(0, 0, 0) 0px 9px 0px 0px;\n  background-color: rgb(255, 255, 255);\n}\n\n#part4 {\n  opacity: 0.65;\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2108,7 +2147,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"flex-col flex\">\n  <span>ArriveExploreDepart</span>\n  <span></span>\n  <span></span>\n</div>",
+        "css": "#target {\n  flex-direction: column;\n  column-gap: 28px;\n  row-gap: 28px;\n  display: flex;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2216,7 +2258,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"flex\">\n  <span>PreviousNext</span>\n  <span></span>\n</div>",
+        "css": "#target {\n  justify-content: space-between;\n  column-gap: 28px;\n  row-gap: 28px;\n  display: flex;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2324,7 +2369,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"flex\">\n  <span>Visitors48</span>\n  <span></span>\n</div>",
+        "css": "#target {\n  align-items: baseline;\n  column-gap: 28px;\n  row-gap: 28px;\n  display: flex;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2432,7 +2480,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"flex\">\n  <span>PotteryPhotography</span>\n  <span></span>\n</div>",
+        "css": "#target {\n  flex-wrap: wrap;\n  column-gap: 28px;\n  row-gap: 28px;\n  display: flex;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2540,7 +2591,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"part1\" class=\"flex-col flex\">\n  <span>ArriveExploreDepart</span>\n  <span></span>\n  <span></span>\n</div>\n<div id=\"part2\" class=\"flex\">\n  <span>PreviousNext</span>\n  <span></span>\n</div>\n<div id=\"part3\" class=\"flex\">\n  <span>Visitors48</span>\n  <span></span>\n</div>\n<div id=\"part4\" class=\"flex\">\n  <span>PotteryPhotography</span>\n  <span></span>\n</div>",
+        "css": "#part1 {\n  flex-direction: column;\n  column-gap: 36px;\n  row-gap: 36px;\n  display: flex;\n}\n\n#part2 {\n  justify-content: space-evenly;\n  column-gap: 36px;\n  row-gap: 36px;\n  display: flex;\n}\n\n#part3 {\n  align-items: center;\n  column-gap: 36px;\n  row-gap: 36px;\n  display: flex;\n}\n\n#part4 {\n  flex-wrap: wrap;\n  column-gap: 36px;\n  row-gap: 36px;\n  display: flex;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2912,7 +2966,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"grid\">\n  <span>12345</span>\n  <span></span>\n  <span></span>\n  <span></span>\n  <span></span>\n</div>",
+        "css": "#target {\n  grid-template-columns: 64px 64px 64px 64px 64px;\n  display: grid;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -2994,7 +3051,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\">Exhibit summary</div>\n<div id=\"parent_target\" class=\"grid\"></div>",
+        "css": "#target {\n  grid-column: span 3 / span 3;\n}\n\n#parent_target {\n  display: grid;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -3064,7 +3124,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"grid\">\n  <span>MorningNoonEvening</span>\n  <span></span>\n  <span></span>\n</div>",
+        "css": "#target {\n  grid-template-rows: 48px 48px 48px 48px 48px;\n  display: grid;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -3146,7 +3209,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"grid\">\n  <span>EastWest</span>\n  <span></span>\n</div>",
+        "css": "#target {\n  justify-items: center;\n  column-gap: 28px;\n  row-gap: 28px;\n  align-items: center;\n  display: grid;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -3267,7 +3333,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"part1\" class=\"grid\">\n  <span>12345</span>\n  <span></span>\n  <span></span>\n  <span></span>\n  <span></span>\n</div>\n<div id=\"part2\">Exhibit summary</div>\n<div id=\"part3\" class=\"grid\">\n  <span>MorningNoonEvening</span>\n  <span></span>\n  <span></span>\n</div>\n<div id=\"part4\" class=\"grid\">\n  <span>EastWest</span>\n  <span></span>\n</div>\n<div id=\"parent_part2\" class=\"grid\"></div>",
+        "css": "#part1 {\n  grid-template-columns: 32px 32px 32px 32px 32px 32px 32px 32px 32px 32px;\n  display: grid;\n}\n\n#part2 {\n  grid-column: 1 / -1;\n}\n\n#parent_part2 {\n  display: grid;\n}\n\n#part3 {\n  grid-template-rows: 40px 40px 40px 40px 40px 40px;\n  display: grid;\n}\n\n#part4 {\n  justify-items: end;\n  column-gap: 36px;\n  row-gap: 36px;\n  align-items: end;\n  display: grid;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -3562,7 +3631,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\">Reading room</div>",
+        "css": "#target {\n  max-width: 576px;\n  margin-left: auto;\n  margin-right: auto;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -3710,7 +3782,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"overflow-x-auto\">North station | Museum | Garden | River | South station</div>",
+        "css": "#target {\n  overflow-x: auto;\n  overflow-y: hidden;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -3780,7 +3855,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"part1\">Ticket preview</div>\n<div id=\"part2\" class=\"bg-black text-white\">Preview area</div>\n<div id=\"part3\">Reading room</div>\n<div id=\"part4\">North station | Museum | Garden | River | South station</div>",
+        "css": "#part1 {\n  width: 272px;\n}\n\n#part2 {\n  height: 272px;\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}\n\n#part3 {\n  max-width: 672px;\n  margin-left: auto;\n  margin-right: auto;\n}\n\n#part4 {\n  overflow-x: scroll;\n  overflow-y: hidden;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -4078,7 +4156,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\">Festival guide</div>",
+        "css": "#target {\n  padding-left: 24px;\n  padding-right: 24px;\n}\n\n@media (min-width: 768px) {\n  #target {\n    padding-left: 40px;\n    padding-right: 40px;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -4278,7 +4359,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"flex-col flex-row flex\">\n  <span>Time: 10:00Place: Studio</span>\n  <span></span>\n</div>",
+        "css": "#target {\n  flex-direction: column;\n  column-gap: 28px;\n  display: flex;\n}\n\n@media (min-width: 1024px) {\n  #target {\n    flex-direction: row;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -4503,7 +4587,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"grid\">\n  <span>MonTueWedThuFri</span>\n  <span></span>\n  <span></span>\n  <span></span>\n  <span></span>\n</div>",
+        "css": "#target {\n  grid-template-columns: 320px;\n  display: grid;\n}\n\n@media (min-width: 768px) {\n  #target {\n    grid-template-columns: 64px 64px 64px 64px 64px;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -4676,7 +4763,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"hidden inline-block\">Extended hours</div>",
+        "css": "#target {\n  display: none;\n}\n\n@media (min-width: 1024px) {\n  #target {\n    display: inline-block;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -4824,7 +4914,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"part1\">Festival guide</div>\n<div id=\"part2\" class=\"flex-col flex-row flex\">\n  <span>Time: 10:00Place: Studio</span>\n  <span></span>\n</div>\n<div id=\"part3\" class=\"grid\">\n  <span>MonTueWedThuFri</span>\n  <span></span>\n  <span></span>\n  <span></span>\n  <span></span>\n</div>\n<div id=\"part4\" class=\"hidden flex\">Extended hours</div>",
+        "css": "#part1 {\n  padding-left: 20px;\n  padding-right: 20px;\n}\n\n#part2 {\n  flex-direction: column;\n  column-gap: 36px;\n  display: flex;\n}\n\n#part3 {\n  grid-template-columns: 160px 160px;\n  display: grid;\n}\n\n#part4 {\n  display: none;\n}\n\n@media (min-width: 768px) {\n  #part1 {\n    padding-left: 52px;\n    padding-right: 52px;\n  }\n  #part3 {\n    grid-template-columns: 32px 32px 32px 32px 32px 32px 32px 32px 32px 32px;\n  }\n}\n\n@media (min-width: 1024px) {\n  #part2 {\n    flex-direction: row;\n  }\n  #part4 {\n    display: flex;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5510,7 +5603,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"target\">Preview</button>",
+        "css": "#target {\n  opacity: 0.75;\n}\n\n#target:hover {\n  opacity: 0.3;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5632,7 +5728,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"target\">Search</button>",
+        "css": "#target {\n  outline-width: 0px;\n  outline-style: solid;\n  outline-color: rgb(0, 0, 0);\n}",
+        "js": "document.getElementById(\"target\")?.addEventListener(\"click\", (e) => {\n  e.currentTarget.style.outlineWidth = \"3px\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -5741,7 +5841,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"target\" disabled>Sold out</button>\n<button id=\"target_enabled\"></button>",
+        "css": "#target {\n  opacity: 0.35;\n}\n\n#target_enabled {\n  opacity: 1;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5835,7 +5938,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\">View event</div>\n<div id=\"pad_target\"></div>",
+        "css": "#target {\n  opacity: 0.75;\n}\n\n#target:hover {\n  opacity: 0.3;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -5957,7 +6063,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<button id=\"part1\">Preview</button>\n<button id=\"part2\">Search</button>\n<button id=\"part3\" disabled>Sold out</button>\n<button id=\"part3_enabled\"></button>\n<div id=\"part4\">View event</div>\n<div id=\"pad_part4\"></div>",
+        "css": "#part1 {\n  opacity: 0.85;\n}\n\n#part1:hover {\n  opacity: 0.45;\n}\n\n#part2 {\n  outline-width: 0px;\n  outline-style: solid;\n  outline-color: rgb(0, 0, 0);\n}\n\n#part3 {\n  opacity: 0.45;\n}\n\n#part3_enabled {\n  opacity: 1;\n}\n\n#part4 {\n  opacity: 0.85;\n}\n\n#part4:hover {\n  opacity: 0.45;\n}",
+        "js": "document.getElementById(\"part2\")?.addEventListener(\"click\", (e) => {\n  e.currentTarget.style.outlineWidth = \"6px\";\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -6344,7 +6454,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"bg-accent\">Booking panel</div>",
+        "css": "#target {\n  background-color: rgb(51, 85, 119);\n  --color-accent: #335577;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -6427,7 +6540,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"p-panel\">Exhibition panel</div>",
+        "css": "#target {\n  padding-top: 26px;\n  padding-left: 26px;\n  padding-right: 26px;\n  padding-bottom: 26px;\n  --spacing-panel: 26px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -6549,7 +6665,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"rounded-panel bg-black text-white\">Schedule panel</div>",
+        "css": "#target {\n  border-top-left-radius: 14px;\n  border-top-right-radius: 14px;\n  border-bottom-left-radius: 14px;\n  border-bottom-right-radius: 14px;\n  --radius-panel: 14px;\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -6697,7 +6816,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\">Reading panel</div>\n<div id=\"toggle\"></div>",
+        "css": "#target {\n  opacity: 0.75;\n}\n\n#target.dark {\n  opacity: 0.3;\n}",
+        "js": "document.getElementById(\"toggle\")?.addEventListener(\"click\", () => {\n  document.getElementById(\"target\")?.classList.toggle(\"dark\");\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -6806,7 +6929,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"part1\" class=\"bg-feature\">Booking panel</div>\n<div id=\"part2\" class=\"p-feature\">Exhibition panel</div>\n<div id=\"part3\" class=\"rounded-feature bg-black text-white\">Schedule panel</div>\n<div id=\"part4\">Reading panel</div>\n<div id=\"toggle\"></div>",
+        "css": "#part1 {\n  background-color: rgb(68, 102, 136);\n  --color-feature: #446688;\n}\n\n#part2 {\n  padding-top: 30px;\n  padding-left: 30px;\n  padding-right: 30px;\n  padding-bottom: 30px;\n  --spacing-feature: 30px;\n}\n\n#part3 {\n  border-top-left-radius: 18px;\n  border-top-right-radius: 18px;\n  border-bottom-left-radius: 18px;\n  border-bottom-right-radius: 18px;\n  --radius-feature: 18px;\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}\n\n#part4 {\n  opacity: 0.85;\n}\n\n#part4.dark {\n  opacity: 0.45;\n}",
+        "js": "document.getElementById(\"toggle\")?.addEventListener(\"click\", () => {\n  document.getElementById(\"part4\")?.classList.toggle(\"dark\");\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -7208,7 +7335,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<main id=\"dashboard\" class=\"bg-white text-black\">\n  <h1 id=\"heading\">Studio overview</h1>\n</main>",
+        "css": "#dashboard {\n  padding-top: 24px;\n  padding-left: 24px;\n  padding-right: 24px;\n  padding-bottom: 24px;\n  box-sizing: border-box;\n  max-width: 896px;\n  margin-left: auto;\n  margin-right: auto;\n  background-color: rgb(255, 255, 255);\n  color: rgb(0, 0, 0);\n  border-top-left-radius: 12px;\n  border-top-right-radius: 12px;\n  border-bottom-left-radius: 12px;\n  border-bottom-right-radius: 12px;\n}\n\n@media (min-width: 640px) {\n  #header {\n    flex-direction: row;\n  }\n}\n\n@media (min-width: 767px) {\n  #stats {\n    grid-template-columns: 719px;\n  }\n}\n\n@media (min-width: 768px) {\n  #stats {\n    grid-template-columns: 240px 240px 240px;\n  }\n}\n\n@media (min-width: 1024px) {\n  #sidebar {\n    display: block;\n  }\n}\n\n#export:hover {\n  opacity: 0.6;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -7486,7 +7616,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<main id=\"dashboard\" class=\"bg-white text-black\">\n  <h1 id=\"heading\">Studio overview</h1>\n</main>\n<div id=\"visits\">Visits240</div>\n<div id=\"bookings\">Bookings18</div>\n<div id=\"rating\">Rating4.8</div>\n<div id=\"stats\" class=\"grid\"></div>",
+        "css": "#dashboard {\n  padding-top: 24px;\n  padding-left: 24px;\n  padding-right: 24px;\n  padding-bottom: 24px;\n  box-sizing: border-box;\n  max-width: 896px;\n  margin-left: auto;\n  margin-right: auto;\n  background-color: rgb(255, 255, 255);\n  color: rgb(0, 0, 0);\n  border-top-left-radius: 12px;\n  border-top-right-radius: 12px;\n  border-bottom-left-radius: 12px;\n  border-bottom-right-radius: 12px;\n}\n\n#stats {\n  display: grid;\n  grid-template-columns: 452px;\n  column-gap: 16px;\n  row-gap: 16px;\n}\n\n#visits {\n  padding-top: 16px;\n  padding-right: 16px;\n  padding-bottom: 16px;\n  padding-left: 16px;\n  border-top-width: 1px;\n  border-right-width: 1px;\n  border-bottom-width: 1px;\n  border-left-width: 1px;\n  border-top-color: rgb(0, 0, 0);\n  border-right-color: rgb(0, 0, 0);\n  border-bottom-color: rgb(0, 0, 0);\n  border-left-color: rgb(0, 0, 0);\n  border-top-left-radius: 8px;\n  border-top-right-radius: 8px;\n  border-bottom-left-radius: 8px;\n  border-bottom-right-radius: 8px;\n}\n\n#bookings {\n  padding-top: 16px;\n  padding-right: 16px;\n  padding-bottom: 16px;\n  padding-left: 16px;\n  border-top-width: 1px;\n  border-right-width: 1px;\n  border-bottom-width: 1px;\n  border-left-width: 1px;\n  border-top-color: rgb(0, 0, 0);\n  border-right-color: rgb(0, 0, 0);\n  border-bottom-color: rgb(0, 0, 0);\n  border-left-color: rgb(0, 0, 0);\n  border-top-left-radius: 8px;\n  border-top-right-radius: 8px;\n  border-bottom-left-radius: 8px;\n  border-bottom-right-radius: 8px;\n}\n\n#rating {\n  padding-top: 16px;\n  padding-right: 16px;\n  padding-bottom: 16px;\n  padding-left: 16px;\n  border-top-width: 1px;\n  border-right-width: 1px;\n  border-bottom-width: 1px;\n  border-left-width: 1px;\n  border-top-color: rgb(0, 0, 0);\n  border-right-color: rgb(0, 0, 0);\n  border-bottom-color: rgb(0, 0, 0);\n  border-left-color: rgb(0, 0, 0);\n  border-top-left-radius: 8px;\n  border-top-right-radius: 8px;\n  border-bottom-left-radius: 8px;\n  border-bottom-right-radius: 8px;\n}\n\n@media (min-width: 640px) {\n  #header {\n    flex-direction: row;\n  }\n}\n\n@media (min-width: 767px) {\n  #stats {\n    grid-template-columns: 719px;\n  }\n}\n\n@media (min-width: 768px) {\n  #stats {\n    grid-template-columns: 240px 240px 240px;\n  }\n}\n\n@media (min-width: 1024px) {\n  #sidebar {\n    display: block;\n  }\n}\n\n#export:hover {\n  opacity: 0.6;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -8619,7 +8752,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<main id=\"dashboard\" class=\"bg-white text-black\">\n  <h1 id=\"heading\">Studio overview</h1>\n</main>\n<div id=\"visits\">Visits240</div>\n<div id=\"bookings\">Bookings18</div>\n<div id=\"rating\">Rating4.8</div>\n<div id=\"sidebar\" class=\"hidden block\">OverviewActivity</div>\n<div id=\"stats\" class=\"grid\"></div>\n<div id=\"header\" class=\"flex flex-col flex-row\"></div>\n<div id=\"layout\" class=\"grid\"></div>",
+        "css": "#dashboard {\n  padding-top: 24px;\n  padding-left: 24px;\n  padding-right: 24px;\n  padding-bottom: 24px;\n  box-sizing: border-box;\n  max-width: 896px;\n  margin-left: auto;\n  margin-right: auto;\n  background-color: rgb(255, 255, 255);\n  color: rgb(0, 0, 0);\n  border-top-left-radius: 12px;\n  border-top-right-radius: 12px;\n  border-bottom-left-radius: 12px;\n  border-bottom-right-radius: 12px;\n}\n\n#stats {\n  display: grid;\n  grid-template-columns: 452px;\n  column-gap: 16px;\n  row-gap: 16px;\n}\n\n#visits {\n  padding-top: 16px;\n  padding-right: 16px;\n  padding-bottom: 16px;\n  padding-left: 16px;\n  border-top-width: 1px;\n  border-right-width: 1px;\n  border-bottom-width: 1px;\n  border-left-width: 1px;\n  border-top-color: rgb(0, 0, 0);\n  border-right-color: rgb(0, 0, 0);\n  border-bottom-color: rgb(0, 0, 0);\n  border-left-color: rgb(0, 0, 0);\n  border-top-left-radius: 8px;\n  border-top-right-radius: 8px;\n  border-bottom-left-radius: 8px;\n  border-bottom-right-radius: 8px;\n}\n\n#bookings {\n  padding-top: 16px;\n  padding-right: 16px;\n  padding-bottom: 16px;\n  padding-left: 16px;\n  border-top-width: 1px;\n  border-right-width: 1px;\n  border-bottom-width: 1px;\n  border-left-width: 1px;\n  border-top-color: rgb(0, 0, 0);\n  border-right-color: rgb(0, 0, 0);\n  border-bottom-color: rgb(0, 0, 0);\n  border-left-color: rgb(0, 0, 0);\n  border-top-left-radius: 8px;\n  border-top-right-radius: 8px;\n  border-bottom-left-radius: 8px;\n  border-bottom-right-radius: 8px;\n}\n\n#rating {\n  padding-top: 16px;\n  padding-right: 16px;\n  padding-bottom: 16px;\n  padding-left: 16px;\n  border-top-width: 1px;\n  border-right-width: 1px;\n  border-bottom-width: 1px;\n  border-left-width: 1px;\n  border-top-color: rgb(0, 0, 0);\n  border-right-color: rgb(0, 0, 0);\n  border-bottom-color: rgb(0, 0, 0);\n  border-left-color: rgb(0, 0, 0);\n  border-top-left-radius: 8px;\n  border-top-right-radius: 8px;\n  border-bottom-left-radius: 8px;\n  border-bottom-right-radius: 8px;\n}\n\n#header {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  justify-content: space-between;\n}\n\n#layout {\n  display: grid;\n  gap: 24px;\n  grid-template-columns: 160px 664px;\n}\n\n#sidebar {\n  display: none;\n}\n\n@media (min-width: 640px) {\n  #header {\n    flex-direction: row;\n  }\n}\n\n@media (min-width: 767px) {\n  #stats {\n    grid-template-columns: 719px;\n  }\n}\n\n@media (min-width: 768px) {\n  #stats {\n    grid-template-columns: 240px 240px 240px;\n  }\n}\n\n@media (min-width: 1024px) {\n  #sidebar {\n    display: block;\n  }\n}\n\n#export:hover {\n  opacity: 0.6;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -10193,7 +10329,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<main id=\"dashboard\" class=\"bg-white text-black\">\n  <h1 id=\"heading\">Studio overview</h1>\n</main>\n<button id=\"archive\" disabled></button>\n<div id=\"export\"></div>\n<div id=\"visits\">Visits240</div>\n<div id=\"bookings\">Bookings18</div>\n<div id=\"rating\">Rating4.8</div>\n<div id=\"sidebar\" class=\"hidden block\">OverviewActivity</div>\n<div id=\"stats\" class=\"grid\"></div>\n<div id=\"header\" class=\"flex flex-col flex-row\"></div>\n<div id=\"layout\" class=\"grid\"></div>",
+        "css": "#dashboard {\n  padding-top: 24px;\n  padding-left: 24px;\n  padding-right: 24px;\n  padding-bottom: 24px;\n  box-sizing: border-box;\n  max-width: 896px;\n  margin-left: auto;\n  margin-right: auto;\n  background-color: rgb(255, 255, 255);\n  color: rgb(0, 0, 0);\n  border-top-left-radius: 12px;\n  border-top-right-radius: 12px;\n  border-bottom-left-radius: 12px;\n  border-bottom-right-radius: 12px;\n}\n\n#stats {\n  display: grid;\n  grid-template-columns: 452px;\n  column-gap: 16px;\n  row-gap: 16px;\n}\n\n#visits {\n  padding-top: 16px;\n  padding-right: 16px;\n  padding-bottom: 16px;\n  padding-left: 16px;\n  border-top-width: 1px;\n  border-right-width: 1px;\n  border-bottom-width: 1px;\n  border-left-width: 1px;\n  border-top-color: rgb(0, 0, 0);\n  border-right-color: rgb(0, 0, 0);\n  border-bottom-color: rgb(0, 0, 0);\n  border-left-color: rgb(0, 0, 0);\n  border-top-left-radius: 8px;\n  border-top-right-radius: 8px;\n  border-bottom-left-radius: 8px;\n  border-bottom-right-radius: 8px;\n}\n\n#bookings {\n  padding-top: 16px;\n  padding-right: 16px;\n  padding-bottom: 16px;\n  padding-left: 16px;\n  border-top-width: 1px;\n  border-right-width: 1px;\n  border-bottom-width: 1px;\n  border-left-width: 1px;\n  border-top-color: rgb(0, 0, 0);\n  border-right-color: rgb(0, 0, 0);\n  border-bottom-color: rgb(0, 0, 0);\n  border-left-color: rgb(0, 0, 0);\n  border-top-left-radius: 8px;\n  border-top-right-radius: 8px;\n  border-bottom-left-radius: 8px;\n  border-bottom-right-radius: 8px;\n}\n\n#rating {\n  padding-top: 16px;\n  padding-right: 16px;\n  padding-bottom: 16px;\n  padding-left: 16px;\n  border-top-width: 1px;\n  border-right-width: 1px;\n  border-bottom-width: 1px;\n  border-left-width: 1px;\n  border-top-color: rgb(0, 0, 0);\n  border-right-color: rgb(0, 0, 0);\n  border-bottom-color: rgb(0, 0, 0);\n  border-left-color: rgb(0, 0, 0);\n  border-top-left-radius: 8px;\n  border-top-right-radius: 8px;\n  border-bottom-left-radius: 8px;\n  border-bottom-right-radius: 8px;\n}\n\n#header {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  justify-content: space-between;\n}\n\n#layout {\n  display: grid;\n  gap: 24px;\n  grid-template-columns: 160px 664px;\n}\n\n#sidebar {\n  display: none;\n}\n\n#export {\n  opacity: 1;\n  outline-width: 2px;\n  outline-style: solid;\n  outline-color: rgb(0, 0, 0);\n}\n\n#archive {\n  opacity: 0.4;\n}\n\n@media (min-width: 640px) {\n  #header {\n    flex-direction: row;\n  }\n}\n\n@media (min-width: 767px) {\n  #stats {\n    grid-template-columns: 719px;\n  }\n}\n\n@media (min-width: 768px) {\n  #stats {\n    grid-template-columns: 240px 240px 240px;\n  }\n}\n\n@media (min-width: 1024px) {\n  #sidebar {\n    display: block;\n  }\n}\n\n#export:hover {\n  opacity: 0.6;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -11922,7 +12061,11 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<main id=\"dashboard\" class=\"bg-white text-black\">\n  <h1 id=\"heading\">Studio overview</h1>\n</main>\n<button id=\"archive\" disabled></button>\n<div id=\"export\"></div>\n<div id=\"theme-toggle\"></div>\n<div id=\"visits\" class=\"border-black\">Visits240</div>\n<div id=\"bookings\" class=\"border-black\">Bookings18</div>\n<div id=\"rating\" class=\"border-black\">Rating4.8</div>\n<div id=\"sidebar\" class=\"hidden block\">OverviewActivity</div>\n<div id=\"stats\" class=\"grid\"></div>\n<div id=\"header\" class=\"flex flex-col flex-row\"></div>\n<div id=\"layout\" class=\"grid\"></div>",
+        "css": "#dashboard {\n  padding-top: 24px;\n  padding-left: 24px;\n  padding-right: 24px;\n  padding-bottom: 24px;\n  box-sizing: border-box;\n  max-width: 896px;\n  margin-left: auto;\n  margin-right: auto;\n  border-top-left-radius: 12px;\n  border-top-right-radius: 12px;\n  border-bottom-left-radius: 12px;\n  border-bottom-right-radius: 12px;\n  --color-night: #162438;\n}\n\n.bg-white {\n  background-color: rgb(255, 255, 255);\n}\n\n.text-black {\n  color: rgb(0, 0, 0);\n}\n\n#stats {\n  display: grid;\n  grid-template-columns: 452px;\n  column-gap: 16px;\n  row-gap: 16px;\n}\n\n#visits,\n#bookings,\n#rating {\n  padding-top: 16px;\n  padding-right: 16px;\n  padding-bottom: 16px;\n  padding-left: 16px;\n  border-top-width: 1px;\n  border-right-width: 1px;\n  border-bottom-width: 1px;\n  border-left-width: 1px;\n  border-top-left-radius: 8px;\n  border-top-right-radius: 8px;\n  border-bottom-left-radius: 8px;\n  border-bottom-right-radius: 8px;\n}\n\n.border-black {\n  border-style: solid;\n  border-top-color: rgb(0, 0, 0);\n  border-right-color: rgb(0, 0, 0);\n  border-bottom-color: rgb(0, 0, 0);\n  border-left-color: rgb(0, 0, 0);\n}\n\n#header {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  justify-content: space-between;\n}\n\n#layout {\n  display: grid;\n  gap: 24px;\n  grid-template-columns: 160px 664px;\n}\n\n#sidebar {\n  display: none;\n}\n\n#export {\n  opacity: 1;\n  outline-width: 2px;\n  outline-style: solid;\n  outline-color: rgb(0, 0, 0);\n}\n\n#archive {\n  opacity: 0.4;\n}\n\n@media (min-width: 640px) {\n  #header {\n    flex-direction: row;\n  }\n}\n\n@media (min-width: 767px) {\n  #stats {\n    grid-template-columns: 719px;\n  }\n}\n\n@media (min-width: 768px) {\n  #stats {\n    grid-template-columns: 240px 240px 240px;\n  }\n}\n\n@media (min-width: 1024px) {\n  #sidebar {\n    display: block;\n  }\n}\n\n#export:hover {\n  opacity: 0.6;\n}\n\n#dashboard.dark {\n  background-color: rgb(22, 36, 56);\n  color: rgb(255, 255, 255);\n}\n\n#dashboard.dark ~ .border-black {\n  border-top-color: rgb(255, 255, 255);\n  border-right-color: rgb(255, 255, 255);\n  border-bottom-color: rgb(255, 255, 255);\n  border-left-color: rgb(255, 255, 255);\n}",
+        "js": "document.getElementById(\"theme-toggle\")?.addEventListener(\"click\", () => {\n  document.getElementById(\"dashboard\")?.classList.toggle(\"dark\");\n});"
+      },
       "tests": [
         {
           "expected": {
@@ -13785,7 +13928,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\">Reservation Route 12 Registration closes Friday</div>",
+        "css": "#target {\n  padding-top: 28px;\n  padding-left: 28px;\n  padding-right: 28px;\n  padding-bottom: 28px;\n  margin-top: 28px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -13905,7 +14051,7 @@
         {
           "expected": {
             "type": "string",
-            "value": "12px",
+            "value": "28px",
             "inverse": false
           },
           "properties": {
@@ -13918,7 +14064,7 @@
         {
           "expected": {
             "type": "string",
-            "value": "12px",
+            "value": "28px",
             "inverse": false
           },
           "properties": {
@@ -14011,7 +14157,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<h2 id=\"target\">Watercolor Workshop Evening Lecture Doors open at six.Bring your ticket.</h2>\n<div id=\"target\"></div>",
+        "css": "#target {\n  font-size: 20px;\n  font-weight: 700;\n  line-height: 28px;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -14144,7 +14293,10 @@
       "starterCodes": {
         "tailwind": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<div id=\"target\" class=\"bg-black text-white\">Ticket preview Preview area</div>",
+        "css": "#target {\n  width: 288px;\n  height: 288px;\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}"
+      },
       "tests": [
         {
           "expected": {

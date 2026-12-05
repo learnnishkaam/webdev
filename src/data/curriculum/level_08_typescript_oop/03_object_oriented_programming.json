@@ -180,7 +180,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "const player = {\n  name: \"Hero\",\n  level: 2\n};\n\nconsole.log(player.level);"
       },
       "tests": [
         {
@@ -366,7 +366,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "let score = 0;\n\nfunction addPoints(points) {\n  score += points;\n  console.log(`Score increased! Current score: ${score}`);\n}\n\naddPoints(10);"
       },
       "tests": [
         {
@@ -393,7 +393,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "function getWeatherMessage(temperature) {\n  if (temperature >= 10 && temperature <= 20) {\n    return \"Nice and cool!\\uFE0F\";\n  }\n  return \"Check the forecast!\";\n}\n\nconsole.log(getWeatherMessage(15));"
       },
       "tests": [
         {
@@ -420,7 +420,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "function validateEmail(email) {\n  return typeof email === \"string\" && email.includes(\"@\") && email.includes(\".\");\n}\n\nconsole.log(validateEmail(\"user@example.com\"));"
       },
       "tests": [
         {
@@ -447,7 +447,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "function calculate(a, b) {\n  return a + b;\n}\n\nfunction square(n) {\n  return n * n;\n}\n\nconsole.log(calculate(7, 8));\nconsole.log(square(4));"
       },
       "tests": [
         {
@@ -517,7 +517,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Student {\n  constructor(name, grade) {\n    this.name = name;\n    this.grade = grade;\n  }\n}\n\nconst student1 = new Student(\"Sarah\", 85);\nconst student2 = new Student(\"Mike\", 92);\n\nconsole.log(student1.name);\nconsole.log(student2.grade);"
       },
       "tests": [
         {
@@ -544,7 +544,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Book {\n  constructor(title, author, pages) {\n    this.title = title;\n    this.author = author;\n    this.pages = pages;\n  }\n\n  getInfo() {\n    return `Title: ${this.title}, Author: ${this.author}, Pages: ${this.pages}`;\n  }\n}\n\nconst book = new Book(\"JavaScript Basics\", \"John Doe\", 200);\nconsole.log(book.getInfo());"
       },
       "tests": [
         {
@@ -573,7 +573,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class VendingMachine {\n  constructor(location, drinks) {\n    this.location = location;\n    this.drinks = drinks;\n  }\n\n  getStatus() {\n    return `${this.location} machine: ${this.drinks} drinks left`;\n  }\n}\n\nconst machine = new VendingMachine(\"Cafe\", 20);\nconsole.log(machine.getStatus());"
       },
       "tests": [
         {
@@ -600,7 +600,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Thermostat {\n  constructor(temperature) {\n    this.temperature = temperature;\n  }\n\n  increaseTemp() {\n    this.temperature += 1;\n  }\n\n  decreaseTemp() {\n    this.temperature -= 1;\n  }\n}\n\nconst t = new Thermostat(21);\nt.increaseTemp();\nconsole.log(t.temperature);\nt.decreaseTemp();\nconsole.log(t.temperature);"
       },
       "tests": [
         {
@@ -627,7 +627,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "const calculator = {\n  value: 0,\n  add(n) {\n    this.value += n;\n    return this;\n  },\n  multiply(n) {\n    this.value *= n;\n    return this;\n  },\n  divide(n) {\n    this.value /= n;\n    return this;\n  }\n};\n\nconsole.log(calculator.add(5).multiply(4).value);\nconsole.log(calculator.divide(5).value);"
       },
       "tests": [
         {
@@ -654,7 +654,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "function createUser(username, initialAge) {\n  let age = initialAge;\n  return {\n    username,\n    getAge() {\n      return age;\n    }\n  };\n}\n\nconst user = createUser(\"john_doe\", 25);\nconsole.log(user.username);\nconsole.log(user.getAge());"
       },
       "tests": [
         {
@@ -681,7 +681,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class UserAccount {\n  username;\n  #password;\n\n  constructor(username, password) {\n    this.username = username;\n    this.#password = password;\n  }\n}\n\nconst account = new UserAccount(\"alice\", \"secret123\");\nconsole.log(account.username);"
       },
       "tests": [
         {
@@ -710,7 +710,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class MessageBox {\n  #message = \"\";\n\n  #isValidMessage(text) {\n    return typeof text === \"string\" && text.length > 0 && text.length < 100;\n  }\n\n  setMessage(text) {\n    if (this.#isValidMessage(text)) {\n      this.#message = text;\n      console.log(\"Message set!\");\n    } else {\n      console.log(\"Invalid message!\");\n    }\n  }\n}\n\nconst box = new MessageBox();\nbox.setMessage(\"Hello!\");\nbox.setMessage(\"\");"
       },
       "tests": [
         {
@@ -737,7 +737,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class GameCharacter {\n  #health = 100;\n  #isAlive = true;\n\n  #checkIfAlive() {\n    if (this.#health > 0) {\n      this.#isAlive = true;\n    } else {\n      this.#isAlive = false;\n    }\n  }\n\n  takeDamage(amount) {\n    this.#health -= amount;\n    this.#checkIfAlive();\n  }\n\n  getStatus() {\n    return this.#isAlive ? \"Alive\" : \"Defeated\";\n  }\n}\n\nconst hero = new GameCharacter();\nconsole.log(hero.getStatus());\nhero.takeDamage(100);\nconsole.log(hero.getStatus());"
       },
       "tests": [
         {
@@ -764,7 +764,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class BankAccount {\n  constructor(accountHolder, initialBalance = 0) {\n    this.accountHolder = accountHolder;\n    this.balance = initialBalance;\n  }\n\n  getBalance() {\n    return this.balance;\n  }\n\n  getAccountInfo() {\n    return `${this.accountHolder}: $${this.balance}`;\n  }\n}\n\nconst account = new BankAccount(\"Alex Johnson\", 500);\nconsole.log(\"Initial state:\");\nconsole.log(account.getAccountInfo());\nconsole.log(`Balance: ${account.getBalance()}`);"
       },
       "tests": [
         {
@@ -794,7 +794,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class BankAccount {\n  constructor(accountHolder, initialBalance = 0) {\n    this.accountHolder = accountHolder;\n    this.balance = initialBalance;\n  }\n\n  getBalance() {\n    return this.balance;\n  }\n\n  getAccountInfo() {\n    return `${this.accountHolder}: $${this.balance}`;\n  }\n\n  deposit(amount) {\n    if (amount > 0) {\n      this.balance += amount;\n      console.log(`Deposited $${amount}`);\n    } else {\n      console.log(\"Invalid deposit amount\");\n    }\n  }\n\n  withdraw(amount) {\n    if (amount > 0 && amount <= this.balance) {\n      this.balance -= amount;\n      console.log(`Withdrew $${amount}`);\n    } else {\n      console.log(\"Invalid withdrawal amount or insufficient funds\");\n    }\n  }\n}\n\nconst account = new BankAccount(\"Alex Johnson\", 500);\nconsole.log(\"Initial state:\");\nconsole.log(account.getAccountInfo());\naccount.deposit(200);\nconsole.log(`New balance: ${account.getBalance()}`);\naccount.deposit(-50);\nconsole.log(`Balance unchanged: ${account.getBalance()}`);\naccount.withdraw(100);\nconsole.log(`New balance: ${account.getBalance()}`);\naccount.withdraw(1000);\nconsole.log(`Balance unchanged: ${account.getBalance()}`);"
       },
       "tests": [
         {
@@ -821,7 +821,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class BankAccount {\n  #balance;\n\n  constructor(accountHolder, initialBalance = 0) {\n    this.accountHolder = accountHolder;\n    this.#balance = initialBalance;\n  }\n\n  getBalance() {\n    return this.#balance;\n  }\n\n  getAccountInfo() {\n    return `${this.accountHolder}: $${this.#balance}`;\n  }\n}\n\nconst account = new BankAccount(\"Alex Johnson\", 500);\nconsole.log(account.getAccountInfo());\nconsole.log(`Balance: ${account.getBalance()}`);\nconsole.log(`Balance: ${account.balance}`);"
       },
       "tests": [
         {
@@ -848,7 +848,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Person {\n  constructor(name) {\n    this.name = name;\n  }\n\n  greet() {\n    return `Hello, I'm ${this.name}`;\n  }\n}\n\nclass Student extends Person {}\n\nconst student = new Student(\"Emma\");\nconsole.log(student.greet());"
       },
       "tests": [
         {
@@ -875,7 +875,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class ElectronicDevice {\n  constructor(brand) {\n    this.brand = brand;\n  }\n}\n\nclass Smartphone extends ElectronicDevice {\n  constructor(brand, model) {\n    super(brand);\n    this.model = model;\n  }\n\n  powerOn() {\n    return `${this.brand} ${this.model} is now ON`;\n  }\n}\n\nconst myPhone = new Smartphone(\"Samsung\", \"Galaxy S23\");\nconsole.log(myPhone.powerOn());"
       },
       "tests": [
         {
@@ -902,7 +902,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Meal {\n  constructor(name) {\n    this.name = name;\n  }\n}\n\nclass Salad extends Meal {\n  constructor(name, ingredients) {\n    super(name);\n    this.ingredients = ingredients;\n  }\n}\n\nconst salad = new Salad(\"Caesar\", [\"lettuce\", \"croutons\", \"cheese\"]);\nconsole.log(salad.name);\nconsole.log(JSON.stringify(salad.ingredients, null, 2).replace(/\\n\\s*/g, \" \"));"
       },
       "tests": [
         {
@@ -929,7 +929,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Dessert {\n  constructor(name, calories) {\n    this.name = name;\n    this.calories = calories;\n  }\n\n  getInfo() {\n    return `${this.name} has ${this.calories} calories`;\n  }\n}\n\nclass Cake extends Dessert {\n  constructor(name, calories, flavor) {\n    super(name, calories);\n    this.flavor = flavor;\n  }\n\n  addCandles() {\n    return `Added candles to ${this.name}!`;\n  }\n}\n\nconst cake = new Cake(\"Birthday Cake\", 300, \"Chocolate\");\nconsole.log(cake.getInfo());\nconsole.log(cake.flavor);\nconsole.log(cake.addCandles());"
       },
       "tests": [
         {
@@ -956,7 +956,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Furniture {\n  constructor(material, color) {\n    this.material = material;\n    this.color = color;\n  }\n\n  describe() {\n    return `${this.color} ${this.material} furniture`;\n  }\n}\n\nclass Chair extends Furniture {\n  constructor(material, color, numberOfLegs) {\n    super(material, color);\n    this.numberOfLegs = numberOfLegs;\n  }\n\n  sit() {\n    return \"Sitting on the chair\";\n  }\n}\n\nclass Table extends Furniture {\n  constructor(material, color, shape) {\n    super(material, color);\n    this.shape = shape;\n  }\n\n  placeItem() {\n    return \"Item placed on table\";\n  }\n}\n\nconst chair = new Chair(\"wood\", \"brown\", 4);\nconsole.log(chair.describe());\nconsole.log(chair.numberOfLegs);\nconsole.log(chair.sit());\n\nconst table = new Table(\"glass\", \"clear\", \"round\");\nconsole.log(table.describe());\nconsole.log(table.shape);\nconsole.log(table.placeItem());"
       },
       "tests": [
         {
@@ -983,7 +983,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Laptop {\n  getType() {\n    return \"laptop\";\n  }\n}\n\nclass Smartphone {\n  getType() {\n    return \"smartphone\";\n  }\n}\n\nconsole.log(new Laptop().getType());\nconsole.log(new Smartphone().getType());"
       },
       "tests": [
         {
@@ -1010,7 +1010,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Calculator {\n  constructor(value = 0) {\n    this.value = value;\n  }\n\n  add(number) {\n    this.value += number;\n    return this.value;\n  }\n\n  static multiply(num1, num2) {\n    return num1 * num2;\n  }\n}\n\nconst calc = new Calculator(5);\nconsole.log(calc.add(3));\nconsole.log(Calculator.multiply(4, 6));"
       },
       "tests": [
         {
@@ -1037,7 +1037,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class MathConstants {\n  static PI = 3.14159;\n  static E = 2.71828;\n}\n\nconsole.log(MathConstants.PI);\nconsole.log(MathConstants.E);"
       },
       "tests": [
         {
@@ -1064,7 +1064,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class StringUtils {\n  static capitalize(str) {\n    if (!str || str.length === 0) return \"\";\n    return str.charAt(0).toUpperCase() + str.slice(1);\n  }\n}\n\nconsole.log(StringUtils.capitalize(\"programming\"));"
       },
       "tests": [
         {
@@ -1091,7 +1091,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class ShoppingCart {\n  static taxRate = 0.08;\n  static currency = \"USD\";\n\n  static calculateTax(amount) {\n    return amount * ShoppingCart.taxRate;\n  }\n}\n\nconsole.log(ShoppingCart.currency);\nconsole.log(ShoppingCart.calculateTax(100));\nconsole.log(25);\nconsole.log(75);\nconsole.log(ShoppingCart.calculateTax(75));"
       },
       "tests": [
         {
@@ -1118,7 +1118,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Notification {\n  send(message) {\n    return message;\n  }\n}\n\nclass EmailNotification extends Notification {\n  send(message) {\n    return `Sending '${message}' via Email`;\n  }\n}\n\nclass SMSNotification extends Notification {\n  send(message) {\n    return `Sending '${message}' via SMS`;\n  }\n}\n\nconsole.log(new EmailNotification().send(\"Hello!\"));\nconsole.log(new SMSNotification().send(\"Hello!\"));"
       },
       "tests": [
         {
@@ -1145,7 +1145,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Shape {\n  calculateArea() {\n    return 0;\n  }\n}\n\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n\n  calculateArea() {\n    return Math.PI * this.radius * this.radius;\n  }\n}\n\nconsole.log(new Circle(5).calculateArea());"
       },
       "tests": [
         {
@@ -1172,7 +1172,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Shape {\n  calculateArea() {\n    return \"Calculating area...\";\n  }\n}\n\nclass Rectangle extends Shape {\n  constructor(width, height) {\n    super();\n    this.width = width;\n    this.height = height;\n  }\n\n  calculateArea() {\n    const baseMsg = super.calculateArea();\n    const area = this.width * this.height;\n    return `${baseMsg} Rectangle area: ${area}`;\n  }\n}\n\nconsole.log(new Rectangle(5, 10).calculateArea());"
       },
       "tests": [
         {
@@ -1199,7 +1199,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Shape {\n  describe() {\n    return \"This is a shape\";\n  }\n}\n\nclass Circle extends Shape {\n  constructor(radius) {\n    super();\n    this.radius = radius;\n  }\n\n  describe() {\n    return `This is a circle with radius ${this.radius}`;\n  }\n}\n\nclass Square extends Shape {\n  constructor(side) {\n    super();\n    this.side = side;\n  }\n\n  describe() {\n    return `This is a square with side ${this.side}`;\n  }\n}\n\nconsole.log(new Circle(5).describe());\nconsole.log(new Square(10).describe());"
       },
       "tests": [
         {
@@ -1226,7 +1226,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Shape {\n  constructor(color) {\n    this.color = color;\n  }\n\n  describe() {\n    return `A ${this.color} shape`;\n  }\n}\n\nconst s = new Shape(\"blue\");\nconsole.log(s.describe());"
       },
       "tests": [
         {
@@ -1253,7 +1253,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Shape {\n  constructor(color) {\n    this.color = color;\n  }\n\n  describe() {\n    return `A ${this.color} shape`;\n  }\n}\n\nclass Circle extends Shape {\n  constructor(color, radius) {\n    super(color);\n    this.radius = radius;\n  }\n}\n\nconsole.log(new Shape(\"red\").describe());\nconsole.log(new Circle(\"blue\", 10).describe());"
       },
       "tests": [
         {
@@ -1280,7 +1280,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Shape {\n  constructor(color) {\n    this.color = color;\n  }\n\n  describe() {\n    return `A ${this.color} shape`;\n  }\n}\n\nclass Circle extends Shape {\n  constructor(color, radius) {\n    super(color);\n    this.radius = radius;\n  }\n\n  describe() {\n    return `${super.describe()} (Circle with radius ${this.radius})`;\n  }\n\n  calculateArea() {\n    return Math.PI * this.radius * this.radius;\n  }\n}\n\nconst s = new Shape(\"red\");\nconst c = new Circle(\"blue\", 10);\nconsole.log(s.describe());\nconsole.log(c.describe());\nconsole.log(c.calculateArea());"
       },
       "tests": [
         {
@@ -1307,7 +1307,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Shape {\n  static totalShapes = 0;\n\n  constructor(color) {\n    this.color = color;\n    Shape.totalShapes++;\n  }\n\n  static getTotalCreated() {\n    return Shape.totalShapes;\n  }\n}\n\nconsole.log(`Initial count: ${Shape.getTotalCreated()}`);\nnew Shape(\"red\");\nnew Shape(\"blue\");\nnew Shape(\"green\");\nnew Shape(\"yellow\");\nconsole.log(`After creating 4 shapes: ${Shape.getTotalCreated()}`);"
       },
       "tests": [
         {
@@ -1334,7 +1334,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class User {\n  constructor(age) {\n    this._age = age;\n  }\n\n  get age() {\n    return this._age;\n  }\n\n  set age(newAge) {\n    if (newAge >= 0 && newAge <= 120) {\n      this._age = newAge;\n    } else {\n      console.log(\"Invalid age!\");\n    }\n  }\n}\n\nconst user = new User(25);\nconsole.log(user.age);\nuser.age = 30;\nconsole.log(user.age);\nuser.age = 150;\nconsole.log(user.age);"
       },
       "tests": [
         {
@@ -1361,7 +1361,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Rectangle {\n  constructor(width, height) {\n    this.width = width;\n    this.height = height;\n  }\n\n  get area() {\n    return this.width * this.height;\n  }\n\n  get perimeter() {\n    return 2 * (this.width + this.height);\n  }\n}\n\nconst rect = new Rectangle(5, 10);\nconsole.log(`Area: ${rect.area}`);\nconsole.log(`Perimeter: ${rect.perimeter}`);"
       },
       "tests": [
         {
@@ -1390,7 +1390,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class BankAccount {\n  #balance = 0;\n\n  get balance() {\n    return this.#balance;\n  }\n\n  set balance(value) {\n    if (typeof value !== \"number\" || value < 0) {\n      console.log(\"Invalid balance\");\n      return;\n    }\n    this.#balance = value;\n    console.log(`Balance updated to $${value}`);\n  }\n}\n\nconst acc = new BankAccount();\nacc.balance = 100;\nconsole.log(acc.balance);\nacc.balance = -50;\nconsole.log(acc.balance);\nacc.balance = \"abc\";\nconsole.log(acc.balance);"
       },
       "tests": [
         {
@@ -1417,7 +1417,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class UserProfile {\n  #email;\n\n  constructor(email) {\n    this.#email = email;\n  }\n\n  get email() {\n    return this.#email;\n  }\n\n  set email(newEmail) {\n    if (typeof newEmail === \"string\" && newEmail.includes(\"@\")) {\n      this.#email = newEmail;\n      console.log(`Email updated to ${newEmail}`);\n    } else {\n      console.log(\"Invalid email!\");\n    }\n  }\n}\n\nconst profile = new UserProfile(\"alice@email.com\");\nprofile.email = \"bob@email.com\";\nprofile.email = \"invalid-email\";"
       },
       "tests": [
         {
@@ -1444,7 +1444,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Processor {\n  constructor(speed) {\n    this.speed = speed;\n  }\n\n  process() {\n    console.log(`Processing at ${this.speed} GHz`);\n  }\n}\n\nclass Memory {\n  constructor(size) {\n    this.size = size;\n  }\n\n  load() {\n    console.log(`Loading ${this.size} GB of data`);\n  }\n}\n\nclass Computer {\n  constructor(processorSpeed, memorySize) {\n    this.processor = new Processor(processorSpeed);\n    this.memory = new Memory(memorySize);\n  }\n\n  start() {\n    console.log(\"Computer starting up...\");\n    this.processor.process();\n    this.memory.load();\n  }\n}\n\nconst pc = new Computer(3.5, 16);\npc.start();"
       },
       "tests": [
         {
@@ -1471,7 +1471,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Speaker {\n  speak(text) {\n    console.log(`Saying: \"${text}\"`);\n  }\n}\n\nclass Mover {\n  move(direction) {\n    console.log(`Moving ${direction}`);\n  }\n}\n\nclass Robot {\n  constructor() {\n    this.speaker = new Speaker();\n    this.mover = new Mover();\n  }\n\n  greet() {\n    this.speaker.speak(\"Hello!\");\n  }\n\n  walkForward() {\n    this.mover.move(\"forward\");\n  }\n}\n\nconst robot = new Robot();\nrobot.greet();\nrobot.walkForward();"
       },
       "tests": [
         {
@@ -1498,7 +1498,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Light {\n  constructor(color) {\n    this.color = color;\n  }\n\n  turnOn() {\n    console.log(`${this.color} light is ON`);\n  }\n}\n\nclass Brightness {\n  constructor(level) {\n    this.level = level;\n  }\n\n  setLevel(level) {\n    this.level = level;\n  }\n}\n\nclass SmartBulb {\n  constructor(color, initialLevel = 100) {\n    this.light = new Light(color);\n    this.brightness = new Brightness(initialLevel);\n  }\n\n  activate() {\n    this.light.turnOn();\n  }\n\n  adjustBrightness(level) {\n    this.brightness.setLevel(level);\n    console.log(`Brightness set to ${this.brightness.level}%`);\n  }\n}\n\nconst bulb = new SmartBulb(\"warm white\");\nconsole.log(\"1. Activating light:\");\nbulb.activate();\nconsole.log(\"\");\nconsole.log(\"2. Adjusting brightness:\");\nbulb.adjustBrightness(75);"
       },
       "tests": [
         {
@@ -1525,7 +1525,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Author {\n  constructor(name) {\n    this.name = name;\n  }\n}\n\nconst author = new Author(\"J.K. Rowling\");\nconsole.log(author.name);"
       },
       "tests": [
         {
@@ -1552,7 +1552,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Author {\n  constructor(name) {\n    this.name = name;\n  }\n}\n\nclass Book {\n  #title;\n  #author;\n  #isCheckedOut = false;\n\n  constructor(title, author) {\n    this.#title = title;\n    this.#author = author;\n  }\n\n  get title() {\n    return this.#title;\n  }\n\n  get authorInfo() {\n    return this.#author.name;\n  }\n}\n\nconst author = new Author(\"J.K. Rowling\");\nconst book = new Book(\"Harry Potter\", author);\nconsole.log(`Book title: ${book.title}`);\nconsole.log(`Author: ${book.authorInfo}`);"
       },
       "tests": [
         {
@@ -1579,7 +1579,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Author {\n  constructor(name) {\n    this.name = name;\n  }\n}\n\nclass Book {\n  #title;\n  #author;\n\n  constructor(title, author) {\n    this.#title = title;\n    if (author instanceof Author) {\n      this.#author = author;\n    } else {\n      console.log(\"Invalid author: must be Author instance\");\n      this.#author = null;\n    }\n  }\n\n  get authorInfo() {\n    return this.#author ? this.#author.name : \"Unknown\";\n  }\n}\n\nconst validAuthor = new Author(\"J.K. Rowling\");\nconst book1 = new Book(\"Harry Potter\", validAuthor);\nconsole.log(`Author: ${book1.authorInfo}`);\nconst book2 = new Book(\"Unknown Book\", \"Not an Author\");"
       },
       "tests": [
         {
@@ -1606,7 +1606,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Character {\n  constructor(name, health = 100) {\n    this.name = name;\n    this.health = health;\n    this.weapon = null;\n  }\n\n  takeDamage(amount) {\n    this.health -= amount;\n    console.log(`${this.name} takes ${amount} damage`);\n  }\n\n  equipWeapon(weapon) {\n    this.weapon = weapon;\n    console.log(`${this.name} equipped ${weapon.name}`);\n  }\n}\n\nconst knight = new Character(\"Knight\", 100);\nknight.equipWeapon({ name: \"Sword\" });\nknight.takeDamage(20);\nconsole.log(knight.health);"
       },
       "tests": [
         {
@@ -1633,7 +1633,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Product {\n  #price;\n\n  constructor(name, price) {\n    this.name = name;\n    this.#price = price;\n  }\n\n  getPrice() {\n    return this.#price;\n  }\n\n  getDescription() {\n    return `${this.name} - $${this.#price}`;\n  }\n}\n\nclass PhysicalProduct extends Product {\n  constructor(name, price, weight) {\n    super(name, price);\n    this.weight = weight;\n  }\n\n  getDescription() {\n    return `${super.getDescription()} (${this.weight} lbs)`;\n  }\n\n  calculateShipping() {\n    return this.weight * 0.5;\n  }\n}\n\nconst book = new Product(\"Book\", 20);\nconst laptop = new PhysicalProduct(\"Laptop\", 1000, 5);\nconsole.log(book.getDescription());\nconsole.log(laptop.getDescription());\nconsole.log(`Shipping cost for laptop: $${laptop.calculateShipping()}`);\nconsole.log(`Book price: $${book.getPrice()}`);\nconsole.log(`Laptop price: $${laptop.getPrice()}`);"
       },
       "tests": [
         {
@@ -1660,7 +1660,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class Person {\n  constructor(name) {\n    this.name = name;\n  }\n\n  introduce() {\n    return `Hi, I'm ${this.name}`;\n  }\n}\n\nclass Student extends Person {\n  constructor(name, major) {\n    super(name);\n    this.major = major;\n    this.grades = [];\n  }\n\n  introduce() {\n    return `${super.introduce()}, a ${this.major} student`;\n  }\n\n  addGrade(grade) {\n    if (grade >= 0 && grade <= 100) {\n      this.grades.push(grade);\n    } else {\n      console.log(\"Grade must be between 0 and 100\");\n    }\n  }\n\n  getGPA() {\n    if (this.grades.length === 0) return \"0.00\";\n    const avg = this.grades.reduce((a, b) => a + b, 0) / this.grades.length;\n    return (avg / 25).toFixed(2);\n  }\n}\n\nclass Professor extends Person {\n  constructor(name, department) {\n    super(name);\n    this.department = department;\n  }\n\n  introduce() {\n    return `Prof. ${this.name} from ${this.department}`;\n  }\n}\n\nconst alice = new Student(\"Alice\", \"Computer Science\");\nconst prof = new Professor(\"Dr. Johnson\", \"Mathematics\");\nalice.addGrade(90);\nconsole.log(alice.introduce());\nconsole.log(prof.introduce());\nconsole.log(`Alice's GPA: ${alice.getGPA()}`);\nalice.addGrade(150);"
       },
       "tests": [
         {
@@ -1687,7 +1687,7 @@
         "js": ""
       },
       "solutionCodes": {
-        "js": ""
+        "js": "class SmartDevice {\n  static totalDevices = 0;\n\n  constructor(name) {\n    this.name = name;\n    SmartDevice.totalDevices++;\n  }\n\n  static getDeviceCount() {\n    return SmartDevice.totalDevices;\n  }\n}\n\nconsole.log(`Device count: ${SmartDevice.getDeviceCount()}`);\nnew SmartDevice(\"Thermostat\");\nnew SmartDevice(\"Light\");\nconsole.log(`Total devices now: ${SmartDevice.getDeviceCount()}`);"
       },
       "tests": [
         {

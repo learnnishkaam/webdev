@@ -106,7 +106,9 @@
             "value": "20\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "5"
+          }
         },
         {
           "expected": {
@@ -114,7 +116,9 @@
             "value": "10\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "0"
+          }
         },
         {
           "expected": {
@@ -122,7 +126,9 @@
             "value": "30\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "10"
+          }
         },
         {
           "expected": {
@@ -130,7 +136,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-5"
+          }
         },
         {
           "expected": {
@@ -138,7 +146,9 @@
             "value": "210\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "100"
+          }
         },
         {
           "expected": {
@@ -146,7 +156,9 @@
             "value": "2010\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "1000"
+          }
         },
         {
           "expected": {
@@ -154,7 +166,9 @@
             "value": "16\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "3"
+          }
         },
         {
           "expected": {
@@ -162,7 +176,9 @@
             "value": "-10\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-10"
+          }
         },
         {
           "expected": {
@@ -170,7 +186,9 @@
             "value": "2000008\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "999999"
+          }
         },
         {
           "expected": {
@@ -178,7 +196,9 @@
             "value": "-1999988\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-999999"
+          }
         }
       ],
       "questions": []
@@ -304,7 +324,9 @@
             "value": "Hello, Alice!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Alice\n10"
+          }
         },
         {
           "expected": {
@@ -312,7 +334,9 @@
             "value": "Hello, Bob!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Bob\n10"
+          }
         },
         {
           "expected": {
@@ -320,7 +344,9 @@
             "value": "Hello, Charlie!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Charlie\n10"
+          }
         },
         {
           "expected": {
@@ -328,7 +354,9 @@
             "value": "Hello, David!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "David\n10"
+          }
         },
         {
           "expected": {
@@ -336,7 +364,9 @@
             "value": "Hello, Eve!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Eve\n10"
+          }
         },
         {
           "expected": {
@@ -344,7 +374,9 @@
             "value": "Hello, Frank!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Frank\n10"
+          }
         },
         {
           "expected": {
@@ -352,7 +384,9 @@
             "value": "Hello, Grace!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Grace\n10"
+          }
         },
         {
           "expected": {
@@ -360,7 +394,9 @@
             "value": "Hello, Henry!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Henry\n10"
+          }
         },
         {
           "expected": {
@@ -368,7 +404,9 @@
             "value": "Hello, Ivy!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Ivy\n10"
+          }
         },
         {
           "expected": {
@@ -376,7 +414,9 @@
             "value": "Hello, Jack!",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Jack\n10"
+          }
         }
       ],
       "questions": []
@@ -403,7 +443,9 @@
             "value": "Order ORDER123 processed: verified, prepared, shipped",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "ORDER123"
+          }
         },
         {
           "expected": {
@@ -411,7 +453,9 @@
             "value": "Order A1B2C3 processed: verified, prepared, shipped",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "A1B2C3"
+          }
         },
         {
           "expected": {
@@ -419,7 +463,9 @@
             "value": "Order RUSH-001 processed: verified, prepared, shipped",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "RUSH-001"
+          }
         },
         {
           "expected": {
@@ -427,7 +473,9 @@
             "value": "Order SPECIAL-XYZ processed: verified, prepared, shipped",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "SPECIAL-XYZ"
+          }
         },
         {
           "expected": {
@@ -435,7 +483,9 @@
             "value": "Order ORDER-9876543210 processed: verified, prepared, shipped",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "ORDER-9876543210"
+          }
         }
       ],
       "questions": []
@@ -462,7 +512,9 @@
             "value": "User Info: Name - User 2, Age - 22\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "2"
+          }
         },
         {
           "expected": {
@@ -470,7 +522,9 @@
             "value": "Error: Unable to fetch user data\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-1"
+          }
         },
         {
           "expected": {
@@ -478,7 +532,9 @@
             "value": "User Info: Name - User 0, Age - 20\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "0"
+          }
         },
         {
           "expected": {
@@ -486,7 +542,9 @@
             "value": "User Info: Name - User 100, Age - 120\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "100"
+          }
         },
         {
           "expected": {
@@ -494,7 +552,9 @@
             "value": "Error: Unable to fetch user data\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-1"
+          }
         },
         {
           "expected": {
@@ -502,7 +562,9 @@
             "value": "User Info: Name - User -2, Age - 18\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-2"
+          }
         },
         {
           "expected": {
@@ -510,7 +572,9 @@
             "value": "Error: Unable to fetch user data\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-1"
+          }
         },
         {
           "expected": {
@@ -518,7 +582,9 @@
             "value": "User Info: Name - User 1000000, Age - 1000020\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "1000000"
+          }
         },
         {
           "expected": {
@@ -526,7 +592,9 @@
             "value": "Error: Unable to fetch user data\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-1"
+          }
         },
         {
           "expected": {
@@ -534,7 +602,9 @@
             "value": "Error: Unable to fetch user data\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-1"
+          }
         }
       ],
       "questions": []
@@ -592,7 +662,9 @@
             "value": "[\"Data from https://api.example.com/data\",\"Data from https://api.example.com/users\",\"Data from https://api.example.com/products\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/data\",\"https://api.example.com/users\",\"https://api.example.com/products\"]"
+          }
         },
         {
           "expected": {
@@ -600,7 +672,9 @@
             "value": "[\"Data from https://api.example.com/1\",\"Data from https://api.example.com/2\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/1\",\"https://api.example.com/2\"]"
+          }
         },
         {
           "expected": {
@@ -608,7 +682,9 @@
             "value": "[\"Data from https://api.example.com/a\",\"Data from https://api.example.com/b\",\"Data from https://api.example.com/c\",\"Data from https://api.example.com/d\",\"Data from https://api.example.com/e\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/a\",\"https://api.example.com/b\",\"https://api.example.com/c\",\"https://api.example.com/d\",\"https://api.example.com/e\"]"
+          }
         },
         {
           "expected": {
@@ -616,7 +692,9 @@
             "value": "[\"Data from https://api1.example.com\",\"Data from https://api2.example.com\",\"Data from https://api3.example.com\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api1.example.com\",\"https://api2.example.com\",\"https://api3.example.com\"]"
+          }
         },
         {
           "expected": {
@@ -624,7 +702,9 @@
             "value": "[\"Data from https://api.example.com/data?id=1\",\"Data from https://api.example.com/data?id=2\",\"Data from https://api.example.com/data?id=3\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/data?id=1\",\"https://api.example.com/data?id=2\",\"https://api.example.com/data?id=3\"]"
+          }
         },
         {
           "expected": {
@@ -632,7 +712,9 @@
             "value": "[\"Data from https://api.example.com/users/1\",\"Data from https://api.example.com/posts/1\",\"Data from https://api.example.com/comments/1\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/users/1\",\"https://api.example.com/posts/1\",\"https://api.example.com/comments/1\"]"
+          }
         },
         {
           "expected": {
@@ -640,7 +722,9 @@
             "value": "[\"Data from https://api.example.com/v1/endpoint\",\"Data from https://api.example.com/v2/endpoint\",\"Data from https://api.example.com/v3/endpoint\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/v1/endpoint\",\"https://api.example.com/v2/endpoint\",\"https://api.example.com/v3/endpoint\"]"
+          }
         },
         {
           "expected": {
@@ -648,7 +732,9 @@
             "value": "[\"Data from https://api1.example.com/data\",\"Data from https://api2.example.com/data\",\"Data from https://api3.example.com/data\",\"Data from https://api4.example.com/data\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api1.example.com/data\",\"https://api2.example.com/data\",\"https://api3.example.com/data\",\"https://api4.example.com/data\"]"
+          }
         },
         {
           "expected": {
@@ -656,7 +742,9 @@
             "value": "[\"Data from https://api.example.com/data/1\",\"Data from https://api.example.com/data/2\",\"Data from https://api.example.com/data/3\",\"Data from https://api.example.com/data/4\",\"Data from https://api.example.com/data/5\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/data/1\",\"https://api.example.com/data/2\",\"https://api.example.com/data/3\",\"https://api.example.com/data/4\",\"https://api.example.com/data/5\"]"
+          }
         },
         {
           "expected": {
@@ -664,7 +752,9 @@
             "value": "[\"Data from https://api.example.com/endpoint?param1=value1&param2=value2\",\"Data from https://api.example.com/endpoint?param3=value3&param4=value4\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/endpoint?param1=value1&param2=value2\",\"https://api.example.com/endpoint?param3=value3&param4=value4\"]"
+          }
         }
       ],
       "questions": []
@@ -732,7 +822,9 @@
             "value": "[\"Order A1 for user 1 failed: Shipping failed\",\"Order B2 for user 2 processed successfully\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"orderId\":\"A1\",\"userId\":1},{\"orderId\":\"B2\",\"userId\":2}]"
+          }
         },
         {
           "expected": {
@@ -740,7 +832,9 @@
             "value": "[\"Order C3 for user 3 failed: Shipping failed\",\"Order D4 for user 4 processed successfully\",\"Order E5 for user 5 failed: Shipping failed\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"orderId\":\"C3\",\"userId\":3},{\"orderId\":\"D4\",\"userId\":4},{\"orderId\":\"E5\",\"userId\":5}]"
+          }
         },
         {
           "expected": {
@@ -748,7 +842,9 @@
             "value": "[\"Order F6 for user 10 processed successfully\",\"Order G7 for user 11 failed: Shipping failed\",\"Order H8 for user 12 processed successfully\",\"Order I9 for user 13 failed: Shipping failed\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"orderId\":\"F6\",\"userId\":10},{\"orderId\":\"G7\",\"userId\":11},{\"orderId\":\"H8\",\"userId\":12},{\"orderId\":\"I9\",\"userId\":13}]"
+          }
         },
         {
           "expected": {
@@ -756,7 +852,9 @@
             "value": "[\"Order J10 for user 100 processed successfully\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"orderId\":\"J10\",\"userId\":100}]"
+          }
         },
         {
           "expected": {
@@ -764,7 +862,9 @@
             "value": "[\"Order K11 for user 21 failed: Shipping failed\",\"Order L12 for user 22 processed successfully\",\"Order M13 for user 23 failed: Shipping failed\",\"Order N14 for user 24 processed successfully\",\"Order O15 for user 25 failed: Shipping failed\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"orderId\":\"K11\",\"userId\":21},{\"orderId\":\"L12\",\"userId\":22},{\"orderId\":\"M13\",\"userId\":23},{\"orderId\":\"N14\",\"userId\":24},{\"orderId\":\"O15\",\"userId\":25}]"
+          }
         },
         {
           "expected": {
@@ -772,7 +872,9 @@
             "value": "[]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]"
+          }
         },
         {
           "expected": {
@@ -780,7 +882,9 @@
             "value": "[\"Order Z99 for user 1000000 processed successfully\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"orderId\":\"Z99\",\"userId\":1000000}]"
+          }
         },
         {
           "expected": {
@@ -788,7 +892,9 @@
             "value": "[\"Order AA1 for user 1 failed: Shipping failed\",\"Order BB2 for user 2 processed successfully\",\"Order CC3 for user 3 failed: Shipping failed\",\"Order DD4 for user 4 processed successfully\",\"Order EE5 for user 5 failed: Shipping failed\",\"Order FF6 for user 6 processed successfully\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"orderId\":\"AA1\",\"userId\":1},{\"orderId\":\"BB2\",\"userId\":2},{\"orderId\":\"CC3\",\"userId\":3},{\"orderId\":\"DD4\",\"userId\":4},{\"orderId\":\"EE5\",\"userId\":5},{\"orderId\":\"FF6\",\"userId\":6}]"
+          }
         },
         {
           "expected": {
@@ -796,7 +902,9 @@
             "value": "[\"Order YY98 for user 9999 failed: Shipping failed\",\"Order ZZ99 for user 10000 processed successfully\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"orderId\":\"YY98\",\"userId\":9999},{\"orderId\":\"ZZ99\",\"userId\":10000}]"
+          }
         },
         {
           "expected": {
@@ -804,7 +912,9 @@
             "value": "[\"Order A1 for user 1 failed: Shipping failed\",\"Order C3 for user 3 failed: Shipping failed\",\"Order E5 for user 5 failed: Shipping failed\",\"Order G7 for user 7 failed: Shipping failed\",\"Order I9 for user 9 failed: Shipping failed\"]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"orderId\":\"A1\",\"userId\":1},{\"orderId\":\"C3\",\"userId\":3},{\"orderId\":\"E5\",\"userId\":5},{\"orderId\":\"G7\",\"userId\":7},{\"orderId\":\"I9\",\"userId\":9}]"
+          }
         }
       ],
       "questions": []
@@ -831,7 +941,9 @@
             "value": "DATA FROM USERS/PROFILE",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "users/profile"
+          }
         },
         {
           "expected": {
@@ -839,7 +951,9 @@
             "value": "DATA FROM API/DATA",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "api/data"
+          }
         },
         {
           "expected": {
@@ -847,7 +961,9 @@
             "value": "DATA FROM PRODUCTS/LIST",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "products/list"
+          }
         },
         {
           "expected": {
@@ -855,7 +971,9 @@
             "value": "DATA FROM ORDERS/RECENT",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "orders/recent"
+          }
         },
         {
           "expected": {
@@ -863,7 +981,9 @@
             "value": "DATA FROM AUTH/LOGIN",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "auth/login"
+          }
         },
         {
           "expected": {
@@ -871,7 +991,9 @@
             "value": "DATA FROM SETTINGS/PREFERENCES",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "settings/preferences"
+          }
         },
         {
           "expected": {
@@ -879,7 +1001,9 @@
             "value": "DATA FROM NOTIFICATIONS/UNREAD",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "notifications/unread"
+          }
         },
         {
           "expected": {
@@ -887,7 +1011,9 @@
             "value": "DATA FROM SEARCH/RESULTS",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "search/results"
+          }
         },
         {
           "expected": {
@@ -895,7 +1021,9 @@
             "value": "DATA FROM ANALYTICS/SUMMARY",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "analytics/summary"
+          }
         },
         {
           "expected": {
@@ -903,7 +1031,9 @@
             "value": "DATA FROM FEEDBACK/SUBMIT",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "feedback/submit"
+          }
         }
       ],
       "questions": []
@@ -930,7 +1060,9 @@
             "value": "{\"id\":2,\"name\":\"User 2\"}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "2"
+          }
         },
         {
           "expected": {
@@ -938,7 +1070,9 @@
             "value": "\"Failed to fetch user: User not found\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-1"
+          }
         },
         {
           "expected": {
@@ -946,7 +1080,9 @@
             "value": "{\"id\":4,\"name\":\"User 4\"}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "4"
+          }
         },
         {
           "expected": {
@@ -954,7 +1090,9 @@
             "value": "\"Failed to fetch user: User not found\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-1"
+          }
         },
         {
           "expected": {
@@ -962,7 +1100,9 @@
             "value": "{\"id\":0,\"name\":\"User 0\"}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "0"
+          }
         },
         {
           "expected": {
@@ -970,7 +1110,9 @@
             "value": "{\"id\":10,\"name\":\"User 10\"}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "10"
+          }
         },
         {
           "expected": {
@@ -978,7 +1120,9 @@
             "value": "\"Failed to fetch user: User not found\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-1"
+          }
         },
         {
           "expected": {
@@ -986,7 +1130,9 @@
             "value": "{\"id\":100,\"name\":\"User 100\"}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "100"
+          }
         },
         {
           "expected": {
@@ -994,7 +1140,9 @@
             "value": "\"Failed to fetch user: User not found\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-1"
+          }
         },
         {
           "expected": {
@@ -1002,7 +1150,9 @@
             "value": "{\"id\":1000000,\"name\":\"User 1000000\"}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "1000000"
+          }
         }
       ],
       "questions": []
@@ -1224,82 +1374,12 @@
         {
           "expected": {
             "type": "string",
-            "value": "",
+            "value": "1,2,3",
             "inverse": false
           },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
+          "properties": {
+            "code": "(async () => { const out = []; for await (const v of delayedCounter(3, 1)) out.push(v); return out.join(\",\"); })()"
+          }
         }
       ],
       "questions": []
@@ -1326,7 +1406,9 @@
             "value": "[{\"url\":\"https://api.example.com/data1\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data2\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data3\",\"status\":\"Data fetched successfully\"}]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/data1\",\"https://api.example.com/data2\",\"https://api.example.com/data3\"]"
+          }
         },
         {
           "expected": {
@@ -1334,7 +1416,9 @@
             "value": "[{\"url\":\"https://api.example.com/fast\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/slow\",\"status\":\"Request timed out\"},{\"url\":\"https://api.example.com/medium\",\"status\":\"Data fetched successfully\"}]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/fast\",\"https://api.example.com/slow\",\"https://api.example.com/medium\"]"
+          }
         },
         {
           "expected": {
@@ -1342,7 +1426,9 @@
             "value": "[{\"url\":\"https://api.example.com/timeout\",\"status\":\"Request timed out\"}]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/timeout\"]"
+          }
         },
         {
           "expected": {
@@ -1350,7 +1436,9 @@
             "value": "[{\"url\":\"https://api.example.com/data1\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data2\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data3\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data4\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data5\",\"status\":\"Data fetched successfully\"}]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/data1\",\"https://api.example.com/data2\",\"https://api.example.com/data3\",\"https://api.example.com/data4\",\"https://api.example.com/data5\"]"
+          }
         },
         {
           "expected": {
@@ -1358,7 +1446,9 @@
             "value": "[]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]"
+          }
         }
       ],
       "questions": []
@@ -1385,7 +1475,9 @@
             "value": "[{\"url\":\"https://api.example.com/data1\",\"status\":\"Data fetched successfully\"}]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/data1\"]"
+          }
         },
         {
           "expected": {
@@ -1393,7 +1485,9 @@
             "value": "[{\"url\":\"https://api.example.com/data1\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data2\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data3\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data4\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data5\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data6\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data7\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data8\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data9\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data10\",\"status\":\"Data fetched successfully\"}]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/data1\",\"https://api.example.com/data2\",\"https://api.example.com/data3\",\"https://api.example.com/data4\",\"https://api.example.com/data5\",\"https://api.example.com/data6\",\"https://api.example.com/data7\",\"https://api.example.com/data8\",\"https://api.example.com/data9\",\"https://api.example.com/data10\"]"
+          }
         },
         {
           "expected": {
@@ -1401,7 +1495,9 @@
             "value": "[{\"url\":\"https://api.example.com/very/long/url/path/to/test/with/multiple/segments/data1\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/very/long/url/path/to/test/with/multiple/segments/data2\",\"status\":\"Data fetched successfully\"}]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/very/long/url/path/to/test/with/multiple/segments/data1\",\"https://api.example.com/very/long/url/path/to/test/with/multiple/segments/data2\"]"
+          }
         },
         {
           "expected": {
@@ -1409,7 +1505,9 @@
             "value": "[{\"url\":\"https://api1.example.com/data\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api2.example.com/data\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api3.example.com/data\",\"status\":\"Data fetched successfully\"}]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api1.example.com/data\",\"https://api2.example.com/data\",\"https://api3.example.com/data\"]"
+          }
         },
         {
           "expected": {
@@ -1417,7 +1515,9 @@
             "value": "[{\"url\":\"https://api.example.com/data?param1=value1&param2=value2\",\"status\":\"Data fetched successfully\"},{\"url\":\"https://api.example.com/data?param3=value3&param4=value4\",\"status\":\"Data fetched successfully\"}]",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"https://api.example.com/data?param1=value1&param2=value2\",\"https://api.example.com/data?param3=value3&param4=value4\"]"
+          }
         }
       ],
       "questions": []
@@ -1444,7 +1544,9 @@
             "value": "Starting execution\nExecution completed\nData from https://api.example.com/data\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "https://api.example.com/data"
+          }
         },
         {
           "expected": {
@@ -1452,7 +1554,9 @@
             "value": "Starting execution\nExecution completed\nData from https://api.test.com/users\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "https://api.test.com/users"
+          }
         },
         {
           "expected": {
@@ -1460,7 +1564,9 @@
             "value": "Starting execution\nExecution completed\nData from https://api.myapp.com/products\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "https://api.myapp.com/products"
+          }
         },
         {
           "expected": {
@@ -1468,7 +1574,9 @@
             "value": "Starting execution\nExecution completed\nData from https://api.weather.com/forecast\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "https://api.weather.com/forecast"
+          }
         },
         {
           "expected": {
@@ -1476,7 +1584,9 @@
             "value": "Starting execution\nExecution completed\nData from https://api.books.com/search\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "https://api.books.com/search"
+          }
         },
         {
           "expected": {
@@ -1484,7 +1594,9 @@
             "value": "Starting execution\nExecution completed\nData from https://api.social.com/posts\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "https://api.social.com/posts"
+          }
         },
         {
           "expected": {
@@ -1492,7 +1604,9 @@
             "value": "Starting execution\nExecution completed\nData from https://api.music.com/tracks\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "https://api.music.com/tracks"
+          }
         },
         {
           "expected": {
@@ -1500,7 +1614,9 @@
             "value": "Starting execution\nExecution completed\nData from https://api.news.com/articles\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "https://api.news.com/articles"
+          }
         },
         {
           "expected": {
@@ -1508,7 +1624,9 @@
             "value": "Starting execution\nExecution completed\nData from https://api.sports.com/scores\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "https://api.sports.com/scores"
+          }
         },
         {
           "expected": {
@@ -1516,7 +1634,9 @@
             "value": "Starting execution\nExecution completed\nData from https://api.travel.com/destinations\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "https://api.travel.com/destinations"
+          }
         }
       ],
       "questions": []
@@ -1570,83 +1690,13 @@
       "tests": [
         {
           "expected": {
-            "type": "string",
-            "value": "",
+            "type": "boolean",
+            "value": true,
             "inverse": false
           },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
-        },
-        {
-          "expected": {
-            "type": "string",
-            "value": "",
-            "inverse": false
-          },
-          "properties": {}
+          "properties": {
+            "code": "typeof dataStream === \"function\" && typeof processWithRetry === \"function\""
+          }
         }
       ],
       "questions": []

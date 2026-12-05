@@ -24,17 +24,42 @@ function queryXpath(
 
   if (!doc) return null;
 
-  const scopedXpath = byValue.startsWith('(//')
-    ? '(.' + byValue.slice(1)
-    : byValue.startsWith('//')
-      ? '.' + byValue
-      : byValue;
+  const isDocRoot = root === doc;
 
-  for (const [xpath, resultType] of [
-    [byValue, 7],
-    [scopedXpath, 9],
-    [byValue, 9]
-  ] as const) {
+  // Never run unscoped `/...` or `//...` XPaths against a sub-container in a live
+  // document: XPath `//` starts at document root and would match host app UI elements.
+  if (!isDocRoot && byValue.startsWith('/') && !byValue.startsWith('//')) {
+    return null;
+  }
+
+  if (!isDocRoot && byValue === '//body') {
+    return root instanceof Element ? root : null;
+  }
+
+  const normalizedXpath = !isDocRoot && byValue.startsWith('//body')
+    ? byValue.replace(/^\/\/body(?=\/|$)/, '') || '/'
+    : byValue;
+
+  const scopedXpath = normalizedXpath.startsWith('(//')
+    ? '(.' + normalizedXpath.slice(1)
+    : normalizedXpath.startsWith('//')
+      ? '.' + normalizedXpath
+      : !isDocRoot && normalizedXpath.startsWith('/')
+        ? '.' + normalizedXpath
+        : normalizedXpath;
+
+  const attempts: ReadonlyArray<readonly [string, number]> = isDocRoot
+    ? [
+        [byValue, 7],
+        [scopedXpath, 9],
+        [byValue, 9]
+      ]
+    : [
+        [scopedXpath, 7],
+        [scopedXpath, 9]
+      ];
+
+  for (const [xpath, resultType] of attempts) {
     try {
       const res = doc.evaluate(xpath, root, null, resultType, null);
 

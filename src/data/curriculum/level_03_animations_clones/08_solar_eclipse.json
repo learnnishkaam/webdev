@@ -40,7 +40,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body></body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -94,7 +96,9 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>"
+      },
       "tests": [
         {
           "expected": {
@@ -136,7 +140,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -204,7 +211,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 720px;\n  box-sizing: border-box;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -285,7 +295,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 600px;\n  background-image: linear-gradient(30deg, #182C51, #09101e);\n  overflow: hidden;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -392,7 +405,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 600px;\n  background-image: linear-gradient(30deg, #182C51, #09101e);\n  overflow: hidden;\n}\n.moon {\n  width: 220px;\n  height: 220px;\n  border-radius: 50%;\n  position: relative;\n  background-image: linear-gradient(30deg, #13223f, #0e1a30);\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -476,7 +492,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 600px;\n  background-image: linear-gradient(30deg, #182C51, #09101e);\n  overflow: hidden;\n}\n.moon {\n  width: 220px;\n  height: 220px;\n  border-radius: 50%;\n  position: relative;\n  background-image: linear-gradient(30deg, #13223f, #0e1a30);\n  animation: anim1 0s;\n}\n.moon::before {\n  content: \"\";\n  background-color: rgba(0, 0, 0, 0);\n  border-radius: 50%;\n  z-index: -1;\n  width: 100%;\n  height: 100%;\n  position: absolute;\n  display: block;\n  animation: eclipse-animation 3.2s linear infinite alternate;\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -559,7 +578,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 600px;\n  background-image: linear-gradient(30deg, #182C51, #09101e);\n  overflow: hidden;\n}\n.moon {\n  width: 220px;\n  height: 220px;\n  border-radius: 50%;\n  position: relative;\n  background-image: linear-gradient(30deg, #13223f, #0e1a30);\n}\n.moon::before {\n  content: \"\";\n  background-color: rgba(0, 0, 0, 0);\n  border-radius: 50%;\n  z-index: -1;\n  width: 100%;\n  height: 100%;\n  position: absolute;\n  display: block;\n  animation: eclipse-animation 3.2s linear infinite alternate;\n}\n@keyframes eclipse-animation {\n  0% {\n    box-shadow: none;\n    transform: translate(-30px, 30px) scale(0.9);\n  }\n  50% {\n    transform: translate(0px, 0px) scale(1.02);\n    box-shadow: 0 0 10px #f9f3f2, 0 0 80px 8px #C7938B;\n    background-color: #efdbd8;\n  }\n  100% {\n    transform: translate(30px, -30px) scale(0.9);\n    box-shadow: none;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {
@@ -616,7 +638,10 @@
       "starterCodes": {
         "html": ""
       },
-      "solutionCodes": {},
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 600px;\n  background-image: linear-gradient(30deg, #182C51, #09101e);\n  overflow: hidden;\n}\n.moon {\n  width: 220px;\n  height: 220px;\n  border-radius: 50%;\n  position: relative;\n  background-image: linear-gradient(30deg, #13223f, #0e1a30);\n}\n.moon::before {\n  content: \"\";\n  background-color: rgba(0, 0, 0, 0);\n  border-radius: 50%;\n  z-index: -1;\n  width: 100%;\n  height: 100%;\n  position: absolute;\n  display: block;\n  animation: eclipse-animation 3.2s linear infinite alternate;\n}\n@keyframes eclipse-animation {\n  0% {\n    box-shadow: none;\n    transform: translate(-30px, 30px) scale(0.9);\n  }\n  50% {\n    transform: translate(0px, 0px) scale(1.02);\n    box-shadow: 0 0 10px #f9f3f2, 0 0 80px 8px #C7938B;\n    background-color: #efdbd8;\n  }\n  100% {\n    transform: translate(30px, -30px) scale(0.9);\n    box-shadow: none;\n  }\n}\n@media (max-width: 768px) {\n  .moon {\n    width: 160px;\n    height: 160px;\n  }\n}"
+      },
       "tests": [
         {
           "expected": {

@@ -767,7 +767,9 @@
             "value": "30\n15\n12\n25\napple-banana-cherry\nred | green | blue | yellow\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "[sumAll(5, 10, 15), sumAll(1, 2, 3, 4, 5), findMaximum(12, 5, 8), findMaximum(25, 10, 18, 3), concatenateStrings(\"-\", \"apple\", \"banana\", \"cherry\"), concatenateStrings(\" | \", \"red\", \"green\", \"blue\", \"yellow\")].join(\"\\n\") + \"\\n\""
+          }
         }
       ],
       "questions": []
@@ -812,7 +814,7 @@
         "ts": "import * as fs from \"fs\";\n\n// Read inputs\nconst stdinBuffer: Buffer = fs.readFileSync(0);\nconst inputs: string[] = stdinBuffer.toString().trim().split('\\n');\nconst firstName: string = inputs[0];\nconst lastName: string = inputs[1];\nconst middleName: string = inputs[2];\n\n// TODO: Write your code here\n// Create the formatName function with proper type annotations\n\n// Call the function and store the name in result\n// Remember to handle the case where middleName is an empty string\n"
       },
       "solutionCodes": {
-        "ts": "import * as fs from \"fs\";\n\n// Read inputs\nconst stdinBuffer: Buffer = fs.readFileSync(0);\nconst inputs: string[] = stdinBuffer.toString().trim().split('\\n');\nconst firstName: string = inputs[0];\nconst lastName: string = inputs[1];\nconst middleName: string = inputs[2];\n\n// Create the formatName function with proper type annotations\nfunction formatName(firstName: string, lastName: string, middleName?: string): string {\n    if (middleName) {\n        return `${firstName} ${middleName} ${lastName}`;\n    } else {\n        return `${firstName} ${lastName}`;\n    }\n}\n\n// Call the function and store the name in result\n// Remember to handle the case where middleName is an empty string\nlet result: string;\nif (middleName === \"\") {\n    result = formatName(firstName, lastName);\n} else {\n    result = formatName(firstName, lastName, middleName);\n}\n"
+        "ts": "import * as fs from \"fs\";\n\n// Read inputs\nconst stdinBuffer: Buffer = fs.readFileSync(0);\nconst inputs: string[] = stdinBuffer.toString().trim().split('\\n');\nconst firstName: string = inputs[0];\nconst lastName: string = inputs[1];\nconst middleName: string = inputs[2];\n\n// Create the formatName function with proper type annotations\nfunction formatName(firstName: string, lastName: string, middleName?: string): string {\n    if (middleName) {\n        return `${firstName} ${middleName} ${lastName}`;\n    } else {\n        return `${firstName} ${lastName}`;\n    }\n}\n\n// Call the function and store the name in result\n// Remember to handle the case where middleName is an empty string\nlet result: string;\nif (middleName === \"\") {\n    result = formatName(firstName, lastName);\n} else {\n    result = formatName(firstName, lastName, middleName);\n}\n\nconsole.log(result);\n"
       },
       "tests": [
         {
@@ -821,7 +823,9 @@
             "value": "John Doe\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "John\nDoe"
+          }
         },
         {
           "expected": {
@@ -829,7 +833,9 @@
             "value": "Alice Marie Smith\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Alice\nSmith\nMarie"
+          }
         },
         {
           "expected": {
@@ -837,7 +843,9 @@
             "value": "Bob Johnson\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Bob\nJohnson"
+          }
         },
         {
           "expected": {
@@ -845,7 +853,9 @@
             "value": "Emma Grace Wilson\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Emma\nWilson\nGrace"
+          }
         },
         {
           "expected": {
@@ -853,7 +863,9 @@
             "value": "Michael Brown\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Michael\nBrown"
+          }
         },
         {
           "expected": {
@@ -861,7 +873,9 @@
             "value": "Sarah Elizabeth Davis\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Sarah\nDavis\nElizabeth"
+          }
         },
         {
           "expected": {
@@ -869,7 +883,9 @@
             "value": "David Miller\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "David\nMiller"
+          }
         },
         {
           "expected": {
@@ -877,7 +893,9 @@
             "value": "Lisa Ann Garcia\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Lisa\nGarcia\nAnn"
+          }
         },
         {
           "expected": {
@@ -885,7 +903,9 @@
             "value": "James Rodriguez\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "James\nRodriguez"
+          }
         },
         {
           "expected": {
@@ -893,7 +913,9 @@
             "value": "Maria Carmen Martinez\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "Maria\nMartinez\nCarmen"
+          }
         }
       ],
       "questions": []
@@ -947,7 +969,9 @@
             "value": "hello\nfalse\nText: world\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "hello\nfalse\nworld"
+          }
         },
         {
           "expected": {
@@ -955,7 +979,9 @@
             "value": "0\ntrue\nNumber: 0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "0\ntrue\n0"
+          }
         },
         {
           "expected": {
@@ -963,7 +989,9 @@
             "value": "user123\nfalse\nNumber: 100\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "user123\nfalse\n100"
+          }
         },
         {
           "expected": {
@@ -971,7 +999,9 @@
             "value": "id\ntrue\nNumber: 42\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "id\ntrue\n42"
+          }
         },
         {
           "expected": {
@@ -979,7 +1009,9 @@
             "value": "5\nexample\nText: text\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "5\nexample\ntext"
+          }
         },
         {
           "expected": {
@@ -987,7 +1019,9 @@
             "value": "100\nfalse\nNumber: 200\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "100\nfalse\n200"
+          }
         },
         {
           "expected": {
@@ -995,7 +1029,9 @@
             "value": "name\ninfo\nNumber: 50\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "name\ninfo\n50"
+          }
         }
       ],
       "questions": []
@@ -1022,7 +1058,9 @@
             "value": "5\nValue: 42\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "hello\n42"
+          }
         },
         {
           "expected": {
@@ -1030,7 +1068,9 @@
             "value": "6\nValue: 25\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"]\n25"
+          }
         },
         {
           "expected": {
@@ -1038,7 +1078,9 @@
             "value": "3\nValue: NaN\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "abc\nabc"
+          }
         },
         {
           "expected": {
@@ -1046,7 +1088,9 @@
             "value": "14\nValue: 999\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "hello, world!!\n999"
+          }
         },
         {
           "expected": {
@@ -1054,7 +1098,9 @@
             "value": "10\nValue: 3.14\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "0123456789\n3.14"
+          }
         }
       ],
       "questions": []
@@ -1166,7 +1212,9 @@
             "value": "Operation successful: User created\ntrue\nOperation failed: Invalid credentials\nfalse\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"status\":\"success\",\"data\":\"User created\"}\n{\"status\":\"error\",\"message\":\"Invalid credentials\"}"
+          }
         },
         {
           "expected": {
@@ -1174,7 +1222,9 @@
             "value": "Operation failed: Network timeout\nfalse\nOperation successful: Login successful\ntrue\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"status\":\"error\",\"message\":\"Network timeout\"}\n{\"status\":\"success\",\"data\":\"Login successful\"}"
+          }
         },
         {
           "expected": {
@@ -1182,7 +1232,9 @@
             "value": "Operation successful: \ntrue\nOperation failed: Database connection failed\nfalse\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"status\":\"success\",\"data\":\"\"}\n{\"status\":\"error\",\"message\":\"Database connection failed\"}"
+          }
         },
         {
           "expected": {
@@ -1190,7 +1242,9 @@
             "value": "Operation successful: 1,2,3\ntrue\nOperation failed: Validation error: missing required field\nfalse\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"status\":\"success\",\"data\":[1,2,3]}\n{\"status\":\"error\",\"message\":\"Validation error: missing required field\"}"
+          }
         },
         {
           "expected": {
@@ -1198,7 +1252,9 @@
             "value": "Operation failed: Server error 500\nfalse\nOperation successful: [object Object]\ntrue\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"status\":\"error\",\"message\":\"Server error 500\"}\n{\"status\":\"success\",\"data\":{\"ok\":true}}"
+          }
         },
         {
           "expected": {
@@ -1206,7 +1262,9 @@
             "value": "Operation successful: Data processed successfully\ntrue\nOperation successful: Backup completed\ntrue\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"status\":\"success\",\"data\":\"Data processed successfully\"}\n{\"status\":\"success\",\"data\":\"Backup completed\"}"
+          }
         },
         {
           "expected": {
@@ -1214,7 +1272,9 @@
             "value": "Operation failed: Authentication failed\nfalse\nOperation failed: Rate limit exceeded\nfalse\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"status\":\"error\",\"message\":\"Authentication failed\"}\n{\"status\":\"error\",\"message\":\"Rate limit exceeded\"}"
+          }
         }
       ],
       "questions": []
@@ -2171,7 +2231,9 @@
             "value": "15\n0\n98\n75\n12\n135\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "(() => { const a = getStockLevel(inventory, \"laptop\"); const b = getStockLevel(inventory, \"tablet\"); const c = getTotalStock(inventory); updateStock(inventory, \"mouse\", 75); const d = getStockLevel(inventory, \"mouse\"); updateStock(inventory, \"webcam\", 12); const e = getStockLevel(inventory, \"webcam\"); const f = getTotalStock(inventory); return [a, b, c, d, e, f].join(\"\\n\") + \"\\n\"; })()"
+          }
         }
       ],
       "questions": []
@@ -2198,7 +2260,9 @@
             "value": "string\nnumber\nboolean\nmissing\ndark\nundefined\nMYAPP\n1000\nfalse\nnull\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "code": "[validateConfigValue(settings, \"appName\"), validateConfigValue(settings, \"version\"), validateConfigValue(settings, \"debugMode\"), validateConfigValue(settings, \"missing\"), getConfigAsString(settings, \"theme\"), getConfigAsString(settings, \"missing\"), processConfig(settings, \"appName\"), processConfig(settings, \"maxUsers\"), processConfig(settings, \"debugMode\"), String(processConfig(settings, \"missing\"))].join(\"\\n\") + \"\\n\""
+          }
         }
       ],
       "questions": []

@@ -107,7 +107,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { price: number; count: number }): number {\n  const { price, count } = input;\n  return price * count;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -116,7 +116,9 @@
             "value": "21\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"price\":7,\"count\":3}"
+          }
         },
         {
           "expected": {
@@ -124,7 +126,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"price\":5,\"count\":0}"
+          }
         },
         {
           "expected": {
@@ -132,7 +136,9 @@
             "value": "10\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"price\":2.5,\"count\":4}"
+          }
         },
         {
           "expected": {
@@ -140,7 +146,9 @@
             "value": "-6\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"price\":-2,\"count\":3}"
+          }
         }
       ],
       "questions": []
@@ -161,7 +169,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ninterface User {\n  name: string;\n  alias?: string | null;\n}\n\nfunction solve(user: User): string {\n  return user.alias ?? user.name;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -170,7 +178,9 @@
             "value": "\"A\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Ada\",\"alias\":\"A\"}"
+          }
         },
         {
           "expected": {
@@ -178,7 +188,9 @@
             "value": "\"Ada\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Ada\"}"
+          }
         },
         {
           "expected": {
@@ -186,7 +198,9 @@
             "value": "\"\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Ada\",\"alias\":\"\"}"
+          }
         },
         {
           "expected": {
@@ -194,7 +208,9 @@
             "value": "\"\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"\"}"
+          }
         }
       ],
       "questions": []
@@ -215,7 +231,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ntype OrderState = \"draft\" | \"paid\" | \"sent\";\ntype Action = \"edit\" | \"pack\" | \"track\";\n\nfunction solve(state: OrderState): Action {\n  switch (state) {\n    case \"draft\":\n      return \"edit\";\n    case \"paid\":\n      return \"pack\";\n    case \"sent\":\n      return \"track\";\n  }\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -224,7 +240,9 @@
             "value": "\"edit\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "\"draft\""
+          }
         },
         {
           "expected": {
@@ -232,7 +250,9 @@
             "value": "\"pack\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "\"paid\""
+          }
         },
         {
           "expected": {
@@ -240,7 +260,9 @@
             "value": "\"track\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "\"sent\""
+          }
         }
       ],
       "questions": []
@@ -261,7 +283,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: unknown): string {\n  if (typeof input === \"string\") {\n    return input.trim();\n  }\n  return \"invalid\";\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -270,7 +292,9 @@
             "value": "\"ready\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "\"  ready  \""
+          }
         },
         {
           "expected": {
@@ -278,7 +302,9 @@
             "value": "\"invalid\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "42"
+          }
         },
         {
           "expected": {
@@ -286,7 +312,9 @@
             "value": "\"invalid\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "null"
+          }
         },
         {
           "expected": {
@@ -294,7 +322,9 @@
             "value": "\"invalid\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"text\":\"hi\"}"
+          }
         },
         {
           "expected": {
@@ -302,7 +332,9 @@
             "value": "\"\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "\"   \""
+          }
         }
       ],
       "questions": []
@@ -323,7 +355,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: unknown): string {\n  if (typeof input !== \"object\" || input === null || Array.isArray(input)) {\n    return \"invalid\";\n  }\n  const obj: any = input;\n  if (typeof obj.name !== \"string\") {\n    return \"invalid\";\n  }\n  if (typeof obj.alias === \"string\") {\n    return obj.alias;\n  }\n  return obj.name;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -332,7 +364,9 @@
             "value": "\"\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Ada\",\"alias\":\"\"}"
+          }
         },
         {
           "expected": {
@@ -340,7 +374,9 @@
             "value": "\"Ada\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Ada\",\"alias\":123}"
+          }
         },
         {
           "expected": {
@@ -348,7 +384,9 @@
             "value": "\"invalid\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "null"
+          }
         },
         {
           "expected": {
@@ -356,7 +394,9 @@
             "value": "\"invalid\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"alias\":\"A\"}"
+          }
         },
         {
           "expected": {
@@ -364,7 +404,9 @@
             "value": "\"Lin\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"name\":\"Ada\",\"alias\":\"Lin\"}"
+          }
         }
       ],
       "questions": []
@@ -385,7 +427,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: number | string): number {\n  if (typeof input === \"number\") {\n    return input * 2;\n  }\n  return input.length;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -394,7 +436,9 @@
             "value": "8\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "4"
+          }
         },
         {
           "expected": {
@@ -402,7 +446,9 @@
             "value": "-6\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "-3"
+          }
         },
         {
           "expected": {
@@ -410,7 +456,9 @@
             "value": "4\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "\"test\""
+          }
         },
         {
           "expected": {
@@ -418,7 +466,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "\"\""
+          }
         }
       ],
       "questions": []
@@ -439,7 +489,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ninterface CountInput {\n  count?: number | null;\n  fallback: number;\n}\n\nfunction solve(input: CountInput): number {\n  return input.count ?? input.fallback;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -448,7 +498,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"count\":0,\"fallback\":5}"
+          }
         },
         {
           "expected": {
@@ -456,7 +508,9 @@
             "value": "8\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"count\":null,\"fallback\":8}"
+          }
         },
         {
           "expected": {
@@ -464,7 +518,9 @@
             "value": "-2\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"count\":-2,\"fallback\":4}"
+          }
         },
         {
           "expected": {
@@ -472,7 +528,9 @@
             "value": "4\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"fallback\":4}"
+          }
         }
       ],
       "questions": []
@@ -493,7 +551,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ntype Result =\n  | { kind: \"ok\"; value: number }\n  | { kind: \"error\"; message: string };\n\nfunction solve(result: Result): string {\n  switch (result.kind) {\n    case \"ok\":\n      return `value:${result.value}`;\n    case \"error\":\n      return `error:${result.message}`;\n  }\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -502,7 +560,9 @@
             "value": "\"value:3\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"kind\":\"ok\",\"value\":3}"
+          }
         },
         {
           "expected": {
@@ -510,7 +570,9 @@
             "value": "\"error:bad\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"kind\":\"error\",\"message\":\"bad\"}"
+          }
         },
         {
           "expected": {
@@ -518,7 +580,9 @@
             "value": "\"value:0\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"kind\":\"ok\",\"value\":0}"
+          }
         },
         {
           "expected": {
@@ -526,7 +590,9 @@
             "value": "\"error:\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"kind\":\"error\",\"message\":\"\"}"
+          }
         }
       ],
       "questions": []
@@ -547,7 +613,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(values: readonly number[]): number {\n  let total = 0;\n  for (const val of values) {\n    if (val < 0) break;\n    if (val === 0) continue;\n    total += val;\n  }\n  return total;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -556,7 +622,9 @@
             "value": "5\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[2,0,3,-1,10]"
+          }
         },
         {
           "expected": {
@@ -564,7 +632,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]"
+          }
         },
         {
           "expected": {
@@ -572,7 +642,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[-5,4]"
+          }
         },
         {
           "expected": {
@@ -580,7 +652,9 @@
             "value": "9\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[4,5]"
+          }
         }
       ],
       "questions": []
@@ -601,7 +675,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ntype EventItem =\n  | { kind: \"add\"; value: number }\n  | { kind: \"stop\" };\n\nfunction solve(events: readonly EventItem[]): number {\n  let total = 0;\n  for (const ev of events) {\n    if (ev.kind === \"stop\") break;\n    if (ev.value > 0) {\n      total += ev.value;\n    }\n  }\n  return total;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -610,7 +684,9 @@
             "value": "4\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"kind\":\"add\",\"value\":4},{\"kind\":\"add\",\"value\":-1},{\"kind\":\"stop\"},{\"kind\":\"add\",\"value\":5}]"
+          }
         },
         {
           "expected": {
@@ -618,7 +694,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]"
+          }
         },
         {
           "expected": {
@@ -626,7 +704,9 @@
             "value": "2\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"kind\":\"add\",\"value\":2}]"
+          }
         },
         {
           "expected": {
@@ -634,7 +714,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[{\"kind\":\"stop\"},{\"kind\":\"add\",\"value\":3}]"
+          }
         }
       ],
       "questions": []
@@ -655,7 +737,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nfunction scaleSum(factor: number = 2, ...values: number[]): number {\n  let sum = 0;\n  for (const v of values) {\n    sum += v;\n  }\n  return sum * factor;\n}\n\nfunction solve(input: { values: number[]; factor?: number }): number {\n  return scaleSum(input.factor, ...input.values);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -664,7 +746,9 @@
             "value": "10\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"values\":[2,3]}"
+          }
         },
         {
           "expected": {
@@ -672,7 +756,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"values\":[2,3],\"factor\":0}"
+          }
         },
         {
           "expected": {
@@ -680,7 +766,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"values\":[]}"
+          }
         },
         {
           "expected": {
@@ -688,7 +776,9 @@
             "value": "9\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"values\":[1,2],\"factor\":3}"
+          }
         }
       ],
       "questions": []
@@ -709,7 +799,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ntype NumCallback = (n: number) => number;\n\nfunction mapNumbers(values: readonly number[], fn: NumCallback): number[] {\n  return values.map(fn);\n}\n\nfunction solve(input: { values: number[]; offset: number }): number[] {\n  const { values, offset } = input;\n  return mapNumbers(values, (n) => n + offset);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -718,7 +808,9 @@
             "value": "[4,5]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"values\":[1,2],\"offset\":3}"
+          }
         },
         {
           "expected": {
@@ -726,7 +818,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"values\":[],\"offset\":5}"
+          }
         },
         {
           "expected": {
@@ -734,7 +828,9 @@
             "value": "[-3,-2]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"values\":[0,1],\"offset\":-3}"
+          }
         },
         {
           "expected": {
@@ -742,7 +838,9 @@
             "value": "[4]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"values\":[4],\"offset\":0}"
+          }
         }
       ],
       "questions": []
@@ -763,7 +861,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nfunction firstOr<T>(items: readonly T[], fallback: T): T {\n  return items.length > 0 ? items[0] : fallback;\n}\n\nfunction solve(input: { words: string[]; numbers: number[] }): [string, number] {\n  return [firstOr(input.words, \"none\"), firstOr(input.numbers, 0)];\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -772,7 +870,9 @@
             "value": "[\"a\",7]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"words\":[\"a\",\"b\"],\"numbers\":[7,8]}"
+          }
         },
         {
           "expected": {
@@ -780,7 +880,9 @@
             "value": "[\"none\",0]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"words\":[],\"numbers\":[]}"
+          }
         },
         {
           "expected": {
@@ -788,7 +890,9 @@
             "value": "[\"\",-2]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"words\":[\"\",\"x\"],\"numbers\":[-2,5]}"
+          }
         },
         {
           "expected": {
@@ -796,7 +900,9 @@
             "value": "[\"none\",0]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"words\":[],\"numbers\":[0]}"
+          }
         }
       ],
       "questions": []
@@ -817,7 +923,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ninterface Person {\n  name: string;\n  city: string;\n}\n\nfunction getProp<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\n\nfunction solve(input: { person: Person; key: keyof Person }): string {\n  return getProp(input.person, input.key);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -826,7 +932,9 @@
             "value": "\"Ada\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"person\":{\"name\":\"Ada\",\"city\":\"Rome\"},\"key\":\"name\"}"
+          }
         },
         {
           "expected": {
@@ -834,7 +942,9 @@
             "value": "\"Rome\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"person\":{\"name\":\"Ada\",\"city\":\"Rome\"},\"key\":\"city\"}"
+          }
         },
         {
           "expected": {
@@ -842,7 +952,9 @@
             "value": "\"\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"person\":{\"name\":\"\",\"city\":\"Rome\"},\"key\":\"name\"}"
+          }
         },
         {
           "expected": {
@@ -850,7 +962,9 @@
             "value": "\"\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"person\":{\"name\":\"Ada\",\"city\":\"\"},\"key\":\"city\"}"
+          }
         }
       ],
       "questions": []
@@ -871,7 +985,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ntype NumFn = (n: number) => number;\n\nfunction transformBatch(values: readonly number[], fn: NumFn, minimum: number): number[] {\n  return values.map(fn).filter((n) => n >= minimum);\n}\n\nfunction solve(input: { values: number[]; factor?: number; minimum: number }): number[] {\n  const factor = input.factor ?? 2;\n  return transformBatch(input.values, (n) => n * factor, input.minimum);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -880,7 +994,9 @@
             "value": "[4,6]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"values\":[1,2,3],\"minimum\":4}"
+          }
         },
         {
           "expected": {
@@ -888,7 +1004,9 @@
             "value": "[0]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"values\":[0,-1],\"factor\":3,\"minimum\":0}"
+          }
         },
         {
           "expected": {
@@ -896,7 +1014,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"values\":[],\"minimum\":1}"
+          }
         },
         {
           "expected": {
@@ -904,7 +1024,9 @@
             "value": "[6]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"values\":[2],\"factor\":3,\"minimum\":5}"
+          }
         }
       ],
       "questions": []
@@ -925,7 +1047,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(values: readonly number[]): number[] {\n  return [...values].sort((a, b) => a - b);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -934,7 +1056,9 @@
             "value": "[1,2,10]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[10,2,1]"
+          }
         },
         {
           "expected": {
@@ -942,7 +1066,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]"
+          }
         },
         {
           "expected": {
@@ -950,7 +1076,9 @@
             "value": "[-1,2,2]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[2,-1,2]"
+          }
         },
         {
           "expected": {
@@ -958,7 +1086,9 @@
             "value": "[0]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[0]"
+          }
         }
       ],
       "questions": []
@@ -979,7 +1109,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ntype Pair = [string, number];\n\nfunction solve(pairs: readonly Pair[]): string[] {\n  return pairs.map(([name, count]) => `${name}:${count}`);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -988,7 +1118,9 @@
             "value": "[\"tea:2\",\"cake:1\"]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[[\"tea\",2],[\"cake\",1]]"
+          }
         },
         {
           "expected": {
@@ -996,7 +1128,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]"
+          }
         },
         {
           "expected": {
@@ -1004,7 +1138,9 @@
             "value": "[\":0\"]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[[\"\",0]]"
+          }
         },
         {
           "expected": {
@@ -1012,7 +1148,9 @@
             "value": "[\"x:-2\"]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[[\"x\",-2]]"
+          }
         }
       ],
       "questions": []
@@ -1033,7 +1171,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { stock: Record<string, number>; item: string }): number {\n  if (Object.prototype.hasOwnProperty.call(input.stock, input.item)) {\n    return input.stock[input.item];\n  }\n  return 0;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1042,7 +1180,9 @@
             "value": "4\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"stock\":{\"tea\":4},\"item\":\"tea\"}"
+          }
         },
         {
           "expected": {
@@ -1050,7 +1190,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"stock\":{\"tea\":4},\"item\":\"cake\"}"
+          }
         },
         {
           "expected": {
@@ -1058,7 +1200,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"stock\":{\"tea\":4},\"item\":\"toString\"}"
+          }
         },
         {
           "expected": {
@@ -1066,7 +1210,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"stock\":{},\"item\":\"x\"}"
+          }
         },
         {
           "expected": {
@@ -1074,7 +1220,9 @@
             "value": "7\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"stock\":{\"cup\":7},\"item\":\"cup\"}"
+          }
         }
       ],
       "questions": []
@@ -1095,7 +1243,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(words: readonly string[]): [string, number][] {\n  const counts = new Map<string, number>();\n  for (const word of words) {\n    counts.set(word, (counts.get(word) ?? 0) + 1);\n  }\n  return [...counts.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1104,7 +1252,9 @@
             "value": "[[\"a\",1],[\"b\",2]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"b\",\"a\",\"b\"]"
+          }
         },
         {
           "expected": {
@@ -1112,7 +1262,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]"
+          }
         },
         {
           "expected": {
@@ -1120,7 +1272,9 @@
             "value": "[[\"\",2]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"\",\"\"]"
+          }
         },
         {
           "expected": {
@@ -1128,7 +1282,9 @@
             "value": "[[\"__proto__\",2],[\"x\",1]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[\"x\",\"__proto__\",\"__proto__\"]"
+          }
         }
       ],
       "questions": []
@@ -1149,7 +1305,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ntype Row = [string, number];\n\nfunction solve(rows: readonly Row[]): [string, number][] {\n  const totals = new Map<string, number>();\n  for (const [name, qty] of rows) {\n    totals.set(name, (totals.get(name) ?? 0) + qty);\n  }\n  return [...totals.entries()]\n    .filter(([, total]) => total > 0)\n    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1158,7 +1314,9 @@
             "value": "[[\"a\",3],[\"b\",1]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[[\"a\",5],[\"b\",1],[\"a\",-2]]"
+          }
         },
         {
           "expected": {
@@ -1166,7 +1324,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]"
+          }
         },
         {
           "expected": {
@@ -1174,7 +1334,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[[\"a\",2],[\"a\",-2]]"
+          }
         },
         {
           "expected": {
@@ -1182,7 +1344,9 @@
             "value": "[[\"__proto__\",4]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[[\"__proto__\",4]]"
+          }
         }
       ],
       "questions": []
@@ -1203,7 +1367,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(rawDoc: string): number | \"invalid\" {\n  try {\n    const parsed: unknown = JSON.parse(rawDoc);\n    if (typeof parsed === \"number\" && Number.isFinite(parsed)) {\n      return parsed * 2;\n    }\n    return \"invalid\";\n  } catch (err: unknown) {\n    if (err instanceof Error) {\n      return \"invalid\";\n    }\n    return \"invalid\";\n  }\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1212,7 +1376,9 @@
             "value": "6\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "\"3\""
+          }
         },
         {
           "expected": {
@@ -1220,7 +1386,9 @@
             "value": "\"invalid\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "\"bad\""
+          }
         },
         {
           "expected": {
@@ -1228,7 +1396,9 @@
             "value": "\"invalid\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "\"\\\"3\\\"\""
+          }
         },
         {
           "expected": {
@@ -1236,7 +1406,9 @@
             "value": "\"invalid\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "\"null\""
+          }
         },
         {
           "expected": {
@@ -1244,7 +1416,9 @@
             "value": "\"invalid\"\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "\"{}\""
+          }
         }
       ],
       "questions": []
@@ -1265,7 +1439,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  unit: number;\n  quantity: number;\n}\n\nfunction lineTotal(line: Line): number {\n  return line.unit * line.quantity;\n}\n\nfunction solve(line: Line): number {\n  return lineTotal(line);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1274,7 +1448,9 @@
             "value": "12\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"unit\":4,\"quantity\":3}"
+          }
         },
         {
           "expected": {
@@ -1282,7 +1458,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"unit\":0,\"quantity\":5}"
+          }
         },
         {
           "expected": {
@@ -1290,7 +1468,9 @@
             "value": "5\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"unit\":5,\"quantity\":1}"
+          }
         },
         {
           "expected": {
@@ -1298,7 +1478,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"unit\":2,\"quantity\":0}"
+          }
         }
       ],
       "questions": []
@@ -1319,7 +1501,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nclass Counter {\n  constructor(initial: number) {\n    (this as any)._value = Math.max(0, initial);\n  }\n\n  add(delta: number): void {\n    (this as any)._value = Math.max(0, (this as any)._value + delta);\n  }\n\n  get balance(): number {\n    return (this as any)._value;\n  }\n}\n\nfunction solve(input: { initial: number; deltas: number[] }): number {\n  const counter = new Counter(input.initial);\n  for (const d of input.deltas) {\n    counter.add(d);\n  }\n  return counter.balance;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1328,7 +1510,9 @@
             "value": "4\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"initial\":2,\"deltas\":[3,-1]}"
+          }
         },
         {
           "expected": {
@@ -1336,7 +1520,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"initial\":-5,\"deltas\":[-2]}"
+          }
         },
         {
           "expected": {
@@ -1344,7 +1530,9 @@
             "value": "2\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"initial\":0,\"deltas\":[2]}"
+          }
         },
         {
           "expected": {
@@ -1352,7 +1540,9 @@
             "value": "4\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"initial\":1,\"deltas\":[-5,4]}"
+          }
         }
       ],
       "questions": []
@@ -1373,7 +1563,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ninterface PricePolicy {\n  apply(price: number): number;\n}\n\nclass StandardPolicy {\n  apply(price: number): number {\n    return price;\n  }\n}\n\nclass VipPolicy {\n  apply(price: number): number {\n    return Math.floor(price * 0.9);\n  }\n}\n\nclass Checkout {\n  constructor(policy: PricePolicy) {\n    (this as any)._policy = policy;\n  }\n\n  total(price: number): number {\n    return (this as any)._policy.apply(price);\n  }\n}\n\nfunction solve(input: { price: number; vip: boolean }): number {\n  const policy: PricePolicy = input.vip ? new VipPolicy() : new StandardPolicy();\n  const checkout = new Checkout(policy);\n  return checkout.total(input.price);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1382,7 +1572,9 @@
             "value": "90\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"price\":100,\"vip\":true}"
+          }
         },
         {
           "expected": {
@@ -1390,7 +1582,9 @@
             "value": "100\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"price\":100,\"vip\":false}"
+          }
         },
         {
           "expected": {
@@ -1398,7 +1592,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"price\":0,\"vip\":true}"
+          }
         },
         {
           "expected": {
@@ -1406,7 +1602,9 @@
             "value": "27\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"price\":30,\"vip\":true}"
+          }
         }
       ],
       "questions": []
@@ -1427,7 +1625,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nclass Account {\n  constructor(opening: number) {\n    (this as any)._balance = Math.max(0, opening);\n  }\n\n  deposit(amount: number): void {\n    if (amount > 0) {\n      (this as any)._balance += amount;\n    }\n  }\n\n  get balance(): number {\n    return (this as any)._balance;\n  }\n}\n\nfunction solve(input: { opening: number; deposits: number[] }): number {\n  const account = new Account(input.opening);\n  for (const amount of input.deposits) {\n    account.deposit(amount);\n  }\n  return account.balance;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1436,7 +1634,9 @@
             "value": "12\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"opening\":5,\"deposits\":[7,-3,0]}"
+          }
         },
         {
           "expected": {
@@ -1444,7 +1644,9 @@
             "value": "0\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"opening\":-2,\"deposits\":[-1,0]}"
+          }
         },
         {
           "expected": {
@@ -1452,7 +1654,9 @@
             "value": "2\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"opening\":2,\"deposits\":[]}"
+          }
         },
         {
           "expected": {
@@ -1460,7 +1664,9 @@
             "value": "1\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"opening\":0,\"deposits\":[1]}"
+          }
         }
       ],
       "questions": []
@@ -1481,7 +1687,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  name: string;\n  quantity: number;\n  unit: number;\n}\n\ninterface Summary {\n  accepted: number;\n  rejected: number;\n  total: number;\n  items: [string, number][];\n}\n\nclass Order {\n  constructor(lines: Line[]) {\n    (this as any)._lines = lines;\n  }\n\n  get count(): number {\n    return (this as any)._lines.length;\n  }\n}\n\nfunction parseLine(raw: Line): Line {\n  return raw;\n}\n\nfunction solve(input: { lines: Line[]; vip: boolean }): Summary {\n  const parsed = input.lines.map(parseLine);\n  const order = new Order(parsed);\n  return { accepted: order.count, rejected: 0, total: 0, items: [] };\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1490,7 +1696,9 @@
             "value": "{\"accepted\":1,\"rejected\":0,\"total\":0,\"items\":[]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":2,\"unit\":10}],\"vip\":false}"
+          }
         },
         {
           "expected": {
@@ -1498,7 +1706,9 @@
             "value": "{\"accepted\":0,\"rejected\":0,\"total\":0,\"items\":[]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[],\"vip\":false}"
+          }
         },
         {
           "expected": {
@@ -1506,7 +1716,9 @@
             "value": "{\"accepted\":3,\"rejected\":0,\"total\":0,\"items\":[]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":1,\"unit\":10},{\"name\":\"tea\",\"quantity\":2,\"unit\":10},{\"name\":\"cake\",\"quantity\":1,\"unit\":20}],\"vip\":true}"
+          }
         }
       ],
       "questions": []
@@ -1527,7 +1739,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  name: string;\n  quantity: number;\n  unit: number;\n}\n\ninterface Summary {\n  accepted: number;\n  rejected: number;\n  total: number;\n  items: [string, number][];\n}\n\nfunction parseLine(raw: unknown): Line | null {\n  if (typeof raw !== \"object\" || raw === null || Array.isArray(raw)) return null;\n  const obj: any = raw;\n  if (typeof obj.name !== \"string\") return null;\n  const name = obj.name.trim();\n  if (name.length === 0) return null;\n  if (typeof obj.quantity !== \"number\" || !Number.isInteger(obj.quantity) || obj.quantity <= 0) return null;\n  if (typeof obj.unit !== \"number\" || !Number.isInteger(obj.unit) || obj.unit < 0) return null;\n  return { name, quantity: obj.quantity, unit: obj.unit };\n}\n\nfunction solve(input: { lines: unknown[]; vip: boolean }): Summary {\n  let accepted = 0;\n  let rejected = 0;\n  for (const rawItem of input.lines) {\n    if (parseLine(rawItem)) accepted++;\n    else rejected++;\n  }\n  return { accepted, rejected, total: 0, items: [] };\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1536,7 +1748,9 @@
             "value": "{\"accepted\":1,\"rejected\":0,\"total\":0,\"items\":[]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":2,\"unit\":10}],\"vip\":false}"
+          }
         },
         {
           "expected": {
@@ -1544,7 +1758,9 @@
             "value": "{\"accepted\":0,\"rejected\":0,\"total\":0,\"items\":[]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[],\"vip\":false}"
+          }
         },
         {
           "expected": {
@@ -1552,7 +1768,9 @@
             "value": "{\"accepted\":3,\"rejected\":0,\"total\":0,\"items\":[]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":1,\"unit\":10},{\"name\":\"tea\",\"quantity\":2,\"unit\":10},{\"name\":\"cake\",\"quantity\":1,\"unit\":20}],\"vip\":true}"
+          }
         },
         {
           "expected": {
@@ -1560,7 +1778,9 @@
             "value": "{\"accepted\":1,\"rejected\":5,\"total\":0,\"items\":[]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\" tea \",\"quantity\":1,\"unit\":0},{\"name\":\" \",\"quantity\":1,\"unit\":5},{\"name\":\"x\",\"quantity\":0,\"unit\":5},{\"name\":\"x\",\"quantity\":1.5,\"unit\":5},{\"name\":\"x\",\"quantity\":1,\"unit\":-1},null],\"vip\":false}"
+          }
         }
       ],
       "questions": []
@@ -1581,7 +1801,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  name: string;\n  quantity: number;\n  unit: number;\n}\n\ninterface Summary {\n  accepted: number;\n  rejected: number;\n  total: number;\n  items: [string, number][];\n}\n\nfunction parseLine(raw: unknown): Line | null {\n  if (typeof raw !== \"object\" || raw === null || Array.isArray(raw)) return null;\n  const obj: any = raw;\n  if (typeof obj.name !== \"string\") return null;\n  const name = obj.name.trim();\n  if (name.length === 0) return null;\n  if (typeof obj.quantity !== \"number\" || !Number.isInteger(obj.quantity) || obj.quantity <= 0) return null;\n  if (typeof obj.unit !== \"number\" || !Number.isInteger(obj.unit) || obj.unit < 0) return null;\n  return { name, quantity: obj.quantity, unit: obj.unit };\n}\n\nfunction solve(input: { lines: unknown[]; vip: boolean }): Summary {\n  const acceptedLines: Line[] = [];\n  let rejected = 0;\n  for (const rawItem of input.lines) {\n    const line = parseLine(rawItem);\n    if (line) acceptedLines.push(line);\n    else rejected++;\n  }\n  const subtotal = acceptedLines.reduce((sum, l) => sum + l.quantity * l.unit, 0);\n  const total = input.vip ? Math.floor(subtotal * 0.9) : subtotal;\n  return { accepted: acceptedLines.length, rejected, total, items: [] };\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1590,7 +1810,9 @@
             "value": "{\"accepted\":1,\"rejected\":0,\"total\":20,\"items\":[]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":2,\"unit\":10}],\"vip\":false}"
+          }
         },
         {
           "expected": {
@@ -1598,7 +1820,9 @@
             "value": "{\"accepted\":0,\"rejected\":0,\"total\":0,\"items\":[]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[],\"vip\":false}"
+          }
         },
         {
           "expected": {
@@ -1606,7 +1830,9 @@
             "value": "{\"accepted\":3,\"rejected\":0,\"total\":45,\"items\":[]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":1,\"unit\":10},{\"name\":\"tea\",\"quantity\":2,\"unit\":10},{\"name\":\"cake\",\"quantity\":1,\"unit\":20}],\"vip\":true}"
+          }
         },
         {
           "expected": {
@@ -1614,7 +1840,9 @@
             "value": "{\"accepted\":1,\"rejected\":5,\"total\":0,\"items\":[]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\" tea \",\"quantity\":1,\"unit\":0},{\"name\":\" \",\"quantity\":1,\"unit\":5},{\"name\":\"x\",\"quantity\":0,\"unit\":5},{\"name\":\"x\",\"quantity\":1.5,\"unit\":5},{\"name\":\"x\",\"quantity\":1,\"unit\":-1},null],\"vip\":false}"
+          }
         }
       ],
       "questions": []
@@ -1635,7 +1863,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  name: string;\n  quantity: number;\n  unit: number;\n}\n\ninterface Summary {\n  accepted: number;\n  rejected: number;\n  total: number;\n  items: [string, number][];\n}\n\nfunction parseLine(raw: unknown): Line | null {\n  if (typeof raw !== \"object\" || raw === null || Array.isArray(raw)) return null;\n  const obj: any = raw;\n  if (typeof obj.name !== \"string\") return null;\n  const name = obj.name.trim();\n  if (name.length === 0) return null;\n  if (typeof obj.quantity !== \"number\" || !Number.isInteger(obj.quantity) || obj.quantity <= 0) return null;\n  if (typeof obj.unit !== \"number\" || !Number.isInteger(obj.unit) || obj.unit < 0) return null;\n  return { name, quantity: obj.quantity, unit: obj.unit };\n}\n\nfunction solve(input: { lines: unknown[]; vip: boolean }): Summary {\n  const acceptedLines: Line[] = [];\n  let rejected = 0;\n  for (const rawItem of input.lines) {\n    const line = parseLine(rawItem);\n    if (line) acceptedLines.push(line);\n    else rejected++;\n  }\n  const subtotal = acceptedLines.reduce((sum, l) => sum + l.quantity * l.unit, 0);\n  const total = input.vip ? Math.floor(subtotal * 0.9) : subtotal;\n  const counts = new Map<string, number>();\n  for (const l of acceptedLines) {\n    counts.set(l.name, (counts.get(l.name) ?? 0) + l.quantity);\n  }\n  const items = [...counts.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));\n  return { accepted: acceptedLines.length, rejected, total, items };\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1644,7 +1872,9 @@
             "value": "{\"accepted\":1,\"rejected\":0,\"total\":20,\"items\":[[\"tea\",2]]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":2,\"unit\":10}],\"vip\":false}"
+          }
         },
         {
           "expected": {
@@ -1652,7 +1882,9 @@
             "value": "{\"accepted\":0,\"rejected\":0,\"total\":0,\"items\":[]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[],\"vip\":false}"
+          }
         },
         {
           "expected": {
@@ -1660,7 +1892,9 @@
             "value": "{\"accepted\":3,\"rejected\":0,\"total\":45,\"items\":[[\"cake\",1],[\"tea\",4]]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":2,\"unit\":5},{\"name\":\"tea\",\"quantity\":2,\"unit\":10},{\"name\":\"cake\",\"quantity\":1,\"unit\":20}],\"vip\":true}"
+          }
         },
         {
           "expected": {
@@ -1668,7 +1902,9 @@
             "value": "{\"accepted\":1,\"rejected\":5,\"total\":0,\"items\":[[\"tea\",1]]}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\" tea \",\"quantity\":1,\"unit\":0},{\"name\":\" \",\"quantity\":1,\"unit\":5},{\"name\":\"x\",\"quantity\":0,\"unit\":5},{\"name\":\"x\",\"quantity\":1.5,\"unit\":5},{\"name\":\"x\",\"quantity\":1,\"unit\":-1},null],\"vip\":false}"
+          }
         }
       ],
       "questions": []
@@ -1689,7 +1925,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\ntype InventoryRow = [string, number];\n\nfunction inventory(rows: readonly InventoryRow[]): [string, number][] {\n  const totals = new Map<string, number>();\n  for (const [name, quantity] of rows) {\n    const key = name.trim().toLowerCase();\n    if (key !== \"\") {\n      totals.set(key, (totals.get(key) ?? 0) + quantity);\n    }\n  }\n  return [...totals.entries()]\n    .filter(([, n]) => n > 0)\n    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));\n}\n\nfunction solve(rows: readonly InventoryRow[]): [string, number][] {\n  return inventory(rows);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1698,7 +1934,9 @@
             "value": "[[\"tea\",5]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[[\" Tea \",2],[\"tea\",3],[\"cake\",-1]]"
+          }
         },
         {
           "expected": {
@@ -1706,7 +1944,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[]"
+          }
         },
         {
           "expected": {
@@ -1714,7 +1954,9 @@
             "value": "[]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[[\"   \",5],[\"a\",-1]]"
+          }
         },
         {
           "expected": {
@@ -1722,7 +1964,9 @@
             "value": "[[\"__proto__\",2],[\"b\",1]]\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "[[\"__proto__\",2],[\"b\",1]]"
+          }
         }
       ],
       "questions": []
@@ -1743,7 +1987,7 @@
         "ts": ""
       },
       "solutionCodes": {
-        "ts": ""
+        "ts": "import * as fs from \"fs\";\n\nclass Room {\n  constructor(capacity: number) {\n    (this as any)._remaining = Math.max(0, Math.floor(capacity));\n  }\n\n  get remaining(): number {\n    return (this as any)._remaining;\n  }\n\n  reserve(seats: number): boolean {\n    if (!Number.isInteger(seats) || seats <= 0 || seats > (this as any)._remaining) {\n      return false;\n    }\n    (this as any)._remaining -= seats;\n    return true;\n  }\n}\n\nfunction solve(input: { capacity: number; requests: number[] }): { accepted: boolean[]; remaining: number } {\n  const room = new Room(input.capacity);\n  const accepted = input.requests.map((req) => room.reserve(req));\n  return { accepted, remaining: room.remaining };\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
       },
       "tests": [
         {
@@ -1752,7 +1996,9 @@
             "value": "{\"accepted\":[true,false,true],\"remaining\":0}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"capacity\":5,\"requests\":[2,4,3]}"
+          }
         },
         {
           "expected": {
@@ -1760,7 +2006,9 @@
             "value": "{\"accepted\":[false,false],\"remaining\":0}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"capacity\":0,\"requests\":[1,2]}"
+          }
         },
         {
           "expected": {
@@ -1768,7 +2016,9 @@
             "value": "{\"accepted\":[false,false,true],\"remaining\":2}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"capacity\":5,\"requests\":[0,-1,3]}"
+          }
         },
         {
           "expected": {
@@ -1776,7 +2026,9 @@
             "value": "{\"accepted\":[],\"remaining\":4}\n",
             "inverse": false
           },
-          "properties": {}
+          "properties": {
+            "stdin": "{\"capacity\":4,\"requests\":[]}"
+          }
         }
       ],
       "questions": []
