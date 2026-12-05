@@ -9,6 +9,8 @@ describe('CurriculumDevInspector', () => {
     expect(stats.totalLessons).toBe(1160);
     expect(stats.totalLevels).toBe(13);
     expect(stats.totalTracks).toBe(53);
+    expect(stats.withSolutionCount).toBe(1160);
+    expect(stats.missingSolutionCount).toBe(0);
 
     // Verify SVG detection and health
     expect(stats.withAnySvg).toBeGreaterThan(0);
@@ -26,6 +28,8 @@ describe('CurriculumDevInspector', () => {
     expect(sample).toHaveProperty('hasBody');
     expect(sample).toHaveProperty('hasTask');
     expect(sample).toHaveProperty('hintCount');
+    expect(sample).toHaveProperty('hasSolution', true);
+    expect(Array.isArray(sample.solutionLanguages)).toBe(true);
     expect(sample).toHaveProperty('svgHealth');
   });
 

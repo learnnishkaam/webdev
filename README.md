@@ -135,26 +135,29 @@ npm run desktop:build
 ├── src/
 │   ├── components/
 │   │   ├── common/          # Shared modals and custom WindowControls
-│   │   ├── dev/             # CurriculumDevInspector for local authoring
+│   │   ├── dev/             # CurriculumDevInspector (SVG, hints, and solution coverage)
 │   │   ├── editor/          # CodeMirror 6 wrapper and keymaps
 │   │   ├── explorer/        # 13-level roadmap view
 │   │   ├── levels/          # Level dashboards and track lesson lists
 │   │   └── studio/          # Studio layout, iframe preview, test results
 │   ├── data/
 │   │   ├── curriculum/      # 13 level folders containing 53 JSON tracks
+│   │   ├── level_lesson_map.json
 │   │   ├── master_curriculum.json
 │   │   └── snake_levels.ts
 │   ├── lib/
-│   │   ├── validator/       # CSS, DOM, text, and input mock helpers
+│   │   ├── validator/       # CSS, DOM, sandbox, TS compiler, text, and input mock helpers
 │   │   ├── curriculum.ts    # Lazy track loader and lookup helpers
+│   │   ├── curriculumInspector.ts # Curriculum profiler and solution coverage stats
+│   │   ├── loopProtector.ts # Runaway-loop protection for student JS/TS execution
 │   │   ├── storage.ts       # Progress and draft persistence
 │   │   ├── updater.ts       # Tauri stable and beta update client
 │   │   └── validator.ts     # Client-side code evaluator
 │   ├── App.svelte           # Top-level view coordinator
 │   └── app.css              # Global styles and themed scrollbars
 ├── src-tauri/               # Tauri 2 Rust backend, config, and icons
-├── scripts/                 # Curriculum audit script
-├── tests/                   # Vitest test suites
+├── scripts/                 # Curriculum and Playwright browser audit scripts
+├── tests/                   # Vitest unit, integrity, and alternative-solution suites
 └── package.json
 ```
 

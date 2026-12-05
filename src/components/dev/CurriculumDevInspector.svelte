@@ -23,7 +23,7 @@
   let { isOpen, onClose, onSelectLesson }: Props = $props();
 
   let search = $state('');
-  let activeFilter: 'all' | 'svg' | 'broken' | 'no-hints' | 'multi-hints' | 'task-only' | 'iframes' | 'images' = $state('all');
+  let activeFilter: 'all' | 'svg' | 'broken' | 'no-hints' | 'multi-hints' | 'task-only' | 'iframes' | 'images' | 'with-solution' | 'missing-solution' = $state('all');
   let selectedLevel = $state<string>('all');
 
   let profiles = $state<ExerciseProfile[]>([]);
@@ -72,6 +72,10 @@
       list = list.filter(p => p.hasIframe);
     } else if (activeFilter === 'images') {
       list = list.filter(p => p.hasImages);
+    } else if (activeFilter === 'with-solution') {
+      list = list.filter(p => p.hasSolution);
+    } else if (activeFilter === 'missing-solution') {
+      list = list.filter(p => !p.hasSolution);
     }
 
     // Filter by level
@@ -166,6 +170,22 @@
           <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 font-semibold">
             {stats.totalLessons} Lessons
           </span>
+          <button
+            type="button"
+            onclick={() => activeFilter = 'with-solution'}
+            class="px-2 py-0.5 rounded-md border cursor-pointer transition-colors flex items-center gap-1.5 {activeFilter === 'with-solution' ? 'bg-slate-900 border-slate-900 text-white' : 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100'}"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            {stats.withSolutionCount}/{stats.totalLessons} Solutions
+          </button>
+          <button
+            type="button"
+            onclick={() => activeFilter = 'missing-solution'}
+            class="px-2 py-0.5 rounded-md border cursor-pointer transition-colors flex items-center gap-1.5 {stats.missingSolutionCount > 0 ? 'bg-red-50 border-red-300 text-red-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}"
+          >
+            <span class="w-1.5 h-1.5 rounded-full {stats.missingSolutionCount > 0 ? 'bg-red-500' : 'bg-emerald-500'}"></span>
+            {stats.missingSolutionCount} Missing Sol
+          </button>
           <button
             type="button"
             onclick={() => activeFilter = 'svg'}

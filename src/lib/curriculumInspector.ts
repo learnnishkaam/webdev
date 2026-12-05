@@ -37,6 +37,8 @@ export interface ExerciseProfile {
   imageSrcs: string[];
   testCount: number;
   testDescriptions: string[];
+  hasSolution: boolean;
+  solutionLanguages: string[];
   svgHealth: 'healthy' | 'warning' | 'none';
   svgIssues: string[];
   // Snippets for quick preview
@@ -59,6 +61,8 @@ export interface CurriculumAuditStats {
   multipleHintsCount: number;
   taskOnlyCount: number;
   testsTotal: number;
+  withSolutionCount: number;
+  missingSolutionCount: number;
 }
 
 // Vite glob for client/browser loading
@@ -81,7 +85,9 @@ export function profileCurriculum() {
     singleHintCount: 0,
     multipleHintsCount: 0,
     taskOnlyCount: 0,
-    testsTotal: 0
+    testsTotal: 0,
+    withSolutionCount: 0,
+    missingSolutionCount: 0
   };
 
   masterCurriculum.levels.forEach((level, lIdx) => {
@@ -111,6 +117,15 @@ export function profileCurriculum() {
         const tests = Array.isArray(lesson.tests) ? lesson.tests : [];
 
         stats.testsTotal += tests.length;
+
+        const sols = lesson.solutionCodes || {};
+        const solutionLanguages = (['html', 'css', 'js', 'ts'] as const).filter(
+          (lang) => typeof sols[lang] === 'string' && sols[lang].trim().length > 0
+        );
+        const hasSolution = solutionLanguages.length > 0;
+
+        if (hasSolution) stats.withSolutionCount++;
+        else stats.missingSolutionCount++;
 
         const hasInlineSvg = inlineSvgs.length > 0;
         const hasSvgAssets = svgAssets.length > 0;
@@ -189,6 +204,8 @@ export function profileCurriculum() {
           imageSrcs: images,
           testCount: tests.length,
           testDescriptions: tests.map((t: any) => t.description || 'Test'),
+          hasSolution,
+          solutionLanguages,
           svgHealth,
           svgIssues,
           bodySnippet,

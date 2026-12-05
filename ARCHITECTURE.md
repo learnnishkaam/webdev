@@ -57,8 +57,8 @@ Progress, completed lesson IDs, and per-lesson code drafts are stored in `localS
 <summary><b>Normalization and inspection utilities</b></summary>
 
 - `src/lib/curriculumCore.ts`: `normalizeTrackLessons` turns either array-based or object-map `lessons` into an ordered array using `chapters[].lessonIds`, and `extractSvgAssets` scans lesson bodies for SVG asset paths.
-- `src/lib/curriculumInspector.ts` and `src/components/dev/CurriculumDevInspector.svelte`: Local inspection tools for checking track integrity in development.
-- `scripts/audit-curriculum.ts` (`npm run audit`): Runs every lesson's `solutionCodes` against its `tests` and checks media references.
+- `src/lib/curriculumInspector.ts` and `src/components/dev/CurriculumDevInspector.svelte`: Local inspection tools for checking track integrity, SVG health, hint distribution, and solution coverage (`withSolutionCount` / `missingSolutionCount`) in development.
+- `scripts/audit-curriculum.ts` (`npm run audit`) and `scripts/audit-curriculum-browser.ts` (`npm run audit:browser`): Inspect curriculum structure/media and run HTML/CSS assertions in real Chromium via Playwright.
 
 </details>
 
@@ -69,11 +69,11 @@ Progress, completed lesson IDs, and per-lesson code drafts are stored in `localS
 When a user runs tests in the studio, `evaluateCode` in `src/lib/validator.ts` evaluates HTML, CSS, and JavaScript or TypeScript locally:
 
 ```
-User JS/TS ──▶ stripTypeScriptTypes ──▶ protectLoops ──▶ new Function(console, inp)
-                                                               │
-User HTML  ──▶ DOMParser / domResolver ────────────────────────┼──▶ TestResult[]
-                                                               │
-User CSS   ──▶ stripCssComments / normalizeCssValue ───────────┘
+User JS/TS ──▶ (tsCompiler / stripTypeScriptTypes) ──▶ protectLoops ──▶ AsyncFunction / Function
+                                                                           │
+User HTML  ──▶ DOMParser / domResolver / inline <script> sandbox ──────────┼──▶ TestResult[]
+                                                                           │
+User CSS   ──▶ stripCssComments / normalizeCssValue ───────────────────────┘
 ```
 
 <details>
@@ -81,7 +81,9 @@ User CSS   ──▶ stripCssComments / normalizeCssValue ───────�
 
 | Module | Role |
 | :--- | :--- |
-| `loopProtector.ts` | Inserts iteration guards before executing user loops |
+| `loopProtector.ts` | Inserts iteration guards across `for`, `for await`, `while`, and `do` loops |
+| `validator/sandbox.ts` | Executes inline `<script>` tags, binds top-level declarations to `window`, and provides mock `require`/`console` |
+| `validator/tsCompiler.ts` | Type-checks and compiles TypeScript via the TypeScript compiler API (`language: 'ts'`) |
 | `validator/text.ts` | Strips TypeScript annotations, strips comments, and normalizes console output |
 | `validator/domResolver.ts` | Resolves DOM elements by tag, class, id, or selector |
 | `validator/css.ts` | Extracts and normalizes CSS rules and property values |
@@ -98,9 +100,9 @@ In Tauri (`src-tauri/tauri.conf.json`), `"decorations": false` disables native O
 
 `src/lib/updater.ts` checks for desktop updates at startup when `__TAURI_INTERNALS__` is present:
 
-1. Invokes `check_channel_update` in `src-tauri/src/lib.rs` for the `stable` channel (`releases/latest/download/latest.json`).
-2. If no stable update is available and beta checks are enabled, checks the `beta` channel (`releases/download/beta/latest.json`).
-3. Prompts the user to install the beta build or wait for stable, saving dismissed beta versions in `localStorage` (`webdev_wait_stable_for_beta`).
+1. Invokes `check_channel_update` in `src-tauri/src/lib.rs` (`build_channel_updater`) for the `stable` channel (`releases/latest/download/latest.json`).
+2. If no stable update is available and beta checks are enabled, checks the `beta` channel (`releases/download/beta/latest.json`) using a `beta` `version_comparator` so `1.0.0` base builds also detect `1.0.0-beta.X` releases.
+3. Prompts the user to install the beta update (showing "Wait for Stable" only when `hasStableRelease` is `true`), saving dismissed beta versions in `localStorage` (`webdev_wait_stable_for_beta`).
 4. Installs updates via `install_channel_update` without clearing `localStorage` user progress.
 
 ---
@@ -110,7 +112,8 @@ In Tauri (`src-tauri/tauri.conf.json`), `"decorations": false` disables native O
 | Task | Command |
 | :--- | :--- |
 | Run unit and integrity tests | `npm test` |
-| Audit all 1,129 lesson solutions | `npm run audit` |
+| Audit all 1,160 lesson structure & media | `npm run audit` |
+| Audit HTML/CSS in Chromium (Playwright) | `npm run audit:browser` |
 | Lint with Oxlint | `npm run lint` |
 | Type-check Svelte and TS | `npx svelte-check` |
 | Build web bundle | `npm run build` |
