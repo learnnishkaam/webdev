@@ -447,13 +447,6 @@
         <kbd class="kbd-lingo text-[10px]">?</kbd>
       </button>
 
-      {#if allPassed}
-        <span class="completed-badge px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full border-2 border-b-4 border-emerald-300 text-xs font-black flex items-center gap-1.5 uppercase shadow-xs">
-          <CheckCircle2 size={14} class="text-emerald-600" />
-          Completed
-        </span>
-      {/if}
-
       <WindowControls />
     </div>
   </header>
@@ -464,9 +457,21 @@
     {#if !focusMode}
       <div class="studio-pane md:col-span-4 h-full overflow-y-auto p-6 bg-surface flex flex-col justify-between scrollbar-themed">
       <div class="space-y-5">
-        <h1 class="text-2xl font-black font-display text-ink tracking-tight">
-          {lesson?.title}
-        </h1>
+        <div class="flex items-start justify-between gap-3">
+          <h1 class="text-2xl font-black font-display text-ink tracking-tight">
+            {lesson?.title}
+          </h1>
+          {#if allPassed}
+            <span class="completed-badge shrink-0 px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full border border-emerald-300 text-[11px] font-black flex items-center gap-1 uppercase">
+              <CheckCircle2 size={13} class="text-emerald-600" />
+              Completed
+            </span>
+          {:else}
+            <span class="shrink-0 px-2.5 py-1 bg-slate-100 text-slate-600 rounded-full border border-slate-200 text-[11px] font-bold uppercase">
+              In Progress
+            </span>
+          {/if}
+        </div>
 
         <!-- Lesson Theory Body -->
         <div class="lesson-theory-content">

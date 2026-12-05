@@ -63,6 +63,56 @@ async fn install_channel_update(app: tauri::AppHandle, channel: String) -> Resul
   Ok(())
 }
 
+#[tauri::command]
+fn play_ui_sound(effect: String) {
+  #[cfg(target_os = "linux")]
+  {
+    let bytes: &[u8] = match effect.as_str() {
+      "click" => include_bytes!("../../public/sounds/click.ogg"),
+      "tick" => include_bytes!("../../public/sounds/tick.ogg"),
+      "pop" => include_bytes!("../../public/sounds/pop.ogg"),
+      "success" => include_bytes!("../../public/sounds/success.ogg"),
+      "error" => include_bytes!("../../public/sounds/error.ogg"),
+      _ => return,
+    };
+
+    std::thread::spawn(move || {
+      let dir = std::env::temp_dir().join("webdev-ui-sounds");
+      let _ = std::fs::create_dir_all(&dir);
+      let file_path = dir.join(format!("{effect}.ogg"));
+
+      if !file_path.exists() {
+        if std::fs::write(&file_path, bytes).is_err() {
+          return;
+        }
+      }
+
+      let path_str = file_path.to_string_lossy().to_string();
+
+      for (bin, args) in [
+        ("pw-play", vec![path_str.as_str()]),
+        ("paplay", vec![path_str.as_str()]),
+        ("ogg123", vec!["-q", path_str.as_str()]),
+        ("ffplay", vec!["-nodisp", "-autoexit", "-loglevel", "quiet", path_str.as_str()]),
+      ] {
+        if let Ok(mut child) = std::process::Command::new(bin)
+          .args(&args)
+          .stdin(std::process::Stdio::null())
+          .stdout(std::process::Stdio::null())
+          .stderr(std::process::Stdio::null())
+          .spawn()
+        {
+          let _ = child.wait();
+          return;
+        }
+      }
+    });
+  }
+
+  #[cfg(not(target_os = "linux"))]
+  let _ = effect;
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
   tauri::Builder::default()
@@ -70,7 +120,8 @@ pub fn run() {
     .plugin(tauri_plugin_process::init())
     .invoke_handler(tauri::generate_handler![
       check_channel_update,
-      install_channel_update
+      install_channel_update,
+      play_ui_sound
     ])
     .setup(|app| {
       if cfg!(debug_assertions) {

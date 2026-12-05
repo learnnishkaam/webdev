@@ -120,10 +120,36 @@ function playSynthSound(effect: SoundEffect): void {
   }
 }
 
+interface TauriSoundWindow extends Window {
+  __TAURI_INTERNALS__?: {
+    invoke?: (cmd: string, args?: { effect: SoundEffect }) => Promise<void>;
+  };
+}
+
+function getTauriSoundInvoke(): ((cmd: string, args?: { effect: SoundEffect }) => Promise<void>) | null {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return null;
+
+  // SAFETY: Tauri injects __TAURI_INTERNALS__ in desktop builds.
+  const internals = (window as TauriSoundWindow).__TAURI_INTERNALS__;
+  const isLinux = /Linux/i.test(navigator.userAgent);
+
+  if (!internals || !isLinux || !internals.invoke) return null;
+
+  return internals.invoke;
+}
+
 export function playSound(effect: SoundEffect): void {
   if (!isSoundEnabled()) return;
 
   if (typeof window === 'undefined') return;
+
+  const nativeInvoke = getTauriSoundInvoke();
+
+  if (nativeInvoke) {
+    void nativeInvoke('play_ui_sound', { effect }).catch(() => {});
+
+    return;
+  }
 
   if (shouldUseWebAudioSynth()) {
     playSynthSound(effect);

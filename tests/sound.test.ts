@@ -6,7 +6,9 @@ import { getSoundUrl, isSoundEnabled, playSound, setSoundEnabled, type SoundEffe
 const EFFECTS: SoundEffect[] = ['click', 'tick', 'pop', 'success', 'error'];
 
 interface MockDesktopWindow extends Window {
-  __TAURI_INTERNALS__?: Record<string, never>;
+  __TAURI_INTERNALS__?: {
+    invoke?: (cmd: string, args?: { effect: SoundEffect }) => Promise<void>;
+  };
   AudioContext?: typeof AudioContext;
 }
 
@@ -99,6 +101,23 @@ describe('Sound effects module & bundled CC0 assets', () => {
 
     expect(startSpy).toHaveBeenCalledTimes(EFFECTS.length);
     expect(stopSpy).toHaveBeenCalledTimes(EFFECTS.length);
+    expect(audioSpy).not.toHaveBeenCalled();
+  });
+
+  it('invokes native Tauri play_ui_sound on Linux desktop when invoke is available', () => {
+    const invokeSpy = vi.fn().mockResolvedValue(undefined);
+    const audioSpy = vi.spyOn(globalThis, 'Audio');
+
+    // SAFETY: Extend jsdom window with Tauri internals invoke for Linux native audio test.
+    (window as MockDesktopWindow).__TAURI_INTERNALS__ = { invoke: invokeSpy };
+    Object.defineProperty(navigator, 'userAgent', {
+      value: 'Mozilla/5.0 (X11; Linux x86_64)',
+      configurable: true
+    });
+
+    playSound('pop');
+
+    expect(invokeSpy).toHaveBeenCalledWith('play_ui_sound', { effect: 'pop' });
     expect(audioSpy).not.toHaveBeenCalled();
   });
 });
