@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { formatCode } from '../src/lib/formatter';
+import { getNextUnsolvedLessonInLevel } from '../src/lib/curriculum';
 
 describe('Editor & Studio Polish', () => {
   describe('formatCode', () => {
@@ -87,6 +88,21 @@ describe('Editor & Studio Polish', () => {
 
       // Explicit Run increments refreshKey -> recompiles
       expect(maybeCompile('<p>Hi</p>', '', 'console.log(1)', 1)).toBe(true);
+    });
+  });
+
+  describe('Level Next Unsolved Lesson Navigation', () => {
+    it('skips already-completed lessons and jumps to the next unsolved lesson in the level', async () => {
+      const first = await getNextUnsolvedLessonInLevel('level_1_html_craftsperson', () => false);
+      expect(first?.lessonId).toBe('basic_structure_of_an_html');
+
+      const next = await getNextUnsolvedLessonInLevel(
+        'level_1_html_craftsperson',
+        (id) => id === 'basic_structure_of_an_html'
+      );
+
+      expect(next).not.toBeNull();
+      expect(next?.lessonId).not.toBe('basic_structure_of_an_html');
     });
   });
 });

@@ -292,3 +292,36 @@ export function isConceptualReadingLesson(lesson?: Lesson, track?: Track): boole
 
   return false;
 }
+
+/**
+ * Finds the first uncompleted lesson in a level (across all its tracks in order).
+ * If every lesson in the level is completed, falls back to the first lesson of the first track.
+ */
+export async function getNextUnsolvedLessonInLevel(
+  levelId: string,
+  isLessonCompleted: (lessonId: string) => boolean
+): Promise<{ trackId: string; lessonId: string } | null> {
+  const level = getLevel(levelId);
+
+  if (!level) return null;
+
+  let firstFallback: { trackId: string; lessonId: string } | null = null;
+
+  for (const trackMeta of level.tracks) {
+    const track = await getTrack(trackMeta.id);
+
+    if (!track || track.lessons.length === 0) continue;
+
+    if (!firstFallback) {
+      firstFallback = { trackId: track.id, lessonId: track.lessons[0].id };
+    }
+
+    for (const lesson of track.lessons) {
+      if (!isLessonCompleted(lesson.id)) {
+        return { trackId: track.id, lessonId: lesson.id };
+      }
+    }
+  }
+
+  return firstFallback;
+}

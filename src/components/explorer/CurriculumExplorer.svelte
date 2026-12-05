@@ -8,7 +8,8 @@
     BookOpen,
     Check
   } from '@lucide/svelte';
-  import { getLevelCompletion } from '../../lib/storage';
+  import { getLevelCompletion, isCompleted } from '../../lib/storage';
+  import { getNextUnsolvedLessonInLevel } from '../../lib/curriculum';
   import { SNAKE_LEVELS, type SnakeLevelItem } from '../../data/snake_levels';
 
   interface CurriculumExplorerProps {
@@ -137,10 +138,14 @@
     activeModalLevel = lvl;
   }
 
-  function handleDirectStart(lvl: SnakeLevelItem) {
+  async function handleDirectStart(lvl: SnakeLevelItem) {
     activeModalLevel = null;
 
-    if (lvl.firstTrackId && lvl.firstLessonId && onSelectLesson) {
+    const next = await getNextUnsolvedLessonInLevel(lvl.id, isCompleted);
+
+    if (next && onSelectLesson) {
+      onSelectLesson(next.trackId, next.lessonId);
+    } else if (lvl.firstTrackId && lvl.firstLessonId && onSelectLesson) {
       onSelectLesson(lvl.firstTrackId, lvl.firstLessonId);
     } else {
       onSelectLevel(lvl.id);

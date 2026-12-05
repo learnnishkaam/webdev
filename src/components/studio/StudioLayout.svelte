@@ -603,7 +603,7 @@
 
     <!-- Center Pane: CodeMirror Editor -->
     <div
-      class={`studio-pane ${focusMode ? 'md:col-span-6' : 'md:col-span-4'} h-full flex flex-col bg-slate-50 dark:bg-slate-900/60 overflow-hidden`}
+      class={`studio-pane ${focusMode ? 'md:col-span-8' : 'md:col-span-4'} h-full flex flex-col bg-slate-50 dark:bg-slate-900/60 overflow-hidden`}
       style={`font-size: ${editorFontSize}px;`}
     >
       <!-- Editor Header / Language Tabs -->
@@ -742,7 +742,7 @@
 
     <!-- Right Pane: Live Sandboxed Preview & Tests (4 cols) -->
     <!-- Right Pane: Browser Preview & Test Output -->
-    <div class={`studio-pane ${focusMode ? 'md:col-span-6' : 'md:col-span-4'} h-full flex flex-col bg-surface overflow-hidden`}>
+    <div class="studio-pane md:col-span-4 h-full flex flex-col bg-surface overflow-hidden">
       <!-- Live Preview Container (Top Half) -->
       <div class="h-1/2 flex flex-col border-b-2 border-slate-200 dark:border-slate-800 overflow-hidden">
         <BrowserPreview

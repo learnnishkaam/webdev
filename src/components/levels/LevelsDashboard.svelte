@@ -1,12 +1,29 @@
 <script lang="ts">
-  import { getLevels, type Level } from '../../lib/curriculum';
-  import { ArrowRight } from '@lucide/svelte';
+  import { getLevels, getNextUnsolvedLessonInLevel, type Level } from '../../lib/curriculum';
+  import { isCompleted } from '../../lib/storage';
+  import { ArrowRight, Play } from '@lucide/svelte';
 
   interface LevelsDashboardProps {
     onSelectLevel?: (levelId: string) => void;
+    onSelectLesson?: (trackId: string, lessonId: string) => void;
   }
 
-  let { onSelectLevel = (_levelId: string) => {} }: LevelsDashboardProps = $props();
+  let {
+    onSelectLevel = (_levelId: string) => {},
+    onSelectLesson = (_trackId: string, _lessonId: string) => {}
+  }: LevelsDashboardProps = $props();
+
+  async function handleStartPractice(e: MouseEvent, levelId: string) {
+    e.stopPropagation();
+
+    const next = await getNextUnsolvedLessonInLevel(levelId, isCompleted);
+
+    if (next) {
+      onSelectLesson(next.trackId, next.lessonId);
+    } else {
+      onSelectLevel(levelId);
+    }
+  }
 
   const levels: Level[] = getLevels();
 
@@ -158,13 +175,23 @@
             <span>•</span>
             <span>{stats.totalLessons} lessons</span>
           </div>
-          <button
-            type="button"
-            class="px-4 py-1.5 rounded-xl bg-ink text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5 border-b-4 border-slate-900 active:translate-y-[2px] active:border-b-2 transition-transform"
-          >
-            <span>Explore</span>
-            <ArrowRight size={14} />
-          </button>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick={(e) => handleStartPractice(e, lvl.id)}
+              class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1 border-b-4 border-emerald-800 active:translate-y-[2px] active:border-b-2 transition-all cursor-pointer"
+            >
+              <Play size={12} class="fill-current" />
+              <span>Practice</span>
+            </button>
+            <button
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-ink text-white text-xs font-black uppercase tracking-wider flex items-center gap-1 border-b-4 border-slate-900 active:translate-y-[2px] active:border-b-2 transition-transform"
+            >
+              <span>Explore</span>
+              <ArrowRight size={14} />
+            </button>
+          </div>
         </div>
       </div>
     {/each}

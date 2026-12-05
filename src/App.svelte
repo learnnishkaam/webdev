@@ -251,7 +251,7 @@
         />
       {:else if currentView === 'levels'}
         <div class="h-full overflow-y-auto scrollbar-themed">
-          <LevelsDashboard onSelectLevel={handleSelectLevel} />
+          <LevelsDashboard onSelectLevel={handleSelectLevel} onSelectLesson={handleSelectLesson} />
         </div>
       {:else if currentView === 'tracks'}
         <LevelTracksView
