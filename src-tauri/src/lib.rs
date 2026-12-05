@@ -19,18 +19,40 @@ fn channel_endpoint(channel: &str) -> Result<tauri::Url, String> {
   raw.parse().map_err(|e| format!("{e}"))
 }
 
+fn build_channel_updater(
+  app: &tauri::AppHandle,
+  channel: &str,
+) -> Result<tauri_plugin_updater::Updater, String> {
+  let endpoint = channel_endpoint(channel)?;
+  let mut builder = app
+    .updater_builder()
+    .endpoints(vec![endpoint])
+    .map_err(|e| e.to_string())?;
+
+  if channel == "beta" {
+    builder = builder.version_comparator(|current, update| {
+      let remote = &update.version;
+      if remote > &current {
+        return true;
+      }
+      // Allow 1.0.0 base builds (without prerelease suffix) to detect 1.0.0-beta.X releases
+      current.pre.is_empty()
+        && !remote.pre.is_empty()
+        && remote.major == current.major
+        && remote.minor == current.minor
+        && remote.patch == current.patch
+    });
+  }
+
+  builder.build().map_err(|e| e.to_string())
+}
+
 #[tauri::command]
 async fn check_channel_update(
   app: tauri::AppHandle,
   channel: String,
 ) -> Result<Option<ChannelUpdateInfo>, String> {
-  let endpoint = channel_endpoint(&channel)?;
-  let updater = app
-    .updater_builder()
-    .endpoints(vec![endpoint])
-    .map_err(|e| e.to_string())?
-    .build()
-    .map_err(|e| e.to_string())?;
+  let updater = build_channel_updater(&app, &channel)?;
 
   match updater.check().await.map_err(|e| e.to_string())? {
     Some(update) => Ok(Some(ChannelUpdateInfo {
@@ -44,13 +66,7 @@ async fn check_channel_update(
 
 #[tauri::command]
 async fn install_channel_update(app: tauri::AppHandle, channel: String) -> Result<(), String> {
-  let endpoint = channel_endpoint(&channel)?;
-  let updater = app
-    .updater_builder()
-    .endpoints(vec![endpoint])
-    .map_err(|e| e.to_string())?
-    .build()
-    .map_err(|e| e.to_string())?;
+  let updater = build_channel_updater(&app, &channel)?;
 
   if let Some(update) = updater.check().await.map_err(|e| e.to_string())? {
     update

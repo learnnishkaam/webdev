@@ -316,7 +316,11 @@
       </div>
       <p class="text-xs text-slate-700 font-medium mb-3">
         {#if pendingUpdate.channel === 'beta'}
-          Version <span class="font-mono font-bold">{pendingUpdate.version}</span> (beta) is available. Would you like to install the beta update or wait for the stable release? Your progress stays saved.
+          {#if pendingUpdate.hasStableRelease}
+            Version <span class="font-mono font-bold">{pendingUpdate.version}</span> (beta) is available. Would you like to install the beta update or wait for the stable release? Your progress stays saved.
+          {:else}
+            Version <span class="font-mono font-bold">{pendingUpdate.version}</span> (beta) is ready to install. Your progress stays saved.
+          {/if}
         {:else}
           Version <span class="font-mono font-bold">{pendingUpdate.version}</span> is ready to install. Your progress stays saved.
         {/if}
@@ -332,7 +336,7 @@
           }}
           class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer transition-colors"
         >
-          {pendingUpdate.channel === 'beta' ? 'Wait for Stable' : 'Later'}
+          {pendingUpdate.channel === 'beta' && pendingUpdate.hasStableRelease ? 'Wait for Stable' : 'Later'}
         </button>
         <button
           type="button"

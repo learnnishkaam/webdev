@@ -254,7 +254,9 @@
                 {#if updateInfo.stableUpdate && updateInfo.betaUpdate}
                   Stable {updateInfo.stableUpdate.version} &amp; Beta {updateInfo.betaUpdate.version} available
                 {:else if updateInfo.channel === 'beta'}
-                  Beta {updateInfo.version} available — install beta or wait for stable?
+                  {updateInfo.hasStableRelease
+                    ? `Beta ${updateInfo.version} available — install beta or wait for stable?`
+                    : `Beta ${updateInfo.version} is available — progress stays saved`}
                 {:else}
                   Stable {updateInfo.version} is ready — progress stays saved
                 {/if}
@@ -263,7 +265,7 @@
               <div class="text-[11px] text-slate-500">
                 {updateInfo?.hasStableRelease
                   ? 'You are on the latest stable release'
-                  : 'You are on the latest beta release (no stable release yet)'}
+                  : 'You are on the latest beta release'}
               </div>
             {:else if updateState === 'error'}
               <div class="text-[11px] text-red-600 truncate" title={updateError}>{updateError}</div>
@@ -292,7 +294,7 @@
                   Beta
                 </button>
               {:else}
-                {#if updateInfo.channel === 'beta'}
+                {#if updateInfo.channel === 'beta' && updateInfo.hasStableRelease}
                   <button
                     type="button"
                     onclick={handleWaitForStable}
