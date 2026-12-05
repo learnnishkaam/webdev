@@ -2,11 +2,19 @@ import { exportProgress } from './storage';
 
 export type UpdateChannel = 'stable' | 'beta';
 
+export interface ChannelReleaseSummary {
+  version: string;
+  body?: string;
+}
+
 export interface AppUpdateInfo {
   available: boolean;
   channel?: UpdateChannel;
   version?: string;
   body?: string;
+  stableUpdate?: ChannelReleaseSummary | null;
+  betaUpdate?: ChannelReleaseSummary | null;
+  hasStableRelease?: boolean;
 }
 
 const PREF_WAIT_STABLE_VERSION = 'webdev_wait_stable_for_beta';
@@ -52,22 +60,29 @@ export function isBetaVersionDismissed(version: string): boolean {
   return false;
 }
 
+interface ChannelCheckOutcome {
+  info: { version: string; body?: string; channel: UpdateChannel } | null;
+  manifestFound: boolean;
+}
+
 async function invokeChannelCheck(
   internals: TauriInternals,
   channel: UpdateChannel
-): Promise<{ version: string; body?: string; channel: UpdateChannel } | null> {
+): Promise<ChannelCheckOutcome> {
   try {
-    return await internals.invoke<{
+    const info = await internals.invoke<{
       version: string;
       body?: string;
       channel: UpdateChannel;
     } | null>('check_channel_update', { channel });
+
+    return { info, manifestFound: true };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
 
     // Treat missing release manifest (404 / no release on channel yet) as no update available.
     if (/404|not found|status.*404|could not fetch/i.test(msg)) {
-      return null;
+      return { info: null, manifestFound: false };
     }
 
     throw err;
@@ -75,7 +90,8 @@ async function invokeChannelCheck(
 }
 
 /**
- * Checks stable release channel first, then beta channel if no stable update is found.
+ * Checks both stable and beta release channels so the UI can let the user pick
+ * stable vs beta and report accurately whether they are on latest stable or beta.
  * Returns `{ available: false }` when running in a standard web browser.
  */
 export async function checkForAppUpdate(includeBeta = true): Promise<AppUpdateInfo> {
@@ -86,49 +102,71 @@ export async function checkForAppUpdate(includeBeta = true): Promise<AppUpdateIn
   }
 
   let stableError: Error | string | null = null;
+  let stableUpdate: ChannelReleaseSummary | null = null;
+  let hasStableRelease = false;
 
   try {
-    const stable = await invokeChannelCheck(internals, 'stable');
+    const stableRes = await invokeChannelCheck(internals, 'stable');
+    hasStableRelease = stableRes.manifestFound;
 
-    if (stable) {
-      return {
-        available: true,
-        channel: 'stable',
-        version: stable.version,
-        body: stable.body
-      };
+    if (stableRes.info) {
+      stableUpdate = { version: stableRes.info.version, body: stableRes.info.body };
     }
   } catch (err) {
     stableError = err instanceof Error ? err : String(err);
   }
 
-  if (!includeBeta) {
-    if (stableError) throw stableError;
+  let betaUpdate: ChannelReleaseSummary | null = null;
 
-    return { available: false };
-  }
+  if (includeBeta) {
+    try {
+      const betaRes = await invokeChannelCheck(internals, 'beta');
 
-  try {
-    const beta = await invokeChannelCheck(internals, 'beta');
-
-    if (beta) {
-      return {
-        available: true,
-        channel: 'beta',
-        version: beta.version,
-        body: beta.body
-      };
+      if (betaRes.info) {
+        betaUpdate = { version: betaRes.info.version, body: betaRes.info.body };
+      }
+    } catch (err) {
+      if (!stableUpdate) {
+        if (stableError) throw stableError;
+        throw err;
+      }
     }
-  } catch (err) {
-    if (stableError) throw stableError;
-    throw err;
   }
 
-  if (stableError) {
+  if (stableUpdate) {
+    return {
+      available: true,
+      channel: 'stable',
+      version: stableUpdate.version,
+      body: stableUpdate.body,
+      stableUpdate,
+      betaUpdate,
+      hasStableRelease
+    };
+  }
+
+  if (betaUpdate) {
+    return {
+      available: true,
+      channel: 'beta',
+      version: betaUpdate.version,
+      body: betaUpdate.body,
+      stableUpdate: null,
+      betaUpdate,
+      hasStableRelease
+    };
+  }
+
+  if (stableError && !includeBeta) {
     throw stableError;
   }
 
-  return { available: false };
+  return {
+    available: false,
+    stableUpdate: null,
+    betaUpdate: null,
+    hasStableRelease
+  };
 }
 
 /**

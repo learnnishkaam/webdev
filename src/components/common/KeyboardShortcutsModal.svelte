@@ -103,9 +103,9 @@
 
     try {
       const res = await checkForAppUpdate();
+      updateInfo = res;
 
       if (res.available) {
-        updateInfo = res;
         updateState = 'available';
       } else {
         updateState = 'up-to-date';
@@ -116,13 +116,15 @@
     }
   }
 
-  async function handleInstallUpdate() {
-    if (!updateInfo?.channel) return;
+  async function handleInstallUpdate(channel?: 'stable' | 'beta') {
+    const targetChannel = channel ?? updateInfo?.channel;
+
+    if (!targetChannel) return;
 
     updateState = 'installing';
 
     try {
-      await installAppUpdate(updateInfo.channel);
+      await installAppUpdate(targetChannel);
     } catch (e) {
       updateState = 'error';
       updateError = e instanceof Error ? e.message : 'Update installation failed';
@@ -242,12 +244,20 @@
             <div class="font-bold text-slate-800">Desktop Updates (v1.0.0)</div>
             {#if updateState === 'available' && updateInfo}
               <div class="text-[11px] {updateInfo.channel === 'beta' ? 'text-amber-700' : 'text-emerald-700'} font-semibold truncate">
-                {updateInfo.channel === 'beta'
-                  ? `Beta ${updateInfo.version} available — install beta or wait for stable?`
-                  : `Stable ${updateInfo.version} is ready — progress stays saved`}
+                {#if updateInfo.stableUpdate && updateInfo.betaUpdate}
+                  Stable {updateInfo.stableUpdate.version} &amp; Beta {updateInfo.betaUpdate.version} available
+                {:else if updateInfo.channel === 'beta'}
+                  Beta {updateInfo.version} available — install beta or wait for stable?
+                {:else}
+                  Stable {updateInfo.version} is ready — progress stays saved
+                {/if}
               </div>
             {:else if updateState === 'up-to-date'}
-              <div class="text-[11px] text-slate-500">You are on the latest stable release</div>
+              <div class="text-[11px] text-slate-500">
+                {updateInfo?.hasStableRelease
+                  ? 'You are on the latest stable release'
+                  : 'You are on the latest beta release (no stable release yet)'}
+              </div>
             {:else if updateState === 'error'}
               <div class="text-[11px] text-red-600 truncate" title={updateError}>{updateError}</div>
             {:else}
@@ -257,23 +267,42 @@
 
           {#if updateState === 'available' && updateInfo}
             <div class="flex items-center gap-1.5 shrink-0">
-              {#if updateInfo.channel === 'beta'}
+              {#if updateInfo.stableUpdate && updateInfo.betaUpdate}
                 <button
                   type="button"
-                  onclick={handleWaitForStable}
-                  class="px-2.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold cursor-pointer transition-colors"
+                  onclick={() => handleInstallUpdate('stable')}
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer transition-colors"
                 >
-                  Wait for Stable
+                  <Download size={12} />
+                  Stable
+                </button>
+                <button
+                  type="button"
+                  onclick={() => handleInstallUpdate('beta')}
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer transition-colors"
+                >
+                  <Download size={12} />
+                  Beta
+                </button>
+              {:else}
+                {#if updateInfo.channel === 'beta'}
+                  <button
+                    type="button"
+                    onclick={handleWaitForStable}
+                    class="px-2.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold cursor-pointer transition-colors"
+                  >
+                    Wait for Stable
+                  </button>
+                {/if}
+                <button
+                  type="button"
+                  onclick={() => handleInstallUpdate()}
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl {updateInfo.channel === 'beta' ? 'bg-amber-600 hover:bg-amber-700' : 'bg-emerald-600 hover:bg-emerald-700'} text-white text-xs font-bold cursor-pointer transition-colors"
+                >
+                  <Download size={13} />
+                  {updateInfo.channel === 'beta' ? 'Install Beta' : 'Update & Restart'}
                 </button>
               {/if}
-              <button
-                type="button"
-                onclick={handleInstallUpdate}
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl {updateInfo.channel === 'beta' ? 'bg-amber-600 hover:bg-amber-700' : 'bg-emerald-600 hover:bg-emerald-700'} text-white text-xs font-bold cursor-pointer transition-colors"
-              >
-                <Download size={13} />
-                {updateInfo.channel === 'beta' ? 'Install Beta' : 'Update & Restart'}
-              </button>
             </div>
           {:else}
             <button

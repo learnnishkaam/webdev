@@ -37,11 +37,34 @@ describe('Updater Channel Fallback & Capstone Checklist', () => {
       available: true,
       channel: 'beta',
       version: '1.0.0-beta.3',
-      body: 'Beta release'
+      body: 'Beta release',
+      stableUpdate: null,
+      betaUpdate: { version: '1.0.0-beta.3', body: 'Beta release' },
+      hasStableRelease: false
     });
   });
 
-  it('returns available: false when both stable and beta manifests return 404', async () => {
+  it('reports both stable and beta updates when both channels have newer releases', async () => {
+    // SAFETY: jsdom window is extended in tests to stub __TAURI_INTERNALS__.
+    (window as MockTauriWindow).__TAURI_INTERNALS__ = {
+      invoke: async (_cmd, args) => {
+        if (args?.channel === 'stable') {
+          return { version: '1.0.1', body: 'Stable', channel: 'stable' };
+        }
+
+        return { version: '1.1.0-beta.1', body: 'Beta', channel: 'beta' };
+      }
+    };
+
+    const res = await checkForAppUpdate(true);
+
+    expect(res.available).toBe(true);
+    expect(res.hasStableRelease).toBe(true);
+    expect(res.stableUpdate).toEqual({ version: '1.0.1', body: 'Stable' });
+    expect(res.betaUpdate).toEqual({ version: '1.1.0-beta.1', body: 'Beta' });
+  });
+
+  it('returns available: false and hasStableRelease: false when both manifests return 404', async () => {
     // SAFETY: jsdom window is extended in tests to stub __TAURI_INTERNALS__.
     (window as MockTauriWindow).__TAURI_INTERNALS__ = {
       invoke: async () => {
@@ -51,7 +74,12 @@ describe('Updater Channel Fallback & Capstone Checklist', () => {
 
     const res = await checkForAppUpdate(true);
 
-    expect(res).toEqual({ available: false });
+    expect(res).toEqual({
+      available: false,
+      stableUpdate: null,
+      betaUpdate: null,
+      hasStableRelease: false
+    });
   });
 
   it('computes capstone checklist progress from test results or manual toggles', () => {
